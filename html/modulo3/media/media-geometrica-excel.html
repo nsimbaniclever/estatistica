@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Média Geométrica | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #formula{
+            border-left-color: #059669;
+        }
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin-top:8px;
+            background:var(--gray-50);
+            padding:10px 14px;
+            border-radius:6px;
+            font-family:'Courier New',monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="media-geometrica-sql.html">SQL</a></li>
+                        <li><a href="media-geometrica-python.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 4</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Média Geométrica</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular a média geométrica usando funções do Excel
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Taxas de crescimento</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: INSERIR OS DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Inserir os dados no Excel</h2>
+                <p>
+                    Vamos usar o exemplo da aula: taxas de crescimento de uma empresa.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        10%, 15%, 8%, 12%
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Abra uma nova planilha no Excel</p>
+                    <p>2. Na coluna <strong>A</strong>, insira os dados (um por linha):</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr>
+                                    <th>Linha</th>
+                                    <th>Valor (%)</th>
+                                    <th>Fator (1 + %)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>A1</td><td>10%</td><td>B1</td><td>1,10</td></tr>
+                                <tr><td>A2</td><td>15%</td><td>B2</td><td>1,15</td></tr>
+                                <tr><td>A3</td><td>8%</td><td>B3</td><td>1,08</td></tr>
+                                <tr><td>A4</td><td>12%</td><td>B4</td><td>1,12</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>3. Na coluna <strong>B</strong>, converta as porcentagens em fatores: <code>=1 + A1</code> (arrastar para B2:B4)</p>
+                    <p>4. Na célula <strong>B5</strong>, insira <code>=CONT.VALORES(B1:B4)</code> para contar o total (n = 4).</p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA GEOMÉTRICA - FÓRMULA 1 (GEO.MÉDIA)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Geométrica com a função nativa</h2>
+                <p>
+                    O Excel possui a função <strong><code>=GEO.MÉDIA()</code></strong> que calcula 
+                    diretamente a média geométrica dos valores.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=GEO.MÉDIA(B1:B4)</p>
+                    <p class="formula-desc">Função nativa do Excel para média geométrica</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>C1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=GEO.MÉDIA(B1:B4)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,111</p>
+                    <div class="destaque-box">
+                        <p>✅ A média geométrica é <strong>1,111</strong> (taxa média de <strong>11,1%</strong>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MÉDIA GEOMÉTRICA - FÓRMULA 2 (EXP + MÉDIA + LN)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Calcular a Média Geométrica com EXP + MÉDIA + LN</h2>
+                <p>
+                    A lógica por trás da média geométrica é: <strong>G = EXP(MÉDIA(LN(valores)))</strong>.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Fórmula alternativa</p>
+                    <p class="formula-principal">=EXP(MÉDIA(LN(B1:B4)))</p>
+                    <p class="formula-desc">
+                        <strong>LN</strong> = logaritmo natural | <strong>MÉDIA</strong> = média aritmética | 
+                        <strong>EXP</strong> = exponencial
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>C2</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=EXP(MÉDIA(LN(B1:B4)))</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,111</p>
+                    <div class="destaque-box">
+                        <p>✅ O resultado é o mesmo: <strong>1,111</strong> (11,1% ao ano).</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Por que essa fórmula funciona?</h4>
+                    <p>
+                        A média geométrica é a raiz enésima do produto dos valores. 
+                        Aplicando o logaritmo, transformamos a multiplicação em soma, 
+                        calculamos a média e depois aplicamos a exponencial para voltar.
+                    </p>
+                    <p id="paragrafo">
+                        G = ⁿ√(x₁ · x₂ · ... · xₙ) = EXP( (LN(x₁) + LN(x₂) + ... + LN(xₙ)) / n )
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: PASSO A PASSO DETALHADO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Passo a passo detalhado</h2>
+                <p>
+                    Para entender melhor, vamos fazer o cálculo <strong>passo a passo</strong> no Excel:
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Passo a passo</h4>
+
+                    <p><strong>Passo 1:</strong> Calcular o logaritmo natural de cada valor</p>
+                    <div class="code-box">
+                        <pre><code>=LN(B1)  → arrastar para B2:B4</code></pre>
+                    </div>
+
+                    <p><strong>Passo 2:</strong> Calcular a média dos logaritmos</p>
+                    <div class="code-box">
+                        <pre><code>=MÉDIA(C1:C4)</code></pre>
+                    </div>
+
+                    <p><strong>Passo 3:</strong> Aplicar a exponencial</p>
+                    <div class="code-box">
+                        <pre><code>=EXP(D1)</code></pre>
+                    </div>
+
+                    <p><strong>Passo 4:</strong> Converter para porcentagem (opcional)</p>
+                    <div class="code-box">
+                        <pre><code>=E1 - 1</code></pre>
+                    </div>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Ano</th>
+                                <th>Taxa (%)</th>
+                                <th>Fator (x)</th>
+                                <th>LN(x)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>10%</td>
+                                <td>1,10</td>
+                                <td>0,0953</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>15%</td>
+                                <td>1,15</td>
+                                <td>0,1398</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>8%</td>
+                                <td>1,08</td>
+                                <td>0,0770</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>12%</td>
+                                <td>1,12</td>
+                                <td>0,1133</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Média LN</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong>0,1064</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box" id="formula">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">G = EXP(0,1064) = <strong>1,111</strong></p>
+                    <p class="formula-desc">Taxa média = 1,111 − 1 = <strong>11,1%</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Nativa</strong></td>
+                                <td><code>=GEO.MÉDIA(B1:B4)</code></td>
+                                <td>Função direta</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Logarítmica</strong></td>
+                                <td><code>=EXP(MÉDIA(LN(B1:B4)))</code></td>
+                                <td>EXP + MÉDIA + LN</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Passo a passo</strong></td>
+                                <td>
+                                    <code>=LN(B1)</code><br>
+                                    <code>=MÉDIA(C1:C4)</code><br>
+                                    <code>=EXP(D1)</code>
+                                </td>
+                                <td>3 etapas separadas</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Taxa média (%)</strong></td>
+                                <td><code>=GEO.MÉDIA(B1:B4) - 1</code></td>
+                                <td>Converte para porcentagem</td>
+                                <td>11,1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        A função <strong><code>=GEO.MÉDIA()</code></strong> é a mais simples e direta. 
+                        Use a fórmula <strong><code>=EXP(MÉDIA(LN()))</code></strong> quando precisar 
+                        entender a lógica por trás do cálculo ou quando estiver usando versões 
+                        mais antigas do Excel.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A média geométrica <strong>só funciona com números positivos</strong>. 
+                            Se algum valor for <strong>zero ou negativo</strong>, a função 
+                            <code>=GEO.MÉDIA()</code> retornará <strong>#NÚM!</strong> (erro).
+                        </p>
+                        <p>
+                            <strong>Solução:</strong> Verifique seus dados antes de aplicar a fórmula.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula2.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="media-geometrica-sql.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

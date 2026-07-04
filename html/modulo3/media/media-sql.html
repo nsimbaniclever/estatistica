@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Média Aritmética | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{margin-top:12px}
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula1.html">Aula 01</a></li>
+                        <li><a href="media-excel.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="media-python.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 4</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Médias</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular Média Aritmética Simples e Ponderada
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Notas de alunos</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CRIAR A TABELA E INSERIR DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Criar a tabela e inserir os dados</h2>
+                <p>
+                    Vamos usar o exemplo da aula: notas de 8 alunos em uma prova.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        23, 19, 31, 27, 22, 35, 29, 24
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Criar a tabela:</p>
+                    <div class="code-box">
+                        <pre><code>CREATE TABLE alunos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nota INT
+);</code></pre>
+                    </div>
+
+                    <p>2. Inserir os dados:</p>
+                    <div class="code-box">
+                        <pre><code>INSERT INTO alunos (nota) VALUES
+(23), (19), (31), (27), (22), (35), (29), (24);</code></pre>
+                    </div>
+
+                    <p>3. Verificar os dados:</p>
+                    <div class="code-box">
+                        <pre><code>SELECT * FROM alunos;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA SIMPLES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Aritmética Simples</h2>
+                <p>
+                    A <strong>Média Aritmética Simples</strong> é a soma de todos os valores dividida 
+                    pelo número total de elementos.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">SELECT AVG(nota) FROM alunos;</p>
+                    <p class="formula-desc">Função nativa do SQL para média simples</p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Fórmula alternativa (manual)</p>
+                    <p class="formula-principal">SELECT SUM(nota) / COUNT(*) FROM alunos;</p>
+                    <p class="formula-desc">Soma dividida pela contagem de elementos</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT AVG(nota) AS media_simples FROM alunos;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 26,25</p>
+                    <div class="destaque-box">
+                        <p>✅ A média simples das idades é <strong>26,25</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MÉDIA PONDERADA - ESTRUTURA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Estruturar os dados para Média Ponderada</h2>
+                <p>
+                    Para calcular a <strong>Média Ponderada</strong>, precisamos de dois conjuntos: 
+                    os <strong>valores</strong> e os <strong>pesos</strong> de cada valor.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo: Notas com pesos diferentes</h4>
+                    <p><strong>Dados:</strong></p>
+                    <ul>
+                        <li>Prova 1 (peso 1) → nota 18</li>
+                        <li>Prova 2 (peso 2) → nota 22</li>
+                        <li>Prova 3 (peso 3) → nota 15</li>
+                        <li>Prova 4 (peso 4) → nota 20</li>
+                    </ul>
+
+                    <p id="paragrafo"><strong>Estrutura da tabela:</strong></p>
+                    <div class="code-box">
+                        <pre><code>CREATE TABLE provas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nota INT,
+    peso INT
+);
+
+INSERT INTO provas (nota, peso) VALUES
+(18, 1),
+(22, 2),
+(15, 3),
+(20, 4);</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: MÉDIA PONDERADA - FÓRMULA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Calcular a Média Aritmética Ponderada</h2>
+                <p>
+                    A <strong>Média Ponderada</strong> é a soma dos produtos (valor × peso) dividida 
+                    pela soma dos pesos.
+                </p>
+
+                <div class="formula-box ponderada">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">SELECT SUM(nota * peso) / SUM(peso) AS media_ponderada FROM provas;</p>
+                    <p class="formula-desc">
+                        Multiplica cada nota pelo seu peso, soma tudo e divide pela soma dos pesos.
+                    </p>
+                </div>
+
+                <div class="exemplo-box ponderada">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    SUM(nota * peso) AS soma_produtos,
+    SUM(peso) AS soma_pesos,
+    SUM(nota * peso) / SUM(peso) AS media_ponderada
+FROM provas;</code></pre>
+                    </div>
+
+                    <p id="paragrafo"><strong>Passo a passo detalhado:</strong></p>
+                    <ul>
+                        <li><strong>Passo 1:</strong> Multiplicar nota × peso → <code>SUM(nota * peso)</code> → Resultado: 187</li>
+                        <li><strong>Passo 2:</strong> Somar os pesos → <code>SUM(peso)</code> → Resultado: 10</li>
+                        <li><strong>Passo 3:</strong> Dividir → 187 / 10 = <strong>18,7</strong></li>
+                    </ul>
+
+                    <div class="destaque-box">
+                        <p>✅ A média ponderada é <strong>18,7</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Avaliação</th>
+                                <th>Nota (x)</th>
+                                <th>Peso (p)</th>
+                                <th>x · p</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Prova 1</td>
+                                <td>18</td>
+                                <td>1</td>
+                                <td>18</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 2</td>
+                                <td>22</td>
+                                <td>2</td>
+                                <td>44</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 3</td>
+                                <td>15</td>
+                                <td>3</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 4</td>
+                                <td>20</td>
+                                <td>4</td>
+                                <td>80</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total</strong></td>
+                                <td></td>
+                                <td><strong>10</strong></td>
+                                <td><strong>187</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box ponderada">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">Média Ponderada = 187 / 10 = <strong>18,7</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- MÉDIA SIMPLES
+-- ============================================
+
+-- Usando função nativa
+SELECT AVG(nota) AS media_simples FROM alunos;
+
+-- Usando soma e contagem
+SELECT SUM(nota) / COUNT(*) AS media_simples FROM alunos;
+
+
+-- ============================================
+-- MÉDIA PONDERADA
+-- ============================================
+
+-- Criando a tabela de provas com pesos
+CREATE TABLE provas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nota INT,
+    peso INT
+);
+
+-- Inserindo os dados
+INSERT INTO provas (nota, peso) VALUES
+(18, 1),
+(22, 2),
+(15, 3),
+(20, 4);
+
+-- Calculando a média ponderada
+SELECT 
+    nota,
+    peso,
+    nota * peso AS produto,
+    SUM(nota * peso) OVER () AS soma_produtos,
+    SUM(peso) OVER () AS soma_pesos,
+    ROUND((SUM(nota * peso) OVER ()) / (SUM(peso) OVER ()), 2) AS media_ponderada
+FROM provas;
+
+-- Versão resumida (apenas o resultado)
+SELECT 
+    SUM(nota * peso) / SUM(peso) AS media_ponderada
+FROM provas;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS CONSULTAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Consultas SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Consulta SQL</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Simples</strong></td>
+                                <td><code>SELECT AVG(nota) FROM alunos;</code></td>
+                                <td>Função nativa</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Simples (manual)</strong></td>
+                                <td><code>SELECT SUM(nota)/COUNT(*) FROM alunos;</code></td>
+                                <td>Soma / contagem</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ponderada</strong></td>
+                                <td><code>SELECT SUM(nota*peso)/SUM(peso) FROM provas;</code></td>
+                                <td>Σ(x·p) / Σp</td>
+                                <td>18,7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O SQL oferece a função <strong><code>AVG()</code></strong> para a média simples 
+                        e a combinação de <strong><code>SUM(nota * peso) / SUM(peso)</code></strong> 
+                        para a média ponderada. A lógica é sempre a mesma: <strong>somar e dividir</strong>.
+                    </p>
+                </div>
+
+                <div class="insight-box success">
+                    <h4>📌 Função ROUND()</h4>
+                    <p>
+                        Use <strong><code>ROUND(valor, 2)</code></strong> para arredondar o resultado 
+                        para 2 casas decimais.
+                    </p>
+                    <div class="code-box">
+                        <pre><code>SELECT ROUND(AVG(nota), 2) AS media_simples FROM alunos;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="media-excel.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula1.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="media-python.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

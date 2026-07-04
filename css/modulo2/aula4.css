@@ -1,0 +1,786 @@
+/* ============================================
+   MÓDULO 3 - AULA 2: O UNIVERSO DAS FREQUÊNCIAS
+   Estilos específicos para a aula
+   ============================================ */
+
+    /* Links para ferramentas */
+    .ferramentas-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0 10px;
+        flex-wrap: wrap;
+    }
+
+    .ferramentas-links .btn-ferramenta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: var(--transition);
+        border: 2px solid var(--gray-200);
+        background: white;
+        color: var(--gray-700);
+    }
+
+    .ferramentas-links .btn-ferramenta:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .ferramentas-links .btn-ferramenta.excel {
+        border-color: #217346;
+        color: #217346;
+    }
+
+    .ferramentas-links .btn-ferramenta.excel:hover {
+        background: #217346;
+        color: white;
+    }
+
+    .ferramentas-links .btn-ferramenta.sql {
+        border-color: #00758F;
+        color: #00758F;
+    }
+
+    .ferramentas-links .btn-ferramenta.sql:hover {
+        background: #00758F;
+        color: white;
+    }
+
+    .ferramentas-links .btn-ferramenta.python {
+        border-color: #3776AB;
+        color: #3776AB;
+    }
+
+    .ferramentas-links .btn-ferramenta.python:hover {
+        background: #3776AB;
+        color: white;
+    }
+
+    .ferramentas-links .btn-ferramenta .icon {
+        font-size: 1.4rem;
+    }
+
+    .ferramentas-divider {
+        text-align: center;
+        margin: 20px 0 10px;
+        padding-top: 20px;
+        border-top: 2px solid var(--gray-200);
+    }
+
+    .ferramentas-divider span {
+        background: var(--gray-50);
+        padding: 0 16px;
+        color: var(--gray-500);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+        .ferramentas-links {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ferramentas-links .btn-ferramenta {
+            width: 100%;
+            max-width: 280px;
+            justify-content: center;
+        }
+    }
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.aula-container {
+    padding: 120px 0 60px;
+    min-height: 100vh;
+    background: var(--gray-);
+}
+
+/* ===== HEADER DA AULA ===== */
+.aula-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.aula-badge {
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary);
+    padding: 4px 16px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.aula-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.aula-title .highlight {
+    color: var(--primary);
+}
+
+.aula-subtitle {
+    font-size: 1.15rem;
+    color: var(--gray-500);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+}
+
+.aula-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    flex-wrap: wrap;
+}
+
+.aula-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ===== SEÇÕES DA AULA ===== */
+.aula-section {
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.aula-section:last-of-type {
+    border-bottom: none;
+}
+
+.aula-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.aula-section h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 24px 0 12px;
+}
+
+.aula-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 16px 0 8px;
+}
+
+.aula-section p {
+    color: var(--gray-600);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.aula-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.aula-section ul li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    color: var(--gray-600);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.aula-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.aula-section ul li strong {
+    color: var(--gray-800);
+}
+
+/* ===== SUBTÓPICOS ===== */
+.subtopico {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.subtopico:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.subtopico h3 {
+    margin-top: 0;
+    color: var(--gray-800);
+    font-size: 1.3rem;
+}
+
+.subtopico p {
+    color: var(--gray-600);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.subtopico ul {
+    margin: 8px 0;
+}
+
+.subtopico ul li {
+    font-size: 0.95rem;
+    padding: 6px 0 6px 28px;
+}
+
+/* ===== FORMULA BOX (OBRIGATÓRIA) ===== */
+.formula-box {
+    background-color: #f0f4ff;
+    border-left: 4px solid #667eea;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 6px;
+    color: var(--gray-800);
+}
+
+.formula-box .formula-titulo {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.formula-box .formula-principal {
+    font-family: 'Courier New', monospace;
+    font-size: 1.15rem;
+    color: #2c3e50;
+}
+
+.formula-box .formula-desc {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Variações de cores para formula-box */
+.formula-box.success {
+    border-left-color: #22c55e;
+    background-color: #f0fdf4;
+}
+
+.formula-box.warning {
+    border-left-color: #f59e0b;
+    background-color: #fffbeb;
+}
+
+.formula-box.info {
+    border-left-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.formula-box.danger {
+    border-left-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+/* ===== BOXES ESPECIAIS ===== */
+.exemplo-box {
+    background: var(--gray-50);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.exemplo-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.exemplo-box p {
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.exemplo-box ul {
+    margin: 8px 0 4px;
+}
+
+.exemplo-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
+}
+
+.exemplo-box code {
+    background: var(--gray-200);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+}
+
+.insight-box {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.insight-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.insight-box ul {
+    margin: 8px 0 4px;
+}
+
+.insight-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
+}
+
+.insight-box ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: #92400e;
+    font-weight: 700;
+}
+
+.destaque-box {
+    background: #dbeafe;
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.destaque-box p {
+    margin: 0;
+    font-weight: 500;
+    color: var(--gray-800);
+}
+
+/* ===== TABELAS ===== */
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.tabela-exemplo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.tabela-exemplo thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-exemplo th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-exemplo td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+}
+
+.tabela-exemplo tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-exemplo .total-row {
+    background: var(--gray-100);
+    font-weight: 700;
+}
+
+.tabela-exemplo .total-row td {
+    color: var(--gray-900);
+    border-top: 2px solid var(--gray-300);
+}
+
+/* ===== TABELA COMPLETA (Mestra) ===== */
+.tabela-completa {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.tabela-completa thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-completa th {
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-completa td {
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+}
+
+.tabela-completa tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-completa .total-row {
+    background: var(--gray-100);
+    font-weight: 700;
+}
+
+.tabela-completa .total-row td {
+    color: var(--gray-900);
+    border-top: 2px solid var(--gray-300);
+}
+
+/* ===== TABELA RESUMO FINAL ===== */
+.tabela-resumo-final {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.tabela-resumo-final thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-resumo-final th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-resumo-final td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.tabela-resumo-final tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-resumo-final tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-resumo-final td strong {
+    color: var(--gray-900);
+}
+
+.tabela-resumo-final td code {
+    background: var(--gray-100);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+    color: var(--gray-800);
+}
+
+/* ===== REFLEXÃO ===== */
+.reflexao-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--gray-200);
+    margin-bottom: 30px;
+}
+
+.reflexao-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+}
+
+.reflexao-box blockquote {
+    background: var(--gray-50);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary);
+    margin: 12px 0;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gray-700);
+}
+
+/* ===== NAVEGAÇÃO ===== */
+.navegacao-aula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    min-width: 200px;
+    justify-content: center;
+    flex: 1;
+}
+
+.navegacao-aula .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    order: 1;
+}
+
+.navegacao-aula .btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.navegacao-aula .btn-primary {
+    order: 2;
+}
+
+/* ===== PROGRESSO DA AULA ===== */
+.aula-progresso {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.progresso-texto span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progresso-track {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 1024px) {
+    .aula-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .aula-container {
+        padding: 100px 0 40px;
+    }
+
+    .aula-title {
+        font-size: 1.8rem;
+    }
+
+    .aula-subtitle {
+        font-size: 1rem;
+    }
+
+    .aula-meta {
+        gap: 16px;
+        font-size: 0.8rem;
+    }
+
+    .aula-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .aula-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .subtopico {
+        padding: 20px;
+    }
+
+    .navegacao-aula {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navegacao-aula .btn {
+        width: 100%;
+        min-width: unset;
+        flex: none;
+    }
+
+    .navegacao-aula .btn-secondary {
+        order: 2;
+    }
+
+    .navegacao-aula .btn-primary {
+        order: 1;
+    }
+
+    .breadcrumb {
+        font-size: 0.75rem;
+    }
+
+    .reflexao-box {
+        padding: 20px;
+    }
+
+    .tabela-exemplo,
+    .tabela-completa,
+    .tabela-resumo-final {
+        font-size: 0.78rem;
+    }
+
+    .tabela-exemplo th,
+    .tabela-exemplo td,
+    .tabela-completa th,
+    .tabela-completa td,
+    .tabela-resumo-final th,
+    .tabela-resumo-final td {
+        padding: 6px 10px;
+    }
+
+    .formula-box .formula-principal {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aula-title {
+        font-size: 1.5rem;
+    }
+
+    .aula-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+    }
+
+    .subtopico {
+        padding: 16px;
+    }
+
+    .tabela-exemplo,
+    .tabela-completa,
+    .tabela-resumo-final {
+        font-size: 0.65rem;
+    }
+
+    .tabela-exemplo th,
+    .tabela-exemplo td,
+    .tabela-completa th,
+    .tabela-completa td,
+    .tabela-resumo-final th,
+    .tabela-resumo-final td {
+        padding: 4px 6px;
+    }
+
+    .reflexao-box blockquote {
+        font-size: 0.9rem;
+        padding: 12px 16px;
+    }
+
+    .exemplo-box {
+        padding: 12px 16px;
+    }
+
+    .formula-box {
+        padding: 12px 16px;
+    }
+
+    .formula-box .formula-principal {
+        font-size: 0.9rem;
+    }
+}

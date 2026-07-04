@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2 - Aula 3: Dados Agrupados em Intervalos de Classe | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo2/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #exemplo1{
+            margin-top:12px;
+        }
+        #progressoFill {
+            width: 0%;
+        }
+        #passo-card1{
+            font-size:0.85rem;
+            color:var(--gray-500);
+            margin-top:4px;
+        }
+        #formula-destaque1{
+            margin-top:4px;
+        }
+        #formula1{
+            font-weight:400;
+            font-size:0.85rem;
+            color: var(--gray-500);
+        }
+        #formula2{
+            font-size:0.85rem;
+            color:var(--gray-500);
+            margin-top:4px;
+        }
+        #destaque-box{
+            margin-top:16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html" >Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 3</a></li>
+                       
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Dados Agrupados em <span class="highlight">Intervalos de Classe</span></h1>
+                <p class="aula-subtitle">
+                    Criando "caixas" para resumir grandes conjuntos de dados contínuos
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 60 min</span>
+                    <span>📊 Módulo 2 - Organização de Dados</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: DEFINIÇÃO E IMPORTÂNCIA
+            ======================================== -->
+            <section id="definicao-importancia" class="aula-section">
+                <h2>1. 📌 Definição e Importância</h2>
+
+                <div class="subtopico">
+                    <h3>1.1 O que é agrupar em intervalos de classe?</h3>
+                    <p>
+                        <strong>Agrupar em intervalos de classe</strong> é criar "caixas" ou "faixas" 
+                        de valores — por exemplo, de 10 a 20, de 20 a 30 — para resumir grandes 
+                        conjuntos de dados numéricos contínuos.
+                    </p>
+                    <div class="analogia-box">
+                        <h4>🔑 Ideia central</h4>
+                        <p>
+                            Imagine que você tem 1.000 pessoas com alturas diferentes. Em vez de listar 
+                            1,58; 1,59; 1,60; 1,61... (o que seria inútil), você cria <strong>caixas</strong>: 
+                            [1,50 - 1,60[, [1,60 - 1,70[, [1,70 - 1,80[ e conta quantas pessoas 
+                            <strong>caem em cada caixa</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>1.2 A importância do agrupamento</h3>
+                    <p>
+                        É o <strong>trade-off</strong> definitivo da Estatística Descritiva:
+                    </p>
+                    <div class="comparacao-detalhada">
+                        <div class="card perda">
+                            <h4>❌ O que perdemos</h4>
+                            <p>Perdemos o <strong>dado exato</strong>. Não sabemos mais quem tem 
+                            exatamente 1,72m — apenas que está na caixa [1,70 - 1,80[.</p>
+                        </div>
+                        <div class="card ganho">
+                            <h4>✅ O que ganhamos</h4>
+                            <p>Ganhamos a capacidade de <strong>enxergar a forma da distribuição</strong> 
+                            em milhares de dados. A <strong>macro-visão</strong> se revela.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                🚨 ALERTA DIDÁTICO OBRIGATÓRIO
+                ======================================== -->
+                <div class="alerta-box">
+                    <div class="alerta-icon">🚨</div>
+                    <div class="alerta-conteudo">
+                        <h4>NÃO É POSSÍVEL CRIAR INTERVALOS DE CLASSE PARA VARIÁVEIS QUALITATIVAS</h4>
+                        <p>
+                            <strong>Intervalos de classe exigem matemática contínua</strong> — subtração, 
+                            soma, ordenação numérica. Eles funcionam <strong>exclusivamente</strong> 
+                            para <strong>Variáveis Quantitativas Contínuas</strong> (altura, peso, 
+                            temperatura, salário).
+                        </p>
+                        <p>
+                            <strong>Para variáveis qualitativas</strong> (como letras A, B, C ou categorias 
+                            como "Azul", "Verde"), <strong>NÃO EXISTE</strong> a ideia de "intervalo". 
+                            O que fazemos com elas é a <strong>contagem simples de categorias</strong>, 
+                            como você aprendeu na aula anterior.
+                        </p>
+                        <div class="alerta-exemplo">
+                            <p><strong>✅ Correto para contínuas:</strong> [1,50 - 1,60[, [1,60 - 1,70[</p>
+                            <p><strong>❌ Errado para qualitativas:</strong> "Azul - Verde", "A - B"</p>
+                        </div>
+                        <p>
+                            <strong>Esta aula é EXCLUSIVA para Variáveis Quantitativas Contínuas.</strong>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O PASSO A PASSO MATEMÁTICO
+            ======================================== -->
+            <section id="passo-a-passo" class="aula-section">
+                <h2>2. 📐 O Passo a Passo Matemático</h2>
+
+                <p>
+                    Antes de usar qualquer ferramenta, você precisa entender a <strong>lógica manual</strong>. 
+                    São cinco passos simples:
+                </p>
+
+                <div class="passos-grid">
+                    <div class="passo-card">
+                        <div class="passo-numero">1</div>
+                        <div class="passo-conteudo">
+                            <h4>Amplitude Total (AT)</h4>
+                            <p>O "tamanho do terreno" que os dados ocupam.</p>
+                            <div class="formula-destaque">AT = Máximo − Mínimo</div>
+                            <div class="exemplo-mini">
+                                <strong>Exemplo:</strong> Máx = 1,90 | Mín = 1,50<br>
+                                AT = 1,90 − 1,50 = <strong>0,40</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passo-card">
+                        <div class="passo-numero">2</div>
+                        <div class="passo-conteudo">
+                            <h4>Número de Classes (k)</h4>
+                            <p>Quantas "caixas" vamos criar?</p>
+                            <div class="formula-destaque">
+                                k = √n <span id="formula1">(Regra da Raiz), quando n <= 50</span>
+                            </div>
+                            <div class="formula-destaque" id="formula-destaque1">
+                                k = 1 + 3,322 · log(n) <span id="formula2">(Sturges), quando n > 50</span>
+                            </div>
+                            <div class="exemplo-mini">
+                                <strong>Exemplo:</strong> n = 20 dados;  n = 53 dados<br>
+                                k = √20 ≈ <strong>4,47 ≈ 5</strong> classes <br>
+                                k = √53 ≈ <strong>7,28 ≈ 7</strong> classes
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passo-card">
+                        <div class="passo-numero">3</div>
+                        <div class="passo-conteudo">
+                            <h4>Largura da Classe (h)</h4>
+                            <p>O tamanho de cada "caixa".</p>
+                            <div class="formula-destaque">h = AT / k</div>
+                            <div class="exemplo-mini">
+                                <strong>Exemplo:</strong> AT = 0,40 | k = 5<br>
+                                h = 0,40 / 5 = <strong>0,08</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passo-card">
+                        <div class="passo-numero">4</div>
+                        <div class="passo-conteudo">
+                            <h4>Limites das Classes</h4>
+                            <p>Definir onde cada "caixa" começa e termina.</p>
+                            <div class="formula-destaque">[Limite Inferior, Limite Superior[</div>
+                            <div class="exemplo-mini">
+                                <strong>Exemplo:</strong> [1,50; 1,58[, [1,58; 1,66[, [1,66; 1,74[, ...
+                            </div>
+                            <div id="passo-card1">
+                                <strong>Notação:</strong> <code>[</code> inclui | <code>[</code> ou <code>)</code> exclui
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passo-card">
+                        <div class="passo-numero">5</div>
+                        <div class="passo-conteudo">
+                            <h4>Ponto Médio</h4>
+                            <p>O valor central de cada "caixa".</p>
+                            <div class="formula-destaque">x̄ = (Li + Ls) / 2</div>
+                            <div class="exemplo-mini">
+                                <strong>Exemplo:</strong> [1,50; 1,58[<br>
+                                Ponto Médio = (1,50 + 1,58) / 2 = <strong>1,54</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Lembre-se</h4>
+                    <p>
+                        A notação <strong><code>[a, b[</code></strong> significa que o valor <code>a</code> 
+                        está <strong>incluído</strong> e o valor <code>b</code> está <strong>excluído</strong>. 
+                        Isso garante que nenhum dado seja contado duas vezes — o valor 1,58 não será contado 
+                        no intervalo [1,50; 1,58[ e também não será contado no próximo [1,58; 1,66[; 
+                        ele <strong>pertence apenas ao segundo</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: PRÁTICA — VARIÁVEIS QUANTITATIVAS CONTÍNUAS
+            ======================================== -->
+            <section id="pratica-quantitativas" class="aula-section">
+                <h2>3. 💻 Prática — Variáveis Quantitativas Contínuas</h2>
+
+                <div class="subtopico">
+                    <h3>Dados de Exemplo</h3>
+                    <p>
+                        Vamos usar 20 alturas (em metros) de alunos como exemplo:
+                    </p>
+                    <div class="exemplo-box">
+                        <p>
+                            <code>1,55; 1,62; 1,78; 1,81; 1,59; 1,63; 1,71; 1,85; 1,52; 1,67; 
+                            1,74; 1,58; 1,69; 1,82; 1,61; 1,57; 1,73; 1,68; 1,79; 1,54</code>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ===== MANUAL ===== -->
+                <div class="subtopico manual">
+                    <h3>3.1 📝 Dados Pequenos (Manual)</h3>
+                    <p>
+                        Com 20 dados, podemos fazer o processo na mão para entender a lógica.
+                    </p>
+
+                    <h4>Passo 1: Calcular a Amplitude Total</h4>
+                    <div class="exemplo-box">
+                        <p><strong>Máximo:</strong> 1,85 | <strong>Mínimo:</strong> 1,52</p>
+                        <p><strong>AT = 1,85 − 1,52 = 0,33</strong></p>
+                    </div>
+
+                    <h4>Passo 2: Definir o número de classes</h4>
+                    <div class="exemplo-box">
+                        <p>Usaremos (Regra da Raiz), porque n <= 50</p>
+                        <p><strong>n = 20</strong> dados</p>
+                        <p><strong>k = √20 ≈ 4,47 ≈ 5</strong> classes</p>
+                    </div>
+
+                    <h4>Passo 3: Calcular a largura da classe</h4>
+                    <div class="exemplo-box">
+                        <p><strong>h = AT / k = 0,33 / 5 = 0,066</strong></p>
+                        <p>Arredondamos para um valor prático: <strong>h = 0,07</strong></p>
+                    </div>
+
+                    <h4>Passo 4: Montar os intervalos e contando as classes</h4>
+                    <div class="exemplo-box">
+                        <p>Começando pelo valor mínimo (1,52):</p>
+                        <ul>
+                            <li>[1,52; 1,59[ --> classe 1: (1,52 + <strong>0,07</strong> = 1,59)</li>
+                            <li>[1,59; 1,66[ --> classe 2: (1,59 + <strong>0,07</strong> = 1,66)</li>
+                            <li>[1,66; 1,73[ --> classe 3: (1,66 + <strong>0,07</strong> = 1,73)</li>
+                            <li>[1,73; 1,80[ --> classe 4: (1,73 + <strong>0,07</strong> = 1,80)</li>
+                            <li>[1,80; 1,87[ --> classe 5: (1,80 + <strong>0,07</strong> = 1,87)</li>
+                        </ul>
+                    </div>
+
+                    <h4>Passo 5: Contar quantos dados caem em cada intervalo</h4>
+                    <div class="exemplo-box">
+                        <ul>
+                            <li>[1,52; 1,59[: 4 dados</li>
+                            <li>[1,59; 1,66[: 5 dados</li>
+                            <li>[1,66; 1,73[: 4 dados</li>
+                            <li>[1,73; 1,80[: 4 dados</li>
+                            <li>[1,80; 1,87[: 3 dados</li>
+                        </ul>
+                        <p><strong>Total: 20 dados</strong></p>
+                    </div>
+                </div>
+
+                <!-- ===== FERRAMENTAS ===== -->
+                <div class="subtopico ferramentas">
+                    <h3>3.2 💻 Dados Grandes (Ferramentas)</h3>
+
+                    <h4>3.2.1 📊 Excel</h4>
+                    <div class="ferramenta-detalhe">
+                        <p>
+                            Com o Excel, podemos seguir os <strong>5 passos</strong> usando fórmulas diretas. 
+                            Vamos usar o exemplo das 20 alturas:
+                        </p>
+
+                        <!-- ===== PASSO 1 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 1:</strong> Calcular a Amplitude Total (AT) = Máximo - Mínimo</li>
+                            </ul>
+                            <p><em><strong>Máximo</strong></em></p>
+                            <code class="codigo">=MAX(intervalo)</code>
+                            <code class="codigo">=MAX(A2:A21)</code>
+                            <p class="descricao-formula">Retorna o maior valor do intervalo <em>A2:A21</em></p>
+
+                            <p><em><strong>Mínimo</strong></em></p>
+                            <code class="codigo">=MAX(intervalo)</code>
+                            <code class="codigo">=MIN(A2:A21)</code>
+                            <p class="descricao-formula">Retorna o menor valor do intervalo <em>A2:A21</em></p>
+
+                            <p><em><strong>Amplitude Total (AT) = Máximo − Mínimo</strong></em></p>
+                            <code class="codigo">AT = MAX(A2:A21) - MIN(A2:A21)</code>
+                            <p class="descricao-formula">
+                                Resultado: 1,85 − 1,52 = <strong>0,33</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 2 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 2:</strong> Definir o número de classes (k)</li>
+                            </ul>
+                            <p><em><strong>Regra da Raiz (para n &lt; 50): k = √n</strong></em></p>
+                            <code class="codigo">=SQRT(CONT.VALORES(n))</code>
+                            <code class="codigo">=SQRT(CONT.VALORES(A2:A21))</code>
+                            <p class="descricao-formula">
+                                Resultado: √20 = <strong>4,47 ≈ 5</strong> classes
+                            </p>
+
+                            <p class="mt-2"><em><strong>Regra de Sturges (para n ≥ 50): k = 1 + 3,322 · log(n)</strong></em></p>
+                            <code class="codigo">=1 + (3,322 * LOG(CONT.VALORES(A2:A21); 10))</code>
+                            <p class="descricao-formula">
+                                <strong>Nota:</strong> A função <code>LOG(n; 10)</code> calcula o logaritmo na base 10.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 3 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 3:</strong> Calcular a largura da classe (h)</li>
+                            </ul>
+                            <p><em><strong>h = AT / k</strong></em></p>
+                            <code class="codigo">=(MAX(A2:A21) - MIN(A2:A21)) / 5</code>
+                            <p class="descricao-formula">
+                                Resultado: 0,33 / 5 = <strong>0,066</strong>
+                            </p>
+                            <p class="descricao-formula">
+                                <strong>💡 Dica:</strong> Arredondamos para um valor prático: <strong>h = 0,07</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 4 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 4:</strong> Montar os intervalos (limites das classes)</li>
+                            </ul>
+                            <p>Começando pelo valor mínimo (1,52) e somando a largura da classe (0,07):</p>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-intervalos">
+                                    <thead>
+                                        <tr>
+                                            <th>Classe</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Intervalo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td>[1,52; 1,59[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td>[1,59; 1,66[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td>[1,66; 1,73[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td>[1,73; 1,80[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td>[1,80; 1,87[</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="descricao-formula">
+                                <strong>Notação:</strong> O colchete <code>[</code> inclui o valor, o <code>[</code> ou <code>)</code> exclui.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 5 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 5:</strong> Contar quantos dados caem em cada intervalo</li>
+                            </ul>
+                            <p>
+                                Use a função <strong><code>=FREQUÊNCIA(dados; limites_superiores)</code></strong>:
+                            </p>
+                            <code class="codigo">=FREQUÊNCIA(A2:A21; E2:E6)</code>
+                            <p class="descricao-formula">
+                                Onde: <strong>A2:A21</strong> são os dados brutos e <strong>E2:E6</strong> são os limites superiores 
+                                (1,59; 1,66; 1,73; 1,80; 1,87)
+                            </p>
+
+                            <p class="mt-2"><strong>Resultado final:</strong></p>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resultado-excel">
+                                    <thead>
+                                        <tr>
+                                            <th>Intervalo</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Quantas vezes se repetiu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>[1,52; 1,59[</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,59; 1,66[</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td class="destaque-numero">5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,66; 1,73[</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,73; 1,80[</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,80; 1,87[</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td class="destaque-numero">3</td>
+                                        </tr>
+                                        <tr class="total-row">
+                                            <td colspan="3"><strong>Total</strong></td>
+                                            <td><strong>20</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ===== RESUMO DAS FÓRMULAS ===== -->
+                        <div class="insight-box">
+                            <h4>📌 Resumo das Fórmulas no Excel</h4>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resumo-formulas">
+                                    <thead>
+                                        <tr>
+                                            <th>Passo</th>
+                                            <th>Fórmula em Inglês</th>
+                                            <th>Explicação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td><code>=MAX(A2:A21) - MIN(A2:A21)</code></td>
+                                            <td>Amplitude Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td><code>=SQRT(CONT.VALORES(A2:A21))</code></td>
+                                            <td>Nº de classes (Raiz)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td><code>=(MAX(A2:A21) - MIN(A2:A21)) / k</code></td>
+                                            <td>Largura da classe</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td><code>=FREQUÊNCIA(A2:A21; E2:E6)</code></td>
+                                            <td>Contagem por intervalo</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>🐬 SQL</h4>
+                    <div class="ferramenta-detalhe">
+                        <p>
+                            No SQL, podemos seguir os <strong>5 passos</strong> usando consultas e funções 
+                            de agregação. Vamos usar o exemplo das 20 alturas:
+                        </p>
+
+                        <!-- ===== PASSO 1 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 1:</strong> Calcular a Amplitude Total (AT)</li>
+                            </ul>
+                            <p><em><strong>Máximo</strong></em></p>
+                            <code class="codigo">SELECT MAX(altura) FROM pacientes;</code>
+                            <p class="descricao-formula">Retorna o maior valor da coluna</p>
+
+                            <p><em><strong>Mínimo</strong></em></p>
+                            <code class="codigo">SELECT MIN(altura) FROM pacientes;</code>
+                            <p class="descricao-formula">Retorna o menor valor da coluna</p>
+
+                            <p><em><strong>Amplitude Total (AT) = Máximo − Mínimo</strong></em></p>
+                            <code class="codigo">SELECT MAX(altura) - MIN(altura) AS amplitude_total FROM pacientes;</code>
+                            <p class="descricao-formula">
+                                Resultado: 1,85 − 1,52 = <strong>0,33</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 2 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 2:</strong> Definir o número de classes (k)</li>
+                            </ul>
+                            <p><em><strong>Contar o número de registros (n)</strong></em></p>
+                            <code class="codigo">SELECT COUNT(*) AS total_registros FROM pacientes;</code>
+                            <p class="descricao-formula">
+                                Resultado: <strong>20</strong> registros
+                            </p>
+
+                            <p class="mt-2"><em><strong>Regra da Raiz (para n &lt; 50): k = √n</strong></em></p>
+                            <code class="codigo">SELECT ROUND(SQRT(COUNT(*)), 0) AS numero_classes FROM pacientes;</code>
+                            <p class="descricao-formula">
+                                Resultado: √20 = <strong>4,47 ≈ 5</strong> classes
+                            </p>
+
+                            <p class="mt-2"><em><strong>Regra de Sturges (para n ≥ 50): k = 1 + 3,322 · log(n)</strong></em></p>
+                            <code class="codigo">SELECT ROUND(1 + (3.322 * LOG(COUNT(*))), 0) AS numero_classes FROM pacientes;</code>
+                            <p class="descricao-formula">
+                                <strong>Nota:</strong> A função <code>LOG()</code> calcula o logaritmo natural. 
+                                Para log na base 10, use <code>LOG10()</code>.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 3 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 3:</strong> Calcular a largura da classe (h)</li>
+                            </ul>
+                            <p><em><strong>h = AT / k</strong></em></p>
+                            <code class="codigo">SELECT (MAX(altura) - MIN(altura)) / 5 AS largura_classe FROM pacientes;</code>
+                            <p class="descricao-formula">
+                                Resultado: 0,33 / 5 = <strong>0,066</strong>
+                            </p>
+                            <p class="descricao-formula">
+                                <strong>💡 Dica:</strong> Arredondamos para um valor prático: <strong>h = 0,07</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 4 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 4:</strong> Montar os intervalos (limites das classes)</li>
+                            </ul>
+                            <p>Começando pelo valor mínimo (1,52) e somando a largura da classe (0,07):</p>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-intervalos">
+                                    <thead>
+                                        <tr>
+                                            <th>Classe</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Intervalo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td>[1,52; 1,59[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td>[1,59; 1,66[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td>[1,66; 1,73[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td>[1,73; 1,80[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td>[1,80; 1,87[</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="descricao-formula">
+                                <strong>Notação:</strong> O colchete <code>[</code> inclui o valor, o <code>[</code> ou <code>)</code> exclui.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 5 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 5:</strong> Contar quantos dados caem em cada intervalo</li>
+                            </ul>
+                            <p>
+                                Use a estrutura <strong><code>CASE WHEN</code></strong> para criar os intervalos 
+                                e <strong><code>COUNT(*)</code></strong> para contar:
+                            </p>
+                            <pre><code class="codigo-block">SELECT 
+  CASE 
+    WHEN altura &gt;= 1.52 AND altura &lt; 1.59 THEN '[1.52, 1.59['
+    WHEN altura &gt;= 1.59 AND altura &lt; 1.66 THEN '[1.59, 1.66['
+    WHEN altura &gt;= 1.66 AND altura &lt; 1.73 THEN '[1.66, 1.73['
+    WHEN altura &gt;= 1.73 AND altura &lt; 1.80 THEN '[1.73, 1.80['
+    WHEN altura &gt;= 1.80 AND altura &lt; 1.87 THEN '[1.80, 1.87['
+  END AS intervalo,
+  COUNT(*) AS quantas_vezes_se_repetiu
+FROM pacientes
+GROUP BY intervalo
+ORDER BY MIN(altura);</code></pre>
+
+                            <p class="descricao-formula">
+                                <strong>Explicação:</strong>
+                            </p>
+                            <ul class="explicacao-lista">
+                                <li><code>CASE WHEN</code> → Cria os intervalos baseados nos limites</li>
+                                <li><code>COUNT(*)</code> → Conta quantos registros em cada intervalo</li>
+                                <li><code>GROUP BY intervalo</code> → Agrupa os resultados por intervalo</li>
+                                <li><code>ORDER BY MIN(altura)</code> → Ordena os intervalos corretamente</li>
+                            </ul>
+
+                            <p class="mt-2"><strong>Resultado final:</strong></p>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resultado-sql">
+                                    <thead>
+                                        <tr>
+                                            <th>Intervalo</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Quantas vezes se repetiu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>[1,52; 1,59[</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,59; 1,66[</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td class="destaque-numero">5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,66; 1,73[</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,73; 1,80[</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,80; 1,87[</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td class="destaque-numero">3</td>
+                                        </tr>
+                                        <tr class="total-row">
+                                            <td colspan="3"><strong>Total</strong></td>
+                                            <td><strong>20</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ===== RESUMO DAS CONSULTAS ===== -->
+                        <div class="insight-box">
+                            <h4>📌 Resumo das Consultas SQL</h4>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resumo-formulas">
+                                    <thead>
+                                        <tr>
+                                            <th>Passo</th>
+                                            <th>Consulta SQL</th>
+                                            <th>Explicação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td><code>SELECT MAX(altura) - MIN(altura) FROM pacientes;</code></td>
+                                            <td>Amplitude Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td><code>SELECT ROUND(SQRT(COUNT(*)), 0) FROM pacientes;</code></td>
+                                            <td>Nº de classes (Raiz)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td><code>SELECT (MAX(altura) - MIN(altura)) / 5 FROM pacientes;</code></td>
+                                            <td>Largura da classe</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td><code>CASE WHEN ... END</code> (criar intervalos)</td>
+                                            <td>Montar os intervalos</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td><code>COUNT(*) ... GROUP BY intervalo</code></td>
+                                            <td>Contagem por intervalo</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                       
+                    <h4>🐍 Python (pandas)</h4>
+                    <h4>🐍 Python (pandas)</h4>
+                    <div class="ferramenta-detalhe">
+                        <p>
+                            No Python com pandas, podemos seguir os <strong>5 passos</strong> usando funções 
+                            da biblioteca. Vamos usar o exemplo das 20 alturas:
+                        </p>
+
+                        <!-- ===== PASSO 1 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 1:</strong> Calcular a Amplitude Total (AT)</li>
+                            </ul>
+                            <p><em><strong>Importar a biblioteca e criar o DataFrame</strong></em></p>
+                            <pre><code class="codigo-block">import pandas as pd
+
+# Criando o DataFrame com os dados
+dados = [1.55, 1.62, 1.78, 1.81, 1.59, 1.63, 1.71, 1.85, 
+         1.52, 1.67, 1.74, 1.58, 1.69, 1.82, 1.61, 1.57, 
+         1.73, 1.68, 1.79, 1.54]
+
+df = pd.DataFrame(dados, columns=['altura'])</code></pre>
+
+                            <p><em><strong>Máximo</strong></em></p>
+                            <code class="codigo">df['altura'].max()</code>
+                            <p class="descricao-formula">Retorna o maior valor da coluna</p>
+
+                            <p><em><strong>Mínimo</strong></em></p>
+                            <code class="codigo">df['altura'].min()</code>
+                            <p class="descricao-formula">Retorna o menor valor da coluna</p>
+
+                            <p><em><strong>Amplitude Total (AT) = Máximo − Mínimo</strong></em></p>
+                            <code class="codigo">amplitude_total = df['altura'].max() - df['altura'].min()</code>
+                            <p class="descricao-formula">
+                                Resultado: 1,85 − 1,52 = <strong>0,33</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 2 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 2:</strong> Definir o número de classes (k)</li>
+                            </ul>
+                            <p><em><strong>Contar o número de registros (n)</strong></em></p>
+                            <code class="codigo">n = len(df)</code>
+                            <p class="descricao-formula">
+                                Resultado: <strong>20</strong> registros
+                            </p>
+
+                            <p class="mt-2"><em><strong>Regra da Raiz (para n &lt; 50): k = √n</strong></em></p>
+                            <code class="codigo">import math
+k = math.ceil(math.sqrt(n))</code>
+                            <p class="descricao-formula">
+                                Resultado: √20 = <strong>4,47 ≈ 5</strong> classes
+                            </p>
+
+                            <p class="mt-2"><em><strong>Regra de Sturges (para n ≥ 50): k = 1 + 3,322 · log(n)</strong></em></p>
+                            <code class="codigo">import math
+k = math.ceil(1 + (3.322 * math.log10(n)))</code>
+                            <p class="descricao-formula">
+                                <strong>Nota:</strong> A função <code>math.log10(n)</code> calcula o logaritmo na base 10.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 3 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 3:</strong> Calcular a largura da classe (h)</li>
+                            </ul>
+                            <p><em><strong>h = AT / k</strong></em></p>
+                            <code class="codigo">amplitude_total = df['altura'].max() - df['altura'].min()
+k = 5
+h = amplitude_total / k</code>
+                            <p class="descricao-formula">
+                                Resultado: 0,33 / 5 = <strong>0,066</strong>
+                            </p>
+                            <p class="descricao-formula">
+                                <strong>💡 Dica:</strong> Arredondamos para um valor prático: <strong>h = 0,07</strong>
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 4 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 4:</strong> Montar os intervalos (limites das classes)</li>
+                            </ul>
+                            <p>Começando pelo valor mínimo (1,52) e somando a largura da classe (0,07):</p>
+                            <code class="codigo"># Definindo os limites dos intervalos (bins)
+bins = [1.52, 1.59, 1.66, 1.73, 1.80, 1.87]</code>
+                            
+                            <div class="tabela-wrapper">
+                                <table class="tabela-intervalos">
+                                    <thead>
+                                        <tr>
+                                            <th>Classe</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Intervalo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td>[1,52; 1,59[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td>[1,59; 1,66[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td>[1,66; 1,73[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td>[1,73; 1,80[</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td>[1,80; 1,87[</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="descricao-formula">
+                                <strong>Notação:</strong> O colchete <code>[</code> inclui o valor, o <code>[</code> ou <code>)</code> exclui.
+                            </p>
+                        </div>
+
+                        <!-- ===== PASSO 5 ===== -->
+                        <div class="exemplo-box">
+                            <ul>
+                                <li><strong>Passo 5:</strong> Contar quantos dados caem em cada intervalo</li>
+                            </ul>
+                            <p>
+                                Use a função <strong><code>pd.cut()</code></strong> para criar os intervalos 
+                                e <strong><code>value_counts()</code></strong> para contar:
+                            </p>
+                            <pre><code class="codigo-block"># Definindo os limites dos intervalos (bins)
+bins = [1.52, 1.59, 1.66, 1.73, 1.80, 1.87]
+
+# Criando a coluna com os intervalos
+df['intervalo'] = pd.cut(df['altura'], 
+                         bins=bins, 
+                         right=False, 
+                         include_lowest=True)
+
+# Contando quantas vezes se repetiu em cada intervalo
+resultado = df['intervalo'].value_counts().sort_index()
+
+# Exibindo o resultado
+print(resultado)</code></pre>
+
+                            <p class="descricao-formula">
+                                <strong>Explicação:</strong>
+                            </p>
+                            <ul class="explicacao-lista">
+                                <li><code>pd.cut()</code> → Cria os intervalos baseados nos bins</li>
+                                <li><code>right=False</code> → O limite superior é excluído (notação <code>[a, b[</code>)</li>
+                                <li><code>include_lowest=True</code> → Inclui o menor valor no primeiro intervalo</li>
+                                <li><code>value_counts()</code> → Conta quantos registros em cada intervalo</li>
+                                <li><code>sort_index()</code> → Ordena os intervalos corretamente</li>
+                            </ul>
+
+                            <p class="mt-2"><strong>Resultado final:</strong></p>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resultado-python">
+                                    <thead>
+                                        <tr>
+                                            <th>Intervalo</th>
+                                            <th>Limite Inferior</th>
+                                            <th>Limite Superior</th>
+                                            <th>Quantas vezes se repetiu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>[1,52; 1,59[</td>
+                                            <td>1,52</td>
+                                            <td>1,59</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,59; 1,66[</td>
+                                            <td>1,59</td>
+                                            <td>1,66</td>
+                                            <td class="destaque-numero">5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,66; 1,73[</td>
+                                            <td>1,66</td>
+                                            <td>1,73</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,73; 1,80[</td>
+                                            <td>1,73</td>
+                                            <td>1,80</td>
+                                            <td class="destaque-numero">4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>[1,80; 1,87[</td>
+                                            <td>1,80</td>
+                                            <td>1,87</td>
+                                            <td class="destaque-numero">3</td>
+                                        </tr>
+                                        <tr class="total-row">
+                                            <td colspan="3"><strong>Total</strong></td>
+                                            <td><strong>20</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ===== VERSÃO COMPLETA ===== -->
+                        <div class="destaque-box" id="destaque-box1">
+                            <p>
+                                <strong>💻 Versão completa do código Python:</strong>
+                            </p>
+                            <pre><code class="codigo-block">import pandas as pd
+import math
+
+# Dados
+dados = [1.55, 1.62, 1.78, 1.81, 1.59, 1.63, 1.71, 1.85, 
+         1.52, 1.67, 1.74, 1.58, 1.69, 1.82, 1.61, 1.57, 
+         1.73, 1.68, 1.79, 1.54]
+
+df = pd.DataFrame(dados, columns=['altura'])
+
+# Passo 1: Amplitude Total
+amplitude_total = df['altura'].max() - df['altura'].min()
+
+# Passo 2: Número de classes (k)
+n = len(df)
+k = math.ceil(math.sqrt(n))
+
+# Passo 3: Largura da classe (h)
+h = amplitude_total / k
+
+# Passo 4: Definir os bins
+bins = [1.52, 1.59, 1.66, 1.73, 1.80, 1.87]
+
+# Passo 5: Criar intervalos e contar
+df['intervalo'] = pd.cut(df['altura'], bins=bins, right=False, include_lowest=True)
+resultado = df['intervalo'].value_counts().sort_index()
+
+print("Amplitude Total:", amplitude_total)
+print("Número de classes:", k)
+print("Largura da classe:", h)
+print("\nContagem por intervalo:")
+print(resultado)</code></pre>
+                        </div>
+
+                        <!-- ===== RESUMO DAS FUNÇÕES ===== -->
+                        <div class="insight-box">
+                            <h4>📌 Resumo das Funções Python</h4>
+                            <div class="tabela-wrapper">
+                                <table class="tabela-resumo-formulas">
+                                    <thead>
+                                        <tr>
+                                            <th>Passo</th>
+                                            <th>Função Python</th>
+                                            <th>Explicação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td><code>df['altura'].max() - df['altura'].min()</code></td>
+                                            <td>Amplitude Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td><code>math.ceil(math.sqrt(len(df)))</code></td>
+                                            <td>Nº de classes (Raiz)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td><code>amplitude_total / k</code></td>
+                                            <td>Largura da classe</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td><code>bins = [1.52, 1.59, ...]</code></td>
+                                            <td>Montar os intervalos</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td><code>pd.cut() + value_counts()</code></td>
+                                            <td>Contagem por intervalo</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo — Quadro Comparativo</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Conceito</th>
+                                <th>Fórmula</th>
+                                <th>Exemplo (n=20, AT=0,33)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Amplitude Total (AT)</strong></td>
+                                <td><code>Máximo − Mínimo</code></td>
+                                <td>1,85 − 1,52 = <strong>0,33</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Número de Classes (k)</strong></td>
+                                <td><code>k = √n</code> (Raiz) ou <code>k = 1 + 3,322·log(n)</code> (Sturges)</td>
+                                <td>k = √20 ≈ <strong>5</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Largura da Classe (h)</strong></td>
+                                <td><code>h = AT / k</code></td>
+                                <td>0,33 / 5 = <strong>0,066 ≈ 0,07</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Notação dos Limites</strong></td>
+                                <td><code>[Li, Ls[</code></td>
+                                <td><strong>[1,52; 1,59[</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ponto Médio</strong></td>
+                                <td><code>(Li + Ls) / 2</code></td>
+                                <td>(1,52 + 1,59) / 2 = <strong>1,555</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Conclusão</h4>
+                    <p>
+                        Agrupar em intervalos de classe é a técnica que permite <strong>resumir grandes 
+                        volumes de dados contínuos</strong>. Perdemos o dado exato, mas ganhamos a 
+                        capacidade de <strong>enxergar a distribuição como um todo</strong> — a 
+                        <strong>macro-visão</strong> que os dados brutos não nos dão.
+                    </p>
+                    <p>
+                        <strong>Lembre-se:</strong> Esta técnica é <strong>exclusiva para Variáveis 
+                        Quantitativas Contínuas</strong>. Para qualitativas, a contagem simples de 
+                        categorias continua sendo a única abordagem possível.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que não é possível criar intervalos de classe para variáveis qualitativas?"
+                    </blockquote>
+                    <blockquote>
+                        "Se você tem 1.000 salários de funcionários, qual a vantagem de agrupar em intervalos?"
+                    </blockquote>
+                    <blockquote>
+                        "O que significa a notação [1,50; 1,60[ e por que ela é importante?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. O agrupamento em intervalos 
+                        é a <strong>ponte</strong> entre o dado individual e a visão da distribuição 
+                        como um todo.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo2-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula4.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

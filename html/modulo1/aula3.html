@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Aula 4: Distribuição de Frequências | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo1/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição de <span class="highlight">Frequências</span></h1>
+                <p class="aula-subtitle">
+                    Do caos dos dados à organização em tabelas — o primeiro passo da Estatística Descritiva
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 60 min</span>
+                    <span>📊 Módulo 1 - Fundamentos</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>🎯 Introdução</h2>
+                <p>
+                    Na aula anterior, você aprendeu a classificar variáveis e a distinguir os diferentes 
+                    níveis de medição. Agora, vamos dar o <strong>primeiro passo prático</strong> da 
+                    Estatística Descritiva: <strong>organizar os dados</strong>.
+                </p>
+                <p>
+                    Imagine que você tem uma planilha com 10.000 respostas de uma pesquisa. Os dados estão 
+                    em ordem aleatória — é o que chamamos de <strong>dados brutos</strong>. Como extrair 
+                    algum significado desse mar de números? A resposta está na <strong>distribuição de frequências</strong>.
+                </p>
+                <p>
+                    Nesta aula, você vai aprender a <strong>organizar, resumir e apresentar</strong> dados 
+                    de forma clara e eficiente, usando tabelas de frequência — a base para qualquer análise 
+                    estatística que virá depois.
+                </p>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 1: A ORGANIZAÇÃO DOS DADOS
+            ======================================== -->
+            <section id="topico-1" class="aula-section">
+                <h2>Estudo do 'ROL' na estatística descritiva</h2>
+
+                <!-- 1.1 O Caos e o ROL -->
+                <div class="subtopico">
+                    <h3>1.1 📋 Do Caos ao Rol</h3>
+                    <p>
+                        <strong>Dados brutos</strong> são como um quarto bagunçado. Olhamos para eles e 
+                        não conseguimos ver padrões, tendências ou qualquer informação útil. O cérebro 
+                        humano simplesmente não identifica padrões no caos.
+                    </p>
+                    <p>
+                        O <strong>Rol</strong> é a primeira organização: a ordenação dos dados em 
+                        <strong>ordem crescente ou decrescente</strong>. É a "primeira faxina" — 
+                        ainda não é uma análise, mas já é um grande avanço.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo</h4>
+                        <p><strong>Dados brutos:</strong> 5, 2, 8, 5, 3, 9, 1, 5, 7, 4</p>
+                        <p><strong>Rol (crescente):</strong> 1, 2, 3, 4, 5, 5, 5, 7, 8, 9</p>
+                    </div>
+                    <div class="analogia-box">
+                        <h4>🔑 Ideia central</h4>
+                        <p>
+                            O Rol é o primeiro passo para enxergar a <strong>forma</strong> dos dados. 
+                            Você começa a ver onde os valores se concentram e onde são mais escassos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1.2 O Trade-off do Agrupamento -->
+                <div class="subtopico">
+                    <h3>1.2 ⚖️ O Trade-off do Agrupamento</h3>
+                    <p>
+                        Por que agrupar os dados em vez de listar um por um? A resposta depende do 
+                        <strong>tamanho do conjunto</strong>:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Com 10 dados:</strong> Uma tabela simples com todos os valores é 
+                            perfeitamente legível.
+                        </li>
+                        <li>
+                            <strong>Com 10.000 dados:</strong> Listar um por um é <strong>inútil</strong>. 
+                            O cérebro se perde no mar de números.
+                        </li>
+                    </ul>
+                    <p>
+                        O agrupamento envolve um <strong>sacrifício estatístico</strong>:
+                    </p>
+                    <div class="comparacao-detalhada">
+                        <div class="card perda">
+                            <h4>❌ O que perdemos</h4>
+                            <p>A <strong>precisão</strong> do dado individual. Não sabemos mais quem tem 
+                            exatamente 1,72m — apenas que está na "caixa" de 1,70m a 1,80m.</p>
+                        </div>
+                        <div class="card ganho">
+                            <h4>✅ O que ganhamos</h4>
+                            <p>A capacidade de enxergar a <strong>forma</strong> e a <strong>tendência</strong> 
+                            dos dados. A <strong>distribuição</strong> se revela.</p>
+                        </div>
+                    </div>
+                    <div class="destaque-box">
+                        <p>
+                            <strong>💡 A troca fundamental:</strong> Perdemos a micro-precisão, 
+                            ganhamos a macro-visão. É a diferença entre ver uma árvore e ver a floresta.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1.3 A Lógica dos Intervalos e a Notação [a, b[ -->
+                <div class="subtopico">
+                    <h3>1.3 📐 A Lógica dos Intervalos e a Notação <code>[a, b[</code></h3>
+                    <p>
+                        Um problema comum: se criarmos as classes "0 a 10" e "10 a 20", onde colocamos 
+                        o valor exato <strong>10</strong>?
+                    </p>
+                    <p>
+                        A Estatística resolve isso com a <strong>notação matemática de intervalos</strong>:
+                    </p>
+                    <ul>
+                        <li>
+                            <code>[</code> (colchete virado para dentro) significa que o valor 
+                            <strong>pertence</strong> — está incluído.
+                        </li>
+                        <li>
+                            <code>[</code> (colchete virado para fora) ou <code>)</code> significa que 
+                            o valor <strong>não pertence</strong> — está excluído.
+                        </li>
+                    </ul>
+                    <div class="exemplo-box">
+                        <h4>Exemplo Prático</h4>
+                        <p>
+                            <strong><code>[10, 20[</code></strong> significa que o valor <strong>10,0</strong> 
+                            <em>entra</em> na classe, mas o valor <strong>20,0</strong> <em>não entra</em> 
+                            — ele será o ponto de partida da próxima classe.
+                        </p>
+                        <p>
+                            Isso garante que <strong>nenhum dado seja contado duas vezes</strong> e 
+                            que <strong>nenhum dado fique órfão</strong>.
+                        </p>
+                    </div>
+                    <div class="insight-box">
+                        <h4>📌 Regra de Ouro</h4>
+                        <p>
+                            Um dado sempre pertence a <strong>uma única</strong> classe. O intervalo 
+                            define exatamente onde ele cai.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1.4 Amplitude Total (AT) -->
+                <div class="subtopico">
+                    <h3>1.4 📏 Amplitude Total (AT)</h3>
+                    <p>
+                        Antes de decidir quantas classes criar e qual será o tamanho de cada uma, 
+                        precisamos saber o <strong>"tamanho do terreno"</strong> que os dados ocupam.
+                    </p>
+                    <p>
+                        A <strong>Amplitude Total</strong> é a diferença entre o maior e o menor valor:
+                    </p>
+                    <div class="formula-box">
+                        <p class="formula">
+                            <strong>AT = Valor Máximo - Valor Mínimo</strong>
+                        </p>
+                    </div>
+                    <div class="exemplo-box">
+                        <h4>Exemplo</h4>
+                        <p><strong>Dados:</strong> 1, 2, 3, 4, 5, 5, 5, 7, 8, 9</p>
+                        <p><strong>Máximo:</strong> 9 &nbsp;|&nbsp; <strong>Mínimo:</strong> 1</p>
+                        <p><strong>AT = 9 - 1 = 8</strong></p>
+                    </div>
+                    <div class="destaque-box">
+                        <p>
+                            <strong>💡 Por que isso importa?</strong> A amplitude total ajuda a decidir 
+                            quantas classes usar e qual será o intervalo de cada uma. Com a AT, você 
+                            sabe "onde" os dados estão e "quanto espaço" eles ocupam.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: PRÁTICA — COMO FAZER O ROL EM DIFERENTES TIPOS DE VARIÁVEIS E FERRAMENTAS
+            ======================================== -->
+            <section id="topico-2" class="aula-section">
+                <h2>Rol em Diferentes Tipos de Variáveis e Ferramentas</h2>
+
+                <p>
+                    Para cada tipo de variável, mostramos como fazer o Rol usando <strong>4 abordagens</strong>:
+                </p>
+                <ul>
+                    <li><strong>Manual:</strong> O conceito por trás da operação.</li>
+                    <li><strong>Excel:</strong> Fórmulas e funções.</li>
+                    <li><strong>MySQL:</strong> Consultas SQL.</li>
+                    <li><strong>Python:</strong> Código com pandas.</li>
+                </ul>
+
+                <!-- 2.1 Variáveis Qualitativas Nominais -->
+                <div class="subtopico">
+                    <h3 class="titulo-var">2.1 🏷️ Variáveis Qualitativas Nominais</h3>
+                    <p><strong>Exemplo:</strong> Cor dos olhos (Azul, Verde, Castanho, Preto)</p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>✏️ Manual</h4>
+                            <p>Não faz sentido ordenar (não há hierarquia). Apenas contamos as frequências de cada categoria.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <code>=CONT.SE(intervalo; "Azul")</code>
+                            <p>Para cada categoria, conte quantas vezes ela aparece.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 MySQL</h4>
+                            <pre><code>SELECT cor_olhos, COUNT(*) as frequencia 
+FROM pacientes 
+GROUP BY cor_olhos;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['cor_olhos'].value_counts()</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 Variáveis Qualitativas Ordinais -->
+                <div class="subtopico">
+                    <h3 class="titulo-var">2.2 📊 Variáveis Qualitativas Ordinais</h3>
+                    <p><strong>Exemplo:</strong> Nível de satisfação (Ruim, Regular, Bom, Ótimo)</p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>✏️ Manual</h4>
+                            <p>Ordenar seguindo a hierarquia: Ruim &lt; Regular &lt; Bom &lt; Ótimo</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Criar coluna auxiliar com valores numéricos (1=Ruim, 2=Regular, 3=Bom, 4=Ótimo) e ordenar por essa coluna.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 MySQL</h4>
+                            <pre><code>SELECT nivel_satisfacao, COUNT(*) as frequencia 
+FROM pesquisas 
+GROUP BY nivel_satisfacao 
+ORDER BY FIELD(nivel_satisfacao, 'Ruim', 'Regular', 'Bom', 'Ótimo');</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+ordem = ['Ruim', 'Regular', 'Bom', 'Ótimo']
+df['nivel_satisfacao'] = pd.Categorical(df['nivel_satisfacao'], categories=ordem, ordered=True)
+df['nivel_satisfacao'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.3 Variáveis Quantitativas Discretas -->
+                <div class="subtopico">
+                    <h3 class="titulo-var">2.3 🔢 Variáveis Quantitativas Discretas</h3>
+                    <p><strong>Exemplo:</strong> Número de filhos (0, 1, 2, 3, 4)</p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>✏️ Manual</h4>
+                            <p>Ordenar os valores em ordem crescente: 0, 0, 1, 1, 1, 2, 2, 3, 4</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Selecionar a coluna e usar "Classificar Crescente" ou <code>=ORDEM(intervalo; 1)</code></p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 MySQL</h4>
+                            <pre><code>SELECT num_filhos, COUNT(*) as frequencia 
+FROM familias 
+GROUP BY num_filhos 
+ORDER BY num_filhos;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['num_filhos'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.4 Variáveis Quantitativas Contínuas -->
+                <div class="subtopico">
+                    <h3 class="titulo-var">2.4 📏 Variáveis Quantitativas Contínuas</h3>
+                    <p><strong>Exemplo:</strong> Altura em metros (1,58; 1,62; 1,65; 1,70; 1,75)</p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>✏️ Manual</h4>
+                            <p>Ordenar os valores em ordem crescente: 1,58; 1,62; 1,65; 1,70; 1,75</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Selecionar a coluna e usar "Classificar Crescente" ou <code>=ORDEM(intervalo; 1)</code></p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 MySQL</h4>
+                            <pre><code>SELECT altura 
+FROM pacientes 
+ORDER BY altura ASC;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['altura'].sort_values()</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo do Tópico 2 -->
+                <div class="insight-box">
+                    <h4>📌 Resumo prático</h4>
+                    <p>
+                        Independentemente da ferramenta, o princípio é o mesmo: <strong>organizar os dados</strong> 
+                        para que possamos enxergar padrões. O Rol é o primeiro passo — a "faxina" que prepara 
+                        o terreno para a análise.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo dos pontos-chave</h2>
+
+                <ul class="resumo-lista">
+                    <li>
+                        <strong>🔹 Dados brutos:</strong> São os dados em sua forma original, sem organização. 
+                        O cérebro humano não identifica padrões no caos.
+                    </li>
+                    <li>
+                        <strong>🔹 Rol:</strong> A organização dos dados em ordem crescente ou decrescente. 
+                        É a "primeira faxina".
+                    </li>
+                    <li>
+                        <strong>🔹 Trade-off do agrupamento:</strong> Perdemos a precisão do dado individual, 
+                        mas ganhamos a capacidade de ver a forma e a tendência dos dados (a distribuição).
+                    </li>
+                    <li>
+                        <strong>🔹 Notação [a, b[ :</strong> O colchete virado para dentro significa 
+                        "incluído"; virado para fora significa "excluído". Garante que nenhum dado seja 
+                        contado duas vezes.
+                    </li>
+                    <li>
+                        <strong>🔹 Amplitude Total (AT):</strong> Máximo - Mínimo. Mede o "tamanho do 
+                        terreno" que os dados ocupam.
+                    </li>
+                    <li>
+                        <strong>🔹 Tipos de variáveis:</strong> Cada tipo (nominal, ordinal, discreta, 
+                        contínua) tem uma forma específica de organização.
+                    </li>
+                    <li>
+                        <strong>🔹 Ferramentas:</strong> Manual, Excel, MySQL e Python — cada uma com 
+                        sua sintaxe, mas com o mesmo princípio: organizar para entender.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Se você tem 50 dados de altura de alunos, quantas classes você criaria? 
+                        Qual seria o tamanho de cada intervalo?"
+                    </blockquote>
+                    <blockquote>
+                        "O que é mais importante: saber a altura exata de cada aluno ou entender 
+                        a distribuição geral das alturas? Por quê?"
+                    </blockquote>
+                    <blockquote>
+                        "Como você explicaria para um colega a diferença entre dados brutos e um Rol?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A organização dos dados é 
+                        o <strong>alicerce</strong> de toda a análise estatística. Sem ela, os dados 
+                        permanecem apenas números.
+                    </p>
+                    <p>
+                        Na próxima aula, vamos aprender a construir <strong>tabelas de frequência</strong> 
+                        completas e a interpretar os resultados.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+                    
+                    <a href="../exercicios/modulo1-exercicios.html" class="btn btn-secondary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo1/aula3.js"></script>
+</body>
+</html>

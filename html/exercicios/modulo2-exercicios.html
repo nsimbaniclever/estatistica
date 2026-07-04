@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2 - Exercício: Agrupamentos e Frequências | EstatísticaLab</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/exercicios/modulo2-exercicio2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+    <style>
+        #btnProximoModulo{
+            display:none;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../modulo2/aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">📝 Exercício</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - EXERCÍCIO
+    ============================================ -->
+    <main class="exercicio-wrapper">
+        <div class="container">
+
+            <!-- ===== HEADER ===== -->
+            <header class="exercicio-header">
+                <div class="aula-badge">📝 EXERCÍCIO</div>
+                <h1>Módulo 2 — <span class="highlight">Agrupamentos e Frequências</span></h1>
+                <p>Responda 15 perguntas sobre organização de dados, agrupamentos e frequências. Aprovação com 70% de acertos.</p>
+                <div class="exercicio-meta">
+                    <span>📊 15 perguntas</span>
+                    <span>🎯 70% para aprovar</span>
+                    <span>🔁 Tentativas ilimitadas</span>
+                </div>
+            </header>
+
+            <!-- ===== TENTATIVA ===== -->
+            <div class="tentativa-info" id="tentativaInfo">
+                🔄 Tentativa <strong id="tentativaNumero">1</strong>
+            </div>
+
+            <!-- ===== PROGRESSO ===== -->
+            <div class="progresso-wrapper">
+                <span class="progresso-label">📈 Progresso</span>
+                <div class="progresso-track">
+                    <div class="progresso-fill" id="progressoFillExercicios"></div>
+                </div>
+                <span class="progresso-texto" id="progressoTexto">0/15 respondidas</span>
+            </div>
+
+            <!-- ===== GRID DE PERGUNTAS ===== -->
+            <div class="exercicios-grid" id="exerciciosGrid">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <!-- ===== RESULTADO ===== -->
+            <div class="resultado-container" id="resultadoContainer">
+                <div class="resultado-card" id="resultadoCard">
+                    <span class="resultado-icon" id="resultadoIcon">🎉</span>
+                    <h2 class="resultado-titulo" id="resultadoTitulo">Parabéns!</h2>
+                    <p class="resultado-mensagem" id="resultadoMensagem">Você foi aprovado!</p>
+
+                    <div class="resultado-stats">
+                        <div class="resultado-stat">
+                            <span class="resultado-stat-number acertos" id="resultadoAcertos">0</span>
+                            <span class="resultado-stat-label">✅ Acertos</span>
+                        </div>
+                        <div class="resultado-stat">
+                            <span class="resultado-stat-number erros" id="resultadoErros">0</span>
+                            <span class="resultado-stat-label">❌ Erros</span>
+                        </div>
+                        <div class="resultado-stat">
+                            <span class="resultado-stat-number percentual" id="resultadoPercentual">0%</span>
+                            <span class="resultado-stat-label">📊 Aproveitamento</span>
+                        </div>
+                    </div>
+
+                    <div class="resultado-buttons">
+                        <div class="resultado-actions" id="resultadoActions">
+                        <button class="btn btn-secondary" id="btnRefazer">🔄 Tentar Novamente</button>
+                        <a href="../modulo2/aula1.html" class="btn btn-secondary" id="btnRevisar">📚 Revisar Conteúdo</a>
+                        <button class="btn btn-success" id="btnProximoModulo">🚀 Avançar para Módulo 2 →</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/exercicio/modulo2-exercicio.js"></script>
+
+</body>
+</html>

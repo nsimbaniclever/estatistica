@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Média Aritmética | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #formula{
+            border-left-color: #22c55e;
+        }
+        #formula1{
+            border-left-color: #8b5cf6;
+        }
+        #paragrafo{
+            margin-top:12px;
+        }
+        #formula2{
+            border-left-color: #8b5cf6;
+            margin-top:12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="media-sql.html">SQL</a></li>
+                        <li><a href="media-python.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 4</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Médias</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular Média Aritmética Simples e Ponderada
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Notas de alunos</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: INSERIR OS DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Inserir os dados no Excel</h2>
+                <p>
+                    Vamos usar o exemplo da aula: notas de 8 alunos em uma prova.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        23, 19, 31, 27, 22, 35, 29, 24
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Abra uma nova planilha no Excel</p>
+                    <p>2. Na coluna <strong>A</strong>, insira os dados (um por linha):</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr><th>Linha</th><th>Valor</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>A1</td><td>23</td></tr>
+                                <tr><td>A2</td><td>19</td></tr>
+                                <tr><td>A3</td><td>31</td></tr>
+                                <tr><td>A4</td><td>27</td></tr>
+                                <tr><td>A5</td><td>22</td></tr>
+                                <tr><td>A6</td><td>35</td></tr>
+                                <tr><td>A7</td><td>29</td></tr>
+                                <tr><td>A8</td><td>24</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>3. Na célula <strong>A9</strong>, insira a fórmula <code>=CONT.VALORES(A1:A8)</code> para contar o total (n = 8).</p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA SIMPLES - FÓRMULA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Aritmética Simples</h2>
+                <p>
+                    A <strong>Média Aritmética Simples</strong> é a soma de todos os valores dividida 
+                    pelo número total de elementos.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=MÉDIA(A1:A8)</p>
+                    <p class="formula-desc">Função nativa do Excel para média simples</p>
+                </div>
+
+                <div class="formula-box" id="formula">
+                    <p class="formula-titulo">📐 Fórmula alternativa (manual)</p>
+                    <p class="formula-principal">=SOMA(A1:A8) / CONT.VALORES(A1:A8)</p>
+                    <p class="formula-desc">Soma dividida pela contagem de elementos</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>B1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=MÉDIA(A1:A8)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 26,25</p>
+                    <div class="destaque-box">
+                        <p>✅ A média simples das idades é <strong>26,25</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MÉDIA PONDERADA - ESTRUTURA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Estruturar os dados para Média Ponderada</h2>
+                <p>
+                    Para calcular a <strong>Média Ponderada</strong>, precisamos de dois conjuntos: 
+                    os <strong>valores</strong> e os <strong>pesos</strong> de cada valor.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo: Notas com pesos diferentes</h4>
+                    <p><strong>Dados:</strong></p>
+                    <ul>
+                        <li>Prova 1 (peso 1) → nota 18</li>
+                        <li>Prova 2 (peso 2) → nota 22</li>
+                        <li>Prova 3 (peso 3) → nota 15</li>
+                        <li>Prova 4 (peso 4) → nota 20</li>
+                    </ul>
+
+                    <p id="paragrafo"><strong>Organização no Excel:</strong></p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr><th>Linha</th><th>Nota (x)</th><th>Peso (p)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>A1</td><td>18</td><td>B1</td><td>1</td></tr>
+                                <tr><td>A2</td><td>22</td><td>B2</td><td>2</td></tr>
+                                <tr><td>A3</td><td>15</td><td>B3</td><td>3</td></tr>
+                                <tr><td>A4</td><td>20</td><td>B4</td><td>4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: MÉDIA PONDERADA - FÓRMULA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Calcular a Média Aritmética Ponderada</h2>
+                <p>
+                    A <strong>Média Ponderada</strong> é a soma dos produtos (valor × peso) dividida 
+                    pela soma dos pesos.
+                </p>
+
+                <div class="formula-box" id="formula1">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=SOMARPRODUTO(A1:A4; B1:B4) / SOMA(B1:B4)</p>
+                    <p class="formula-desc">
+                        <strong>SOMARPRODUTO</strong> multiplica cada valor pelo seu peso e soma tudo.
+                        <strong>SOMA</strong> soma apenas os pesos.
+                    </p>
+                </div>
+
+                <div class="formula-box" id="formula">
+                    <p class="formula-titulo">📐 Fórmula alternativa (passo a passo)</p>
+                    <p class="formula-principal">=SOMA(A1:B1) / SOMA(B1:B4)</p>
+                    <p class="formula-desc">
+                        Ou: crie uma coluna auxiliar C com <code>=A1*B1</code>, some C1:C4 e divida pela soma de B1:B4.
+                    </p>
+                </div>
+
+                <div class="exemplo-box" id="formula1">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>C1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=SOMARPRODUTO(A1:A4; B1:B4) / SOMA(B1:B4)</code></pre>
+                    </div>
+
+                    <p id="paragrafo"><strong>Passo a passo detalhado:</strong></p>
+                    <ul>
+                        <li><strong>Passo 1:</strong> Multiplicar nota × peso → <code>=A1*B1</code> (arrastar para A2:A4)</li>
+                        <li><strong>Passo 2:</strong> Somar os produtos → <code>=SOMA(C1:C4)</code> → Resultado: 187</li>
+                        <li><strong>Passo 3:</strong> Somar os pesos → <code>=SOMA(B1:B4)</code> → Resultado: 10</li>
+                        <li><strong>Passo 4:</strong> Dividir → 187 / 10 = <strong>18,7</strong></li>
+                    </ul>
+
+                    <div class="destaque-box">
+                        <p>✅ A média ponderada é <strong>18,7</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Avaliação</th>
+                                <th>Nota (x)</th>
+                                <th>Peso (p)</th>
+                                <th>x · p</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Prova 1</td>
+                                <td>18</td>
+                                <td>1</td>
+                                <td>18</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 2</td>
+                                <td>22</td>
+                                <td>2</td>
+                                <td>44</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 3</td>
+                                <td>15</td>
+                                <td>3</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 4</td>
+                                <td>20</td>
+                                <td>4</td>
+                                <td>80</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total</strong></td>
+                                <td></td>
+                                <td><strong>10</strong></td>
+                                <td><strong>187</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box" id="formula2">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">Média Ponderada = 187 / 10 = <strong>18,7</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Simples</strong></td>
+                                <td><code>=MÉDIA(A1:A8)</code></td>
+                                <td>Função nativa</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Simples (manual)</strong></td>
+                                <td><code>=SOMA(A1:A8)/CONT.VALORES(A1:A8)</code></td>
+                                <td>Soma / contagem</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ponderada</strong></td>
+                                <td><code>=SOMARPRODUTO(A1:A4; B1:B4)/SOMA(B1:B4)</code></td>
+                                <td>Σ(x·p) / Σp</td>
+                                <td>18,7</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ponderada (auxiliar)</strong></td>
+                                <td><code>=SOMA(C1:C4)/SOMA(B1:B4)</code></td>
+                                <td>Σ(x·p) / Σp</td>
+                                <td>18,7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O Excel oferece a função <strong><code>=MÉDIA()</code></strong> para a média simples 
+                        e a combinação <strong><code>=SOMARPRODUTO()</code></strong> com 
+                        <strong><code>=SOMA()</code></strong> para a média ponderada. 
+                        A lógica é sempre a mesma: <strong>somar e dividir</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula1.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="media-sql.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

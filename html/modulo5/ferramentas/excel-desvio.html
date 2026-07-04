@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Desvio Padrão | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula3.html">Aula 03</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="sql-desvio.html">SQL</a></li>
+                        <li><a href="python-desvio.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <div class="ferramenta-badge">📊 EXCEL</div>
+                <h1 class="ferramenta-title">Calculando o <span class="highlight">Desvio Padrão</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular o desvio padrão populacional e amostral
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Idades de 8 pessoas</span>
+                    <span>⏱️ Tempo estimado: 12 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: INSERIR OS DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Inserir os dados no Excel</h2>
+                <p>
+                    Vamos usar o exemplo da aula: idades de 8 pessoas.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        23, 19, 31, 27, 22, 35, 29, 24
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Abra uma nova planilha no Excel</p>
+                    <p>2. Na coluna <strong>A</strong>, insira os dados (um por linha):</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr>
+                                    <th>Linha</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>A1</td><td>23</td></tr>
+                                <tr><td>A2</td><td>19</td></tr>
+                                <tr><td>A3</td><td>31</td></tr>
+                                <tr><td>A4</td><td>27</td></tr>
+                                <tr><td>A5</td><td>22</td></tr>
+                                <tr><td>A6</td><td>35</td></tr>
+                                <tr><td>A7</td><td>29</td></tr>
+                                <tr><td>A8</td><td>24</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>3. Na célula <strong>A9</strong>, insira a fórmula <code>=CONT.VALORES(A1:A8)</code> para contar o total (n = 8).</p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: CALCULAR A MÉDIA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média</h2>
+                <p>
+                    O desvio padrão depende da média. Primeiro, vamos calculá-la.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=MÉDIA(A1:A8)</p>
+                    <p class="formula-desc">Função nativa do Excel para média</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>B1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=MÉDIA(A1:A8)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 26,25</p>
+                    <div class="destaque-box">
+                        <p>✅ A média é <strong>26,25</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: CALCULAR O DESVIO PADRÃO POPULACIONAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Desvio Padrão Populacional (σ)</h2>
+                <p>
+                    O Excel possui a função <strong><code>=DESVPAD.P()</code></strong> para calcular 
+                    o desvio padrão populacional.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=DESVPAD.P(A1:A8)</p>
+                    <p class="formula-desc">Função nativa do Excel para desvio padrão populacional</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>C1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DESVPAD.P(A1:A8)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 4,92</p>
+                    <div class="destaque-box">
+                        <p>✅ O desvio padrão populacional é <strong>4,92</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: CALCULAR O DESVIO PADRÃO AMOSTRAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Desvio Padrão Amostral (s)</h2>
+                <p>
+                    O Excel possui a função <strong><code>=DESVPAD.A()</code></strong> para calcular 
+                    o desvio padrão amostral.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Fórmula</p>
+                    <p class="formula-principal">=DESVPAD.A(A1:A8)</p>
+                    <p class="formula-desc">Função nativa do Excel para desvio padrão amostral</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>D1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DESVPAD.A(A1:A8)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 5,26</p>
+                    <div class="destaque-box">
+                        <p>✅ O desvio padrão amostral é <strong>5,26</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: MÉTODO MANUAL COM PASSO A PASSO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Método Manual (Passo a Passo)</h2>
+                <p>
+                    Para entender a lógica, vamos calcular o desvio padrão passo a passo.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+
+                    <p><strong>Passo 1:</strong> Calcular a média (já feito em B1)</p>
+                    <p><strong>Passo 2:</strong> Calcular os desvios (valor - média)</p>
+                    <div class="code-box">
+                        <pre><code>=A1 - $B$1  → arrastar para A2:A8</code></pre>
+                    </div>
+
+                    <p><strong>Passo 3:</strong> Elevar ao quadrado os desvios</p>
+                    <div class="code-box">
+                        <pre><code>=B1^2  → arrastar para B2:B8</code></pre>
+                    </div>
+
+                    <p><strong>Passo 4:</strong> Somar os quadrados dos desvios</p>
+                    <div class="code-box">
+                        <pre><code>=SOMA(C1:C8)  → resultado: 193,50</code></pre>
+                    </div>
+
+                    <p><strong>Passo 5:</strong> Calcular a variância e o desvio padrão</p>
+                    <div class="code-box">
+                        <pre><code>=C9/8  → variância populacional = 24,19</code></pre>
+                        <pre><code>=RAIZ(C10)  → desvio padrão populacional = 4,92</code></pre>
+                    </div>
+
+                    <div class="destaque-box">
+                        <p>✅ O resultado é o mesmo: <strong>4,92</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Valor (x)</th>
+                                <th>Desvio (x - x̄)</th>
+                                <th>(x - x̄)²</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>19</td>
+                                <td>−7,25</td>
+                                <td>52,56</td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>−4,25</td>
+                                <td>18,06</td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>−3,25</td>
+                                <td>10,56</td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td>−2,25</td>
+                                <td>5,06</td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td>0,75</td>
+                                <td>0,56</td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td>2,75</td>
+                                <td>7,56</td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td>4,75</td>
+                                <td>22,56</td>
+                            </tr>
+                            <tr>
+                                <td>35</td>
+                                <td>8,75</td>
+                                <td>76,56</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Soma</strong></td>
+                                <td></td>
+                                <td><strong>193,50</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">Variância = 193,50 / 8 = 24,19</p>
+                    <p class="formula-principal">Desvio Padrão = √24,19 = <strong>4,92</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Populacional</strong></td>
+                                <td><code>=DESVPAD.P(A1:A8)</code></td>
+                                <td>Desvio padrão da população</td>
+                                <td>4,92</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amostral</strong></td>
+                                <td><code>=DESVPAD.A(A1:A8)</code></td>
+                                <td>Desvio padrão da amostra</td>
+                                <td>5,26</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td><code>=MÉDIA(A1:A8)</code></td>
+                                <td>Média dos dados</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Manual</strong></td>
+                                <td><code>=RAIZ(SOMA((A1:A8 - MÉDIA(A1:A8))^2) / 8)</code></td>
+                                <td>Fórmula completa (população)</td>
+                                <td>4,92</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>=DESVPAD.P()</code></strong> quando você tiver <strong>todos</strong> 
+                        os dados da população.
+                    </p>
+                    <p>
+                        Use <strong><code>=DESVPAD.A()</code></strong> quando você tiver uma 
+                        <strong>amostra</strong> da população.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A função <code>=DESVPAD()</code> (sem P ou A) é uma <strong>versão antiga</strong> 
+                            do Excel. Prefira <strong><code>=DESVPAD.P()</code></strong> ou 
+                            <strong><code>=DESVPAD.A()</code></strong> para maior clareza.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula3.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="sql-desvio.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

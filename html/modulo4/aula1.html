@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Aula 4: Gráficos de Distribuição de Frequências | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo4/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #barra1{height:40%;}
+        #barra2{height:40%;}
+        #barra3{height:80%;}
+        #barra4{height:70%;}
+        #barra5{height:40%;}
+        #barra6{height:30%;}
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 5</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Gráficos de <span class="highlight">Distribuição de Frequências</span></h1>
+                <p class="aula-subtitle">
+                    Histograma · Polígono · Ogiva · Boxplot — visualizando a forma dos dados
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 60 min</span>
+                    <span>📊 Módulo 4 - Visualização de Dados</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Por que visualizar dados?</h2>
+
+                <div class="citacao-box">
+                    <p>
+                        <strong>"O objetivo da estatística descritiva é tornar os dados mais fáceis 
+                        de serem entendidos."</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 31)</cite>
+                </div>
+
+                <p>
+                    Números brutos são difíceis de interpretar. Uma tabela de frequências já ajuda, 
+                    mas um <strong>gráfico</strong> revela padrões, tendências e outliers de forma 
+                    <strong>imediata</strong>.
+                </p>
+
+                <p>
+                    Nesta aula, vamos estudar os principais gráficos de distribuição de frequências:
+                </p>
+
+                <div class="graficos-intro-grid">
+                    <div class="grafico-intro-item">
+                        <span class="grafico-icon">📊</span>
+                        <h4>Histograma</h4>
+                        <p>Forma da distribuição</p>
+                    </div>
+                    <div class="grafico-intro-item">
+                        <span class="grafico-icon">📈</span>
+                        <h4>Polígono</h4>
+                        <p>Tendência e comparação</p>
+                    </div>
+                    <div class="grafico-intro-item">
+                        <span class="grafico-icon">📉</span>
+                        <h4>Ogiva</h4>
+                        <p>Dados acumulados</p>
+                    </div>
+                    <div class="grafico-intro-item">
+                        <span class="grafico-icon">📦</span>
+                        <h4>Boxplot</h4>
+                        <p>Dispersão e outliers</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: HISTOGRAMA DE FREQUÊNCIAS
+            ======================================== -->
+            <section id="histograma" class="aula-section">
+                <h2>2. 📊 Histograma de Frequências</h2>
+
+                <div class="citacao-box">
+                    <p>
+                        <strong>"Um histograma é um gráfico de barras que representa a distribuição de 
+                        frequências de um conjunto de dados."</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 44)</cite>
+                </div>
+
+                <div class="propriedades-box">
+                    <h4>📐 Propriedades do Histograma</h4>
+                    <ul>
+                        <li><strong>Eixo X (horizontal):</strong> Dados (escala quantitativa contínua)</li>
+                        <li><strong>Eixo Y (vertical):</strong> Frequências</li>
+                        <li><strong>Barras:</strong> <strong>Encostadas</strong> — representam limites contínuos</li>
+                        <li>Revela a <strong>forma</strong> da distribuição</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box">
+                    <p><strong>Dados:</strong> Idades de 30 funcionários de uma empresa (em anos):</p>
+                    <div class="dados-box">
+                        <p class="dados-valores">
+                            22, 25, 30, 22, 35, 40, 45, 22, 30, 35, 40, 25, 30, 22, 35,
+                            40, 45, 30, 25, 35, 40, 22, 30, 35, 40, 45, 30, 25, 35, 40
+                        </p>
+                    </div>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Intervalo</th>
+                                    <th>Frequência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>[20, 24[</td><td>4</td></tr>
+                                <tr><td>[24, 28[</td><td>4</td></tr>
+                                <tr><td>[28, 32[</td><td>8</td></tr>
+                                <tr><td>[32, 36[</td><td>7</td></tr>
+                                <tr><td>[36, 40[</td><td>4</td></tr>
+                                <tr><td>[40, 44[</td><td>3</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>30</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ===== HISTOGRAMA DESENHADO ===== -->
+                    <div class="grafico-container">
+                        <h4>📊 Histograma das Idades</h4>
+                        <div class="histograma">
+                            <div class="histograma-eixo-y">
+                                <span>8</span>
+                                <span>7</span>
+                                <span>6</span>
+                                <span>5</span>
+                                <span>4</span>
+                                <span>3</span>
+                                <span>2</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <div class="histograma-barras">
+                                <div class="barra" id="barra1">
+                                    <span>4</span>
+                                </div>
+                                <div class="barra" id="barra2">
+                                    <span>4</span>
+                                </div>
+                                <div class="barra" id="barra3">
+                                    <span>8</span>
+                                </div>
+                                <div class="barra" id="barra4">
+                                    <span>7</span>
+                                </div>
+                                <div class="barra" id="barra5">
+                                    <span>4</span>
+                                </div>
+                                <div class="barra" id="barra6">
+                                    <span>3</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="histograma-rotulos">
+                            <span>[20,24[</span>
+                            <span>[24,28[</span>
+                            <span>[28,32[</span>
+                            <span>[32,36[</span>
+                            <span>[36,40[</span>
+                            <span>[40,44[</span>
+                        </div>
+                    </div>
+
+                    <div class="interpretacao-box">
+                        <h4>💡 Interpretação</h4>
+                        <p>
+                            O histograma mostra que a <strong>maior concentração</strong> de funcionários 
+                            está na faixa <strong>[28, 32[ anos</strong> (8 pessoas). 
+                            A distribuição é <strong>assimétrica à direita</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: POLÍGONO DE FREQUÊNCIAS
+            ======================================== -->
+            <section id="poligono" class="aula-section">
+                <h2>3. 📈 Polígono de Frequências</h2>
+
+                <div class="citacao-box">
+                    <p>
+                        <strong>"O polígono de frequências é uma linha poligonal que conecta os pontos 
+                        correspondentes às frequências de cada classe."</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 47)</cite>
+                </div>
+
+                <div class="propriedades-box">
+                    <h4>📐 Propriedades do Polígono</h4>
+                    <ul>
+                        <li><strong>Eixo X:</strong> <strong>Pontos médios</strong> de cada classe</li>
+                        <li><strong>Eixo Y:</strong> Frequências</li>
+                        <li>Os pontos são <strong>conectados por linhas</strong></li>
+                        <li>Ideal para <strong>comparar</strong> distribuições</li>
+                    </ul>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box">
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Intervalo</th>
+                                    <th>Ponto Médio</th>
+                                    <th>Frequência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>[20, 24[</td><td>22</td><td>4</td></tr>
+                                <tr><td>[24, 28[</td><td>26</td><td>4</td></tr>
+                                <tr><td>[28, 32[</td><td>30</td><td>8</td></tr>
+                                <tr><td>[32, 36[</td><td>34</td><td>7</td></tr>
+                                <tr><td>[36, 40[</td><td>38</td><td>4</td></tr>
+                                <tr><td>[40, 44[</td><td>42</td><td>3</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ===== POLÍGONO DESENHADO ===== -->
+                    <div class="grafico-container">
+                        <h4>📈 Polígono de Frequências</h4>
+                        <div class="poligono-container">
+                            <div class="poligono-eixo-y">
+                                <span>8</span>
+                                <span>7</span>
+                                <span>6</span>
+                                <span>5</span>
+                                <span>4</span>
+                                <span>3</span>
+                                <span>2</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <div class="poligono-grafico">
+                                <div class="poligono-linha">
+                                    <svg viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet">
+                                        <polyline points="
+                                            20,140 
+                                            100,140 
+                                            180,80 
+                                            260,100 
+                                            340,140 
+                                            420,160 
+                                            480,160
+                                        " stroke="#2563eb" stroke-width="3" fill="none" />
+                                        <circle cx="20" cy="140" r="6" fill="#2563eb" />
+                                        <circle cx="100" cy="140" r="6" fill="#2563eb" />
+                                        <circle cx="180" cy="80" r="6" fill="#2563eb" />
+                                        <circle cx="260" cy="100" r="6" fill="#2563eb" />
+                                        <circle cx="340" cy="140" r="6" fill="#2563eb" />
+                                        <circle cx="420" cy="160" r="6" fill="#2563eb" />
+                                        <circle cx="480" cy="160" r="6" fill="#2563eb" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="poligono-rotulos">
+                            <span>22</span>
+                            <span>26</span>
+                            <span>30</span>
+                            <span>34</span>
+                            <span>38</span>
+                            <span>42</span>
+                        </div>
+                    </div>
+
+                    <div class="interpretacao-box">
+                        <h4>💡 Interpretação</h4>
+                        <p>
+                            O polígono mostra a <strong>tendência</strong> da distribuição. 
+                            O ponto mais alto está em 30 anos, confirmando a concentração nesta faixa.
+                            A <strong>curva</strong> permite visualizar a assimetria.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: OGIVA
+            ======================================== -->
+            <section id="ogiva" class="aula-section">
+                <h2>4. 📉 Ogiva (Frequência Acumulada)</h2>
+
+                <div class="propriedades-box">
+                    <h4>📐 Propriedades da Ogiva</h4>
+                    <ul>
+                        <li><strong>Eixo X:</strong> Limites <strong>superiores</strong> de cada classe</li>
+                        <li><strong>Eixo Y:</strong> Frequências <strong>acumuladas</strong></li>
+                        <li>A curva é <strong>crescente</strong></li>
+                        <li>A última linha deve ser igual a <strong>n</strong></li>
+                    </ul>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box">
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Intervalo</th>
+                                    <th>Limite Superior</th>
+                                    <th>Frequência Acumulada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>[20, 24[</td><td>24</td><td>4</td></tr>
+                                <tr><td>[24, 28[</td><td>28</td><td>8</td></tr>
+                                <tr><td>[28, 32[</td><td>32</td><td>16</td></tr>
+                                <tr><td>[32, 36[</td><td>36</td><td>23</td></tr>
+                                <tr><td>[36, 40[</td><td>40</td><td>27</td></tr>
+                                <tr><td>[40, 44[</td><td>44</td><td>30</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ===== OGIVA DESENHADA ===== -->
+                    <div class="grafico-container">
+                        <h4>📉 Ogiva (Frequência Acumulada)</h4>
+                        <div class="ogiva-container">
+                            <div class="ogiva-eixo-y">
+                                <span>30</span>
+                                <span>24</span>
+                                <span>18</span>
+                                <span>12</span>
+                                <span>6</span>
+                                <span>0</span>
+                            </div>
+                            <div class="ogiva-grafico">
+                                <div class="ogiva-linha">
+                                    <svg viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet">
+                                        <polyline points="
+                                            20,180 
+                                            100,160 
+                                            180,120 
+                                            260,80 
+                                            340,40 
+                                            420,20
+                                        " stroke="#059669" stroke-width="3" fill="none" />
+                                        <circle cx="20" cy="180" r="6" fill="#059669" />
+                                        <circle cx="100" cy="160" r="6" fill="#059669" />
+                                        <circle cx="180" cy="120" r="6" fill="#059669" />
+                                        <circle cx="260" cy="80" r="6" fill="#059669" />
+                                        <circle cx="340" cy="40" r="6" fill="#059669" />
+                                        <circle cx="420" cy="20" r="6" fill="#059669" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ogiva-rotulos">
+                            <span>24</span>
+                            <span>28</span>
+                            <span>32</span>
+                            <span>36</span>
+                            <span>40</span>
+                            <span>44</span>
+                        </div>
+                    </div>
+
+                    <div class="interpretacao-box">
+                        <h4>💡 Interpretação</h4>
+                        <p>
+                            A ogiva mostra que <strong>16 funcionários</strong> (53,3%) têm idade 
+                            <strong>até 32 anos</strong>. A curva crescente revela a acumulação 
+                            progressiva dos dados.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: BOXPLOT
+            ======================================== -->
+            <section id="boxplot" class="aula-section">
+                <h2>5. 📦 Boxplot (Diagrama de Caixa)</h2>
+
+                <div class="boxplot-destaque">
+                    <div class="boxplot-icon">📦</div>
+                    <div class="boxplot-conteudo">
+                        <h4>O que é o Boxplot?</h4>
+                        <p>
+                            O <strong>boxplot</strong> resume a distribuição usando <strong>5 medidas</strong>: 
+                            mínimo, Q1, mediana, Q3 e máximo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="propriedades-box">
+                    <h4>📐 Elementos do Boxplot</h4>
+                    <ul>
+                        <li><strong>Mínimo:</strong> Menor valor (exceto outliers)</li>
+                        <li><strong>Q1:</strong> 25% dos dados estão abaixo</li>
+                        <li><strong>Mediana (Q2):</strong> 50% dos dados estão abaixo</li>
+                        <li><strong>Q3:</strong> 75% dos dados estão abaixo</li>
+                        <li><strong>Máximo:</strong> Maior valor (exceto outliers)</li>
+                    </ul>
+                </div>
+
+                <div class="boxplot-cercas">
+                    <h4>🔍 Como identificar outliers</h4>
+                    <p><strong>IQR = Q3 − Q1</strong></p>
+                    <ul>
+                        <li><strong>Cerca inferior:</strong> Q1 − 1,5 × IQR</li>
+                        <li><strong>Cerca superior:</strong> Q3 + 1,5 × IQR</li>
+                    </ul>
+                    <p>Valores além das cercas são <strong>outliers</strong>.</p>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Resumo dos dados:</strong><br>
+                        Mínimo = 22 | Q1 = 26 | Mediana = 31 | Q3 = 37 | Máximo = 43
+                    </p>
+                    <p><strong>IQR = 37 − 26 = 11</strong></p>
+                    <ul>
+                        <li><strong>Cerca inferior:</strong> 26 − 1,5×11 = <strong>9,5</strong></li>
+                        <li><strong>Cerca superior:</strong> 37 + 1,5×11 = <strong>53,5</strong></li>
+                    </ul>
+                    <p><strong>Conclusão:</strong> Não há outliers neste conjunto.</p>
+
+                    <!-- ===== BOXPLOT DESENHADO ===== -->
+                    <div class="grafico-container">
+                        <h4>📦 Boxplot das Idades</h4>
+                        <div class="boxplot-desenho">
+                            <div class="boxplot-linha-base">
+                                <div class="boxplot-whisker-left"></div>
+                                <div class="boxplot-box">
+                                    <div class="boxplot-mediana"></div>
+                                </div>
+                                <div class="boxplot-whisker-right"></div>
+                            </div>
+                            <div class="boxplot-rotulos">
+                                <span class="rotulo-min">22</span>
+                                <span class="rotulo-q1">26</span>
+                                <span class="rotulo-med">31</span>
+                                <span class="rotulo-q3">37</span>
+                                <span class="rotulo-max">43</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interpretacao-box">
+                        <h4>💡 Interpretação</h4>
+                        <p>
+                            A mediana é 31 anos. O <strong>meio</strong> dos dados (Q1 a Q3) 
+                            está entre 26 e 37 anos. A distribuição é <strong>levemente assimétrica 
+                            à direita</strong>.
+                        </p>
+                    </div>
+
+                    <div class="conexao-box">
+                        <h4>🔗 Conexão com a aula anterior</h4>
+                        <p>
+                            O boxplot permite <strong>identificar</strong> outliers e ajuda a 
+                            <strong>decidir</strong> se a média é uma boa medida. 
+                            Se há outliers, a <strong>mediana</strong> é mais adequada.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: INTERPRETAÇÃO
+            ======================================== -->
+            <section id="interpretacao" class="aula-section">
+                <h2>6. 🔍 Interpretação de Gráficos</h2>
+
+                <div class="interpretacao-grid">
+                    <div class="interpretacao-card">
+                        <h4>📊 Histograma</h4>
+                        <p><strong>Revela:</strong> Forma da distribuição</p>
+                        <ul>
+                            <li><strong>Simétrica:</strong> Média ≈ Mediana</li>
+                            <li><strong>Assimétrica à direita:</strong> Cauda longa para a direita</li>
+                            <li><strong>Assimétrica à esquerda:</strong> Cauda longa para a esquerda</li>
+                        </ul>
+                        <p><strong>Pergunta:</strong> "Onde os dados estão concentrados?"</p>
+                    </div>
+
+                    <div class="interpretacao-card">
+                        <h4>📈 Polígono</h4>
+                        <p><strong>Revela:</strong> Tendência e comparação</p>
+                        <ul>
+                            <li><strong>Tendência:</strong> Onde está o pico</li>
+                            <li><strong>Comparação:</strong> Sobrepor dois polígonos</li>
+                        </ul>
+                        <p><strong>Pergunta:</strong> "Qual a tendência geral?"</p>
+                    </div>
+
+                    <div class="interpretacao-card">
+                        <h4>📉 Ogiva</h4>
+                        <p><strong>Revela:</strong> Concentração acumulada</p>
+                        <ul>
+                            <li><strong>Percentis:</strong> Valores em posições específicas</li>
+                            <li><strong>Concentração:</strong> Onde os dados se acumulam</li>
+                        </ul>
+                        <p><strong>Pergunta:</strong> "Quantos dados estão abaixo de X?"</p>
+                    </div>
+
+                    <div class="interpretacao-card">
+                        <h4>📦 Boxplot</h4>
+                        <p><strong>Revela:</strong> Dispersão, simetria e outliers</p>
+                        <ul>
+                            <li><strong>Dispersão:</strong> Tamanho do IQR</li>
+                            <li><strong>Simetria:</strong> Posição da mediana</li>
+                            <li><strong>Outliers:</strong> Pontos além das cercas</li>
+                        </ul>
+                        <p><strong>Pergunta:</strong> "Há valores extremos?"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: QUANDO USAR + FERRAMENTAS
+            ======================================== -->
+            <section id="decisao-ferramentas" class="aula-section">
+                <h2>7. 📋 Quando usar cada gráfico</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-graficos">
+                        <thead>
+                            <tr>
+                                <th>Gráfico</th>
+                                <th>Quando usar</th>
+                                <th>O que mostra</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Histograma</strong></td>
+                                <td>Dados contínuos, ver a forma</td>
+                                <td>Frequência por classe</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Polígono</strong></td>
+                                <td>Comparar duas distribuições</td>
+                                <td>Tendência e forma</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ogiva</strong></td>
+                                <td>Saber quantos estão abaixo de X</td>
+                                <td>Frequência acumulada</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Boxplot</strong></td>
+                                <td>Detectar outliers e comparar grupos</td>
+                                <td>Dispersão, simetria, extremos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="resumo-final">
+                    <h4>🧠 Guia rápido de decisão</h4>
+                    <ul>
+                        <li><strong>Quer ver a forma da distribuição?</strong> → <strong>Histograma</strong></li>
+                        <li><strong>Quer comparar dois grupos?</strong> → <strong>Polígono</strong></li>
+                        <li><strong>Quer saber quantos estão abaixo de X?</strong> → <strong>Ogiva</strong></li>
+                        <li><strong>Quer identificar outliers?</strong> → <strong>Boxplot</strong></li>
+                    </ul>
+                </div>
+
+                <div class="conexao-pratica-box">
+                    <h4>🔗 Conexão com a prática</h4>
+                    <ul>
+                        <li><strong>Histograma simétrico</strong> → Média é uma boa medida</li>
+                        <li><strong>Histograma assimétrico ou com outliers</strong> → Mediana é mais adequada</li>
+                        <li><strong>Boxplot com outliers</strong> → A média pode ser distorcida</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Que gráfico você usaria para identificar a simetria da distribuição?"
+                    </blockquote>
+                    <blockquote>
+                        "Como o boxplot pode ajudar a decidir entre média e mediana?"
+                    </blockquote>
+                    <blockquote>
+                        "Qual gráfico é mais adequado para mostrar que 60% dos dados estão abaixo de um valor X?"
+                    </blockquote>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="../modulo3/aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo4-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Aula 2: Mediana | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo4/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafos{
+            text-align:center;
+            font-size:0.9rem;
+            color:var(--gray-500);
+        }
+        #paragrafo{
+            margin-top:8px;
+            font-weight:600;
+            color:#dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html" >Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 5</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">A Medida Robustade Posição Central <br> <span class="highlight">'Mediana'</span> </h1>
+                <p class="aula-subtitle">
+                    O ponto central que resiste aos extremos — quando a média não é suficiente
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 4 - Medidas de Tendência Central</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — POR QUE A MEDIANA?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Por que a Mediana?</h2>
+
+                <p>
+                    Na aula anterior, aprendemos que a <strong>média aritmética</strong> é o ponto de 
+                    equilíbrio dos dados. Porém, ela tem uma grande fraqueza: é 
+                    <strong>extremamente sensível a outliers</strong> (valores extremos).
+                </p>
+
+                <div class="exemplo-box alerta">
+                    <h4>🔴 Relembrando o problema da Média</h4>
+                    <p><strong>Exemplo:</strong> Salários de 5 pessoas:</p>
+                    <p>R$ 1.000, R$ 1.100, R$ 1.200, R$ 1.000, R$ 100.000</p>
+                    <p><strong>Média =</strong> (1.000 + 1.100 + 1.200 + 1.000 + 100.000) / 5 = <strong>R$ 20.860</strong></p>
+                    <p id="paragrafo">
+                        ⚠️ A média não representa a realidade de NINGUÉM no grupo!
+                    </p>
+                </div>
+
+                <p>
+                    A <strong>mediana</strong> surge como uma alternativa <strong>robusta</strong>. 
+                    Ela é o <strong>valor central</strong> de um conjunto de dados ordenados, 
+                    dividindo o conjunto em <strong>duas partes iguais</strong>: 
+                    50% dos dados estão abaixo e 50% estão acima.
+                </p>
+
+                <div class="citacao-box">
+                    <p>
+                        <strong>"A mediana é uma medida de posição que não é afetada por valores 
+                        extremos, sendo recomendada para distribuições assimétricas."</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 56)</cite>
+                </div>
+
+                <div class="comparacao-inicial">
+                    <div class="comparacao-item media">
+                        <span class="comparacao-icon">📊</span>
+                        <h4>Média</h4>
+                        <p>Sensível a <strong>outliers</strong></p>
+                        <p class="comparacao-tag">Puxada por extremos</p>
+                    </div>
+                    <div class="comparacao-item mediana-destaque">
+                        <span class="comparacao-icon">📌</span>
+                        <h4>Mediana</h4>
+                        <p><strong>Robusta</strong> a outliers</p>
+                        <p class="comparacao-tag">Resiste aos extremos</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: COMO CALCULAR A MEDIANA
+            ======================================== -->
+            <section id="calculo" class="aula-section">
+                <h2>2. 📐 Como Calcular a Mediana</h2>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Organizar os dados (Rol)</h4>
+                            <p>Colocar os valores em <strong>ordem crescente</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Contar o número de elementos (n)</h4>
+                            <p>Verificar se n é <strong>ímpar</strong> ou <strong>par</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar a posição central</h4>
+                            <p><strong>n ímpar:</strong> posição (n+1)/2</p>
+                            <p><strong>n par:</strong> posições n/2 e n/2 + 1</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Encontrar o valor</h4>
+                            <p><strong>n ímpar:</strong> valor da posição central</p>
+                            <p><strong>n par:</strong> média dos dois valores centrais</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== EXEMPLO 1: n ÍMPAR ===== -->
+                <h3>📌 Exemplo 1 — n Ímpar</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Idades de 7 pessoas: 23, 19, 31, 27, 22, 35, 29</p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Rol):</strong> 19, 22, 23, 27, 29, 31, 35</p>
+                        <p><strong>Passo 2 (n):</strong> 7 (ímpar)</p>
+                        <p><strong>Passo 3 (posição):</strong> (7+1)/2 = <strong>4ª posição</strong></p>
+                        <p><strong>Passo 4 (valor):</strong> 4ª posição → <strong>27</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A mediana é <strong>27 anos</strong>.
+                    </p>
+                </div>
+
+                <!-- ===== EXEMPLO 2: n PAR ===== -->
+                <h3>📌 Exemplo 2 — n Par</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Idades de 8 pessoas: 23, 19, 31, 27, 22, 35, 29, 24</p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Rol):</strong> 19, 22, 23, 24, 27, 29, 31, 35</p>
+                        <p><strong>Passo 2 (n):</strong> 8 (par)</p>
+                        <p><strong>Passo 3 (posições):</strong> 8/2 = 4ª posição (24) e 5ª posição (27)</p>
+                        <p><strong>Passo 4 (média):</strong> (24 + 27) / 2 = <strong>25,5</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A mediana é <strong>25,5 anos</strong>.
+                    </p>
+                </div>
+
+                <!-- ===== COMPARAÇÃO COM A MÉDIA ===== -->
+                <div class="comparacao-exemplo">
+                    <div class="comparacao-card">
+                        <h4>📊 Média</h4>
+                        <p>Soma: 23+19+31+27+22+35+29+24 = 210</p>
+                        <p>210 / 8 = <strong>26,25</strong></p>
+                    </div>
+                    <div class="comparacao-card destaque">
+                        <h4>📌 Mediana</h4>
+                        <p>Posições centrais: 4ª (24) e 5ª (27)</p>
+                        <p>(24 + 27) / 2 = <strong>25,5</strong></p>
+                    </div>
+                </div>
+                <p id="paragrafos">
+                    A média e a mediana são próximas porque os dados são <strong>relativamente simétricos</strong>.
+                </p>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>3. ✅ Vantagens e Desvantagens da Mediana</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Robusta</strong> a outliers (valores extremos não a afetam)</li>
+                                        <li>✅ <strong>Ideal para dados assimétricos</strong></li>
+                                        <li>✅ <strong>Fácil</strong> de entender e calcular</li>
+                                        <li>✅ Representa bem dados <strong>ordinais</strong></li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Não usa todos os dados</strong> (apenas a posição central)</li>
+                                        <li>❌ Menos adequada para cálculos estatísticos avançados</li>
+                                        <li>❌ Pode não ser única (em conjuntos com poucos dados)</li>
+                                        <li>❌ Menos utilizada em modelos preditivos</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: CONEXÃO COM BOXPLOT
+            ======================================== -->
+            <section id="boxplot-conexao" class="aula-section">
+                <h2>4. 📦 Conexão com Boxplot (Diagrama de Caixa)</h2>
+
+                <div class="boxplot-conexao">
+                    <div class="boxplot-conexao-icon">📦</div>
+                    <div class="boxplot-conexao-conteudo">
+                        <h4>Relembrando o Boxplot (Módulo 3, Aula 6)</h4>
+                        <p>
+                            O <strong>Boxplot</strong> é um gráfico que resume a distribuição dos dados 
+                            usando <strong>5 medidas</strong>: mínimo, Q1, mediana, Q3 e máximo.
+                        </p>
+                        <ul>
+                            <li><strong>Mediana</strong> = linha central dentro da caixa</li>
+                            <li><strong>Q1 (1º quartil)</strong> = mediana da metade inferior</li>
+                            <li><strong>Q3 (3º quartil)</strong> = mediana da metade superior</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="boxplot-visual">
+                    <h4>📊 Visualização da Mediana no Boxplot</h4>
+                    <div class="boxplot-desenho">
+                        <div class="boxplot-linha-base">
+                            <div class="boxplot-whisker-left"></div>
+                            <div class="boxplot-box">
+                                <div class="boxplot-mediana"></div>
+                            </div>
+                            <div class="boxplot-whisker-right"></div>
+                        </div>
+                        <div class="boxplot-rotulos">
+                            <span>Mín</span>
+                            <span>Q1</span>
+                            <span class="rotulo-med-destaque">Mediana</span>
+                            <span>Q3</span>
+                            <span>Máx</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interpretacao-box">
+                    <h4>💡 O que o Boxplot revela sobre a Mediana?</h4>
+                    <ul>
+                        <li>
+                            <strong>Posição da mediana:</strong> Se a linha central está 
+                            <strong>deslocada</strong> para a esquerda ou direita, a distribuição 
+                            é <strong>assimétrica</strong>.
+                        </li>
+                        <li>
+                            <strong>Outliers:</strong> O Boxplot mostra outliers (pontos além das cercas). 
+                            A <strong>mediana</strong> é resistente a esses outliers — 
+                            <strong>diferente da média</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tabela-comparativa">
+                    <h4>📋 Média × Mediana no Boxplot</h4>
+                    <table class="tabela-comparacao">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Média</th>
+                                <th>Mediana</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sensível a outliers</td>
+                                <td class="text-danger">✅ Sim (muito)</td>
+                                <td class="text-success">❌ Não</td>
+                            </tr>
+                            <tr>
+                                <td>Usa todos os dados</td>
+                                <td class="text-success">✅ Sim</td>
+                                <td class="text-danger">❌ Não (apenas posição)</td>
+                            </tr>
+                            <tr>
+                                <td>Representa simetria</td>
+                                <td class="text-success">✅ Sim</td>
+                                <td class="text-danger">❌ Não (apenas posição)</td>
+                            </tr>
+                            <tr>
+                                <td>Ideal para dados assimétricos</td>
+                                <td class="text-danger">❌ Não</td>
+                                <td class="text-success">✅ Sim</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: QUANDO USAR — TABELA DE DECISÃO
+            ======================================== -->
+            <section id="decisao-ferramentas" class="aula-section">
+                <h2>5. 📋 Quando Usar — Média × Mediana</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-decisao">
+                        <thead>
+                            <tr>
+                                <th>Critério</th>
+                                <th>Escolha</th>
+                                <th>Motivo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dados <strong>simétricos</strong>, sem outliers</td>
+                                <td><span class="badge-media">Média</span></td>
+                                <td>A média representa bem o centro</td>
+                            </tr>
+                            <tr>
+                                <td>Dados com <strong>outliers</strong> ou <strong>assimetria</strong></td>
+                                <td><span class="badge-mediana">Mediana</span></td>
+                                <td>A mediana é robusta e não é puxada por extremos</td>
+                            </tr>
+                            <tr>
+                                <td>Dados <strong>ordinais</strong></td>
+                                <td><span class="badge-mediana">Mediana</span></td>
+                                <td>A média não faz sentido para dados ordinais</td>
+                            </tr>
+                            <tr>
+                                <td>Dados <strong>quantitativos contínuos</strong></td>
+                                <td><span class="badge-ambos">Média ou Mediana</span></td>
+                                <td>Depende da distribuição</td>
+                            </tr>
+                            <tr>
+                                <td>Dados com <strong>poucos elementos</strong></td>
+                                <td><span class="badge-mediana">Mediana</span> (ou ambas)</td>
+                                <td>Com poucos dados, a média pode ser enganosa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="fluxo-decisao">
+                    <h4>📊 Fluxo de Decisão</h4>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">1</span>
+                        <span>Os dados têm <strong>outliers</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta sim">SIM → Use <strong>Mediana</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">2</span>
+                        <span>Os dados são <strong>assimétricos</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta sim">SIM → Use <strong>Mediana</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">3</span>
+                        <span>Os dados são <strong>simétricos</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta">SIM → Use <strong>Média</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">4</span>
+                        <span>Em dúvida?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta">Calcule <strong>ambas</strong> e compare!</span>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule a Mediana nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular a mediana nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-mediana.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule mediana<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-mediana.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule mediana<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-mediana.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule mediana<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a mediana é considerada uma medida 'robusta'?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação a mediana seria preferível à média?"
+                    </blockquote>
+                    <blockquote>
+                        "Como o Boxplot ajuda a visualizar a mediana e os outliers?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A escolha entre média e mediana 
+                        é um dos <strong>fundamentos</strong> da análise estatística.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo4-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

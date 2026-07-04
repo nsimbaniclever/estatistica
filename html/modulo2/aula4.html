@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 - Aula 2: O Universo das Frequências | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo2/aula4.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html" >Aula 02</a></li>
+                        <li><a href="aula3.html">Aula 03</a></li>
+                        <li><a href="aula4.html" class="active">Aula 04</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 3</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">O Universo das <span class="highlight">Frequências</span></h1>
+                <p class="aula-subtitle">
+                    Absoluta, Relativa e Acumulada — como transformar contagens em conhecimento
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 3 - Organização de Dados</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>🎯 Introdução</h2>
+                <p>
+                    Na aula anterior, você aprendeu a <strong>contar quantas vezes cada valor se repetiu</strong> 
+                    em um conjunto de dados — o que chamamos de <strong>agrupar por lista</strong>.
+                </p>
+                <p>
+                    Agora, vamos dar o próximo passo: <strong>dar nome científico</strong> a essa contagem 
+                    e descobrir como transformar esses números em <strong>proporções</strong> e 
+                    <strong>totais progressivos</strong> que revelam muito mais sobre os dados.
+                </p>
+                <p>
+                    O Universo das Frequências tem quatro habitantes principais:
+                </p>
+                <ul>
+                    <li><strong>Frequência Absoluta</strong> — a contagem bruta (o "quantas vezes se repetiu")</li>
+                    <li><strong>Frequência Relativa</strong> — a proporção em relação ao todo</li>
+                    <li><strong>Frequência Acumulada</strong> — a soma progressiva das contagens</li>
+                    <li><strong>Frequência Relativa Acumulada</strong> — a soma progressiva das proporções</li>
+                </ul>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 1: FREQUÊNCIA ABSOLUTA
+            ======================================== -->
+            <section id="freq-absoluta" class="aula-section">
+                <h2>1. 📊 Frequência Absoluta — A Contagem Bruta</h2>
+
+                <p>
+                    A <strong>Frequência Absoluta</strong> é o nome científico para 
+                    <strong>"quantas vezes aquele valor ou categoria se repetiu"</strong>. 
+                    É a contagem bruta, o número que você obtém quando conta diretamente os dados.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Definição</p>
+                    <p class="formula-principal">
+                        <strong>f<sub>i</sub></strong> = quantidade de vezes que o valor da classe i aparece no conjunto de dados
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>f<sub>i</sub></strong> = Frequência Absoluta da classe i
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Regra de Ouro</p>
+                    <p class="formula-principal">
+                        Σ f<sub>i</sub> = n
+                    </p>
+                    <p class="formula-desc">
+                        A soma de <strong>todas</strong> as Frequências Absolutas deve ser <strong>obrigatoriamente</strong> 
+                        igual ao número total de elementos da amostra (<strong>n</strong>).
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <p>
+                        <strong>Dados:</strong> Pesquisamos a cor de 30 carros em um estacionamento. 
+                        Os resultados foram:
+                    </p>
+                    <ul>
+                        <li>Vermelho: 10 carros</li>
+                        <li>Branco: 8 carros</li>
+                        <li>Preto: 7 carros</li>
+                        <li>Azul: 5 carros</li>
+                    </ul>
+                    <p><strong>Frequências Absolutas:</strong></p>
+                    <ul>
+                        <li>f<sub>Vermelho</sub> = <strong>10</strong></li>
+                        <li>f<sub>Branco</sub> = <strong>8</strong></li>
+                        <li>f<sub>Preto</sub> = <strong>7</strong></li>
+                        <li>f<sub>Azul</sub> = <strong>5</strong></li>
+                    </ul>
+                    <p><strong>Verificando a Regra de Ouro:</strong> 10 + 8 + 7 + 5 = <strong>30 = n</strong> ✅</p>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Percepção</h4>
+                    <p>
+                        A Frequência Absoluta é a <strong>base</strong> de tudo. É a partir dela que 
+                        calculamos todas as outras frequências. Sem a contagem, não há análise.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: FREQUÊNCIA RELATIVA
+            ======================================== -->
+            <section id="freq-relativa" class="aula-section">
+                <h2>2. 📊 Frequência Relativa — A Proporção do Todo</h2>
+
+                <p>
+                    A <strong>Frequência Relativa</strong> responde à pergunta: 
+                    <em>"Qual a <strong>parte</strong> do todo que esta categoria representa?"</em>
+                </p>
+                <p>
+                    Ela é calculada dividindo a Frequência Absoluta pelo total de elementos.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Frequência Relativa</p>
+                    <p class="formula-principal">
+                        fr<sub>i</sub> = f<sub>i</sub> / n
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>fr<sub>i</sub></strong> = Frequência Relativa da classe i | 
+                        <strong>f<sub>i</sub></strong> = Frequência Absoluta | 
+                        <strong>n</strong> = total de elementos
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Regra de Ouro</p>
+                    <p class="formula-principal">
+                        Σ fr<sub>i</sub> = 1
+                    </p>
+                    <p class="formula-desc">
+                        A soma de <strong>todas</strong> as Frequências Relativas deve ser 
+                        <strong>obrigatoriamente</strong> igual a <strong>1</strong> (ou 100%, se multiplicarmos por 100).
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo (continuando o dos carros)</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Cor</th>
+                                    <th>f<sub>i</sub></th>
+                                    <th>Cálculo da Relativa</th>
+                                    <th>fr<sub>i</sub></th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vermelho</td>
+                                    <td>10</td>
+                                    <td>10 / 30</td>
+                                    <td>0,333...</td>
+                                    <td>33,33%</td>
+                                </tr>
+                                <tr>
+                                    <td>Branco</td>
+                                    <td>8</td>
+                                    <td>8 / 30</td>
+                                    <td>0,266...</td>
+                                    <td>26,67%</td>
+                                </tr>
+                                <tr>
+                                    <td>Preto</td>
+                                    <td>7</td>
+                                    <td>7 / 30</td>
+                                    <td>0,233...</td>
+                                    <td>23,33%</td>
+                                </tr>
+                                <tr>
+                                    <td>Azul</td>
+                                    <td>5</td>
+                                    <td>5 / 30</td>
+                                    <td>0,166...</td>
+                                    <td>16,67%</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>30</strong></td>
+                                    <td></td>
+                                    <td><strong>1,000</strong></td>
+                                    <td><strong>100%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        <strong>Interpretação:</strong> 33,33% dos carros são vermelhos. 
+                        A soma das porcentagens = <strong>100%</strong> ✅
+                    </p>
+                </div>
+
+                <div class="insight-box warning">
+                    <h4>💡 Por que a Frequência Relativa é importante?</h4>
+                    <p>
+                        Ela <strong>permite comparar conjuntos de tamanhos diferentes</strong>.
+                    </p>
+                    <p class="destaque-inner">
+                        <strong>Exemplo:</strong> 10 clientes insatisfeitos é pouco se a loja atendeu 10.000 
+                        (Frequência Relativa = 10/10.000 = 0,1%), mas é <strong>gravíssimo</strong> se a loja 
+                        atendeu apenas 12 (Frequência Relativa = 10/12 = 83,3%).
+                    </p>
+                    <p>
+                        <strong>Conclusão:</strong> A Frequência Relativa coloca os números em 
+                        <strong>perspectiva</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: FREQUÊNCIA ACUMULADA
+            ======================================== -->
+            <section id="freq-acumulada" class="aula-section">
+                <h2>3. 📊 Frequência Acumulada — O Acúmulo de Informação</h2>
+
+                <p>
+                    A <strong>Frequência Acumulada</strong> é a soma <strong>"progressiva"</strong> ou 
+                    <strong>"em cascata"</strong> das Frequências Absolutas. Ela responde à pergunta: 
+                    <em>"Quantos elementos existem <strong>até</strong> esta classe (somando todas as anteriores)?"</em>
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Frequência Acumulada</p>
+                    <p class="formula-principal">
+                        F<sub>i</sub> = f<sub>1</sub> + f<sub>2</sub> + ... + f<sub>i</sub>
+                    </p>
+                    <p class="formula-desc">
+                        A Frequência Acumulada da linha i é a soma de <strong>todas</strong> as Frequências 
+                        Absolutas da linha 1 até a linha i.
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Regra de Ouro</p>
+                    <p class="formula-principal">
+                        F<sub>última</sub> = n
+                    </p>
+                    <p class="formula-desc">
+                        A <strong>última linha</strong> da Frequência Acumulada deve ser 
+                        <strong>obrigatoriamente</strong> igual a <strong>n</strong> (o total de elementos).
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo (continuando os carros)</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Cor</th>
+                                    <th>f<sub>i</sub></th>
+                                    <th>Cálculo da Acumulada</th>
+                                    <th>F<sub>i</sub></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vermelho</td>
+                                    <td>10</td>
+                                    <td>10</td>
+                                    <td>10</td>
+                                </tr>
+                                <tr>
+                                    <td>Branco</td>
+                                    <td>8</td>
+                                    <td>10 + 8</td>
+                                    <td>18</td>
+                                </tr>
+                                <tr>
+                                    <td>Preto</td>
+                                    <td>7</td>
+                                    <td>18 + 7</td>
+                                    <td>25</td>
+                                </tr>
+                                <tr>
+                                    <td>Azul</td>
+                                    <td>5</td>
+                                    <td>25 + 5</td>
+                                    <td>30</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>30</strong></td>
+                                    <td></td>
+                                    <td><strong>30</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        <strong>Interpretação:</strong> Até a cor Branca (somando Vermelho + Branco), 
+                        temos <strong>18</strong> carros. A última linha = <strong>30 = n</strong> ✅
+                    </p>
+                </div>
+
+                <div class="insight-box warning">
+                    <h4>💡 Por que a Frequência Acumulada é importante?</h4>
+                    <p>
+                        Ela é fundamental para responder perguntas como:
+                    </p>
+                    <ul>
+                        <li><em>"Quantos por cento dos dados estão <strong>abaixo</strong> de um determinado valor?"</em></li>
+                        <li><em>"Quantos elementos estão <strong>até</strong> a classe X?"</em></li>
+                    </ul>
+                    <p>
+                        <strong>Exemplo:</strong> Se você quer saber quantos carros têm cor <strong>até</strong> 
+                        a cor Branca (Vermelho + Branco), a resposta é <strong>18</strong> carros (60%).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: A TABELA MESTRA
+            ======================================== -->
+            <section id="tabela-mestra" class="aula-section">
+                <h2>4. 📊 A Tabela Mestra — Passo a Passo</h2>
+
+                <p>
+                    Agora que conhecemos cada tipo de frequência, vamos construir uma <strong>tabela completa</strong> 
+                    com todos os tipos, usando um novo exemplo.
+                </p>
+
+                <div class="subtopico">
+                    <h3>Dados de Exemplo</h3>
+                    <p>
+                        <strong>Dados:</strong> Número de filhos de 20 famílias de um bairro:
+                    </p>
+                    <div class="exemplo-box">
+                        <p>
+                            0, 1, 2, 1, 3, 2, 1, 0, 2, 1, 1, 2, 3, 1, 0, 2, 1, 2, 1, 3
+                        </p>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>Passo 1: Identificar os valores únicos e contar (Frequência Absoluta)</h3>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Nº de Filhos</th>
+                                    <th>Contagem</th>
+                                    <th>f<sub>i</sub></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>III</td><td>3</td></tr>
+                                <tr><td>1</td><td>IIIIIIII</td><td>8</td></tr>
+                                <tr><td>2</td><td>IIIIII</td><td>6</td></tr>
+                                <tr><td>3</td><td>III</td><td>3</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td></td><td><strong>20</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>Passo 2: Calcular a Frequência Relativa</h3>
+                    <p>A fórmula é <strong>fr<sub>i</sub> = f<sub>i</sub> / n</strong>.</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Nº de Filhos</th>
+                                    <th>f<sub>i</sub></th>
+                                    <th>Cálculo</th>
+                                    <th>fr<sub>i</sub></th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>3</td><td>3/20</td><td>0,15</td><td>15%</td></tr>
+                                <tr><td>1</td><td>8</td><td>8/20</td><td>0,40</td><td>40%</td></tr>
+                                <tr><td>2</td><td>6</td><td>6/20</td><td>0,30</td><td>30%</td></tr>
+                                <tr><td>3</td><td>3</td><td>3/20</td><td>0,15</td><td>15%</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>20</strong></td><td></td><td><strong>1,00</strong></td><td><strong>100%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>Passo 3: Calcular a Frequência Acumulada</h3>
+                    <p>A fórmula é <strong>F<sub>i</sub> = f<sub>1</sub> + f<sub>2</sub> + ... + f<sub>i</sub></strong>.</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Nº de Filhos</th>
+                                    <th>f<sub>i</sub></th>
+                                    <th>Cálculo</th>
+                                    <th>F<sub>i</sub></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>3</td><td>3</td><td>3</td></tr>
+                                <tr><td>1</td><td>8</td><td>3 + 8</td><td>11</td></tr>
+                                <tr><td>2</td><td>6</td><td>11 + 6</td><td>17</td></tr>
+                                <tr><td>3</td><td>3</td><td>17 + 3</td><td>20</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>20</strong></td><td></td><td><strong>20</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>Passo 4: Calcular a Frequência Relativa Acumulada</h3>
+                    <p>A fórmula é a soma progressiva das Frequências Relativas.</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Nº de Filhos</th>
+                                    <th>fr<sub>i</sub></th>
+                                    <th>Cálculo</th>
+                                    <th>Fr<sub>i</sub></th>
+                                    <th>% Acum.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0,15</td><td>0,15</td><td>0,15</td><td>15%</td></tr>
+                                <tr><td>1</td><td>0,40</td><td>0,15 + 0,40</td><td>0,55</td><td>55%</td></tr>
+                                <tr><td>2</td><td>0,30</td><td>0,55 + 0,30</td><td>0,85</td><td>85%</td></tr>
+                                <tr><td>3</td><td>0,15</td><td>0,85 + 0,15</td><td>1,00</td><td>100%</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>1,00</strong></td><td></td><td><strong>1,00</strong></td><td><strong>100%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== TABELA COMPLETA ===== -->
+                <div class="subtopico destaque">
+                    <h3>📋 Tabela Mestra Completa</h3>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>Nº de Filhos</th>
+                                    <th>f<sub>i</sub></th>
+                                    <th>fr<sub>i</sub></th>
+                                    <th>%</th>
+                                    <th>F<sub>i</sub></th>
+                                    <th>Fr<sub>i</sub></th>
+                                    <th>% Acum.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>3</td><td>0,15</td><td>15%</td><td>3</td><td>0,15</td><td>15%</td></tr>
+                                <tr><td>1</td><td>8</td><td>0,40</td><td>40%</td><td>11</td><td>0,55</td><td>55%</td></tr>
+                                <tr><td>2</td><td>6</td><td>0,30</td><td>30%</td><td>17</td><td>0,85</td><td>85%</td></tr>
+                                <tr><td>3</td><td>3</td><td>0,15</td><td>15%</td><td>20</td><td>1,00</td><td>100%</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>20</strong></td><td><strong>1,00</strong></td><td><strong>100%</strong></td><td><strong>20</strong></td><td><strong>1,00</strong></td><td><strong>100%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="interpretacao-box">
+                        <p>
+                            <strong>Interpretação:</strong> 
+                            <span>📌 55% das famílias têm <strong>até 1</strong> filho</span>
+                            <span>📌 85% das famílias têm <strong>até 2</strong> filhos</span>
+                            <span>📌 Apenas 15% têm <strong>3</strong> filhos</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo — As Regras de Ouro</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo-final">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Frequência</th>
+                                <th>O que representa</th>
+                                <th>Fórmula</th>
+                                <th>Regra de Ouro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Frequência Absoluta (f<sub>i</sub>)</strong></td>
+                                <td>Contagem bruta de cada valor</td>
+                                <td>—</td>
+                                <td class="text-success">Σ f<sub>i</sub> = n</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frequência Relativa (fr<sub>i</sub>)</strong></td>
+                                <td>Proporção em relação ao todo</td>
+                                <td>fr<sub>i</sub> = f<sub>i</sub> / n</td>
+                                <td class="text-success">Σ fr<sub>i</sub> = 1</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frequência Percentual (%)</strong></td>
+                                <td>Proporção em porcentagem</td>
+                                <td>% = fr<sub>i</sub> × 100</td>
+                                <td class="text-success">Σ % = 100%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frequência Acumulada (F<sub>i</sub>)</strong></td>
+                                <td>Soma progressiva das absolutas</td>
+                                <td>F<sub>i</sub> = f<sub>1</sub> + ... + f<sub>i</sub></td>
+                                <td class="text-success">F<sub>última</sub> = n</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frequência Relativa Acumulada (Fr<sub>i</sub>)</strong></td>
+                                <td>Soma progressiva das relativas</td>
+                                <td>Fr<sub>i</sub> = fr<sub>1</sub> + ... + fr<sub>i</sub></td>
+                                <td class="text-success">Fr<sub>última</sub> = 1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Conclusão</h4>
+                    <p>
+                        As frequências são a <strong>linguagem</strong> que transforma contagens em 
+                        compreensão. A <strong>Absoluta</strong> nos dá os números brutos, a 
+                        <strong>Relativa</strong> nos dá a proporção, e a <strong>Acumulada</strong> 
+                        nos dá a visão progressiva dos dados.
+                    </p>
+                    <p>
+                        Juntas, elas formam a <strong>base</strong> para qualquer análise estatística 
+                        — seja uma tabela simples ou um modelo preditivo complexo.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a Frequência Relativa é mais útil que a Absoluta para comparar conjuntos de tamanhos diferentes?"
+                    </blockquote>
+                    <blockquote>
+                        "O que significa uma Frequência Acumulada de 75% em uma tabela de notas de alunos?"
+                    </blockquote>
+                    <blockquote>
+                        "Se a soma das Frequências Relativas deu 0,98, o que isso significa? O que pode ter acontecido?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. O Universo das Frequências é 
+                        a <strong>porta de entrada</strong> para a análise estatística formal.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🔗 LINKS PARA FERRAMENTAS (EXCEL, SQL, PYTHON)
+                ============================================ -->
+                <div class="ferramentas-divider">
+                    <span>📌 Como fazer na prática</span>
+                </div>
+
+                <div class="ferramentas-links">
+                    <a href="frequencias-excel.html" class="btn-ferramenta excel">
+                        <span class="icon">📊</span>
+                        Ver no Excel
+                    </a>
+                    <a href="frequencias-sql.html" class="btn-ferramenta sql">
+                        <span class="icon">🐬</span>
+                        Ver no SQL
+                    </a>
+                    <a href="frequencias-python.html" class="btn-ferramenta python">
+                        <span class="icon">🐍</span>
+                        Ver no Python
+                    </a>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+                    
+                    <a href="../exercicios/modulo2-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        📝 Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Aula 5: Dados Não Agrupados e o Rol | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo2/aula1.css">
+    <link rel="stylesheet" href="../../css/modulo2/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 3</a></li>
+                       
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Dados Não Agrupados e <br><span class="highlight">Construção do Rol</span></h1>
+                <p class="aula-subtitle">
+                    Organizando dados brutos — do manual às ferramentas
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 60 min</span>
+                    <span>📊 Módulo 1 - Fundamentos</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: DEFINIÇÃO E IMPORTÂNCIA
+            ======================================== -->
+            <section id="definicao-importancia" class="aula-section">
+                <h2>1. 📌 Definição e Importância</h2>
+
+                <div class="subtopico">
+                    <h3>1.1 O que são "Dados Não Agrupados"?</h3>
+                    <p>
+                        <strong>Dados não agrupados</strong> são os dados <strong>brutos</strong> — 
+                        exatamente como foram coletados, <strong>sem intervalos de classe</strong>. 
+                        É a matéria-prima da análise estatística.
+                    </p>
+                    <p>
+                        Quando você aplica um questionário e recebe todas as respostas, aquilo que 
+                        está na planilha, na ordem em que foi digitado, são os dados não agrupados.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo</h4>
+                        <p>
+                            <strong>Dados não agrupados (brutos):</strong> 1,58; 1,62; 1,70; 1,58; 1,75; 1,62; 1,80; 1,58
+                        </p>
+                        <p>
+                            <strong>Dados agrupados (em classes):</strong> 
+                            [1,50 - 1,60[: 3 pessoas | [1,60 - 1,70[: 2 pessoas | [1,70 - 1,80[: 3 pessoas
+                        </p>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>1.2 Por que começar por aqui?</h3>
+                    <p>
+                        Antes de qualquer cálculo — média, desvio padrão, tabela de frequência — 
+                        precisamos <strong>entender a natureza dos dados</strong> e 
+                        <strong>organizá-los</strong>. É o primeiro passo da Estatística Descritiva.
+                    </p>
+                    <div class="analogia-box">
+                        <h4>🔑 Ideia central</h4>
+                        <p>
+                            Assim como um chef de cozinha organiza os ingredientes antes de começar 
+                            a cozinhar, o estatístico organiza os dados antes de começar a analisar. 
+                            Os dados não agrupados são os "ingredientes brutos" — sem organização, 
+                            não há receita que funcione.
+                        </p>
+                    </div>
+                    <ul>
+                        <li><strong>Entender o que cada dado representa</strong> — é um número, uma categoria, uma ordem?</li>
+                        <li><strong>Identificar erros óbvios</strong> — um valor de 2,5m de altura pode ser um erro de digitação.</li>
+                        <li><strong>Preparar o terreno</strong> — a organização é a base para tudo que vem depois.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: FAZER O ROL COM DADOS NÃO AGRUPADOS
+            ======================================== -->
+            <section id="rol-qualitativas" class="aula-section">
+                <h2>2. 🟢 Fazer o Rol com Dados Não Agrupados — Variáveis Qualitativas</h2>
+
+                <div class="subtopico">
+                    <h3>2.1 ⚠️ Nota Didática</h3>
+                    <p>
+                        Para variáveis qualitativas, o conceito de "Rol" (ordem numérica) se adapta. 
+                        O foco é a <strong>Contagem/Organização por Categorias</strong>. Não há números 
+                        para ordenar — há <strong>categorias</strong> para organizar.
+                    </p>
+                </div>
+
+                <!-- ===== NOMINAL ===== -->
+                <div class="subtopico nominal">
+                    <h3>2.2 🏷️ Nominal (Sem ordem natural)</h3>
+                    <p>
+                        <strong>Conceito:</strong> Não existe "ordem crescente" para variáveis nominais 
+                        (ex: cores, marcas, estados civis). O "Rol" aqui é, na verdade, a 
+                        <strong>Tabela de Frequência Simples</strong> — uma contagem de quantas vezes 
+                        cada categoria aparece.
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        Como fazer contando com o dedo ou fazendo "X" ao lado de cada categoria:
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> Azul, Verde, Azul, Preto, Azul, Verde, Preto, Preto, Azul, Castanho</p>
+                        <p><strong>Contagem manual:</strong></p>
+                        <ul>
+                            <li>Azul: IIII = 4</li>
+                            <li>Verde: II = 2</li>
+                            <li>Preto: III = 3</li>
+                            <li>Castanho: I = 1</li>
+                        </ul>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+                    <p>Como automatizar a contagem com ferramentas:</p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <code>=CONT.SE(A:A; "Azul")</code>
+                            <p>Conta quantas vezes "Azul" aparece na coluna A.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT cor_olhos, COUNT(*) as frequencia 
+FROM pacientes 
+GROUP BY cor_olhos;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['cor_olhos'].value_counts()</code></pre>
+                            <p>Retorna a contagem de cada categoria.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ORDINAL ===== -->
+                <div class="subtopico ordinal">
+                    <h3>2.3 📊 Ordinal (Com ordem lógica/hierárquica)</h3>
+                    <p>
+                        <strong>Conceito:</strong> Existe uma ordem natural (ex: Escolaridade, Satisfação). 
+                        Aqui sim fazemos um <strong>"Rol" respeitando a hierarquia</strong>.
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        Listar manualmente do "pior" para o "melhor" (ou vice-versa), respeitando a 
+                        hierarquia definida.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> Bom, Ruim, Ótimo, Regular, Bom, Ruim, Ótimo, Bom</p>
+                        <p><strong>Hierarquia:</strong> Ruim &lt; Regular &lt; Bom &lt; Ótimo</p>
+                        <p><strong>Rol ordenado:</strong> Ruim, Ruim, Regular, Bom, Bom, Bom, Ótimo, Ótimo</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+                    <p>
+                        Como forçar o software a entender a ordem lógica (já que o alfabeto não respeita 
+                        a hierarquia):
+                    </p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Criar coluna auxiliar com valores numéricos (1=Ruim, 2=Regular, 3=Bom, 4=Ótimo) e ordenar por essa coluna.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT nivel, COUNT(*) 
+FROM pesquisas 
+GROUP BY nivel 
+ORDER BY FIELD(nivel, 'Ruim', 'Regular', 'Bom', 'Ótimo');</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+ordem = ['Ruim', 'Regular', 'Bom', 'Ótimo']
+df['nivel'] = pd.Categorical(df['nivel'], 
+                              categories=ordem, 
+                              ordered=True)
+df['nivel'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2.2: VARIÁVEIS QUANTITATIVAS
+            ======================================== -->
+            <section id="rol-quantitativas" class="aula-section">
+                <h2>2. 🔵 Fazer o Rol com Dados Não Agrupados — Variáveis Quantitativas</h2>
+
+                <p>
+                    Aqui o Rol é a clássica <strong>ordenação numérica</strong> (crescente ou decrescente). 
+                    O princípio é o mesmo para discretas e contínuas, mas com particularidades importantes.
+                </p>
+
+                <!-- ===== DISCRETA ===== -->
+                <div class="subtopico discreta">
+                    <h3>2.4 🔢 Discreta (Números inteiros, contagens)</h3>
+                    <p>
+                        <strong>Conceito:</strong> Ordenar números inteiros (ex: número de filhos, número de carros, quantidade de acidentes).
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        Escrever os números numa folha e ir riscando o menor para passar para a lista ordenada.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> 3, 1, 4, 2, 3, 1, 5, 2, 3, 2</p>
+                        <p><strong>Rol crescente:</strong> 1, 1, 2, 2, 2, 3, 3, 3, 4, 5</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Selecionar a coluna e usar <strong>"Classificar Crescente"</strong></p>
+                            <p>Ou usar a função <code>=ORDEM(intervalo; 1)</code></p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT num_filhos 
+FROM familias 
+ORDER BY num_filhos ASC;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['num_filhos'].sort_values()</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CONTÍNUA ===== -->
+                <div class="subtopico continua">
+                    <h3>2.5 📏 Contínua (Números decimais, medições)</h3>
+                    <p>
+                        <strong>Conceito:</strong> Ordenar números com casas decimais (ex: altura, peso, salário, temperatura).
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        O mesmo processo da discreta, mas <strong>exigindo atenção às casas decimais</strong> 
+                        — 1,58 vem antes de 1,62, e 1,62 vem antes de 1,70.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> 1,70; 1,58; 1,62; 1,75; 1,58; 1,80; 1,62</p>
+                        <p><strong>Rol crescente:</strong> 1,58; 1,58; 1,62; 1,62; 1,70; 1,75; 1,80</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+                    <p>
+                        Os mesmos comandos da discreta, mas destacando que as ferramentas lidam 
+                        perfeitamente com a precisão decimal <strong>sem erro humano</strong>.
+                    </p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Selecionar a coluna e usar <strong>"Classificar Crescente"</strong></p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT altura 
+FROM pacientes 
+ORDER BY altura ASC;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['altura'].sort_values()</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="destaque-box">
+                        <p>
+                            <strong>💡 Dica:</strong> Com dados contínuos, a atenção às casas decimais é 
+                            fundamental. Um erro de 0,01 pode mudar a posição de um dado no Rol.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo — Quadro Comparativo</h2>
+
+                <p>
+                    A tabela abaixo resume as diferentes abordagens para construir o Rol com dados 
+                    não agrupados, dependendo do tipo de variável e do volume de dados.
+                </p>
+
+                <div class="tabela-resumo-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Variável</th>
+                                <th>Conceito</th>
+                                <th>Exemplo</th>
+                                <th>Manual (poucos dados)</th>
+                                <th>Ferramentas (muitos dados)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Qualitativa Nominal</strong></td>
+                                <td>Sem ordem natural</td>
+                                <td>Cor dos olhos</td>
+                                <td>Contar com "X" ao lado de cada categoria</td>
+                                <td><code>CONT.SE()</code> / <code>value_counts()</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Qualitativa Ordinal</strong></td>
+                                <td>Com ordem hierárquica</td>
+                                <td>Nível de satisfação</td>
+                                <td>Listar do "pior" para o "melhor"</td>
+                                <td>Coluna auxiliar / <code>pd.Categorical</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quantitativa Discreta</strong></td>
+                                <td>Números inteiros (contagem)</td>
+                                <td>Número de filhos</td>
+                                <td>Ordenar riscando o menor</td>
+                                <td><code>ORDER BY ASC</code> / <code>sort_values()</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quantitativa Contínua</strong></td>
+                                <td>Números decimais (medição)</td>
+                                <td>Altura</td>
+                                <td>Ordenar com atenção às casas decimais</td>
+                                <td><code>ORDER BY ASC</code> / <code>sort_values()</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Conclusão</h4>
+                    <p>
+                        O <strong>Rol</strong> é a primeira organização dos dados. A forma de fazê-lo 
+                        depende do <strong>tipo de variável</strong> e do <strong>volume de dados</strong>. 
+                        Para poucos dados, o método manual é suficiente. Para muitos dados, as ferramentas 
+                        (Excel, SQL, Python) são indispensáveis.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Você recebeu uma planilha com 5.000 respostas de uma pesquisa sobre 
+                        satisfação com o serviço público (Ruim, Regular, Bom, Ótimo). 
+                        Como você organizaria esses dados?"
+                    </blockquote>
+                    <blockquote>
+                        "Qual a diferença prática entre organizar uma variável nominal e uma ordinal?"
+                    </blockquote>
+                    <blockquote>
+                        "Por que a precisão decimal é mais crítica em variáveis contínuas do que em discretas?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A organização dos dados é 
+                        o <strong>alicerce</strong> de toda a análise estatística.
+                    </p>
+                    <p>
+                        Na próxima aula, vamos aprender a construir <strong>tabelas de frequência</strong> 
+                        completas a partir dos dados organizados.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="../modulo1/aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo2-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

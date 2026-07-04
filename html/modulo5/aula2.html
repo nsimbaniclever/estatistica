@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 - Aula 2: Variância | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo5/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <div class="aula-badge">📖 AULA 2</div>
+                <h1 class="aula-title">Variância: A <span class="highlight">Dispersão ao Quadrado</span></h1>
+                <p class="aula-subtitle">
+                    A medida que usa todos os dados e penaliza desvios grandes
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 5 - Medidas de Dispersão</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: REVISÃO — LIMITAÇÃO DA AMPLITUDE
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>1. 📌 Revisão — Por que a Amplitude Total é limitada?</h2>
+
+                <p>
+                    Na aula anterior, vimos que a <strong>amplitude total</strong> é a diferença 
+                    entre o maior e o menor valor. Porém, ela tem uma grande limitação:
+                </p>
+
+                <ul>
+                    <li>Usa <strong>apenas dois valores</strong> (máximo e mínimo).</li>
+                    <li><strong>Não diz nada</strong> sobre como os dados estão distribuídos entre esses extremos.</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <p><strong>Dois conjuntos com a mesma amplitude (10):</strong></p>
+                    <p><strong>Conjunto A:</strong> 0, 10, 10, 10, 10, 10 → Amplitude = 10</p>
+                    <p><strong>Conjunto B:</strong> 0, 1, 2, 3, 4, 10 → Amplitude = 10</p>
+                    <p class="texto-legenda">
+                        Ambos têm amplitude 10, mas o Conjunto A é <span class="texto-homogenea">homogêneo</span> 
+                        (quase todos os valores são 10) e o Conjunto B é <span class="texto-heterogenea">heterogêneo</span> 
+                        (valores bem distribuídos).
+                    </p>
+                </div>
+
+                <div class="conclusao-box">
+                    <p>
+                        <strong>Conclusão:</strong> Precisamos de uma medida que considere 
+                        <strong>todos os dados</strong> e o <strong>quanto cada valor se desvia da média</strong>. 
+                        É aqui que entra a <strong>Variância</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O QUE É A VARIÂNCIA?
+            ======================================== -->
+            <section id="conceito" class="aula-section">
+                <h2>2. 📊 O que é a Variância?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>variância</strong> é a <strong>média dos quadrados dos desvios</strong> 
+                        de cada valor em relação à média do conjunto.
+                    </p>
+                </div>
+
+                <div class="conceito-box">
+                    <h4>🧠 Conceito-chave</h4>
+                    <ul>
+                        <li>
+                            <strong>Desvio:</strong> diferença entre cada valor e a média 
+                            <span class="texto-destaque">(x<sub>i</sub> − x̄)</span>.
+                        </li>
+                        <li>
+                            Elevamos ao <strong>quadrado</strong> para <strong>eliminar os sinais negativos</strong> 
+                            e <strong>penalizar desvios maiores</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <h3>Diferença entre População e Amostra</h3>
+
+                <div class="diferenca-box">
+                    <div class="diferenca-item populacao">
+                        <h4>🏛️ População</h4>
+                        <p><strong>Símbolo:</strong> σ² (sigma ao quadrado)</p>
+                        <p><strong>Fórmula:</strong> σ² = Σ(xᵢ − μ)² / N</p>
+                        <p><strong>Denominador:</strong> N (tamanho da população)</p>
+                        <p class="diferenca-tag">Dados completos</p>
+                    </div>
+
+                    <div class="diferenca-item amostra">
+                        <h4>📋 Amostra</h4>
+                        <p><strong>Símbolo:</strong> s²</p>
+                        <p><strong>Fórmula:</strong> s² = Σ(xᵢ − x̄)² / (n−1)</p>
+                        <p><strong>Denominador:</strong> n−1 (graus de liberdade)</p>
+                        <p class="diferenca-tag">Estimativa</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Por que n−1 na amostra?</h4>
+                    <p>
+                        Usamos <strong>n−1</strong> (graus de liberdade) para corrigir o 
+                        <strong>viés</strong> da estimativa — a tendência de subestimar a 
+                        variância populacional quando usamos uma amostra.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: PASSO A PASSO — COMO CALCULAR
+            ======================================== -->
+            <section id="calculo" class="aula-section">
+                <h2>3. 📐 Passo a Passo — Como Calcular a Variância</h2>
+
+                <h3>📌 Para População (σ²)</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a média (μ)</h4>
+                            <p>μ = Σx / N</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular o desvio de cada valor</h4>
+                            <p>(xᵢ − μ) — diferença entre cada valor e a média</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Elevar ao quadrado cada desvio</h4>
+                            <p>(xᵢ − μ)² — elimina sinais negativos</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar todos os quadrados</h4>
+                            <p>Σ(xᵢ − μ)² — soma dos quadrados dos desvios</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">5</span>
+                        <div class="passo-conteudo">
+                            <h4>Dividir pelo número total de elementos</h4>
+                            <p>σ² = Σ(xᵢ − μ)² / N</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Para Amostra (s²)</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a média (x̄)</h4>
+                            <p>x̄ = Σx / n</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular os desvios e quadrados</h4>
+                            <p>(xᵢ − x̄)² — mesmo processo da população</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar os quadrados</h4>
+                            <p>Σ(xᵢ − x̄)²</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Dividir por n−1</h4>
+                            <p>s² = Σ(xᵢ − x̄)² / (n−1)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>4. 📊 Exemplos Práticos (dados acima de 10)</h2>
+
+                <h3>📌 Exemplo 1 — População</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Idades: 19, 22, 23, 24, 27, 29, 31, 35 (N = 8)</p>
+                    <p><strong>Média (μ) = (19 + 22 + 23 + 24 + 27 + 29 + 31 + 35)/8</strong></p>
+                    <p><strong>Média (μ) = </strong> 26,25</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-calculo">
+                            <thead>
+                                <tr>
+                                    <th>xᵢ</th>
+                                    <th>xᵢ − μ</th>
+                                    <th>(xᵢ − μ)²</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>19</td><td>26,25 - 19 = −7,25</td><td>(−7,25)<sup>2</sup> = 52,56</td></tr>
+                                <tr><td>22</td><td>26,25 - 22 = −4,25</td><td>(−4,25)<sup>2</sup> = 18,06</td></tr>
+                                <tr><td>23</td><td>26,25 - 23 = −3,25</td><td>(−3,25)<sup>2</sup> = 10,56</td></tr>
+                                <tr><td>24</td><td>26,25 - 24 = −2,25</td><td>(−2,25)<sup>2</sup> = 5,06</td></tr>
+                                <tr><td>27</td><td>26,25 - 27 = 0,75</td><td> (0,75)<sup>2</sup> = 0,56</td></tr>
+                                <tr><td>29</td><td>26,25 - 29 = 2,75</td><td>(2,75)<sup>2</sup> = 7,56</td></tr>
+                                <tr><td>31</td><td>26,25 - 31 = 4,75</td><td>(4,75)<sup>2</sup> = 22,56</td></tr>
+                                <tr><td>35</td><td>26,25 - 35 = 8,75</td><td>(8,75)<sup>2</sup> = 76,56</td></tr>
+                                <tr class="total-row"><td><strong>Soma</strong></td><td></td><td><strong>193,50</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="formula-box">
+                        <p class="formula-principal">σ² = 193,50 / 8 = <strong>24,19</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A variância populacional é <strong>24,19 anos²</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> A unidade está ao quadrado (anos²).
+                    </p>
+                </div>
+
+                <h3>📌 Exemplo 2 — Amostra</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Um pesquisador coletou as idades de uma amostra de 8 pessoas: 19, 22, 23, 24, 27, 29, 31, 35</p>
+                    <p><strong>Média (x̄):</strong> 26,25</p>
+                    <p><strong>Soma dos quadrados dos desvios:</strong> 193,50</p>
+
+                    <div class="formula-box">
+                        <p class="formula-principal">s² = 193,50 / (8−1) = 193,50 / 7 = <strong>27,64</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A variância amostral é <strong>27,64 anos²</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Observação:</strong> A variância amostral (27,64) é <strong>maior</strong> 
+                        que a populacional (24,19) devido ao denominador n−1.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>5. ✅ Vantagens e Desvantagens da Variância</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Usa todos os dados</strong> (não apenas dois)</li>
+                                        <li>✅ <strong>Penaliza desvios grandes</strong> (por elevar ao quadrado)</li>
+                                        <li>✅ Base para outras medidas importantes</li>
+                                        <li>✅ Permite comparação entre conjuntos</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Unidade ao quadrado</strong> — difícil de interpretar</li>
+                                        <li>❌ <strong>Sensível a outliers</strong> (o quadrado amplifica o efeito)</li>
+                                        <li>❌ O quadrado torna os valores grandes e menos intuitivos</li>
+                                        <li>❌ Não pode ser negativa (sempre ≥ 0)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: INTERPRETAÇÃO DA VARIÂNCIA
+            ======================================== -->
+            <section id="interpretacao" class="aula-section">
+                <h2>6. 🔍 Interpretação da Variância</h2>
+
+                <div class="interpretacao-box">
+                    <h4>⚠️ A variância é difícil de interpretar</h4>
+                    <p>
+                        A variância, por si só, é <strong>difícil de interpretar</strong> porque a 
+                        unidade está <strong>ao quadrado</strong>.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Exemplo 1:</strong> Se os dados são em <strong>anos</strong>, 
+                            a variância é em <strong>anos²</strong>.
+                        </li>
+                        <li>
+                            <strong>Exemplo 2:</strong> Se os dados são em <strong>reais (R$)</strong>, 
+                            a variância é em <strong>R$²</strong>.
+                        </li>
+                    </ul>
+                    <p class="solucao-box">
+                        <strong>💡 Solução:</strong> O <strong>Desvio Padrão</strong> (próxima aula) 
+                        é a raiz quadrada da variância, trazendo a unidade de volta à escala original.
+                    </p>
+                </div>
+
+                <div class="comparacao-valores">
+                    <h4>📊 Comparação</h4>
+                    <div class="comparacao-item">
+                        <span class="comparacao-label">Variância:</span>
+                        <span class="comparacao-valor">24,19 anos²</span>
+                        <span class="comparacao-desc">(unidade ao quadrado)</span>
+                    </div>
+                    <div class="comparacao-item">
+                        <span class="comparacao-label">Desvio Padrão:</span>
+                        <span class="comparacao-valor">√24,19 = 4,92 anos</span>
+                        <span class="comparacao-desc">(unidade original)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: CONEXÃO COM GRÁFICOS E RESUMO
+            ======================================== -->
+            <section id="conexao-resumo" class="aula-section">
+                <h2>7. 📊 Conexão com os Gráficos e Resumo</h2>
+
+                <div class="conexao-graficos">
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📊</div>
+                        <div class="conexao-conteudo">
+                            <h4>Histograma</h4>
+                            <ul>
+                                <li>
+                                    Quanto mais <strong>espalhado</strong> o histograma, 
+                                    <strong>maior</strong> a variância.
+                                </li>
+                                <li>
+                                    Quanto mais <strong>concentrado</strong> em torno da média, 
+                                    <strong>menor</strong> a variância.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📦</div>
+                        <div class="conexao-conteudo">
+                            <h4>Boxplot</h4>
+                            <p>
+                                A variância não é mostrada diretamente no boxplot, mas o 
+                                <strong>IQR</strong> (amplitude interquartil) é uma medida 
+                                relacionada à dispersão dos dados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            A <strong>variância</strong> é a média dos quadrados dos desvios.
+                        </li>
+                        <li>
+                            <strong>População:</strong> σ² = Σ(xᵢ − μ)² / N
+                        </li>
+                        <li>
+                            <strong>Amostra:</strong> s² = Σ(xᵢ − x̄)² / (n−1)
+                        </li>
+                        <li>
+                            Usa <strong>todos os dados</strong>, mas a <strong>unidade é ao quadrado</strong>.
+                        </li>
+                        <li>
+                            A variância é a base para o <strong>Desvio Padrão</strong> (próxima aula).
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que elevamos os desvios ao quadrado em vez de usar o valor absoluto?"
+                    </blockquote>
+                    <blockquote>
+                        "Qual é a diferença prática entre variância populacional e amostral?"
+                    </blockquote>
+                    <blockquote>
+                        "Por que a variância é difícil de interpretar diretamente?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A variância é a base 
+                        para o desvio padrão, uma das medidas mais importantes da estatística.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo5-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

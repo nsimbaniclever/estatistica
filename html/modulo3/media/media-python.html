@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Python - Média Aritmética | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/python.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin-top:12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../../html/modulo4/aula1.html">Aula 01</a></li>
+                        <li><a href="../excel/media.html">Excel</a></li>
+                        <li><a href="../sql/media.html">SQL</a></li>
+                        <li><a href="#" class="active">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Médias</span> no Python</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular Média Aritmética Simples e Ponderada
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Notas de alunos</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: IMPORTAR BIBLIOTECA E CRIAR DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Importar biblioteca e criar os dados</h2>
+                <p>
+                    Vamos usar o exemplo da aula: notas de 8 alunos em uma prova.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        23, 19, 31, 27, 22, 35, 29, 24
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Importar a biblioteca pandas:</p>
+                    <div class="code-box">
+                        <pre><code>import pandas as pd</code></pre>
+                    </div>
+
+                    <p>2. Criar uma lista com os dados:</p>
+                    <div class="code-box">
+                        <pre><code>dados = [23, 19, 31, 27, 22, 35, 29, 24]</code></pre>
+                    </div>
+
+                    <p>3. Criar um DataFrame:</p>
+                    <div class="code-box">
+                        <pre><code>df = pd.DataFrame(dados, columns=['nota'])</code></pre>
+                    </div>
+
+                    <p>4. Verificar os dados:</p>
+                    <div class="code-box">
+                        <pre><code>print(df)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA SIMPLES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Aritmética Simples</h2>
+                <p>
+                    A <strong>Média Aritmética Simples</strong> é a soma de todos os valores dividida 
+                    pelo número total de elementos.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Função Python</p>
+                    <p class="formula-principal">df['nota'].mean()</p>
+                    <p class="formula-desc">Função nativa do pandas para média</p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Fórmula alternativa (manual)</p>
+                    <p class="formula-principal">df['nota'].sum() / len(df)</p>
+                    <p class="formula-desc">Soma dividida pela contagem de elementos</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>media_simples = df['nota'].mean()
+print(f"Média Simples: {media_simples}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 26,25</p>
+                    <div class="destaque-box">
+                        <p>✅ A média simples das idades é <strong>26,25</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MÉDIA PONDERADA - ESTRUTURA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Estruturar os dados para Média Ponderada</h2>
+                <p>
+                    Para calcular a <strong>Média Ponderada</strong>, precisamos de dois conjuntos: 
+                    os <strong>valores</strong> e os <strong>pesos</strong> de cada valor.
+                </p>
+
+                <div class="exemplo-box ponderada">
+                    <h4>📌 Exemplo: Notas com pesos diferentes</h4>
+                    <p><strong>Dados:</strong></p>
+                    <ul>
+                        <li>Prova 1 (peso 1) → nota 18</li>
+                        <li>Prova 2 (peso 2) → nota 22</li>
+                        <li>Prova 3 (peso 3) → nota 15</li>
+                        <li>Prova 4 (peso 4) → nota 20</li>
+                    </ul>
+
+                    <p id="paragrafo"><strong>Criando o DataFrame com notas e pesos:</strong></p>
+                    <div class="code-box">
+                        <pre><code>dados = {
+    'nota': [18, 22, 15, 20],
+    'peso': [1, 2, 3, 4]
+}
+df_pesos = pd.DataFrame(dados)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: MÉDIA PONDERADA - FÓRMULA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Calcular a Média Aritmética Ponderada</h2>
+                <p>
+                    A <strong>Média Ponderada</strong> é a soma dos produtos (valor × peso) dividida 
+                    pela soma dos pesos.
+                </p>
+
+                <div class="formula-box ponderada">
+                    <p class="formula-titulo">📐 Função Python</p>
+                    <p class="formula-principal">(df_pesos['nota'] * df_pesos['peso']).sum() / df_pesos['peso'].sum()</p>
+                    <p class="formula-desc">
+                        Multiplica cada nota pelo seu peso, soma tudo e divide pela soma dos pesos.
+                    </p>
+                </div>
+
+                <div class="exemplo-box ponderada">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>media_ponderada = (df_pesos['nota'] * df_pesos['peso']).sum() / df_pesos['peso'].sum()
+print(f"Média Ponderada: {media_ponderada}")</code></pre>
+                    </div>
+
+                    <p id="paragrafo"><strong>Passo a passo detalhado:</strong></p>
+                    <ul>
+                        <li><strong>Passo 1:</strong> Multiplicar nota × peso → <code>df_pesos['nota'] * df_pesos['peso']</code></li>
+                        <li><strong>Passo 2:</strong> Somar os produtos → <code>.sum()</code> → Resultado: 187</li>
+                        <li><strong>Passo 3:</strong> Somar os pesos → <code>df_pesos['peso'].sum()</code> → Resultado: 10</li>
+                        <li><strong>Passo 4:</strong> Dividir → 187 / 10 = <strong>18,7</strong></li>
+                    </ul>
+
+                    <div class="destaque-box">
+                        <p>✅ A média ponderada é <strong>18,7</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Avaliação</th>
+                                <th>Nota (x)</th>
+                                <th>Peso (p)</th>
+                                <th>x · p</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Prova 1</td>
+                                <td>18</td>
+                                <td>1</td>
+                                <td>18</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 2</td>
+                                <td>22</td>
+                                <td>2</td>
+                                <td>44</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 3</td>
+                                <td>15</td>
+                                <td>3</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Prova 4</td>
+                                <td>20</td>
+                                <td>4</td>
+                                <td>80</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total</strong></td>
+                                <td></td>
+                                <td><strong>10</strong></td>
+                                <td><strong>187</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box ponderada">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">Média Ponderada = 187 / 10 = <strong>18,7</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CÓDIGO COMPLETO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Código Python Completo</h2>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# MÉDIA SIMPLES
+# ============================================
+
+import pandas as pd
+
+# Criando os dados
+dados = [23, 19, 31, 27, 22, 35, 29, 24]
+df = pd.DataFrame(dados, columns=['nota'])
+
+# Usando a função mean()
+media_simples = df['nota'].mean()
+print(f"Média Simples: {media_simples}")
+
+# Usando soma e contagem
+media_simples_manual = df['nota'].sum() / len(df)
+print(f"Média Simples (manual): {media_simples_manual}")
+
+
+# ============================================
+# MÉDIA PONDERADA
+# ============================================
+
+# Criando DataFrame com notas e pesos
+dados_pesos = {
+    'nota': [18, 22, 15, 20],
+    'peso': [1, 2, 3, 4]
+}
+df_pesos = pd.DataFrame(dados_pesos)
+
+# Calculando a média ponderada
+soma_produtos = (df_pesos['nota'] * df_pesos['peso']).sum()
+soma_pesos = df_pesos['peso'].sum()
+media_ponderada = soma_produtos / soma_pesos
+
+print(f"Soma dos produtos (nota × peso): {soma_produtos}")
+print(f"Soma dos pesos: {soma_pesos}")
+print(f"Média Ponderada: {media_ponderada}")
+
+# Exibindo a tabela completa
+print("\nTabela Completa:")
+print(df_pesos)
+print(f"Total: {soma_pesos}")</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções Python</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Função Python</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Simples</strong></td>
+                                <td><code>df['nota'].mean()</code></td>
+                                <td>Função nativa do pandas</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Simples (manual)</strong></td>
+                                <td><code>df['nota'].sum() / len(df)</code></td>
+                                <td>Soma / contagem</td>
+                                <td>26,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ponderada</strong></td>
+                                <td><code>(df['nota'] * df['peso']).sum() / df['peso'].sum()</code></td>
+                                <td>Σ(x·p) / Σp</td>
+                                <td>18,7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O pandas oferece a função <strong><code>mean()</code></strong> para a média simples 
+                        e a combinação de operações vetorizadas <strong><code>(nota * peso).sum() / peso.sum()</code></strong> 
+                        para a média ponderada. A lógica é sempre a mesma: <strong>somar e dividir</strong>.
+                    </p>
+                </div>
+
+                <div class="insight-box success">
+                    <h4>📌 Função round()</h4>
+                    <p>
+                        Use <strong><code>round(valor, 2)</code></strong> para arredondar o resultado 
+                        para 2 casas decimais.
+                    </p>
+                    <div class="code-box">
+                        <pre><code>media_simples = round(df['nota'].mean(), 2)
+print(f"Média Simples: {media_simples}")</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../sql/media.html" class="btn btn-secondary">
+                    ← Ver no SQL
+                </a>
+                <a href="../aula1.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/python.js"></script>
+</body>
+</html>

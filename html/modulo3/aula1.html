@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Aula 1: Média Aritmética Simples e Ponderada | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo3/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #formula{
+            font-size:1.1rem;
+            margin-top:8px;
+        }
+        #formula1{
+            border-left-color: #7c3aed;
+        }
+        #formula2{
+            border-left-color: #7c3aed;
+        }
+        #formula3{
+            font-size:1.1rem;
+            margin-top:8px;
+        }
+        #tabela{
+            margin:12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Média <span class="highlight"> Aritmética</span></h1>
+                <p class="aula-subtitle">
+                    O ponto de equilíbrio dos dados — da soma simples aos pesos diferenciados
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 4 - Medidas de Tendência Central</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO À MÉDIA ARITMÉTICA
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🔍 O que é a Média Aritmética?</h2>
+
+                <p>
+                    A <strong>média aritmética</strong> é a medida de tendência central mais utilizada 
+                    em estatística. Ela representa o <strong>ponto de equilíbrio</strong> de um conjunto 
+                    de dados — o valor que "equilibra" a soma de todos os elementos.
+                </p>
+
+                <p>
+                    Sua importância vai além da simples soma e divisão: a média é a <strong>base</strong> 
+                    para outras medidas estatísticas fundamentais, como a <strong>variância</strong> e o 
+                    <strong>desvio padrão</strong>.
+                </p>
+
+                <p>
+                    Existem <strong>dois tipos</strong> de média aritmética:
+                </p>
+
+                <div class="comparacao-medias">
+                    <div class="card-media simples">
+                        <div class="card-icon">📊</div>
+                        <h3>Média Simples</h3>
+                        <p>Todos os valores têm o <strong>mesmo peso</strong>. É a soma dividida por n.</p>
+                        <div class="card-exemplo">
+                            <strong>Exemplo:</strong> Média de notas sem pesos diferentes.
+                        </div>
+                    </div>
+
+                    <div class="card-media ponderada">
+                        <div class="card-icon">⚖️</div>
+                        <h3>Média Ponderada</h3>
+                        <p>Os valores têm <strong>pesos diferentes</strong> (importâncias distintas).</p>
+                        <div class="card-exemplo">
+                            <strong>Exemplo:</strong> Média de notas onde a prova final vale mais.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contexto-box">
+                    <h4>📌 Contextos de uso</h4>
+                    <p>
+                        A média aritmética está presente em diversas áreas:
+                    </p>
+                    <ul>
+                        <li><strong>Educação:</strong> Cálculo de notas e desempenho escolar</li>
+                        <li><strong>Economia:</strong> Salários médios, indicadores econômicos</li>
+                        <li><strong>Pesquisas:</strong> Opinião pública, pesquisas de mercado</li>
+                        <li><strong>Controle de qualidade:</strong> Monitoramento de processos</li>
+                        <li><strong>Saúde:</strong> Indicadores clínicos e epidemiológicos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: MÉDIA ARITMÉTICA SIMPLES
+            ======================================== -->
+            <section id="media-simples" class="aula-section">
+                <h2>2. 📐 Média Aritmética Simples</h2>
+
+                <h3>Definição e Fórmula</h3>
+                <p>
+                    A <strong>média aritmética simples</strong> é a soma de todos os valores dividida 
+                    pelo número total de elementos.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Média Aritmética Simples</p>
+                    <p class="formula-principal">
+                        x̄ = (x₁ + x₂ + x₃ + ... + x<sub>n</sub>) / n
+                    </p>
+                    <p class="formula-principal" id="formula">
+                        x̄ = Σx / n
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>x̄</strong> = média | <strong>Σx</strong> = somatório de todos os valores | 
+                        <strong>n</strong> = número total de elementos
+                    </p>
+                </div>
+
+                <h3>Passo a Passo</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Organizar os dados (Rol)</h4>
+                            <p>Colocar os valores em <strong>ordem crescente</strong>. Isso facilita a 
+                            contagem e evita erros de visualização.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar todos os valores</h4>
+                            <p>Calcular a soma de <strong>todos</strong> os elementos do conjunto.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Contar o número total de elementos (n)</h4>
+                            <p>Verificar quantos dados existem no conjunto.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Dividir a soma pelo número de elementos</h4>
+                            <p>Aplicar a fórmula: <strong>x̄ = Σx / n</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> As idades de 8 pessoas são: 
+                        23, 19, 31, 27, 22, 35, 29, 24. Qual é a idade média?
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Rol):</strong> 19, 22, 23, 24, 27, 29, 31, 35</p>
+                        <p><strong>Passo 2 (Soma):</strong> 19 + 22 + 23 + 24 + 27 + 29 + 31 + 35 = <strong>210</strong></p>
+                        <p><strong>Passo 3 (n):</strong> 8 elementos</p>
+                        <p><strong>Passo 4 (Divisão):</strong> 210 ÷ 8 = <strong>26,25</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A idade média é <strong>26,25 anos</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: MÉDIA ARITMÉTICA PONDERADA
+            ======================================== -->
+            <section id="media-ponderada" class="aula-section">
+                <h2>3. ⚖️ Média Aritmética Ponderada</h2>
+
+                <h3>Definição e Fórmula</h3>
+                <p>
+                    A <strong>média aritmética ponderada</strong> é calculada multiplicando cada valor 
+                    pelo seu respectivo <strong>peso</strong>, somando esses produtos e dividindo pela 
+                    <strong>soma total dos pesos</strong>.
+                </p>
+
+                <div class="formula-box" id="formula1">
+                    <p class="formula-titulo">📐 Fórmula da Média Aritmética Ponderada</p>
+                    <p class="formula-principal">
+                        x̄<sub>p</sub> = (x₁·p₁ + x₂·p₂ + ... + x<sub>k</sub>·p<sub>k</sub>) / (p₁ + p₂ + ... + p<sub>k</sub>)
+                    </p>
+                    <p class="formula-principal" id="formula3">
+                        x̄<sub>p</sub> = Σ(x·p) / Σp
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>x</strong> = valor | <strong>p</strong> = peso | <strong>Σ(x·p)</strong> = soma dos produtos | 
+                        <strong>Σp</strong> = soma dos pesos
+                    </p>
+                </div>
+
+                <h3>Passo a Passo</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar valores e pesos</h4>
+                            <p>Listar cada valor e seu respectivo <strong>peso</strong> (frequência ou 
+                            importância relativa).</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Multiplicar cada valor pelo seu peso</h4>
+                            <p>Calcular <strong>x · p</strong> para cada linha.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar todos os produtos</h4>
+                            <p>Calcular a soma de <strong>Σ(x · p)</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar todos os pesos</h4>
+                            <p>Calcular a soma de <strong>Σp</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">5</span>
+                        <div class="passo-conteudo">
+                            <h4>Dividir Σ(x·p) por Σp</h4>
+                            <p>Aplicar a fórmula: <strong>x̄<sub>p</sub> = Σ(x·p) / Σp</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Exemplo Prático</h3>
+                <div class="exemplo-box" id="formula2">
+                    <p>
+                        <strong>Problema:</strong> Um aluno fez 4 provas com os seguintes pesos:
+                    </p>
+                    <ul>
+                        <li>Prova 1 (peso 1) → nota 18</li>
+                        <li>Prova 2 (peso 2) → nota 22</li>
+                        <li>Prova 3 (peso 3) → nota 15</li>
+                        <li>Prova 4 (peso 4) → nota 20</li>
+                    </ul>
+                    <p>Qual foi a média ponderada?</p>
+
+                    <div class="tabela-wrapper" id="tabela">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Avaliação</th>
+                                    <th>Nota (x)</th>
+                                    <th>Peso (p)</th>
+                                    <th>x · p</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Prova 1</td><td>18</td><td>1</td><td>18</td></tr>
+                                <tr><td>Prova 2</td><td>22</td><td>2</td><td>44</td></tr>
+                                <tr><td>Prova 3</td><td>15</td><td>3</td><td>45</td></tr>
+                                <tr><td>Prova 4</td><td>20</td><td>4</td><td>80</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td></td><td><strong>10</strong></td><td><strong>187</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Valores e pesos):</strong> (18,1), (22,2), (15,3), (20,4)</p>
+                        <p><strong>Passo 2 (Multiplicar):</strong> 18×1=18 | 22×2=44 | 15×3=45 | 20×4=80</p>
+                        <p><strong>Passo 3 (Soma dos produtos):</strong> 18 + 44 + 45 + 80 = <strong>187</strong></p>
+                        <p><strong>Passo 4 (Soma dos pesos):</strong> 1 + 2 + 3 + 4 = <strong>10</strong></p>
+                        <p><strong>Passo 5 (Divisão):</strong> 187 ÷ 10 = <strong>18,7</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A média ponderada é <strong>18,7</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: VANTAGENS, DESVANTAGENS E FERRAMENTAS
+            ======================================== -->
+            <section id="vantagens-ferramentas" class="aula-section">
+                <h2>4. ✅ Vantagens, Desvantagens e Quando Usar</h2>
+
+                <h3>📊 Tabela Comparativa</h3>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Média Simples</th>
+                                <th>Média Ponderada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Vantagens</strong></td>
+                                <td>
+                                    <ul>
+                                        <li>✅ Fácil de calcular</li>
+                                        <li>✅ Usa todos os dados</li>
+                                        <li>✅ Base para outras medidas</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>✅ Leva em conta importância</li>
+                                        <li>✅ Mais realista em contextos específicos</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvantagens</strong></td>
+                                <td>
+                                    <ul>
+                                        <li>❌ Muito sensível a <strong>outliers</strong></li>
+                                        <li>❌ Pode não representar dados assimétricos</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ Escolha dos pesos é subjetiva</li>
+                                        <li>❌ Também sofre com <strong>outliers</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quando usar</strong></td>
+                                <td>Dados homogêneos, sem extremos, mesma relevância</td>
+                                <td>Dados com importâncias diferentes (notas, pesquisas)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Áreas comuns</strong></td>
+                                <td>Educação, pesquisas simples, controle de qualidade</td>
+                                <td>Avaliações escolares, indicadores econômicos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>⚠️ Atenção aos Outliers</h3>
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>A principal desvantagem da média aritmética</h4>
+                        <p>
+                            A média aritmética (tanto simples quanto ponderada) é 
+                            <strong>extremamente sensível a valores extremos</strong> (outliers). 
+                            Um único valor muito alto ou muito baixo pode distorcer completamente 
+                            a média, tornando-a não representativa.
+                        </p>
+                        <p>
+                            <strong>Exemplo:</strong> Salários: R$ 1.000, R$ 1.100, R$ 1.200, R$ 1.000, R$ 100.000
+                            → Média = <strong>R$ 20.860</strong> (não representa o grupo).
+                        </p>
+                    </div>
+                </div>
+
+                <h3>🧠 Resumo Final — Qual escolher?</h3>
+                <div class="resumo-final">
+                    <div class="resumo-grid">
+                        <div class="resumo-item">
+                            <span class="resumo-icon">📊</span>
+                            <div>
+                                <h4>Dados sem outliers e mesma relevância</h4>
+                                <p>→ <strong>Média Simples</strong></p>
+                            </div>
+                        </div>
+                        <div class="resumo-item">
+                            <span class="resumo-icon">⚖️</span>
+                            <div>
+                                <h4>Dados com importâncias diferentes</h4>
+                                <p>→ <strong>Média Ponderada</strong></p>
+                            </div>
+                        </div>
+                        <div class="resumo-item">
+                            <span class="resumo-icon">📈</span>
+                            <div>
+                                <h4>Dados com outliers e assimetria</h4>
+                                <p>→ Considere <strong>Mediana</strong> ou <strong>Média Geométrica</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Dados Extensos e Ferramentas</h3>
+                <p>
+                    Para grandes volumes de dados (ex: 1 milhão de registros), o cálculo manual é 
+                    <strong>inviável</strong>. Use ferramentas automatizadas — a <strong>lógica</strong> 
+                    é a mesma, mas a <strong>execução</strong> é feita pelo computador.
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <h4>📌 Aprenda a calcular Média nas ferramentas</h4>
+                    <p class="botoes-subtitulo">
+                        Clique nos botões abaixo para ver como implementar a Média Aritmética 
+                        em cada ferramenta:
+                    </p>
+
+                    <div class="botoes-container">
+                        <a href="media/media-excel.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Aprenda a calcular<br><strong>Média no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="media/media-sql.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Aprenda a calcular<br><strong>Média no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="media/media-python.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Aprenda a calcular<br><strong>Média no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a média aritmética é chamada de 'ponto de equilíbrio' dos dados?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação a média ponderada seria mais adequada que a média simples?"
+                    </blockquote>
+                    <blockquote>
+                        "Se você tem um conjunto de dados com valores extremos, qual medida você usaria?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A escolha da média certa 
+                        é um dos <strong>fundamentos</strong> da análise estatística.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="../modulo2/aula4.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo3-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxima aula →
+                    </a>
+                </div>
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo4/aula1.js"></script>
+</body>
+</html>

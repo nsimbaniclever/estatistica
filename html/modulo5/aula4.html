@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 - Aula 4: Coeficiente de Variação | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo5/aula4.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html" >Aula 02</a></li>
+                        <li><a href="aula3.html" >Aula 03</a></li>
+                        <li><a href="#" class="active"> Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Coeficiente de Variação: A <span class="highlight">Dispersão Relativa</span></h1>
+                <p class="aula-subtitle">
+                    Comparando variabilidade entre conjuntos diferentes
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 5 - Medidas de Dispersão</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: REVISÃO — LIMITAÇÃO DO DP
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>1. 📌 Revisão — O problema do Desvio Padrão</h2>
+
+                <p>
+                    O <strong>desvio padrão</strong> é uma ótima medida de dispersão, mas tem uma 
+                    limitação: ele é <strong>absoluto</strong>.
+                </p>
+
+                <div class="limite-box">
+                    <p>
+                        Isso significa que <strong>não podemos</strong> comparar conjuntos com:
+                    </p>
+                    <ul>
+                        <li><strong>Médias muito diferentes</strong></li>
+                        <li><strong>Unidades de medida diferentes</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-comparacao">
+                            <thead>
+                                <tr>
+                                    <th>Conjunto</th>
+                                    <th>Média</th>
+                                    <th>Desvio Padrão</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A</strong> (Salários em R$)</td>
+                                    <td>2.000</td>
+                                    <td>500</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B</strong> (Idades em anos)</td>
+                                    <td>30</td>
+                                    <td>5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="pergunta-destaque">
+                        ❓ Qual conjunto tem <strong>maior dispersão</strong>?
+                    </p>
+                    <p class="resposta-destaque">
+                        Não dá para saber com o DP, pois as <strong>escalas são diferentes</strong>!
+                    </p>
+                </div>
+
+                <div class="conclusao-box">
+                    <p>
+                        <strong>Solução:</strong> Usar uma medida <strong>relativa</strong> de dispersão 
+                        — o <strong>Coeficiente de Variação (CV)</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O QUE É O CV?
+            ======================================== -->
+            <section id="conceito" class="aula-section">
+                <h2>2. 📊 O que é o Coeficiente de Variação?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        O <strong>coeficiente de variação</strong> é uma medida <strong>relativa</strong> 
+                        de dispersão que expressa o desvio padrão como <strong>percentual da média</strong>.
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula do Coeficiente de Variação</p>
+                    <p class="formula-principal">
+                        CV = (s / x̄) × 100
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>s</strong> = desvio padrão (amostral) | 
+                        <strong>x̄</strong> = média
+                    </p>
+                </div>
+
+                <div class="interpretacao-box">
+                    <h4>🔍 Interpretação</h4>
+                    <ul>
+                        <li>
+                            O CV indica o <strong>tamanho do desvio padrão em relação à média</strong>.
+                        </li>
+                        <li>
+                            Quanto <strong>menor</strong> o CV, mais <strong>homogêneos</strong> são os dados.
+                        </li>
+                        <li>
+                            Quanto <strong>maior</strong> o CV, mais <strong>heterogêneos</strong> são os dados.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Por que "relativa"?</h4>
+                    <p>
+                        Porque o CV é <strong>adimensional</strong> (não tem unidade). 
+                        Ele expressa a dispersão como <strong>porcentagem</strong>, 
+                        permitindo comparações justas entre conjuntos diferentes.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: CLASSIFICAÇÃO DO CV
+            ======================================== -->
+            <section id="classificacao" class="aula-section">
+                <h2>3. 📋 Classificação do CV</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-cv">
+                        <thead>
+                            <tr>
+                                <th>CV</th>
+                                <th>Classificação</th>
+                                <th>Interpretação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge-baixo">≤ 15%</span></td>
+                                <td><strong>Baixo</strong></td>
+                                <td>Dados homogêneos, baixa dispersão</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-medio">15% — 30%</span></td>
+                                <td><strong>Médio</strong></td>
+                                <td>Dispersão moderada</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-alto">> 30%</span></td>
+                                <td><strong>Alto</strong></td>
+                                <td>Dados heterogêneos, alta dispersão</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="atencao-box">
+                    <p>
+                        <strong>⚠️ Atenção:</strong> Esses limites são <strong>referências gerais</strong> 
+                        e podem variar conforme a área de estudo. 
+                        Por exemplo, na área de saúde, CV > 20% já é considerado alto.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: PASSO A PASSO
+            ======================================== -->
+            <section id="calculo" class="aula-section">
+                <h2>4. 📐 Passo a Passo — Como Calcular o CV</h2>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a média</h4>
+                            <p>x̄ = Σx / n</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular o desvio padrão</h4>
+                            <p>s = √(Σ(xᵢ − x̄)² / (n−1))</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Dividir s por x̄</h4>
+                            <p>s / x̄</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Multiplicar por 100</h4>
+                            <p>CV = (s / x̄) × 100</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>5. 📊 Exemplos Práticos</h2>
+
+                <h3>📌 Exemplo 1 — Comparando médias diferentes</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Comparar a dispersão dos salários em duas empresas.</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-comparacao">
+                            <thead>
+                                <tr>
+                                    <th>Empresa</th>
+                                    <th>Média (R$)</th>
+                                    <th>Desvio Padrão (R$)</th>
+                                    <th>CV</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A</strong></td>
+                                    <td>2.000</td>
+                                    <td>500</td>
+                                    <td>500/2000 × 100 = <strong>25%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B</strong></td>
+                                    <td>10.000</td>
+                                    <td>1.000</td>
+                                    <td>1000/10000 × 100 = <strong>10%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="resultado-box">
+                        <p><strong>Interpretação:</strong></p>
+                        <ul>
+                            <li>Empresa A: CV = <strong>25%</strong> → dispersão <strong>moderada</strong></li>
+                            <li>Empresa B: CV = <strong>10%</strong> → dispersão <strong>baixa</strong></li>
+                        </ul>
+                        <p class="destaque-final">
+                            Apesar do DP da Empresa B (R$ 1.000) ser maior que o da Empresa A (R$ 500), 
+                            a <strong>dispersão relativa</strong> da Empresa B é <strong>menor</strong>.
+                        </p>
+                        <p class="conclusao-final">
+                            ✅ A Empresa B tem salários mais <strong>homogêneos</strong> que a Empresa A.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>📌 Exemplo 2 — Comparando unidades diferentes</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Qual conjunto tem maior dispersão?</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-comparacao">
+                            <thead>
+                                <tr>
+                                    <th>Conjunto</th>
+                                    <th>Média</th>
+                                    <th>Desvio Padrão</th>
+                                    <th>CV</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Altura (cm)</strong></td>
+                                    <td>170</td>
+                                    <td>10</td>
+                                    <td>10/170 × 100 = <strong>5,9%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Peso (kg)</strong></td>
+                                    <td>70</td>
+                                    <td>10</td>
+                                    <td>10/70 × 100 = <strong>14,3%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="resultado-box">
+                        <p><strong>Interpretação:</strong></p>
+                        <ul>
+                            <li>Altura: CV = <strong>5,9%</strong> → dados <strong>muito homogêneos</strong></li>
+                            <li>Peso: CV = <strong>14,3%</strong> → dados <strong>moderadamente homogêneos</strong></li>
+                        </ul>
+                        <p class="destaque-final">
+                            O <strong>peso</strong> tem <strong>maior dispersão relativa</strong> que a altura, 
+                            mesmo com o mesmo DP (10).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>6. ✅ Vantagens e Desvantagens do CV</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Permite comparação</strong> entre conjuntos com médias diferentes</li>
+                                        <li>✅ <strong>Permite comparação</strong> entre conjuntos com unidades diferentes</li>
+                                        <li>✅ <strong>Medida adimensional</strong> (sem unidade) — expressa em %</li>
+                                        <li>✅ <strong>Intuitivo</strong> — fácil de interpretar</li>
+                                        <li>✅ Muito usado em <strong>controle de qualidade</strong> e <strong>finanças</strong></li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Não pode ser usado</strong> quando a média é próxima de zero (CV muito alto)</li>
+                                        <li>❌ Perde o sentido se a média for <strong>negativa</strong></li>
+                                        <li>❌ Sensível a valores <strong>extremos</strong> (assim como DP e média)</li>
+                                        <li>❌ O ponto de corte (15%, 30%) é <strong>arbitrário</strong> e depende da área</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            O CV <strong>não deve ser usado</strong> quando a média é <strong>próxima de zero</strong>, 
+                            pois o resultado pode ser extremamente alto e sem sentido prático.
+                        </p>
+                        <p>
+                            <strong>Exemplo:</strong> Média = 1, DP = 1 → CV = 100% (mesmo com dados pouco dispersos).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: CONEXÃO E RESUMO
+            ======================================== -->
+            <section id="conexao-resumo" class="aula-section">
+                <h2>7. 📊 Conexão com as Medidas Anteriores e Resumo</h2>
+
+                <div class="conexao-box">
+                    <h4>🔗 Conexão com a Média e o Desvio Padrão</h4>
+                    <p>
+                        O CV combina duas medidas:
+                    </p>
+                    <ul>
+                        <li><strong>Média</strong> (posição central)</li>
+                        <li><strong>Desvio Padrão</strong> (dispersão absoluta)</li>
+                    </ul>
+                    <p>
+                        Ele é uma <strong>síntese</strong> da variabilidade em relação ao centro.
+                    </p>
+                </div>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            O <strong>CV</strong> é uma medida <strong>relativa</strong> de dispersão.
+                        </li>
+                        <li>
+                            <strong>Fórmula:</strong> CV = (s / x̄) × 100
+                        </li>
+                        <li>
+                            <strong>Classificação geral:</strong> ≤ 15% (baixo), 15%-30% (médio), > 30% (alto)
+                        </li>
+                        <li>
+                            Permite comparar conjuntos com <strong>médias diferentes</strong> e 
+                            <strong>unidades diferentes</strong>.
+                        </li>
+                        <li>
+                            É amplamente utilizado em <strong>finanças</strong> (risco de investimentos), 
+                            <strong>controle de qualidade</strong> e <strong>pesquisas</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule o CV nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular o Coeficiente de Variação nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-cv.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule CV<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-cv.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule CV<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-cv.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule CV<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que o CV é considerado uma medida 'relativa' de dispersão?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação o CV não seria adequado para medir a dispersão?"
+                    </blockquote>
+                    <blockquote>
+                        "Como você interpretaria um CV de 35% em um conjunto de dados de salários?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. O CV é uma ferramenta 
+                        poderosa para comparar variabilidade entre diferentes contextos.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo5-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo1/aula2.js"></script>
+</body>
+</html>

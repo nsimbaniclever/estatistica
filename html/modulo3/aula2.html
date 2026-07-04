@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Aula 2: Média Geométrica | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo3/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #formula-geometrica {
+            border-left-color: #059669;
+        }
+        #formula-geometrica-simples {
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+        #tabela-exemplo {
+            margin: 12px 0;
+        }
+        #paragrafo{
+            font-size:0.9rem;
+            color:var(--gray-500);
+            margin-top:4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 5</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Média <span class="highlight">Geométrica</span></h1>
+                <p class="aula-subtitle">
+                    A média das taxas — entendendo crescimento, juros e proporções
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 4 - Medidas de Tendência Central</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO À MÉDIA GEOMÉTRICA
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🔍 O que é a Média Geométrica?</h2>
+
+                <p>
+                    A <strong>média geométrica</strong> é uma medida de tendência central utilizada 
+                    quando os dados representam <strong>taxas de crescimento</strong>, 
+                    <strong>proporções</strong> ou <strong>variações percentuais</strong>.
+                </p>
+
+                <p>
+                    Diferente da média aritmética (que soma os valores), a média geométrica 
+                    <strong>multiplica</strong> os valores e extrai a raiz enésima. Ela é especialmente 
+                    útil para calcular a <strong>taxa média de crescimento</strong> ao longo do tempo.
+                </p>
+
+                <div class="contexto-box">
+                    <h4>📌 Quando usar a Média Geométrica?</h4>
+                    <ul>
+                        <li><strong>Taxas de crescimento:</strong> Crescimento populacional, vendas, PIB</li>
+                        <li><strong>Juros compostos:</strong> Rentabilidade média de investimentos</li>
+                        <li><strong>Inflação:</strong> Taxa média de inflação acumulada</li>
+                        <li><strong>Proporções:</strong> Índices, razões e proporções</li>
+                        <li><strong>Ciências biológicas:</strong> Crescimento de bactérias, populações</li>
+                    </ul>
+                </div>
+
+                <div class="analogia-box">
+                    <h4>🔑 Analogia</h4>
+                    <p>
+                        Imagine que você investiu R$ 1.000 em um fundo que rendeu 10% no primeiro ano 
+                        e 20% no segundo. Qual foi a <strong>taxa média anual</strong> de crescimento? 
+                        A média aritmética daria 15%, mas a <strong>média geométrica</strong> é a correta 
+                        para taxas de crescimento!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: FÓRMULA E CÁLCULO
+            ======================================== -->
+            <section id="formula" class="aula-section">
+                <h2>2. 📐 Fórmula da Média Geométrica</h2>
+
+                <p>
+                    A média geométrica de um conjunto de <strong>n</strong> números positivos é a 
+                    raiz enésima do produto de todos os valores.
+                </p>
+
+                <div class="formula-box" id="formula-geometrica">
+                    <p class="formula-titulo">📐 Fórmula da Média Geométrica</p>
+                    <p class="formula-principal">
+                        G = ⁿ√(x₁ · x₂ · x₃ · ... · x<sub>n</sub>)
+                    </p>
+                    <p class="formula-principal" id="formula-geometrica-simples">
+                        G = (x₁ · x₂ · x₃ · ... · x<sub>n</sub>)<sup>1/n</sup>
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>G</strong> = média geométrica | <strong>n</strong> = número de elementos
+                    </p>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Observação importante</h4>
+                    <p>
+                        A média geométrica <strong>só pode ser calculada</strong> para dados 
+                        <strong>positivos</strong>. Se algum valor for zero ou negativo, a média 
+                        geométrica não é definida (ou resulta em zero).
+                    </p>
+                </div>
+
+                <h3>Passo a Passo</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar os valores</h4>
+                            <p>Listar todos os valores do conjunto (todos devem ser <strong>positivos</strong>).</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Multiplicar todos os valores</h4>
+                            <p>Calcular o produto de <strong>todos</strong> os elementos.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Contar o número de elementos (n)</h4>
+                            <p>Verificar quantos dados existem no conjunto.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Extrair a raiz enésima</h4>
+                            <p>Aplicar a fórmula: <strong>G = ⁿ√(produto)</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>3. 📊 Exemplos Práticos</h2>
+
+                <h3>📌 Exemplo 1 — Taxa de Crescimento</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma empresa teve os seguintes crescimentos anuais 
+                        de faturamento: 10%, 15%, 8% e 12%. Qual foi a <strong>taxa média anual</strong> 
+                        de crescimento?
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Valores em fatores):</strong> 1,10; 1,15; 1,08; 1,12</p>
+                        <p><strong>Passo 2 (Multiplicar):</strong> 1,10 × 1,15 × 1,08 × 1,12 = <strong>1,529</strong></p>
+                        <p><strong>Passo 3 (n):</strong> 4 períodos</p>
+                        <p><strong>Passo 4 (Raiz):</strong> ⁴√1,529 = <strong>1,111</strong></p>
+                        <p><strong>Taxa média:</strong> 1,111 − 1 = <strong>11,1% ao ano</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A taxa média anual de crescimento foi de <strong>11,1%</strong>.
+                    </p>
+                    <p id="paragrafo">
+                        <strong>Comparação:</strong> A média aritmética seria (10+15+8+12)/4 = 11,25%. 
+                        A diferença parece pequena, mas em períodos mais longos ela se torna significativa!
+                    </p>
+                </div>
+
+                <h3>📌 Exemplo 2 — Inflação Acumulada</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> A inflação de um país nos últimos 3 anos foi: 
+                        5%, 8% e 3%. Qual foi a <strong>inflação média anual</strong>?
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Valores em fatores):</strong> 1,05; 1,08; 1,03</p>
+                        <p><strong>Passo 2 (Multiplicar):</strong> 1,05 × 1,08 × 1,03 = <strong>1,168</strong></p>
+                        <p><strong>Passo 3 (n):</strong> 3 anos</p>
+                        <p><strong>Passo 4 (Raiz):</strong> ³√1,168 = <strong>1,053</strong></p>
+                        <p><strong>Taxa média:</strong> 1,053 − 1 = <strong>5,3% ao ano</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A inflação média anual foi de <strong>5,3%</strong>.
+                    </p>
+                </div>
+
+                <h3>📌 Exemplo 3 — Dados Simples</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Calcule a média geométrica dos números: 2, 8, 4, 16
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Valores):</strong> 2, 8, 4, 16</p>
+                        <p><strong>Passo 2 (Multiplicar):</strong> 2 × 8 × 4 × 16 = <strong>1024</strong></p>
+                        <p><strong>Passo 3 (n):</strong> 4 elementos</p>
+                        <p><strong>Passo 4 (Raiz):</strong> ⁴√1024 = <strong>5,66</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A média geométrica é <strong>5,66</strong>.
+                    </p>
+                    <p id="paragrafo">
+                        <strong>Comparação:</strong> A média aritmética seria (2+8+4+16)/4 = 7,5. 
+                        A geométrica (5,66) é menor, pois dá menos peso aos valores extremos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: VANTAGENS, DESVANTAGENS E QUANDO USAR
+            ======================================== -->
+            <section id="vantagens" class="aula-section">
+                <h2>4. ✅ Vantagens, Desvantagens e Quando Usar</h2>
+
+                <h3>📊 Tabela Comparativa</h3>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Média Geométrica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Vantagens</strong></td>
+                                <td>
+                                    <ul>
+                                        <li>✅ Pouco sensível a <strong>outliers</strong></li>
+                                        <li>✅ Ideal para taxas e proporções</li>
+                                        <li>✅ Representa bem variações percentuais</li>
+                                        <li>✅ Dá menos peso a valores extremos</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvantagens</strong></td>
+                                <td>
+                                    <ul>
+                                        <li>❌ Só funciona com dados <strong>positivos</strong></li>
+                                        <li>❌ Cálculo mais complexo que a aritmética</li>
+                                        <li>❌ Se um valor for zero, o resultado é <strong>zero</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quando usar</strong></td>
+                                <td>Crescimento, taxas, juros, inflação, proporções</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Áreas comuns</strong></td>
+                                <td>Economia, finanças, biologia, engenharia</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>⚠️ Atenção aos dados negativos e zero</h3>
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>A média geométrica NÃO funciona com dados negativos ou zero</h4>
+                        <p>
+                            Se qualquer valor do conjunto for <strong>zero</strong>, a média geométrica 
+                            será <strong>zero</strong>. Se houver valores <strong>negativos</strong>, 
+                            a média geométrica <strong>não é definida</strong> (raiz de número negativo).
+                        </p>
+                        <p>
+                            <strong>Exemplo:</strong> Dados: 2, 4, 0, 8 → Média Geométrica = 0
+                        </p>
+                    </div>
+                </div>
+
+                <h3>🧠 Resumo Final — Quando escolher?</h3>
+                <div class="resumo-final">
+                    <div class="resumo-grid">
+                        <div class="resumo-item">
+                            <span class="resumo-icon">📈</span>
+                            <div>
+                                <h4>Dados representam taxas de crescimento</h4>
+                                <p>→ <strong>Média Geométrica</strong></p>
+                            </div>
+                        </div>
+                        <div class="resumo-item">
+                            <span class="resumo-icon">💰</span>
+                            <div>
+                                <h4>Dados representam juros compostos</h4>
+                                <p>→ <strong>Média Geométrica</strong></p>
+                            </div>
+                        </div>
+                        <div class="resumo-item">
+                            <span class="resumo-icon">📊</span>
+                            <div>
+                                <h4>Dados com outliers e assimetria</h4>
+                                <p>→ <strong>Média Geométrica</strong> ou <strong>Mediana</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Dados Extensos e Ferramentas</h3>
+                <p>
+                    Para grandes volumes de dados, o cálculo manual é inviável. Use ferramentas 
+                    automatizadas — a <strong>lógica</strong> é a mesma, a <strong>execução</strong> 
+                    é feita pelo computador.
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <h4>📌 Aprenda a calcular Média Geométrica nas ferramentas</h4>
+                    <p class="botoes-subtitulo">
+                        Clique nos botões abaixo para ver como implementar a Média Geométrica 
+                        em cada ferramenta:
+                    </p>
+                    <div class="botoes-container">
+                    <a href="media/media-geometrica-excel.html" class="btn-ferramenta excel">
+                        <span class="icon">📊</span>
+                        Ver no Excel
+                    </a>
+                    <a href="media/media-geometrica-sql.html" class="btn-ferramenta sql">
+                        <span class="icon">🐬</span>
+                        Ver no SQL
+                    </a>
+                    <a href="media/media-geometrica-python.html" class="btn-ferramenta python">
+                        <span class="icon">🐍</span>
+                        Ver no Python
+                    </a>
+                </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a média geométrica é mais adequada que a aritmética para calcular taxas de crescimento?"
+                    </blockquote>
+                    <blockquote>
+                        "O que acontece com a média geométrica se um dos valores for zero?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação você usaria a média geométrica em vez da mediana?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A escolha da média certa 
+                        é um dos <strong>fundamentos</strong> da análise estatística.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo4-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

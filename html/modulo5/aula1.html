@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 - Aula 1: Introdução às Medidas de Dispersão | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo5/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Introdução às <span class="highlight">Medidas de Dispersão</span></h1>
+                <p class="aula-subtitle">
+                    Amplitude Total — A primeira visão da variabilidade dos dados
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 5 - Medidas de Dispersão</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — POR QUE MEDIR A DISPERSÃO?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Por que medir a dispersão?</h2>
+
+                <p>
+                    As medidas de tendência central (média, mediana, moda) nos dizem 
+                    <strong>onde</strong> os dados se concentram, mas <strong>não nos dizem</strong> 
+                    o quão espalhados eles estão.
+                </p>
+
+                <div class="exemplo-motivador">
+                    <h4>🎯 Exemplo motivador</h4>
+                    <p>
+                        Duas turmas tiveram a <strong>mesma média</strong> (7,0) na prova:
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-motivadora">
+                            <thead>
+                                <tr>
+                                    <th>Turma</th>
+                                    <th>Notas</th>
+                                    <th>Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A</strong></td>
+                                    <td>6,0 | 6,5 | 7,0 | 7,5 | 8,0</td>
+                                    <td>7,0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B</strong></td>
+                                    <td>0,0 | 2,0 | 7,0 | 10,0 | 10,0</td>
+                                    <td>7,0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pergunta-box">
+                        <p>
+                            <strong>Pergunta:</strong> A média de 7,0 representa bem <strong>ambas</strong> 
+                            as turmas?
+                        </p>
+                        <p class="resposta-destaque">
+                            <strong>Não!</strong> A turma A é <span class="texto-homogenea">homogênea</span> 
+                            (notas próximas), a turma B é <span class="texto-heterogenea">heterogênea</span> 
+                            (notas muito dispersas).
+                        </p>
+                    </div>
+                    <div class="conclusao-box">
+                        <p>
+                            <strong>Conclusão:</strong> Precisamos de <strong>medidas que avaliem a 
+                            variabilidade</strong> dos dados — as <strong>medidas de dispersão</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O QUE SÃO MEDIDAS DE DISPERSÃO?
+            ======================================== -->
+            <section id="o-que-sao" class="aula-section">
+                <h2>2. 📊 O que são Medidas de Dispersão?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        <strong>Medidas de dispersão</strong> (ou variabilidade) são estatísticas que 
+                        descrevem o <strong>grau de afastamento</strong> dos valores em relação à 
+                        média ou entre si.
+                    </p>
+                </div>
+
+                <h3>As principais medidas de dispersão:</h3>
+                <div class="medidas-grid">
+                    <div class="medida-card">
+                        <span class="medida-icon">📏</span>
+                        <h4>Amplitude Total</h4>
+                        <p>Diferença entre o maior e o menor valor</p>
+                        <p class="medida-tag foco">⭐ FOCO DESTA AULA</p>
+                    </div>
+                    <div class="medida-card">
+                        <span class="medida-icon">📐</span>
+                        <h4>Variância</h4>
+                        <p>Média dos quadrados dos desvios</p>
+                        <p class="medida-tag">Próxima aula</p>
+                    </div>
+                    <div class="medida-card">
+                        <span class="medida-icon">📊</span>
+                        <h4>Desvio Padrão</h4>
+                        <p>Raiz quadrada da variância</p>
+                        <p class="medida-tag">Próxima aula</p>
+                    </div>
+                    <div class="medida-card">
+                        <span class="medida-icon">📈</span>
+                        <h4>Coeficiente de Variação</h4>
+                        <p>Desvio padrão relativo à média</p>
+                        <p class="medida-tag">Próxima aula</p>
+                    </div>
+                </div>
+
+                <div class="importancia-box">
+                    <h4>💡 Por que as medidas de dispersão são importantes?</h4>
+                    <ul>
+                        <li>✅ Avaliar a <strong>confiabilidade</strong> da média</li>
+                        <li>✅ Comparar a <strong>variabilidade</strong> entre conjuntos de dados</li>
+                        <li>✅ Identificar <strong>outliers</strong> (valores extremos)</li>
+                        <li>✅ Base para <strong>análises inferenciais</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: AMPLITUDE TOTAL — DEFINIÇÃO E CÁLCULO
+            ======================================== -->
+            <section id="amplitude" class="aula-section">
+                <h2>3. 📏 Amplitude Total — Definição e Cálculo</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>amplitude total</strong> é a <strong>diferença entre o maior e o 
+                        menor valor</strong> de um conjunto de dados.
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Amplitude Total</p>
+                    <p class="formula-principal">
+                        A = x<sub>máx</sub> − x<sub>mín</sub>
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>A</strong> = Amplitude Total | 
+                        <strong>x<sub>máx</sub></strong> = maior valor | 
+                        <strong>x<sub>mín</sub></strong> = menor valor
+                    </p>
+                </div>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar o maior valor</h4>
+                            <p>Encontrar o <strong>valor máximo</strong> do conjunto.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar o menor valor</h4>
+                            <p>Encontrar o <strong>valor mínimo</strong> do conjunto.</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Subtrair o menor do maior</h4>
+                            <p>Aplicar a fórmula: <strong>A = x<sub>máx</sub> − x<sub>mín</sub></strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Exemplo 1 — Dados simples</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Notas: 2, 5, 7, 8, 10</p>
+                    <div class="passo-exemplo">
+                        <p><strong>Maior valor:</strong> 10</p>
+                        <p><strong>Menor valor:</strong> 2</p>
+                        <p><strong>Amplitude:</strong> 10 − 2 = <strong>8</strong></p>
+                    </div>
+                    <p class="resultado-destaque">
+                        ✅ A amplitude é <strong>8</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> A diferença entre a maior e a menor nota é de 8 pontos.
+                    </p>
+                </div>
+
+                <h3>📌 Exemplo 2 — Com dados acima de 10</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Idades: 23, 19, 31, 27, 22, 35, 29, 24</p>
+                    <div class="passo-exemplo">
+                        <p><strong>Maior valor:</strong> 35</p>
+                        <p><strong>Menor valor:</strong> 19</p>
+                        <p><strong>Amplitude:</strong> 35 − 19 = <strong>16</strong></p>
+                    </div>
+                    <p class="resultado-destaque">
+                        ✅ A amplitude é <strong>16</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> A diferença de idade entre o mais velho e o mais novo 
+                        é de 16 anos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>4. ✅ Vantagens e Desvantagens da Amplitude Total</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Muito fácil</strong> de calcular e entender</li>
+                                        <li>✅ <strong>Rápida</strong> de obter</li>
+                                        <li>✅ Útil para <strong>controle de qualidade</strong> (ex: limites de tolerância)</li>
+                                        <li>✅ Boa para uma <strong>primeira visão</strong> da dispersão</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Não usa todos os dados</strong> — apenas dois valores</li>
+                                        <li>❌ <strong>Muito sensível a outliers</strong> (valores extremos)</li>
+                                        <li>❌ Não indica como os dados estão distribuídos entre os extremos</li>
+                                        <li>❌ Com <strong>amostras grandes</strong>, a amplitude tende a aumentar artificialmente</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A amplitude total é uma medida <strong>limitada</strong>. Por isso, nos próximos 
+                            tópicos estudaremos medidas mais robustas: 
+                            <strong>variância, desvio padrão e coeficiente de variação</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: CONEXÃO COM OS GRÁFICOS
+            ======================================== -->
+            <section id="conexao-graficos" class="aula-section">
+                <h2>5. 📊 Conexão com os Gráficos — Boxplot e Histograma</h2>
+
+                <div class="conexao-graficos">
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📦</div>
+                        <div class="conexao-conteudo">
+                            <h4>Boxplot (Diagrama de Caixa)</h4>
+                            <p>
+                                No boxplot, a <strong>amplitude total</strong> é a distância do 
+                                <strong>mínimo</strong> ao <strong>máximo</strong> (incluindo os 
+                                <em>outliers</em>, se houver).
+                            </p>
+                            <p>
+                                A <strong>amplitude interquartil (IQR)</strong> — Q3 − Q1 — é uma 
+                                medida mais robusta que a amplitude total.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📊</div>
+                        <div class="conexao-conteudo">
+                            <h4>Histograma</h4>
+                            <p>
+                                O histograma mostra <strong>visualmente</strong> a dispersão dos dados.
+                            </p>
+                            <ul>
+                                <li>Quanto mais <strong>alongado</strong> o histograma, maior a amplitude.</li>
+                                <li>Quanto mais <strong>concentrado</strong> no centro, menor a amplitude.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo visual</h4>
+                    <p>
+                        <strong>Histograma A:</strong> Dados entre 0 e 100 → amplitude = <strong>100</strong>
+                    </p>
+                    <p>
+                        <strong>Histograma B:</strong> Dados entre 40 e 60 → amplitude = <strong>20</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        O histograma B tem <strong>menor amplitude</strong>, indicando dados mais 
+                        <strong>concentrados</strong> (menor variabilidade).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: RESUMO E FERRAMENTAS
+            ======================================== -->
+            <section id="resumo-ferramentas" class="aula-section">
+                <h2>6. 📝 Resumo e Ferramentas</h2>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            <strong>Medidas de dispersão</strong> complementam as medidas de tendência central.
+                        </li>
+                        <li>
+                            A <strong>amplitude total</strong> é a mais simples: 
+                            <strong>A = x<sub>máx</sub> − x<sub>mín</sub></strong>.
+                        </li>
+                        <li>
+                            É útil como uma <strong>primeira análise</strong>, mas tem limitações 
+                            (sensível a outliers, usa apenas dois valores).
+                        </li>
+                        <li>
+                            Nos próximos tópicos veremos medidas mais robustas: 
+                            <strong>variância, desvio padrão e coeficiente de variação</strong>.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a média sozinha não é suficiente para descrever um conjunto de dados?"
+                    </blockquote>
+                    <blockquote>
+                        "Qual é a principal limitação da amplitude total como medida de dispersão?"
+                    </blockquote>
+                    <blockquote>
+                        "Como o histograma pode ajudar a visualizar a dispersão dos dados?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A compreensão da variabilidade 
+                        dos dados é essencial para uma análise estatística completa.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="../../modulo4/aula4.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo5-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Aula 1: O que é Estatística? | EstatísticaLab</title>
+    
+    <!-- CSS EXTERNO (sem inline) -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo1/aula1.css">
+    
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        #progressoFill{
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+            
+            <!-- ===== BREADCRUMB ===== -->
+            <div class="breadcrumb">
+                <a href="../../index.html">Início</a>
+                <span class="separator">›</span>
+                <span>Módulo 1</span>
+                <span class="separator">›</span>
+                <span class="current">Aula 1: O que é Estatística?</span>
+            </div>
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <div class="aula-badge">📖 AULA 1</div>
+                <h1 class="aula-title">O que é <span class="highlight">Estatística</span>?</h1>
+                <p class="aula-subtitle">
+                    Uma viagem desde as civilizações antigas até a ciência de dados moderna
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 1 - Fundamentos</span>
+                </div>
+            </header>
+
+            <!-- ===== INTRODUÇÃO ===== -->
+            <section id="introducao" class="aula-section">
+                <h2>🎯 Introdução</h2>
+                <p>
+                    Imagine que você é um governante de uma cidade há 5 mil anos. Você precisa 
+                    saber quantas pessoas vivem em seu território, quantos soldados pode recrutar, 
+                    quanto alimento deve armazenar para o inverno e quantos impostos pode cobrar. 
+                    Como fazer isso? A resposta é simples: você precisa de <strong>dados</strong>.
+                </p>
+                <p>
+                    A Estatística nasceu dessa necessidade prática. Hoje, ela evoluiu para uma 
+                    ciência poderosa que permeia <strong>todos os campos do conhecimento</strong> 
+                    — da medicina à inteligência artificial. Nesta aula, você vai descobrir o que 
+                    é a Estatística, de onde ela veio, para que serve e como ela pode transformar 
+                    dados brutos em decisões inteligentes.
+                </p>
+                <div class="destaque-box">
+                    <p>
+                        <strong>💡 Objetivo da aula:</strong> Ao final, você será capaz de 
+                        definir Estatística com suas próprias palavras, diferenciar seus dois 
+                        ramos principais e identificar aplicações no mundo real.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== 1.1 ORIGEM HISTÓRICA ===== -->
+            <section id="topico-1-1" class="aula-section">
+                <h2>1.1 📜 Origem histórica da palavra</h2>
+                
+                <p>
+                    A palavra <strong>"Estatística"</strong> vem do latim <strong>"status"</strong>, 
+                    que significa <strong>"estado"</strong> ou <strong>"condição de um governo"</strong>. 
+                    A razão é simples: desde os primórdios da civilização, os governantes precisavam 
+                    de informações para administrar seus reinos.
+                </p>
+
+                <h3>⚡ As primeiras estatísticas da humanidade</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">~3000 a.C.</span>
+                        <div class="timeline-content">
+                            <strong>Antiga Babilônia</strong> — Sacerdotes registravam em tábuas de 
+                            argila o número de nascimentos, óbitos, colheitas e estoques de grãos. 
+                            Os primeiros "dados" da história.
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-date">~3000 a.C.</span>
+                        <div class="timeline-content">
+                            <strong>Antigo Egito</strong> — Faraós realizavam censos periódicos para 
+                            planejar a construção das pirâmides, distribuir terras e cobrar impostos. 
+                            O censo egípcio é um dos primeiros exemplos de coleta sistemática de dados.
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-date">~27 a.C.</span>
+                        <div class="timeline-content">
+                            <strong>Império Romano</strong> — O <strong>"Census"</strong> (recenseamento) 
+                            era realizado a cada 5 anos para contar cidadãos, calcular impostos e 
+                            organizar o exército. Daí vem a palavra "censo" que usamos até hoje.
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-date">1662</span>
+                        <div class="timeline-content">
+                            <strong>John Graunt</strong> — Publicou <em>"Natural and Political 
+                            Observations upon the Bills of Mortality"</em>, analisando registros de 
+                            óbitos em Londres. Ele descobriu padrões demográficos e é considerado 
+                            o <strong>pai da Estatística moderna</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>🔍 Ideia central</h4>
+                    <p>
+                        A Estatística nasceu como uma <strong>ferramenta de governo</strong>. 
+                        O Estado precisava de dados para tomar decisões sobre impostos, guerra, 
+                        agricultura e saúde pública. Essa essência prática permanece até hoje — 
+                        só que agora aplicada a <strong>todas</strong> as áreas da vida.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== 1.2 DEFINIÇÃO E OBJETIVO ===== -->
+            <section id="topico-1-2" class="aula-section">
+                <h2>1.2 🧠 Definição e objetivo</h2>
+
+                <h3>📖 O que dizem os especialistas?</h3>
+                
+                <blockquote>
+                    "A Estatística é a ciência que <strong>coleta, organiza, analisa e interpreta</strong> 
+                    dados para a tomada de decisões."
+                    <cite>— Larson &amp; Farber (2010)</cite>
+                </blockquote>
+
+                <blockquote>
+                    "A Estatística é um conjunto de métodos e processos quantitativos que servem para 
+                    <strong>estudar e medir os fenômenos coletivos</strong>."
+                    <cite>— Tiboni (2010)</cite>
+                </blockquote>
+
+                <blockquote>
+                    "A Estatística é a parte da metodologia da Ciência que tem por objetivo a 
+                    <strong>coleta, redução, análise e modelagem dos dados</strong>."
+                    <cite>— Bussab &amp; Morettin (2017)</cite>
+                </blockquote>
+
+                <h3>🎯 O grande objetivo da Estatística</h3>
+                
+                <p>
+                    Transformar <strong>dados brutos</strong> (números soltos, observações isoladas) 
+                    em <strong>informação útil</strong> para a tomada de decisões em situações de 
+                    <strong>incerteza</strong>.
+                </p>
+
+                <div class="analogia-box">
+                    <h4>⚒️ Analogia</h4>
+                    <p>
+                        <strong>Dados são como minério bruto</strong> — um material bruto, sem forma, 
+                        extraído da realidade. A <strong>Estatística é a refinaria</strong> que 
+                        transforma esse minério em aço — algo estruturado, útil e valioso. 
+                        Sem a Estatística, os dados são apenas números. Com ela, eles se tornam 
+                        <strong>conhecimento acionável</strong>.
+                    </p>
+                </div>
+
+                <div class="destaque-box">
+                    <h4>🤔 Para refletir</h4>
+                    <p>
+                        "O que é mais valioso: ter os dados ou saber interpretá-los?" 
+                        Reflita sobre isso enquanto avança na aula.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== 1.3 RAMOS DA ESTATÍSTICA ===== -->
+            <section id="topico-1-3" class="aula-section">
+                <h2>1.3 📊 Ramos da Estatística: Descritiva vs. Inferencial</h2>
+
+                <div class="comparacao-grid">
+                    <!-- ESTATÍSTICA DESCRITIVA -->
+                    <div class="card-comparacao descritiva">
+                        <div class="card-header">
+                            <span class="card-icon">📈</span>
+                            <h3>Estatística Descritiva</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                <strong>O que faz:</strong> Coleta, organiza, resume e apresenta os dados.
+                            </p>
+                            <p>
+                                <strong>Ferramentas:</strong> Tabelas de frequência, gráficos 
+                                (histograma, pizza, barras), medidas de tendência central 
+                                (média, mediana, moda) e de dispersão (desvio padrão, variância).
+                            </p>
+                            <p>
+                                <strong>Objetivo:</strong> Descrever o que os dados mostram — 
+                                <em>sem ir além deles</em>.
+                            </p>
+                            <div class="exemplo-box">
+                                <strong>Exemplo:</strong> Calcular a nota média de uma turma 
+                                de 50 alunos e construir um histograma das notas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ESTATÍSTICA INFERENCIAL -->
+                    <div class="card-comparacao inferencial">
+                        <div class="card-header">
+                            <span class="card-icon">🔮</span>
+                            <h3>Estatística Inferencial</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                <strong>O que faz:</strong> Usa uma <strong>amostra</strong> 
+                                (parte) para tirar conclusões sobre a <strong>população</strong> 
+                                (todo).
+                            </p>
+                            <p>
+                                <strong>Ferramentas:</strong> Testes de hipóteses, intervalos de 
+                                confiança, regressão, análise de variância.
+                            </p>
+                            <p>
+                                <strong>Objetivo:</strong> Generalizar, prever e tomar decisões 
+                                <em>sob incerteza</em>.
+                            </p>
+                            <div class="exemplo-box">
+                                <strong>Exemplo:</strong> Entrevistar 1.000 eleitores para 
+                                prever quem ganhará a eleição entre 150 milhões de brasileiros.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>🧩 A relação entre os dois ramos</h4>
+                    <p>
+                        A <strong>Estatística Descritiva é a base</strong> de tudo. Antes de 
+                        inferir qualquer coisa sobre uma população, você precisa 
+                        <strong>descrever bem seus dados</strong>. É como construir uma casa: 
+                        primeiro a fundação (descritiva), depois o telhado (inferencial).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== 1.4 APLICAÇÕES PRÁTICAS ===== -->
+            <section id="topico-1-4" class="aula-section">
+                <h2>1.4 🌍 Aplicações práticas da Estatística</h2>
+                
+                <p>
+                    A Estatística está presente em <strong>todas as áreas do conhecimento</strong>. 
+                    Aqui estão alguns exemplos concretos:
+                </p>
+
+                <div class="aplicacoes-grid">
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🏥</span>
+                        <h4>Medicina</h4>
+                        <p>Testes clínicos de vacinas: uma amostra de voluntários é testada para 
+                        inferir a eficácia em toda a população.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">💰</span>
+                        <h4>Finanças</h4>
+                        <p>Análise de risco de investimentos, cálculo de prêmios de seguros, 
+                        previsão de mercado.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">📈</span>
+                        <h4>Marketing</h4>
+                        <p>Pesquisas de satisfação, previsão de demanda, testes A/B para 
+                        otimizar campanhas.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🏭</span>
+                        <h4>Administração e Engenharia</h4>
+                        <p>Controle estatístico de qualidade (Six Sigma), otimização de 
+                        processos industriais.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🌎</span>
+                        <h4>Economia</h4>
+                        <p>Cálculo do PIB, inflação (IPCA), taxas de desemprego, índices de 
+                        desenvolvimento.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🧬</span>
+                        <h4>Ciências Biológicas</h4>
+                        <p>Estudos genéticos, pesquisas epidemiológicas, modelagem ecológica.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🤖</span>
+                        <h4>Ciência de Dados e IA</h4>
+                        <p>Machine Learning é, em essência, <strong>estatística aplicada em 
+                        larga escala</strong>.</p>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">⚽</span>
+                        <h4>Esportes</h4>
+                        <p>Análise de desempenho de atletas, estratégias baseadas em dados 
+                        (ex: Moneyball).</p>
+                    </div>
+                </div>
+
+                <div class="destaque-box">
+                    <p>
+                        <strong>🔑 Conclusão:</strong> Se você está em algum campo do saber, 
+                        a Estatística tem algo a oferecer. Ela é a <strong>linguagem universal</strong> 
+                        para entender dados e tomar decisões melhores.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== RESUMO ===== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo dos pontos-chave</h2>
+
+                <ul class="resumo-lista">
+                    <li>
+                        <strong>🔹 Origem:</strong> A palavra "Estatística" vem do latim 
+                        <em>"status"</em> (estado). Nasceu como ferramenta de governo para 
+                        contagem de pessoas e recursos.
+                    </li>
+                    <li>
+                        <strong>🔹 Definição:</strong> A Estatística é a ciência que coleta, 
+                        organiza, analisa e interpreta dados para a tomada de decisões.
+                    </li>
+                    <li>
+                        <strong>🔹 Objetivo:</strong> Transformar dados brutos em informação 
+                        útil para decisões em situações de incerteza.
+                    </li>
+                    <li>
+                        <strong>🔹 Ramo 1 (Descritiva):</strong> Resume e descreve os dados 
+                        usando tabelas, gráficos e medidas (média, desvio padrão, etc.).
+                    </li>
+                    <li>
+                        <strong>🔹 Ramo 2 (Inferencial):</strong> Usa amostras para tirar 
+                        conclusões sobre populações, com margem de erro e confiança.
+                    </li>
+                    <li>
+                        <strong>🔹 Aplicações:</strong> Está presente na medicina, finanças, 
+                        marketing, engenharia, economia, biologia, IA, esportes e muito mais.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ===== REFLEXÃO FINAL ===== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Pergunta para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Se você pudesse usar a Estatística para resolver um problema no 
+                        seu dia a dia ou na sua área de atuação, qual problema seria e 
+                        que tipo de dado você precisaria coletar?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nisso. A Estatística começa com uma 
+                        <strong>pergunta relevante</strong> e termina com uma 
+                        <strong>decisão informada</strong>. O que você quer descobrir?
+                    </p>
+                    <p>
+                        Na próxima aula, começaremos a colocar a mão na massa, aprendendo 
+                        a <strong>coletar e organizar dados</strong>.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO - ADICIONADOS AQUI
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <!-- Botão Voltar (opcional - pode ser para a aula anterior) -->
+                    <a href="../../index.html" class="btn btn-secondary">
+                        ← Voltar ao início
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxíma →
+                    </a>
+                    
+                    <!-- Botão Ir para Exercícios -->
+                    <a href="../exercicios/modulo1-exercicios.html" class="btn btn-secondary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula (opcional) -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

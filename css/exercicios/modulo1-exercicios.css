@@ -1,0 +1,530 @@
+/* ============================================
+   EXERCÍCIO COMPLETO - ESTILOS ESPECÍFICOS
+   ============================================ */
+
+/* ---- CONTAINER ---- */
+.exercicios-container {
+    padding: 100px 0 60px;
+    min-height: 100vh;
+}
+
+/* ---- BREADCRUMB ---- */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-dark);
+}
+
+.breadcrumb .separator {
+    color: var(--gray-300);
+}
+
+.breadcrumb .current {
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+/* ---- HEADER ---- */
+.exercicios-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.exercicios-badge {
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary);
+    padding: 4px 16px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.exercicios-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--gray-900);
+    margin-bottom: 6px;
+}
+
+.exercicios-subtitle {
+    color: var(--gray-500);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.exercicios-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    flex-wrap: wrap;
+}
+
+.exercicios-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- PROGRESSO ---- */
+.progresso-exercicios {
+    background: white;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.progresso-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.progresso-info span:first-child {
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.progresso-track-exercicios {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill-exercicios {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* ---- GRID ---- */
+.exercicios-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* ---- CARD ---- */
+.exercise-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.exercise-card:hover:not(.disabled) {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-lg);
+}
+
+.exercise-card.disabled {
+    opacity: 0.85;
+}
+
+.exercise-card.answered-correct {
+    border-left: 5px solid var(--success);
+}
+
+.exercise-card.answered-incorrect {
+    border-left: 5px solid var(--danger);
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.exercise-number {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 2px 14px;
+    border-radius: var(--radius-full);
+}
+
+.exercise-topic {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    padding: 2px 12px;
+    border-radius: var(--radius-full);
+}
+
+.exercise-question {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+/* ---- OPÇÕES ---- */
+.exercise-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--gray-200);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.92rem;
+    color: var(--gray-700);
+    background: white;
+}
+
+.option:hover:not(.disabled) {
+    border-color: var(--primary-light);
+    background: var(--gray-50);
+}
+
+.option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.option.selected {
+    border-color: var(--primary);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.option.correct {
+    border-color: var(--success);
+    background: rgba(34, 197, 94, 0.08);
+}
+
+.option.correct .option-letter {
+    background: var(--success);
+    color: white;
+}
+
+.option.incorrect {
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.option.incorrect .option-letter {
+    background: var(--danger);
+    color: white;
+}
+
+.option-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.option.selected .option-letter {
+    background: var(--primary);
+    color: white;
+}
+
+/* ---- FEEDBACK ---- */
+.exercise-feedback {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    display: none;
+    line-height: 1.6;
+}
+
+.exercise-feedback.show {
+    display: block;
+}
+
+.exercise-feedback.correct {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    color: #166534;
+}
+
+.exercise-feedback.incorrect {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+/* ---- RESULTADO ---- */
+.resultado-container {
+    display: none;
+    margin-top: 40px;
+}
+
+.resultado-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    border: 3px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.resultado-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.resultado-titulo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.resultado-mensagem {
+    font-size: 1.05rem;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+}
+
+.resultado-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 16px 0 28px;
+    flex-wrap: wrap;
+}
+
+.resultado-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resultado-number {
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.resultado-number.acertos {
+    color: var(--success);
+}
+
+.resultado-number.erros {
+    color: var(--danger);
+}
+
+.resultado-number.percentual {
+    color: var(--primary);
+}
+
+.resultado-label {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    font-weight: 500;
+}
+
+.resultado-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ---- BOTÕES ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 32px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 1px solid var(--gray-200);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-200);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-success:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+}
+
+/* ---- RESPONSIVO ---- */
+@media (max-width: 768px) {
+    .exercicios-container {
+        padding: 90px 0 40px;
+    }
+
+    .exercicios-title {
+        font-size: 1.8rem;
+    }
+
+    .exercicios-meta {
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .progresso-exercicios {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px 18px;
+    }
+
+    .exercise-card {
+        padding: 18px 16px;
+    }
+
+    .exercise-question {
+        font-size: 0.92rem;
+    }
+
+    .option {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .resultado-card {
+        padding: 28px 18px;
+    }
+
+    .resultado-stats {
+        gap: 20px;
+    }
+
+    .resultado-number {
+        font-size: 1.6rem;
+    }
+
+    .resultado-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .resultado-actions .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .exercicios-title {
+        font-size: 1.4rem;
+    }
+
+    .exercicios-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .exercise-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .option {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+        gap: 10px;
+    }
+
+    .option-letter {
+        width: 24px;
+        height: 24px;
+        font-size: 0.65rem;
+    }
+
+    .resultado-card {
+        padding: 20px 14px;
+    }
+
+    .resultado-icon {
+        font-size: 3rem;
+    }
+
+    .resultado-titulo {
+        font-size: 1.3rem;
+    }
+}

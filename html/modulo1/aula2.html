@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Aula 2: Conceitos Básicos e Escalas | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo1/aula1.css">
+    <link rel="stylesheet" href="../../css/modulo1/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill { width: 0%; }
+        #lista{
+            margin-top: 8px; 
+            list-style: none; 
+            padding: 0;
+        }
+        .exemplo-grid{
+            margin-top: 8px;
+        }
+        #operacao{
+            margin-top: 8px;
+            font-size: 0.85rem;
+            background: #fef3c7;
+            padding: 8px 12px; 
+            border-radius: var(--radius-sm);
+        }
+        #operacao1{
+            margin-top: 8px;
+            font-size: 0.85rem;
+            background: #dcfce7;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== BREADCRUMB ===== -->
+            <div class="breadcrumb">
+                <a href="../../index.html">Início</a>
+                <span class="separator">›</span>
+                <span>Módulo 1</span>
+                <span class="separator">›</span>
+                <span class="current">Aula 2: Conceitos Básicos e Escalas</span>
+            </div>
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <div class="aula-badge">📖 AULA 2</div>
+                <h1 class="aula-title">Conceitos Básicos e <span class="highlight">Escalas</span></h1>
+                <p class="aula-subtitle">
+                    População, amostra, variáveis e os quatro níveis de medição
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 60 min</span>
+                    <span>📊 Módulo 1 - Fundamentos</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>🎯 Introdução</h2>
+                <p>
+                    Na aula anterior, você aprendeu o que é Estatística, sua origem e seus dois grandes ramos: 
+                    a Estatística Descritiva e a Estatística Inferencial. Agora, vamos mergulhar nos 
+                    <strong>conceitos fundamentais</strong> que sustentam toda a prática estatística.
+                </p>
+                <p>
+                    Se a Estatística é a "refinaria" que transforma dados em informação útil, então 
+                    <strong>população, amostra, variáveis e escalas de medição</strong> são as 
+                    "matérias-primas" e as "ferramentas" dessa refinaria. Entender esses conceitos é 
+                    como aprender o alfabeto antes de escrever um livro.
+                </p>
+            </section>
+
+            <!-- ========================================
+            2.1 POPULAÇÃO vs. AMOSTRA E PARÂMETRO vs. ESTATÍSTICA
+            ======================================== -->
+            <section id="topico-2-1" class="aula-section">
+                <h2>2.1 📊 População vs. Amostra e Parâmetro vs. Estatística</h2>
+
+                <h3>📌 População (N)</h3>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Conjunto da totalidade de indivíduos que apresentam uma característica em comum, 
+                        cujo comportamento se quer analisar"</strong>
+                    </p>
+                    <cite>— Tiboni (2010, p. 3)</cite>
+                </div>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Coleção de todos os resultados, respostas, medições ou contagens que são de interesse"</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 4)</cite>
+                </div>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Conjunto de todos os elementos ou resultados sob investigação"</strong>
+                    </p>
+                    <cite>— Bussab &amp; Morettin (2017, p. 274)</cite>
+                </div>
+
+                <p>
+                    <strong>Ideia central:</strong> A população é o <strong>TODO</strong> — o universo completo que se deseja estudar.
+                </p>
+                <div class="exemplo-item">
+                    <strong>Exemplo:</strong> Todos os assalariados da cidade de São Paulo.
+                </div>
+
+                <h3>📌 Amostra (n)</h3>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Subconjunto da população, ou seja, é um conjunto de elementos extraídos da população"</strong>
+                    </p>
+                    <cite>— Tiboni (2010, p. 4)</cite>
+                </div>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Subgrupo de uma população"</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 4)</cite>
+                </div>
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Uma parte da população que é selecionada para o estudo, pois a população inteira é muito grande para ser analisada"</strong>
+                    </p>
+                    <cite>— Webster (2006, p. 8)</cite>
+                </div>
+
+                <p>
+                    <strong>Ideia central:</strong> A amostra é a <strong>PARTE</strong> — um subconjunto representativo da população.
+                </p>
+                <div class="exemplo-item">
+                    <strong>Exemplo:</strong> 5.000 assalariados de São Paulo selecionados para uma pesquisa.
+                </div>
+
+                <h3>📌 Parâmetro vs. Estatística (Estimador)</h3>
+                <div class="comparacao-detalhada">
+                    <div class="card populacao">
+                        <h4>🔵 Parâmetro</h4>
+                        <ul>
+                            <li><strong>O que é:</strong> Medida numérica que descreve uma característica da <strong>população</strong></li>
+                            <li><strong>Notação:</strong> Letras gregas (μ, σ, ρ, etc.)</li>
+                            <li><strong>Exemplo:</strong> Renda média de <strong>todos</strong> os assalariados de SP</li>
+                            <li><strong>Status:</strong> Geralmente <strong>desconhecido</strong> — é o "valor verdadeiro"</li>
+                        </ul>
+                    </div>
+                    <div class="card amostra">
+                        <h4>🟢 Estatística (Estimador)</h4>
+                        <ul>
+                            <li><strong>O que é:</strong> Medida numérica que descreve uma característica da <strong>amostra</strong></li>
+                            <li><strong>Notação:</strong> Letras latinas (x̄, s, r, etc.)</li>
+                            <li><strong>Exemplo:</strong> Renda média dos <strong>5.000</strong> assalariados pesquisados</li>
+                            <li><strong>Status:</strong> <strong>Conhecido</strong> — é a "melhor aposta" para estimar o parâmetro</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="destaque-box">
+                    <p>
+                        <strong>💡 Analogia poderosa:</strong> O parâmetro é o "valor verdadeiro" (geralmente desconhecido). 
+                        A estatística é a nossa "melhor aposta" para estimar esse valor.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            2.2 VANTAGENS DA AMOSTRAGEM
+            ======================================== -->
+            <section id="topico-2-2" class="aula-section">
+                <h2>2.2 ✅ Vantagens da Amostragem</h2>
+
+                <p>
+                    Segundo <strong>Tiboni (2010, p. 14)</strong>, estudar uma amostra em vez da população inteira 
+                    oferece quatro vantagens fundamentais:
+                </p>
+
+                <div class="vantagens-grid">
+                    <div class="vantagem-card">
+                        <span class="icon">💰</span>
+                        <h5>Economia</h5>
+                        <p>O levantamento de dados sobre uma parte da população é mais barato</p>
+                    </div>
+                    <div class="vantagem-card">
+                        <span class="icon">⏱️</span>
+                        <h5>Tempo</h5>
+                        <p>Os resultados são obtidos muito mais rapidamente</p>
+                    </div>
+                    <div class="vantagem-card">
+                        <span class="icon">✅</span>
+                        <h5>Confiabilidade</h5>
+                        <p>Menor número de elementos significa menor chance de erros na coleta</p>
+                    </div>
+                    <div class="vantagem-card">
+                        <span class="icon">⚙️</span>
+                        <h5>Operacionalidade</h5>
+                        <p>É mais fácil trabalhar com os dados em menor escala</p>
+                    </div>
+                </div>
+
+                <div class="analogia-box">
+                    <h4>🍲 Analogia útil</h4>
+                    <p>
+                        Provar uma colher de sopa do feijão é suficiente para saber se o sal está bom — 
+                        você não precisa comer a panela inteira. A amostra, quando bem feita, representa o todo.
+                    </p>
+                </div>
+
+                <div class="insight-box">
+                    <h4>⚠️ Observação crítica</h4>
+                    <p>
+                        A amostra precisa ser <strong>representativa</strong>. Uma amostra enviesada gera conclusões erradas 
+                        (ex: pesquisar opinião política apenas em um bairro de elite).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            2.3 CLASSIFICAÇÃO DE VARIÁVEIS
+            ======================================== -->
+            <section id="topico-2-3" class="aula-section">
+                <h2>2.3 📋 Classificação de Variáveis</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        <strong>"Variável é uma característica da amostra ou da população analisada"</strong>
+                    </p>
+                    <cite>— Webster (2006, p. 8)</cite>
+                </div>
+
+                <h3>A) Variáveis Qualitativas (Categóricas)</h3>
+                <p>Expressam <strong>atributos</strong> ou <strong>qualidades</strong> (não numéricas).</p>
+
+                <div class="comparacao-detalhada">
+                    <div class="card">
+                        <h4>🏷️ Nominal</h4>
+                        <p><strong>Sem ordenação possível</strong></p>
+                        <div class="exemplo-grid">
+                            <div class="exemplo-item">👁️ Cor dos olhos</div>
+                            <div class="exemplo-item">💍 Estado civil</div>
+                            <div class="exemplo-item">🏙️ Cidade natal</div>
+                            <div class="exemplo-item">🚗 Marca do carro</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>📊 Ordinal</h4>
+                        <p><strong>Com ordenação hierárquica</strong></p>
+                        <div class="exemplo-grid">
+                            <div class="exemplo-item">🎓 Nível de escolaridade (Fundamental &lt; Médio &lt; Superior)</div>
+                            <div class="exemplo-item">🏠 Classe social (Baixa &lt; Média &lt; Alta)</div>
+                            <div class="exemplo-item">⭐ Grau de satisfação (Ruim &lt; Regular &lt; Bom &lt; Ótimo)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>B) Variáveis Quantitativas (Numéricas)</h3>
+                <p>Expressam <strong>números</strong>, resultantes de contagem ou mensuração.</p>
+
+                <div class="comparacao-detalhada">
+                    <div class="card">
+                        <h4>🔢 Discreta</h4>
+                        <p><strong>Assume apenas valores inteiros</strong> (resultado de contagem)</p>
+                        <div class="exemplo-grid">
+                            <div class="exemplo-item">👶 Número de filhos</div>
+                            <div class="exemplo-item">🚗 Número de carros</div>
+                            <div class="exemplo-item">💥 Número de acidentes</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>📏 Contínua</h4>
+                        <p><strong>Assume valores decimais em um intervalo</strong> (resultado de mensuração)</p>
+                        <div class="exemplo-grid">
+                            <div class="exemplo-item">📏 Altura</div>
+                            <div class="exemplo-item">⚖️ Peso</div>
+                            <div class="exemplo-item">🌡️ Temperatura</div>
+                            <div class="exemplo-item">⏱️ Tempo</div>
+                            <div class="exemplo-item">💰 Salário</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destaque-box">
+                    <h4>🧪 Teste prático para diferenciar Discreta de Contínua</h4>
+                    <p>
+                        Pergunte: <strong>"Entre dois valores, existe um valor intermediário possível?"</strong>
+                    </p>
+                    <ul id = 'lista'>
+                        <li>✅ Se <strong>NÃO</strong> (ex: entre 2 e 3 filhos não existe 2,5 filhos) → <strong>Discreta</strong></li>
+                        <li>✅ Se <strong>SIM</strong> (ex: entre 1,70m e 1,71m existe 1,705m) → <strong>Contínua</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            2.4 ESCALAS DE MEDIÇÃO
+            ======================================== -->
+            <section id="topico-2-4" class="aula-section">
+                <h2>2.4 📐 Escalas de Medição</h2>
+
+                <p>
+                    As escalas de medição classificam as variáveis conforme as <strong>operações matemáticas permitidas</strong>. 
+                    Existem 4 escalas, da mais simples para a mais complexa (Larson &amp; Farber, 2010, p. 9-10).
+                </p>
+
+                <div class="escalas-grid">
+                    <!-- NOMINAL -->
+                    <div class="escala-card">
+                        <div class="escala-titulo">
+                            1️⃣ Nominal
+                            <span class="badge badge-nominal">Categórica</span>
+                        </div>
+                        <p>
+                            Dados <strong>qualitativos</strong> (não numéricos). Apenas categoriza usando nomes, 
+                            rótulos ou qualidades.
+                        </p>
+                        <div class="exemplos">
+                            <strong>Exemplos:</strong> Sexo (Feminino/Masculino), cor de veículo, país de origem
+                        </div>
+                        <div class="operacoes">
+                            <strong>Operação possível:</strong>
+                            <span class="tag tag-sim">✅ Igual/Diferente</span>
+                        </div>
+                    </div>
+
+                    <!-- ORDINAL -->
+                    <div class="escala-card">
+                        <div class="escala-titulo">
+                            2️⃣ Ordinal
+                            <span class="badge badge-ordinal">Categórica</span>
+                        </div>
+                        <p>
+                            Dados qualitativos ou quantitativos que podem ser <strong>organizados em ordem</strong>, 
+                            mas as diferenças entre os dados não são significativas.
+                        </p>
+                        <div class="exemplos">
+                            <strong>Exemplos:</strong> Classificação de produto (Bom/Regular/Ruim), classe socioeconômica
+                        </div>
+                        <div class="operacoes">
+                            <strong>Operações possíveis:</strong>
+                            <span class="tag tag-sim">✅ Igual/Diferente</span>
+                            <span class="tag tag-sim">✅ Maior/Menor</span>
+                        </div>
+                    </div>
+
+                    <!-- INTERVALAR -->
+                    <div class="escala-card">
+                        <div class="escala-titulo">
+                            3️⃣ Intervalar
+                            <span class="badge badge-intervalar">Quantitativa</span>
+                        </div>
+                        <p>
+                            Dados <strong>quantitativos</strong> que podem ser ordenados e permitem calcular 
+                            <strong>diferenças significativas</strong>.
+                        </p>
+                        <div class="exemplos">
+                            <strong>Exemplos:</strong> Temperatura em °C, QI de um indivíduo, ano civil
+                        </div>
+                        <div class="operacoes">
+                            <strong>Operações possíveis:</strong>
+                            <span class="tag tag-sim">✅ Igual/Diferente</span>
+                            <span class="tag tag-sim">✅ Maior/Menor</span>
+                            <span class="tag tag-sim">✅ Subtrair</span>
+                        </div>
+                        <div id="operacao">
+                            ⚠️ <strong>NÃO possui zero inerente.</strong> 0°C não significa "ausência de temperatura".
+                        </div>
+                    </div>
+
+                    <!-- RAZÃO -->
+                    <div class="escala-card">
+                        <div class="escala-titulo">
+                            4️⃣ Razão
+                            <span class="badge badge-racao">Quantitativa</span>
+                        </div>
+                        <p>
+                            Dados <strong>quantitativos</strong> com todas as propriedades da intervalar, 
+                            MAIS uma propriedade adicional: <strong>zero inerente</strong>.
+                        </p>
+                        <div class="exemplos">
+                            <strong>Exemplos:</strong> Altura, peso, renda, idade, número de eletrodomésticos
+                        </div>
+                        <div class="operacoes">
+                            <strong>Operações possíveis:</strong>
+                            <span class="tag tag-sim">✅ Igual/Diferente</span>
+                            <span class="tag tag-sim">✅ Maior/Menor</span>
+                            <span class="tag tag-sim">✅ Subtrair</span>
+                            <span class="tag tag-sim">✅ Determinar múltiplos</span>
+                        </div>
+                        <div id = 'operacao1'>
+                            ✅ <strong>Zero inerente.</strong> 0 kg = ausência total de massa.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dica-ouro">
+                    <h4>💡 DICA DE OURO</h4>
+                    <p>
+                        <strong>"Para identificar se uma escala é Intervalar ou Razão, faça o teste do zero: 
+                        o zero significa ausência da característica? Se sim → Razão. Se não → Intervalar."</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            2.5 TABELA DE OPERAÇÕES
+            ======================================== -->
+            <section id="topico-2-5" class="aula-section">
+                <h2>2.5 📊 Tabela de Operações</h2>
+
+                <p>
+                    Tabela adaptada de <strong>Larson &amp; Farber (2010, p. 10)</strong> mostrando as operações 
+                    possíveis em cada escala:
+                </p>
+
+                <table class="tabela-operacoes">
+                    <thead>
+                        <tr>
+                            <th>Escala</th>
+                            <th>Categorizar</th>
+                            <th>Ordenar</th>
+                            <th>Subtrair</th>
+                            <th>Determinar Múltiplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="escala-nome">Nominal <span class="escala-desc">(Categórica)</span></td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="nao">❌ Não</td>
+                            <td class="nao">❌ Não</td>
+                            <td class="nao">❌ Não</td>
+                        </tr>
+                        <tr>
+                            <td class="escala-nome">Ordinal <span class="escala-desc">(Categórica)</span></td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="nao">❌ Não</td>
+                            <td class="nao">❌ Não</td>
+                        </tr>
+                        <tr>
+                            <td class="escala-nome">Intervalar <span class="escala-desc">(Quantitativa)</span></td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="nao">❌ Não</td>
+                        </tr>
+                        <tr>
+                            <td class="escala-nome">Razão <span class="escala-desc">(Quantitativa)</span></td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                            <td class="sim">✅ Sim</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="insight-box">
+                    <h4>📌 Observação importante</h4>
+                    <p>
+                        Para categorizar um conjunto de dados, deve-se considerar o <strong>nível mais alto adequado</strong>. 
+                        Se você pode calcular múltiplos (escala Razão), automaticamente também pode categorizar, ordenar e subtrair.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo dos pontos-chave</h2>
+
+                <ul class="resumo-lista">
+                    <li>
+                        <strong>🔹 População (N):</strong> O TODO — conjunto completo de elementos que se deseja estudar.
+                    </li>
+                    <li>
+                        <strong>🔹 Amostra (n):</strong> A PARTE — subconjunto representativo da população.
+                    </li>
+                    <li>
+                        <strong>🔹 Parâmetro:</strong> Medida numérica da <strong>população</strong> (geralmente desconhecida).
+                    </li>
+                    <li>
+                        <strong>🔹 Estatística (Estimador):</strong> Medida numérica da <strong>amostra</strong> (conhecida).
+                    </li>
+                    <li>
+                        <strong>🔹 Vantagens da amostragem:</strong> Economia, tempo, confiabilidade e operacionalidade.
+                    </li>
+                    <li>
+                        <strong>🔹 Variáveis Qualitativas:</strong> Nominal (sem ordem) e Ordinal (com ordem).
+                    </li>
+                    <li>
+                        <strong>🔹 Variáveis Quantitativas:</strong> Discreta (contagem) e Contínua (mensuração).
+                    </li>
+                    <li>
+                        <strong>🔹 Escalas de medição:</strong> Nominal → Ordinal → Intervalar → Razão (da mais simples para a mais complexa).
+                    </li>
+                    <li>
+                        <strong>🔹 Teste do zero:</strong> Se o zero significa "ausência" → Razão. Se não → Intervalar.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Imagine que você quer descobrir a altura média dos alunos da sua faculdade. 
+                        Como você faria? Qual seria a população? E a amostra?"
+                    </blockquote>
+                    <blockquote>
+                        "O número de irmãos que você tem é uma variável discreta ou contínua? Por quê?"
+                    </blockquote>
+                    <blockquote>
+                        "A temperatura em Celsius é uma escala Intervalar ou Razão? E o peso em quilos?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A Estatística começa com a 
+                        <strong>capacidade de classificar e medir corretamente</strong> o que se quer estudar.
+                    </p>
+                    <p>
+                        Na próxima aula, vamos aprender a <strong>organizar e resumir dados</strong> 
+                        usando tabelas de frequência e gráficos.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxíma →
+                    </a>
+                    
+                    <a href="../exercicios/modulo1-exercicios.html" class="btn btn-secondary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

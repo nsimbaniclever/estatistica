@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 - Aula 3: Desvio Padrão | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo5/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin-top:8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html" >Aula 02</a></li>
+                        <li><a href="#" class="active"> Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 6</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <div class="aula-badge">📖 AULA 3</div>
+                <h1 class="aula-title">Desvio Padrão: A <span class="highlight">Medida de Dispersão</span> na Unidade Original</h1>
+                <p class="aula-subtitle">
+                    A medida mais utilizada para avaliar a variabilidade dos dados
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 5 - Medidas de Dispersão</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: REVISÃO — O PROBLEMA DA VARIÂNCIA
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>1. 📌 Revisão — O problema da Variância</h2>
+
+                <p>
+                    Na aula anterior, aprendemos que a <strong>variância</strong> é uma medida útil 
+                    de dispersão, mas tem um problema: a unidade está <strong>ao quadrado</strong>.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <p>
+                        <strong>Dados:</strong> Idades em <strong>anos</strong> → Variância = <strong>24,19 anos²</strong>
+                    </p>
+                    <p id="paragrafo">
+                        O que significa "anos²"? <strong>Nada intuitivo!</strong>
+                    </p>
+                </div>
+
+                <div class="conclusao-box">
+                    <p>
+                        <strong>Solução:</strong> Extrair a <strong>raiz quadrada</strong> da variância 
+                        → <strong>Desvio Padrão</strong>, que traz a medida de volta à 
+                        <strong>unidade original</strong> dos dados.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O QUE É O DESVIO PADRÃO?
+            ======================================== -->
+            <section id="conceito" class="aula-section">
+                <h2>2. 📊 O que é o Desvio Padrão?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        O <strong>desvio padrão</strong> é a <strong>raiz quadrada da variância</strong>. 
+                        Ele mede, em média, o quanto cada valor se afasta da média, 
+                        <strong>na mesma unidade dos dados</strong>.
+                    </p>
+                </div>
+
+                <div class="interpretacao-box">
+                    <h4>🔍 Interpretação</h4>
+                    <ul>
+                        <li>
+                            <strong>Desvio padrão pequeno</strong> → Dados estão <strong>próximos</strong> 
+                            da média (homogêneos).
+                        </li>
+                        <li>
+                            <strong>Desvio padrão grande</strong> → Dados estão <strong>espalhados</strong> 
+                            em relação à média (heterogêneos).
+                        </li>
+                    </ul>
+                </div>
+
+                <h3>Diferença entre População e Amostra</h3>
+
+                <div class="diferenca-box">
+                    <div class="diferenca-item populacao">
+                        <h4>🏛️ População</h4>
+                        <p><strong>Símbolo:</strong> σ (sigma)</p>
+                        <p><strong>Fórmula:</strong> σ = √(Σ(xᵢ − μ)² / N)</p>
+                        <p><strong>Denominador:</strong> N</p>
+                        <p class="diferenca-tag">Dados completos</p>
+                    </div>
+
+                    <div class="diferenca-item amostra">
+                        <h4>📋 Amostra</h4>
+                        <p><strong>Símbolo:</strong> s</p>
+                        <p><strong>Fórmula:</strong> s = √(Σ(xᵢ − x̄)² / (n−1))</p>
+                        <p><strong>Denominador:</strong> n−1</p>
+                        <p class="diferenca-tag">Estimativa</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: PASSO A PASSO — COMO CALCULAR
+            ======================================== -->
+            <section id="calculo" class="aula-section">
+                <h2>3. 📐 Passo a Passo — Como Calcular o Desvio Padrão</h2>
+
+                <h3>📌 Para População (σ)</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a média (μ)</h4>
+                            <p>μ = Σx / N</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular os desvios e quadrados</h4>
+                            <p>(xᵢ − μ)² — mesmo processo da variância</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar e dividir por N</h4>
+                            <p>Σ(xᵢ − μ)² / N — obtém a variância populacional</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Extrair a raiz quadrada</h4>
+                            <p>σ = √(variância populacional)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Para Amostra (s)</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a média (x̄)</h4>
+                            <p>x̄ = Σx / n</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular os desvios e quadrados</h4>
+                            <p>(xᵢ − x̄)²</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Somar e dividir por n−1</h4>
+                            <p>Σ(xᵢ − x̄)² / (n−1) — obtém a variância amostral</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Extrair a raiz quadrada</h4>
+                            <p>s = √(variância amostral)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>4. 📊 Exemplos Práticos (dados acima de 10)</h2>
+
+                <h3>📌 Exemplo 1 — População</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Idades: 19, 22, 23, 24, 27, 29, 31, 35 (N = 8)</p>
+                    <p><strong>Média (μ):</strong> 26,25</p>
+                    <p><strong>Variância populacional:</strong> σ² = 24,19 (calculada na aula anterior)</p>
+
+                    <div class="formula-box">
+                        <p class="formula-principal">σ = √24,19 = <strong>4,92</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ O desvio padrão populacional é <strong>4,92 anos</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Em média, as idades se afastam da média 
+                        (26,25 anos) em cerca de <strong>4,92 anos</strong>.
+                    </p>
+                </div>
+
+                <h3>📌 Exemplo 2 — Amostra</h3>
+                <div class="exemplo-box">
+                    <p><strong>Problema:</strong> Uma amostra de 8 pessoas: 19, 22, 23, 24, 27, 29, 31, 35</p>
+                    <p><strong>Média (x̄):</strong> 26,25</p>
+                    <p><strong>Variância amostral:</strong> s² = 27,64 (calculada na aula anterior)</p>
+
+                    <div class="formula-box">
+                        <p class="formula-principal">s = √27,64 = <strong>5,26</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ O desvio padrão amostral é <strong>5,26 anos</strong>.
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Observação:</strong> O desvio padrão amostral (5,26) é <strong>maior</strong> 
+                        que o populacional (4,92) devido ao denominador n−1.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: REGRA EMPÍRICA (68-95-99,7)
+            ======================================== -->
+            <section id="regra-empirica" class="aula-section">
+                <h2>5. 📊 A Regra Empírica (68-95-99,7)</h2>
+
+                <p>
+                    Para distribuições com formato de <strong>sino</strong> (normais ou aproximadamente normais), 
+                    a Regra Empírica é uma ferramenta poderosa:
+                </p>
+
+                <div class="regra-empirica">
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>68% dos dados</h4>
+                            <p>Estão a <strong>1 desvio padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 1σ</p>
+                        </div>
+                    </div>
+
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>95% dos dados</h4>
+                            <p>Estão a <strong>2 desvios padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 2σ</p>
+                        </div>
+                    </div>
+
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>99,7% dos dados</h4>
+                            <p>Estão a <strong>3 desvios padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 3σ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo com as idades</h4>
+                    <p><strong>Média:</strong> 26,25 anos | <strong>Desvio Padrão:</strong> 4,92 anos</p>
+                    <ul>
+                        <li>
+                            <strong>68%</strong> dos dados estão entre: 
+                            26,25 − 4,92 = <strong>21,33</strong> e 26,25 + 4,92 = <strong>31,17</strong>
+                        </li>
+                        <li>
+                            <strong>95%</strong> dos dados estão entre: 
+                            26,25 − 9,84 = <strong>16,41</strong> e 26,25 + 9,84 = <strong>36,09</strong>
+                        </li>
+                        <li>
+                            <strong>99,7%</strong> dos dados estão entre: 
+                            26,25 − 14,76 = <strong>11,49</strong> e 26,25 + 14,76 = <strong>41,01</strong>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: COMPARAÇÃO ENTRE CONJUNTOS
+            ======================================== -->
+            <section id="comparacao" class="aula-section">
+                <h2>6. 📊 Comparação entre Conjuntos de Dados</h2>
+
+                <p>
+                    O desvio padrão permite comparar a <strong>variabilidade</strong> entre diferentes 
+                    conjuntos de dados, mesmo quando as médias são iguais.
+                </p>
+
+                <div class="comparacao-box">
+                    <div class="comparacao-card turma-a">
+                        <h4>📘 Turma A</h4>
+                        <p><strong>Média:</strong> 7,0</p>
+                        <p><strong>Desvio Padrão:</strong> 0,8</p>
+                        <p class="comparacao-desc">Dados <span class="texto-homogenea">homogêneos</span></p>
+                        <p class="comparacao-tag">Alunos com desempenho parecido</p>
+                    </div>
+
+                    <div class="comparacao-card turma-b">
+                        <h4>📙 Turma B</h4>
+                        <p><strong>Média:</strong> 7,0</p>
+                        <p><strong>Desvio Padrão:</strong> 2,5</p>
+                        <p class="comparacao-desc">Dados <span class="texto-heterogenea">heterogêneos</span></p>
+                        <p class="comparacao-tag">Alunos com desempenhos muito diferentes</p>
+                    </div>
+                </div>
+
+                <div class="conclusao-box">
+                    <p>
+                        <strong>Conclusão:</strong> Mesmo com a <strong>mesma média</strong>, a Turma A é 
+                        <strong>mais consistente</strong> que a Turma B (menor desvio padrão).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>7. ✅ Vantagens e Desvantagens do Desvio Padrão</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Unidade original</strong> dos dados (fácil interpretar)</li>
+                                        <li>✅ <strong>Usa todos os dados</strong> (não apenas dois)</li>
+                                        <li>✅ Base para muitas técnicas estatísticas</li>
+                                        <li>✅ Permite <strong>comparação</strong> entre conjuntos</li>
+                                        <li>✅ Fundamental para a <strong>Regra Empírica</strong></li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Sensível a outliers</strong> (assim como a variância)</li>
+                                        <li>❌ Cálculo mais trabalhoso que a amplitude</li>
+                                        <li>❌ Interpretação menos intuitiva para não estatísticos</li>
+                                        <li>❌ Depende da média (se a média não for representativa, o DP também não será)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 8: CONEXÃO COM GRÁFICOS E RESUMO
+            ======================================== -->
+            <section id="conexao-resumo" class="aula-section">
+                <h2>8. 📊 Conexão com os Gráficos e Resumo</h2>
+
+                <div class="conexao-graficos">
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📊</div>
+                        <div class="conexao-conteudo">
+                            <h4>Histograma</h4>
+                            <ul>
+                                <li>
+                                    Quanto mais <strong>espalhado</strong> o histograma, 
+                                    <strong>maior</strong> o desvio padrão.
+                                </li>
+                                <li>
+                                    Quanto mais <strong>concentrado</strong> em torno da média, 
+                                    <strong>menor</strong> o desvio padrão.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📦</div>
+                        <div class="conexao-conteudo">
+                            <h4>Boxplot</h4>
+                            <p>
+                                O boxplot mostra a dispersão via <strong>IQR</strong> (amplitude interquartil). 
+                                O desvio padrão é uma medida complementar, mais sensível a outliers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <div class="conexao-icon">📐</div>
+                        <div class="conexao-conteudo">
+                            <h4>Média e Variância</h4>
+                            <ul>
+                                <li><strong>Média:</strong> posição central</li>
+                                <li><strong>Variância:</strong> dispersão ao quadrado</li>
+                                <li><strong>Desvio Padrão:</strong> dispersão na unidade original</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            <strong>Desvio Padrão</strong> = raiz quadrada da variância.
+                        </li>
+                        <li>
+                            <strong>População:</strong> σ = √(Σ(xᵢ − μ)² / N)
+                        </li>
+                        <li>
+                            <strong>Amostra:</strong> s = √(Σ(xᵢ − x̄)² / (n−1))
+                        </li>
+                        <li>
+                            Interpretação: "em média, os dados se afastam <strong>X unidades</strong> da média."
+                        </li>
+                        <li>
+                            A <strong>Regra Empírica</strong> (68-95-99,7) é uma aplicação poderosa para 
+                            distribuições normais.
+                        </li>
+                        <li>
+                            O desvio padrão é a medida de dispersão <strong>mais utilizada</strong> na estatística.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule o Desvio Padrão nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular o desvio padrão nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-desvio.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule desvio padrão<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-desvio.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule desvio padrão<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-desvio.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule desvio padrão<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que o desvio padrão é preferível à variância para interpretar a dispersão dos dados?"
+                    </blockquote>
+                    <blockquote>
+                        "O que significa um desvio padrão igual a zero?"
+                    </blockquote>
+                    <blockquote>
+                        "Como a Regra Empírica pode ser usada para identificar outliers?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. O desvio padrão é uma das 
+                        medidas mais importantes da estatística descritiva.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo5-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula4.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2 - Aula 2: Dados Agrupados por Lista | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo2/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html" >Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 3</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Dados Agrupados por Lista</span></h1>
+                <p class="aula-subtitle">
+                    Transformando o caos em informação — contando quantas vezes cada valor se repete
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 2 - Organização de Dados</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: DEFINIÇÃO E IMPORTÂNCIA
+            ======================================== -->
+            <section id="definicao-importancia" class="aula-section">
+                <h2>1. 📌 Definição e Importância</h2>
+
+                <div class="subtopico">
+                    <h3>1.1 O que é "Agrupar por Lista"?</h3>
+                    <p>
+                        <strong>Agrupar por lista</strong> é o processo de pegar um monte de dados brutos 
+                        espalhados — letras ou números soltos —, identificar quais são os 
+                        <strong>valores ou categorias únicos</strong> e contar 
+                        <strong>quantas vezes cada um se repetiu</strong>.
+                    </p>
+                    <div class="analogia-box">
+                        <h4>🔑 Ideia central</h4>
+                        <p>
+                            Imagine um saco cheio de feijões de cores diferentes. Agrupar por lista é 
+                            separar os feijões por cor e <strong>contar quantos feijões de cada cor</strong> 
+                            existem no saco. Não é uma análise profunda — é apenas uma <strong>contagem organizada</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="subtopico">
+                    <h3>1.2 Por que fazer isso?</h3>
+                    <p>
+                        O cérebro humano <strong>não consegue</strong> olhar para 100 letras soltas e 
+                        saber qual é a mais comum. Ao agrupar em uma lista simples, transformamos o 
+                        <strong>caos em informação imediata</strong>.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Sem agrupamento:</strong> a, b, c, D, w, w, w, F, d, s, d, f, a, a, a, b, b, b, b, c, c, D, D, w — 
+                            <em>o que predomina aqui? É difícil dizer.</em>
+                        </li>
+                        <li>
+                            <strong>Com agrupamento:</strong> a=4, b=6, c=3, D=3, w=4, F=1, d=2, s=1, f=1 — 
+                            <em>agora sabemos que "b" aparece 6 vezes!</em>
+                        </li>
+                    </ul>
+                    <div class="destaque-box">
+                        <p>
+                            <strong>💡 A regra é simples:</strong> Se você não consegue entender os dados 
+                            olhando para eles, é hora de <strong>contar e organizar</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: VARIÁVEIS QUALITATIVAS
+            ======================================== -->
+            <section id="qualitativas" class="aula-section">
+                <h2>2. 🟢 Variáveis Qualitativas — Contando Categorias</h2>
+
+                <p>
+                    Aqui estamos contando <strong>palavras ou categorias</strong>. O processo é o mesmo 
+                    para nominal e ordinal, mas a <strong>ordem de apresentação</strong> muda.
+                </p>
+
+                <div class="subtopico">
+                    <h3>Dados de Exemplo (Brutos e Espalhados)</h3>
+                    <div class="exemplo-box">
+                        <p>
+                            <code>a b c D w w w F d s d f a a a b b b b c c D D w</code>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ===== NOMINAL ===== -->
+                <div class="subtopico nominal">
+                    <h3>2.1 🏷️ Nominal (Sem ordem natural)</h3>
+                    <p>
+                        <strong>Exemplo:</strong> Cores, letras soltas, marcas, estados civis.
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        Como fazer? Pegamos uma folha, listamos as categorias únicas e vamos contando 
+                        uma por uma, fazendo <strong>riscos ou traços</strong> ao lado de cada categoria.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> a, b, c, D, w, w, w, F, d, s, d, f, a, a, a, b, b, b, b, c, c, D, D, w</p>
+                        <p><strong>Contagem manual:</strong></p>
+                        <ul>
+                            <li>a: IIII = 4</li>
+                            <li>b: IIIIII = 6</li>
+                            <li>c: III = 3</li>
+                            <li>D: III = 3</li>
+                            <li>w: IIII = 4</li>
+                            <li>F: I = 1</li>
+                            <li>d: II = 2</li>
+                            <li>s: I = 1</li>
+                            <li>f: I = 1</li>
+                        </ul>
+                        <p><strong>Total:</strong> 25 ocorrências</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+                    <p>
+                        E se tivermos 1 milhão de letras? Fazer na mão é impossível. Usamos ferramentas:
+                    </p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Fórmula para cada categoria:</p>
+                            <code>=CONT.SE(A:A; "a")</code>
+                            <p>Repetir para cada letra única.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT letra, COUNT(*) as ocorrencias
+FROM tabela 
+GROUP BY letra;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['letra'].value_counts()</code></pre>
+                            <p>Retorna a contagem de cada categoria.</p>
+                        </div>
+                    </div>
+
+                    <h4>📊 A Tabela Resultante</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-resultado">
+                            <thead>
+                                <tr>
+                                    <th>Letra</th>
+                                    <th>Quantas vezes se repetiu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>a</td><td>4</td></tr>
+                                <tr><td>b</td><td>6</td></tr>
+                                <tr><td>c</td><td>3</td></tr>
+                                <tr><td>D</td><td>3</td></tr>
+                                <tr><td>w</td><td>4</td></tr>
+                                <tr><td>F</td><td>1</td></tr>
+                                <tr><td>d</td><td>2</td></tr>
+                                <tr><td>s</td><td>1</td></tr>
+                                <tr><td>f</td><td>1</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>25</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== ORDINAL ===== -->
+                <div class="subtopico ordinal">
+                    <h3>2.2 📊 Ordinal (Com ordem lógica/hierárquica)</h3>
+                    <p>
+                        <strong>Exemplo:</strong> Nível de satisfação (Ruim, Regular, Bom, Ótimo), escolaridade.
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        O processo de contagem é o mesmo, mas na hora de montar a lista, 
+                        <strong>respeitamos a ordem hierárquica</strong> — listamos do "pior" para o "melhor".
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> Bom, Ruim, Ótimo, Regular, Bom, Ruim, Ótimo, Bom, Regular, Regular</p>
+                        <p><strong>Hierarquia:</strong> Ruim &lt; Regular &lt; Bom &lt; Ótimo</p>
+                        <p><strong>Contagem organizada:</strong></p>
+                        <ul>
+                            <li>Ruim: II = 2</li>
+                            <li>Regular: III = 3</li>
+                            <li>Bom: III = 3</li>
+                            <li>Ótimo: II = 2</li>
+                        </ul>
+                        <p><strong>Total:</strong> 10 ocorrências</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Criar coluna auxiliar com valores numéricos (1=Ruim, 2=Regular, 3=Bom, 4=Ótimo) e ordenar por ela.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT nivel, COUNT(*) as ocorrencias
+FROM pesquisas 
+GROUP BY nivel 
+ORDER BY FIELD(nivel, 'Ruim', 'Regular', 'Bom', 'Ótimo');</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+ordem = ['Ruim', 'Regular', 'Bom', 'Ótimo']
+df['nivel'] = pd.Categorical(df['nivel'], 
+                              categories=ordem, 
+                              ordered=True)
+df['nivel'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: VARIÁVEIS QUANTITATIVAS
+            ======================================== -->
+            <section id="quantitativas" class="aula-section">
+                <h2>2. 🔵 Variáveis Quantitativas — Contando Números</h2>
+
+                <p>
+                    Aqui estamos contando <strong>números</strong>. O princípio é o mesmo, mas com 
+                    particularidades importantes para discretas e contínuas.
+                </p>
+
+                <div class="subtopico">
+                    <h3>Dados de Exemplo (Brutos e Espalhados)</h3>
+                    <div class="exemplo-box">
+                        <p>
+                            <code>5 2 8 5 3 2 2 5 9 8 5 3 2 8 5 2 5 9 3 8</code>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ===== DISCRETA ===== -->
+                <div class="subtopico discreta">
+                    <h3>3.1 🔢 Discreta (Números inteiros, contagens)</h3>
+                    <p>
+                        <strong>Exemplo:</strong> Número de filhos, idade em anos inteiros, notas de 0 a 10.
+                    </p>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        Listamos os números únicos e contamos quantas vezes cada um apareceu no monte de dados.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> 5, 2, 8, 5, 3, 2, 2, 5, 9, 8, 5, 3, 2, 8, 5, 2, 5, 9, 3, 8</p>
+                        <p><strong>Números únicos:</strong> 2, 3, 5, 8, 9</p>
+                        <p><strong>Contagem:</strong></p>
+                        <ul>
+                            <li>2: aparece 5 vezes</li>
+                            <li>3: aparece 3 vezes</li>
+                            <li>5: aparece 7 vezes</li>
+                            <li>8: aparece 4 vezes</li>
+                            <li>9: aparece 2 vezes</li>
+                        </ul>
+                        <p><strong>Total:</strong> 20 ocorrências</p>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Ordenar os dados e contar os blocos iguais, ou usar:</p>
+                            <code>=CONT.SE(A:A; 2)</code>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT numero, COUNT(*) as ocorrencias
+FROM tabela 
+GROUP BY numero 
+ORDER BY numero;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['numero'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+
+                    <h4>📊 A Tabela Resultante</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-resultado">
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Quantas vezes se repetiu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>2</td><td>5</td></tr>
+                                <tr><td>3</td><td>3</td></tr>
+                                <tr><td>5</td><td>7</td></tr>
+                                <tr><td>8</td><td>4</td></tr>
+                                <tr><td>9</td><td>2</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td><strong>21</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== CONTÍNUA ===== -->
+                <div class="subtopico continua">
+                    <h3>3.2 📏 Contínua (Números decimais, medições)</h3>
+                    <p>
+                        <strong>Exemplo:</strong> Altura, peso, salário, temperatura.
+                    </p>
+
+                    <div class="insight-box">
+                        <h4>⚠️ Atenção Didática</h4>
+                        <p>
+                            Em dados contínuos, é <strong>muito raro</strong> um número decimal se repetir 
+                            exatamente (ex: 1,72m e 1,73m). Se agruparmos por lista simples, quase todos 
+                            terão <strong>"1" na coluna de repetições</strong>.
+                        </p>
+                        <p>
+                            <strong>Por que isso é um problema?</strong> Porque a lista fica do tamanho do 
+                            conjunto original — perdemos o propósito do agrupamento.
+                        </p>
+                    </div>
+
+                    <h4>📝 Dados Pequenos (Manual)</h4>
+                    <p>
+                        O mesmo processo da discreta, mas exigindo <strong>atenção às casas decimais</strong>.
+                    </p>
+                    <div class="exemplo-box">
+                        <h4>Exemplo prático</h4>
+                        <p><strong>Dados brutos:</strong> 1,58; 1,62; 1,70; 1,58; 1,75; 1,62; 1,80; 1,58; 1,62</p>
+                        <p><strong>Números únicos:</strong> 1,58; 1,62; 1,70; 1,75; 1,80</p>
+                        <p><strong>Contagem:</strong></p>
+                        <ul>
+                            <li>1,58: aparece 3 vezes</li>
+                            <li>1,62: aparece 3 vezes</li>
+                            <li>1,70: aparece 1 vez</li>
+                            <li>1,75: aparece 1 vez</li>
+                            <li>1,80: aparece 1 vez</li>
+                        </ul>
+                    </div>
+
+                    <h4>💻 Dados Grandes (Ferramentas)</h4>
+                    <p>
+                        Os mesmos comandos da discreta, mas destacando a <strong>limitação</strong> da 
+                        contagem exata para decimais.
+                    </p>
+
+                    <div class="ferramentas-grid">
+                        <div class="ferramenta-card">
+                            <h4>📊 Excel</h4>
+                            <p>Ordenar e contar. <strong>Limitação:</strong> Para muitos dados, a contagem exata se torna inútil.</p>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐬 SQL</h4>
+                            <pre><code>SELECT altura, COUNT(*) as ocorrencias
+FROM pacientes 
+GROUP BY altura 
+ORDER BY altura;</code></pre>
+                        </div>
+                        <div class="ferramenta-card">
+                            <h4>🐍 Python</h4>
+                            <pre><code>import pandas as pd
+df['altura'].value_counts().sort_index()</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="destaque-box">
+                        <p>
+                            <strong>💡 Gancho para a próxima aula:</strong> Para dados contínuos com muitas 
+                            repetições únicas, precisamos de <strong>Intervalos de Classe</strong> — em vez 
+                            de contar 1,58; 1,59; 1,60..., agrupamos em faixas como [1,50 - 1,60[ e contamos 
+                            quantos valores caem em cada faixa.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>📝 Resumo — Quadro Comparativo</h2>
+
+                <p>
+                    A tabela abaixo resume as diferentes abordagens para agrupar dados por lista, 
+                    dependendo do tipo de variável.
+                </p>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Variável</th>
+                                <th>O que contamos</th>
+                                <th>Exemplo</th>
+                                <th>Ordem na lista</th>
+                                <th>Limitação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Qualitativa Nominal</strong></td>
+                                <td>Categorias sem ordem</td>
+                                <td>Cor dos olhos</td>
+                                <td>Alfabética (opcional)</td>
+                                <td>Nenhuma — contagem simples</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Qualitativa Ordinal</strong></td>
+                                <td>Categorias com hierarquia</td>
+                                <td>Satisfação (Ruim → Ótimo)</td>
+                                <td>Hierárquica (Ruim &lt; Bom)</td>
+                                <td>Nenhuma — contagem simples</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quantitativa Discreta</strong></td>
+                                <td>Números inteiros</td>
+                                <td>Número de filhos</td>
+                                <td>Crescente (0, 1, 2, 3...)</td>
+                                <td>Nenhuma — contagem simples</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quantitativa Contínua</strong></td>
+                                <td>Números decimais</td>
+                                <td>Altura (1,58; 1,62...)</td>
+                                <td>Crescente (1,58; 1,62...)</td>
+                                <td>⚠️ Contagem exata é inútil com muitos dados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Conclusão</h4>
+                    <p>
+                        Agrupar por lista é o <strong>primeiro passo</strong> para entender dados. 
+                        Contar quantas vezes cada valor se repete transforma o caos em informação 
+                        imediata. Para dados contínuos com muitas variações, este método mostra sua 
+                        limitação — e é aí que entram os <strong>Intervalos de Classe</strong>, tema 
+                        da próxima aula.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Como você explicaria para um amigo a diferença entre 'dados brutos' e 'dados agrupados por lista'?"
+                    </blockquote>
+                    <blockquote>
+                        "Por que contar repetições é o primeiro passo para entender um conjunto de dados?"
+                    </blockquote>
+                    <blockquote>
+                        "Se você tivesse 10.000 respostas de uma pesquisa, qual ferramenta você usaria para contar as repetições?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A contagem organizada é 
+                        a <strong>base</strong> de toda a análise estatística.
+                    </p>
+                    <p>
+                        Na próxima aula, vamos aprender a lidar com dados contínuos usando 
+                        <strong>Intervalos de Classe</strong> — a técnica que resolve o problema 
+                        de contar números decimais com muitas variações.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo2-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para proxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

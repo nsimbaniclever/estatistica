@@ -1,0 +1,830 @@
+/* ============================================
+   MÓDULO 4 - AULA 2: MÉDIA GEOMÉTRICA
+   Estilos específicos para a aula
+   ============================================ */
+
+.aula-container {
+    padding: 120px 0 60px;
+    min-height: 100vh;
+    background: var(--gray-50);
+}
+
+.aula-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.aula-badge {
+    display: inline-block;
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+    padding: 4px 16px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.aula-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.aula-title .highlight {
+    color: #059669;
+}
+
+.aula-subtitle {
+    font-size: 1.15rem;
+    color: var(--gray-500);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+}
+
+.aula-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    flex-wrap: wrap;
+}
+
+.aula-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.aula-section {
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.aula-section:last-of-type {
+    border-bottom: none;
+}
+
+.aula-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.aula-section h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 24px 0 12px;
+}
+
+.aula-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 16px 0 8px;
+}
+
+.aula-section p {
+    color: var(--gray-600);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.aula-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.aula-section ul li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    color: var(--gray-600);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.aula-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: #059669;
+    font-weight: 700;
+}
+
+.aula-section ul li strong {
+    color: var(--gray-800);
+}
+
+.contexto-box {
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.contexto-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contexto-box ul {
+    margin: 8px 0 4px;
+}
+
+.contexto-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
+}
+
+.contexto-box ul li::before {
+    color: #065f46;
+}
+
+.analogia-box {
+    background: #f0f7ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.analogia-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.formula-box {
+    background-color: #ecfdf5;
+    border-left: 4px solid #059669;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 6px;
+    color: var(--gray-800);
+}
+
+.formula-box .formula-titulo {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #065f46;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.formula-box .formula-principal {
+    font-family: 'Courier New', monospace;
+    font-size: 1.15rem;
+    color: #065f46;
+}
+
+.formula-box .formula-desc {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+}
+
+.insight-box {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.insight-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.passos-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.passo-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--gray-50);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid #059669;
+}
+
+.passo-numero {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.passo-conteudo h4 {
+    margin: 0 0 4px 0;
+    font-size: 1rem;
+    color: var(--gray-800);
+}
+
+.passo-conteudo p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+.exemplo-box {
+    background: var(--gray-50);
+    border-left: 4px solid #059669;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.exemplo-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #059669;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.passo-exemplo {
+    background: white;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    margin-top: 8px;
+}
+
+.passo-exemplo p {
+    margin: 2px 0;
+    font-size: 0.92rem;
+}
+
+.resultado-destaque {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--success);
+    font-size: 1.05rem;
+}
+
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.tabela-vantagens {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.tabela-vantagens thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-vantagens th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-vantagens td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    vertical-align: top;
+}
+
+.tabela-vantagens tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-vantagens tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-vantagens td ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tabela-vantagens td ul li {
+    padding: 2px 0;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+}
+
+.tabela-vantagens td ul li::before {
+    content: '';
+    display: none;
+}
+
+.alerta-box {
+    display: flex;
+    gap: 16px;
+    background: #fef2f2;
+    border: 2px solid #dc2626;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+    align-items: flex-start;
+}
+
+.alerta-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.alerta-conteudo h4 {
+    color: #991b1b;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.alerta-conteudo p {
+    color: #7f1d1d;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+.alerta-conteudo strong {
+    color: #991b1b;
+}
+
+.resumo-final {
+    background: #ecfdf5;
+    border: 2px solid #059669;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 16px 0;
+}
+
+.resumo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.resumo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.resumo-item .resumo-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.resumo-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.resumo-item p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin: 0;
+}
+
+.resumo-item p strong {
+    color: var(--gray-900);
+}
+
+.botoes-ferramentas {
+    background: white;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 24px 0;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200);
+    text-align: center;
+}
+
+.botoes-ferramentas h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 0 0 8px 0;
+}
+
+.botoes-ferramentas .botoes-subtitulo {
+    font-size: 1rem;
+    color: var(--gray-500);
+    margin-bottom: 24px;
+}
+
+.botoes-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-ferramenta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 28px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+    border: 2px solid var(--gray-200);
+    background: white;
+    color: var(--gray-700);
+    min-width: 220px;
+    flex: 1;
+    max-width: 280px;
+}
+
+.btn-ferramenta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-ferramenta .btn-icon {
+    font-size: 1.8rem;
+}
+
+.btn-ferramenta .btn-texto {
+    text-align: left;
+    line-height: 1.4;
+}
+
+.btn-ferramenta .btn-texto strong {
+    font-weight: 700;
+}
+
+.btn-ferramenta .btn-seta {
+    font-size: 1.2rem;
+    margin-left: auto;
+    transition: var(--transition);
+}
+
+.btn-ferramenta:hover .btn-seta {
+    transform: translateX(4px);
+}
+
+.btn-ferramenta.excel {
+    border-color: #217346;
+    color: #217346;
+}
+
+.btn-ferramenta.excel:hover {
+    background: #217346;
+    color: white;
+}
+
+.btn-ferramenta.sql {
+    border-color: #00758F;
+    color: #00758F;
+}
+
+.btn-ferramenta.sql:hover {
+    background: #00758F;
+    color: white;
+}
+
+.btn-ferramenta.python {
+    border-color: #3776AB;
+    color: #3776AB;
+}
+
+.btn-ferramenta.python:hover {
+    background: #3776AB;
+    color: white;
+}
+
+.reflexao-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--gray-200);
+    margin-bottom: 30px;
+}
+
+.reflexao-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+}
+
+.reflexao-box blockquote {
+    background: var(--gray-50);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid #059669;
+    margin: 12px 0;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gray-700);
+}
+
+.navegacao-aula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    min-width: 180px;
+    justify-content: center;
+    flex: 1;
+}
+
+.navegacao-aula .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    order: 1;
+}
+
+.navegacao-aula .btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.navegacao-aula .btn-primary {
+    order: 2;
+}
+
+.aula-progresso {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.progresso-texto span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progresso-track {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #059669, #10b981);
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+@media (max-width: 1024px) {
+    .aula-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .aula-container {
+        padding: 100px 0 40px;
+    }
+
+    .aula-title {
+        font-size: 1.8rem;
+    }
+
+    .aula-subtitle {
+        font-size: 1rem;
+    }
+
+    .aula-meta {
+        gap: 16px;
+        font-size: 0.8rem;
+    }
+
+    .aula-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .aula-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .resumo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .botoes-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-ferramenta {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .navegacao-aula {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navegacao-aula .btn {
+        width: 100%;
+        min-width: unset;
+        flex: none;
+    }
+
+    .navegacao-aula .btn-secondary {
+        order: 2;
+    }
+
+    .navegacao-aula .btn-primary {
+        order: 1;
+    }
+
+    .botoes-ferramentas {
+        padding: 24px 20px;
+    }
+
+    .reflexao-box {
+        padding: 20px;
+    }
+
+    .tabela-vantagens {
+        font-size: 0.8rem;
+    }
+
+    .tabela-vantagens th,
+    .tabela-vantagens td {
+        padding: 8px 10px;
+    }
+
+    .formula-box .formula-principal {
+        font-size: 1rem;
+    }
+
+    .alerta-box {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .alerta-icon {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aula-title {
+        font-size: 1.5rem;
+    }
+
+    .aula-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+    }
+
+    .passo-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px 14px;
+    }
+
+    .passo-numero {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 0.85rem;
+    }
+
+    .passo-conteudo h4 {
+        font-size: 0.95rem;
+    }
+
+    .passo-conteudo p {
+        font-size: 0.85rem;
+    }
+
+    .tabela-vantagens {
+        font-size: 0.7rem;
+    }
+
+    .tabela-vantagens th,
+    .tabela-vantagens td {
+        padding: 4px 6px;
+    }
+
+    .reflexao-box blockquote {
+        font-size: 0.9rem;
+        padding: 12px 16px;
+    }
+
+    .exemplo-box {
+        padding: 12px 16px;
+    }
+
+    .formula-box {
+        padding: 12px 16px;
+    }
+
+    .formula-box .formula-principal {
+        font-size: 0.9rem;
+    }
+
+    .botoes-ferramentas {
+        padding: 18px 16px;
+    }
+
+    .btn-ferramenta {
+        padding: 12px 18px;
+        font-size: 0.85rem;
+        gap: 10px;
+    }
+
+    .btn-ferramenta .btn-icon {
+        font-size: 1.4rem;
+    }
+
+    .resumo-final {
+        padding: 18px 16px;
+    }
+
+    .resumo-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .resumo-item .resumo-icon {
+        font-size: 1.8rem;
+    }
+}

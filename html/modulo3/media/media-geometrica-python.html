@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Python - Média Geométrica | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/python.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin-top:8px;
+            background:var(--gray-50);
+            padding:10px 14px;
+            border-radius:6px;
+            font-family:'Courier New',monospace;
+        }
+        #formula{
+            border-left-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="media-geometrica-excel.html">Excel</a></li>
+                        <li><a href="media-geometrica-sql.html">SQL</a></li>
+                        <li><a href="#" class="active">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 4</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Média Geométrica</span> no Python</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular a média geométrica usando pandas e scipy
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Taxas de crescimento</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: IMPORTAR BIBLIOTECAS E CRIAR DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Importar bibliotecas e criar os dados</h2>
+                <p>
+                    Vamos usar o exemplo da aula: taxas de crescimento de uma empresa.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        10%, 15%, 8%, 12%
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Importar as bibliotecas necessárias:</p>
+                    <div class="code-box">
+                        <pre><code>import pandas as pd
+import numpy as np
+from scipy.stats import gmean</code></pre>
+                    </div>
+
+                    <p>2. Criar uma lista com as taxas:</p>
+                    <div class="code-box">
+                        <pre><code>taxas = [10, 15, 8, 12]</code></pre>
+                    </div>
+
+                    <p>3. Converter para fatores (1 + taxa/100):</p>
+                    <div class="code-box">
+                        <pre><code>fatores = [1 + t/100 for t in taxas]</code></pre>
+                    </div>
+
+                    <p>4. Criar um DataFrame:</p>
+                    <div class="code-box">
+                        <pre><code>df = pd.DataFrame({
+    'ano': [1, 2, 3, 4],
+    'taxa': taxas,
+    'fator': fatores
+})</code></pre>
+                    </div>
+
+                    <p>5. Verificar os dados:</p>
+                    <div class="code-box">
+                        <pre><code>print(df)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA GEOMÉTRICA - SCIPY
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Geométrica com scipy</h2>
+                <p>
+                    A biblioteca <strong>scipy</strong> possui a função <strong><code>gmean()</code></strong> 
+                    que calcula diretamente a média geométrica.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Função Python</p>
+                    <p class="formula-principal">gmean(fatores)</p>
+                    <p class="formula-desc">Função da biblioteca scipy.stats</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import gmean
+
+media_geometrica = gmean(fatores)
+print(f"Média Geométrica: {media_geometrica:.3f}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,111</p>
+                    <div class="destaque-box">
+                        <p>✅ A média geométrica é <strong>1,111</strong> (taxa média de <strong>11,1%</strong>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MÉDIA GEOMÉTRICA - NUMPY (EXP + MÉDIA + LN)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Calcular a Média Geométrica com numpy</h2>
+                <p>
+                    Sem o scipy, podemos usar a combinação: <strong>G = EXP(MÉDIA(LN(valores)))</strong>.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Função Python</p>
+                    <p class="formula-principal">np.exp(np.mean(np.log(fatores)))</p>
+                    <p class="formula-desc">
+                        <strong>np.log</strong> = logaritmo natural | <strong>np.mean</strong> = média | 
+                        <strong>np.exp</strong> = exponencial
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>import numpy as np
+
+media_geometrica = np.exp(np.mean(np.log(fatores)))
+print(f"Média Geométrica: {media_geometrica:.3f}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,111</p>
+                    <div class="destaque-box">
+                        <p>✅ O resultado é o mesmo: <strong>1,111</strong> (11,1% ao ano).</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Por que essa fórmula funciona?</h4>
+                    <p>
+                        A média geométrica é a raiz enésima do produto dos valores. 
+                        Aplicando o logaritmo, transformamos a multiplicação em soma, 
+                        calculamos a média e depois aplicamos a exponencial para voltar.
+                    </p>
+                    <p id="paragrafo">
+                        G = ⁿ√(x₁ · x₂ · ... · xₙ) = exp( (log(x₁) + log(x₂) + ... + log(xₙ)) / n )
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: CÁLCULO PASSO A PASSO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Passo a passo detalhado</h2>
+                <p>
+                    Para entender melhor, vamos fazer o cálculo <strong>passo a passo</strong>:
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# MÉDIA GEOMÉTRICA - PASSO A PASSO
+# ============================================
+
+import numpy as np
+import pandas as pd
+
+# Dados
+taxas = [10, 15, 8, 12]
+fatores = [1 + t/100 for t in taxas]
+
+# Passo 1: Logaritmo natural de cada fator
+log_fatores = np.log(fatores)
+print("Log dos fatores:", log_fatores)
+
+# Passo 2: Média dos logaritmos
+media_log = np.mean(log_fatores)
+print("Média dos logs:", media_log)
+
+# Passo 3: Exponencial da média
+media_geometrica = np.exp(media_log)
+print("Média Geométrica:", media_geometrica)
+
+# Passo 4: Taxa média em porcentagem
+taxa_media = (media_geometrica - 1) * 100
+print(f"Taxa média: {taxa_media:.1f}%")
+
+# ============================================
+# COM PANDAS
+# ============================================
+
+df = pd.DataFrame({
+    'ano': [1, 2, 3, 4],
+    'taxa': taxas,
+    'fator': fatores
+})
+
+df['log_fator'] = np.log(df['fator'])
+df['media_log'] = df['log_fator'].mean()
+df['media_geometrica'] = np.exp(df['media_log'])
+
+print(df)</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Ano</th>
+                                <th>Taxa (%)</th>
+                                <th>Fator (x)</th>
+                                <th>LN(x)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>10%</td>
+                                <td>1,10</td>
+                                <td>0,0953</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>15%</td>
+                                <td>1,15</td>
+                                <td>0,1398</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>8%</td>
+                                <td>1,08</td>
+                                <td>0,0770</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>12%</td>
+                                <td>1,12</td>
+                                <td>0,1133</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Média LN</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong>0,1064</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box" id="formula">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">G = EXP(0,1064) = <strong>1,111</strong></p>
+                    <p class="formula-desc">Taxa média = 1,111 − 1 = <strong>11,1%</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CÓDIGO COMPLETO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Código Python Completo</h2>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# MÉDIA GEOMÉTRICA NO PYTHON
+# ============================================
+
+import pandas as pd
+import numpy as np
+from scipy.stats import gmean
+
+# ============================================
+# 1. CRIANDO OS DADOS
+# ============================================
+
+taxas = [10, 15, 8, 12]
+fatores = [1 + t/100 for t in taxas]
+
+df = pd.DataFrame({
+    'ano': [1, 2, 3, 4],
+    'taxa': taxas,
+    'fator': fatores
+})
+
+print("Dados:")
+print(df)
+
+# ============================================
+# 2. MÉDIA GEOMÉTRICA COM SCIPY
+# ============================================
+
+media_geo_scipy = gmean(fatores)
+print(f"\nMédia Geométrica (scipy): {media_geo_scipy:.4f}")
+
+# ============================================
+# 3. MÉDIA GEOMÉTRICA COM NUMPY
+# ============================================
+
+media_geo_numpy = np.exp(np.mean(np.log(fatores)))
+print(f"Média Geométrica (numpy): {media_geo_numpy:.4f}")
+
+# ============================================
+# 4. TAXA MÉDIA EM PORCENTAGEM
+# ============================================
+
+taxa_media = (media_geo_numpy - 1) * 100
+print(f"Taxa média anual: {taxa_media:.1f}%")
+
+# ============================================
+# 5. CÁLCULO PASSO A PASSO
+# ============================================
+
+df['log_fator'] = np.log(df['fator'])
+df['media_log'] = df['log_fator'].mean()
+df['media_geometrica'] = np.exp(df['media_log'])
+
+print("\nPasso a passo:")
+print(df)
+
+# ============================================
+# 6. VERIFICANDO O RESULTADO
+# ============================================
+
+# Produto dos fatores
+produto = np.prod(fatores)
+print(f"\nProduto dos fatores: {produto:.4f}")
+
+# Raiz enésima (mesmo resultado)
+raiz = produto ** (1/len(fatores))
+print(f"Raiz {len(fatores)}ª do produto: {raiz:.4f}")
+
+# Ambos devem ser iguais à média geométrica
+print(f"gmean: {media_geo_scipy:.4f}")
+print(f"Raiz: {raiz:.4f}")</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções Python</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Função Python</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Scipy</strong></td>
+                                <td><code>gmean(fatores)</code></td>
+                                <td>Função direta da biblioteca scipy</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Numpy</strong></td>
+                                <td><code>np.exp(np.mean(np.log(fatores)))</code></td>
+                                <td>EXP + MÉDIA + LN</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Manual</strong></td>
+                                <td><code>np.prod(fatores) ** (1/len(fatores))</code></td>
+                                <td>Produto elevado à 1/n</td>
+                                <td>1,111</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Taxa média (%)</strong></td>
+                                <td><code>(gmean(fatores) - 1) * 100</code></td>
+                                <td>Converte para porcentagem</td>
+                                <td>11,1%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pandas</strong></td>
+                                <td><code>df['fator'].apply(np.log).mean()</code></td>
+                                <td>Usando apply no DataFrame</td>
+                                <td>1,111</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        A função <strong><code>gmean()</code></strong> do scipy é a mais simples e direta. 
+                        Use a fórmula <strong><code>np.exp(np.mean(np.log()))</code></strong> quando não 
+                        quiser instalar o scipy ou quando precisar entender a lógica por trás do cálculo.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A média geométrica <strong>só funciona com números positivos</strong>. 
+                            Se algum valor for <strong>zero ou negativo</strong>, a função 
+                            <code>np.log()</code> retornará erro (<code>-inf</code> ou 
+                            <code>ValueError</code>).
+                        </p>
+                        <p>
+                            <strong>Solução:</strong> Filtre os dados ou use <code>np.log1p()</code> 
+                            para valores próximos de zero.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="media-geometrica-sql.html" class="btn btn-secondary">
+                    ← Ver no SQL
+                </a>
+                <a href="aula2.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/python.js"></script>
+</body>
+</html>

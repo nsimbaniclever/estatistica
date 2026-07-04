@@ -1,0 +1,614 @@
+/* ============================================
+   MODULO1.CSS - ESTILOS DA AULA 1
+   ============================================ */
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.breadcrumb {
+    padding: 20px 0 10px;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.breadcrumb .separator {
+    margin: 0 8px;
+    color: var(--gray-400);
+}
+
+.breadcrumb .current {
+    color: var(--gray-700);
+    font-weight: 600;
+}
+
+/* ============================================
+   AULA CONTAINER
+   ============================================ */
+.aula-container {
+    padding: 20px 0 60px;
+    background: var(--gray-50);
+}
+
+/* ============================================
+   HEADER DA AULA
+   ============================================ */
+.aula-header {
+    background: white;
+    padding: 40px 48px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    border-left: 6px solid var(--primary);
+}
+
+.aula-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.aula-title {
+    font-size: 2.75rem;
+    font-weight: 900;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.aula-title .highlight {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.aula-subtitle {
+    font-size: 1.125rem;
+    color: var(--gray-600);
+    margin-bottom: 16px;
+}
+
+.aula-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+.aula-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ============================================
+   SEÇÕES DA AULA
+   ============================================ */
+.aula-section {
+    background: white;
+    padding: 40px 48px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+}
+
+.aula-section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+    display: inline-block;
+}
+
+.aula-section h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 28px 0 12px;
+}
+
+.aula-section h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 0 0 6px;
+}
+
+.aula-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-700);
+    margin-bottom: 16px;
+}
+
+.aula-section strong {
+    color: var(--gray-900);
+}
+
+/* ============================================
+   BLOCKQUOTE
+   ============================================ */
+blockquote {
+    background: var(--gray-50);
+    border-left: 4px solid var(--primary);
+    padding: 20px 28px;
+    margin: 20px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--gray-700);
+    line-height: 1.7;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+/* ============================================
+   BOXES DESTAQUE
+   ============================================ */
+.destaque-box {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 20px 0;
+}
+
+.destaque-box p {
+    margin-bottom: 0;
+    color: var(--gray-800);
+}
+
+.insight-box {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 20px 0;
+}
+
+.insight-box h4 {
+    color: #92400e;
+    margin-bottom: 4px;
+}
+
+.insight-box p {
+    margin-bottom: 0;
+    color: #78350f;
+}
+
+.analogia-box {
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 20px 0;
+}
+
+.analogia-box h4 {
+    color: #065f46;
+}
+
+.analogia-box p {
+    margin-bottom: 0;
+    color: #064e3b;
+}
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+.timeline {
+    margin: 20px 0;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-date {
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 120px;
+    font-size: 0.9rem;
+}
+
+.timeline-content {
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
+.timeline-content strong {
+    color: var(--gray-900);
+}
+
+.timeline-content em {
+    color: var(--gray-600);
+}
+
+/* ============================================
+   COMPARAÇÃO: DESCRITIVA vs INFERENCIAL
+   ============================================ */
+.comparacao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+.card-comparacao {
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.card-comparacao:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.card-comparacao.descritiva {
+    border-top: 4px solid #3b82f6;
+    background: #f8faff;
+}
+
+.card-comparacao.inferencial {
+    border-top: 4px solid #8b5cf6;
+    background: #faf8ff;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.card-icon {
+    font-size: 2rem;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--gray-700);
+}
+
+.card-body strong {
+    color: var(--gray-900);
+}
+
+.exemplo-box {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--gray-700);
+    border: 1px dashed var(--gray-300);
+    margin-top: 8px;
+}
+
+.exemplo-box strong {
+    color: var(--gray-900);
+}
+
+/* ============================================
+   APLICAÇÕES PRÁTICAS
+   ============================================ */
+.aplicacoes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.aplicacao-card {
+    background: var(--gray-50);
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.aplicacao-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    background: white;
+}
+
+.aplicacao-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.aplicacao-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+}
+
+.aplicacao-card p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ============================================
+   RESUMO
+   ============================================ */
+.resumo-lista {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.resumo-lista li {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary);
+    line-height: 1.7;
+    color: var(--gray-700);
+}
+
+.resumo-lista li strong {
+    color: var(--gray-900);
+}
+
+/* ============================================
+   REFLEXÃO FINAL
+   ============================================ */
+.reflexao-box {
+    background: linear-gradient(135deg, #f0f9ff, #f5f3ff);
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    border: 2px solid #bfdbfe;
+    margin: 16px 0;
+}
+
+.reflexao-box blockquote {
+    background: rgba(255, 255, 255, 0.6);
+    border-left-color: var(--secondary);
+    font-style: italic;
+    font-size: 1.1rem;
+    padding: 16px 24px;
+}
+
+.reflexao-box p {
+    color: var(--gray-700);
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   NAVEGAÇÃO DA AULA
+   ============================================ */
+.navegacao-aula {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 40px;
+    font-size: 1.025rem;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 1024px) {
+    .aplicacoes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .aula-header {
+        padding: 28px 20px;
+    }
+
+    .aula-title {
+        font-size: 2rem;
+    }
+
+    .aula-section {
+        padding: 28px 20px;
+    }
+
+    .aula-section h2 {
+        font-size: 1.625rem;
+    }
+
+    .comparacao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aplicacoes-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .timeline-date {
+        min-width: auto;
+        font-size: 0.8rem;
+    }
+
+    .aula-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .aula-header {
+        padding: 20px 16px;
+    }
+
+    .aula-title {
+        font-size: 1.6rem;
+    }
+
+    .aula-section {
+        padding: 20px 16px;
+    }
+
+    .aplicacoes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reflexao-box {
+        padding: 20px 16px;
+    }
+
+    .navegacao-aula .btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        width: 100%;
+    }
+}
+
+/* ============================================
+   NAVEGAÇÃO DA AULA - BOTÕES NA MESMA LINHA
+   ============================================ */
+
+.navegacao-aula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    min-width: 200px;
+    justify-content: center;
+    flex: 1;
+}
+
+.navegacao-aula .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    order: 1;
+}
+
+.navegacao-aula .btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.navegacao-aula .btn-primary {
+    order: 2;
+}
+
+/* Barra de progresso */
+.aula-progresso {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.progresso-texto span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progresso-track {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .navegacao-aula {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navegacao-aula .btn {
+        width: 100%;
+        min-width: unset;
+        flex: none;
+    }
+
+    .navegacao-aula .btn-secondary {
+        order: 2;
+    }
+
+    .navegacao-aula .btn-primary {
+        order: 1;
+    }
+}

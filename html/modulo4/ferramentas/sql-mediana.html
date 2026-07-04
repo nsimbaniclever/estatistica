@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Mediana | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin-top:12px;
+        }
+        #tab{
+            background:#dbeafe;
+            font-weight:700;
+        }
+        #formula{
+            border-left-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="excel-mediana.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="python-mediana.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Mediana</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular a mediana usando consultas SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Idades de 8 pessoas</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CRIAR A TABELA E INSERIR DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Criar a tabela e inserir os dados</h2>
+                <p>
+                    Vamos usar o exemplo da aula: idades de 8 pessoas.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        23, 19, 31, 27, 22, 35, 29, 24
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Criar a tabela:</p>
+                    <div class="code-box">
+                        <pre><code>CREATE TABLE pessoas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    idade INT
+);</code></pre>
+                    </div>
+
+                    <p>2. Inserir os dados:</p>
+                    <div class="code-box">
+                        <pre><code>INSERT INTO pessoas (idade) VALUES
+(23), (19), (31), (27), (22), (35), (29), (24);</code></pre>
+                    </div>
+
+                    <p>3. Verificar os dados:</p>
+                    <div class="code-box">
+                        <pre><code>SELECT * FROM pessoas ORDER BY idade;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MEDIANA COM WINDOW FUNCTIONS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Mediana com Window Functions</h2>
+                <p>
+                    A maneira mais elegante de calcular a mediana no SQL é usando 
+                    <strong>Window Functions</strong> (disponível no MySQL 8.0+, PostgreSQL, SQL Server).
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade)</p>
+                    <p class="formula-desc">Função que calcula a mediana (percentil 50)</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade) AS mediana
+FROM pessoas;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 25,5</p>
+                    <div class="destaque-box">
+                        <p>✅ A mediana das idades é <strong>25,5</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Explicação</h4>
+                    <p>
+                        A função <strong><code>PERCENTILE_CONT(0.5)</code></strong> calcula o percentil 50, 
+                        que é exatamente a <strong>mediana</strong>.
+                    </p>
+                    <p>
+                        O <code>WITHIN GROUP (ORDER BY idade)</code> define a ordem dos dados.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: MEDIANA COM ROW_NUMBER (PARA BANCOS SEM PERCENTILE)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Mediana com ROW_NUMBER (Alternativa)</h2>
+                <p>
+                    Para bancos que não suportam <code>PERCENTILE_CONT</code>, podemos usar 
+                    <strong>ROW_NUMBER()</strong> para encontrar a posição central.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">ROW_NUMBER() OVER (ORDER BY idade)</p>
+                    <p class="formula-desc">Enumera as linhas em ordem</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>WITH dados_ordenados AS (
+    SELECT 
+        idade,
+        ROW_NUMBER() OVER (ORDER BY idade) AS posicao,
+        COUNT(*) OVER () AS total
+    FROM pessoas
+)
+SELECT 
+    AVG(idade) AS mediana
+FROM dados_ordenados
+WHERE posicao BETWEEN total/2 AND total/2 + 1;</code></pre>
+                    </div>
+
+                    <p id="paragrafo"><strong>Passo a passo:</strong></p>
+                    <ul>
+                        <li><strong>Passo 1:</strong> Ordena os dados e atribui uma posição</li>
+                        <li><strong>Passo 2:</strong> Conta o total de elementos</li>
+                        <li><strong>Passo 3:</strong> Filtra as posições centrais (n/2 e n/2 + 1)</li>
+                        <li><strong>Passo 4:</strong> Calcula a média das posições centrais</li>
+                    </ul>
+
+                    <div class="destaque-box">
+                        <p>✅ Resultado: <strong>25,5</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: MEDIANA COM SUBQUERY (MÉTODO TRADICIONAL)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Mediana com Subquery (Método Tradicional)</h2>
+                <p>
+                    Para bancos mais antigos, podemos usar subqueries para encontrar a mediana.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT AVG(idade) AS mediana
+FROM (
+    SELECT idade
+    FROM pessoas
+    ORDER BY idade
+    LIMIT 2 - (SELECT (COUNT(*) - 1) % 2 FROM pessoas) 
+    OFFSET (SELECT (COUNT(*) - 1) / 2 FROM pessoas)
+) AS central;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 25,5</p>
+                    <div class="destaque-box">
+                        <p>✅ A mediana é <strong>25,5</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: MEDIANA COM DADOS ÍMPARES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Mediana com Dados Ímpares</h2>
+                <p>
+                    O mesmo método funciona para n ímpar. Vamos testar com 7 idades.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo com n ímpar</h4>
+                    <p><strong>Dados:</strong> 23, 19, 31, 27, 22, 35, 29</p>
+                    <div class="code-box">
+                        <pre><code>SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade) AS mediana
+FROM pessoas_impar;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 27</p>
+                    <div class="destaque-box">
+                        <p>✅ A mediana é <strong>27</strong> (4ª posição).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa com Posições</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Idade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>19</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>23</td>
+                            </tr>
+                            <tr id="tab">
+                                <td>4</td>
+                                <td>24</td>
+                            </tr>
+                            <tr id="tab">
+                                <td>5</td>
+                                <td>27</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>29</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>31</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>35</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="2"><strong>Posições centrais: 4 (24) e 5 (27)</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box" id="formula">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">Mediana = (24 + 27) / 2 = <strong>25,5</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- MÉTODO 1: PERCENTILE_CONT (Recomendado)
+-- ============================================
+SELECT 
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade) AS mediana
+FROM pessoas;
+
+-- ============================================
+-- MÉTODO 2: ROW_NUMBER (Alternativa)
+-- ============================================
+WITH dados_ordenados AS (
+    SELECT 
+        idade,
+        ROW_NUMBER() OVER (ORDER BY idade) AS posicao,
+        COUNT(*) OVER () AS total
+    FROM pessoas
+)
+SELECT 
+    AVG(idade) AS mediana
+FROM dados_ordenados
+WHERE posicao BETWEEN total/2 AND total/2 + 1;
+
+-- ============================================
+-- MÉTODO 3: SUBQUERY (Tradicional)
+-- ============================================
+SELECT AVG(idade) AS mediana
+FROM (
+    SELECT idade
+    FROM pessoas
+    ORDER BY idade
+    LIMIT 2 - (SELECT (COUNT(*) - 1) % 2 FROM pessoas) 
+    OFFSET (SELECT (COUNT(*) - 1) / 2 FROM pessoas)
+) AS central;
+
+-- ============================================
+-- MEDIANA POR GRUPO (ex: por departamento)
+-- ============================================
+SELECT 
+    departamento,
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade) AS mediana
+FROM funcionarios
+GROUP BY departamento;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS CONSULTAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Consultas SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Consulta SQL</th>
+                                <th>Explicação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Percentile</strong></td>
+                                <td><code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY idade)</code></td>
+                                <td>Percentil 50 = mediana</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ROW_NUMBER</strong></td>
+                                <td><code>ROW_NUMBER() OVER (ORDER BY idade)</code></td>
+                                <td>Posição de cada linha</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Subquery</strong></td>
+                                <td><code>LIMIT ... OFFSET ...</code></td>
+                                <td>Seleciona posições centrais</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Por Grupo</strong></td>
+                                <td><code>GROUP BY departamento</code></td>
+                                <td>Mediana por categoria</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O método <strong><code>PERCENTILE_CONT(0.5)</code></strong> é o mais recomendado 
+                        e funciona em bancos modernos (MySQL 8.0+, PostgreSQL, SQL Server).
+                    </p>
+                    <p>
+                        Para bancos mais antigos, use o método com <strong><code>ROW_NUMBER()</code></strong> 
+                        ou <strong><code>LIMIT ... OFFSET</code></strong>.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A função <code>PERCENTILE_CONT</code> <strong>NÃO existe</strong> no MySQL 
+                            antes da versão 8.0. Verifique a versão do seu banco de dados.
+                        </p>
+                        <p>
+                            <strong>Alternativa:</strong> Use o método com <code>ROW_NUMBER()</code> 
+                            ou a subquery com <code>LIMIT ... OFFSET</code>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="excel-mediana.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula2.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="python-mediana.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

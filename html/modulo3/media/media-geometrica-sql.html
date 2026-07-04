@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Média Geométrica | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            border-left-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="media-geometrica-excel.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="media-geometrica-python.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 4</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <div class="ferramenta-badge">🐬 SQL</div>
+                <h1 class="ferramenta-title">Calculando <span class="highlight">Média Geométrica</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular a média geométrica usando consultas SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Taxas de crescimento</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CRIAR A TABELA E INSERIR DADOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Criar a tabela e inserir os dados</h2>
+                <p>
+                    Vamos usar o exemplo da aula: taxas de crescimento de uma empresa.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Dados:</strong></p>
+                    <p class="dados-valores">
+                        10%, 15%, 8%, 12%
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Criar a tabela:</p>
+                    <div class="code-box">
+                        <pre><code>CREATE TABLE crescimento (
+    ano INT PRIMARY KEY,
+    taxa DECIMAL(5,2)
+);</code></pre>
+                    </div>
+
+                    <p>2. Inserir os dados:</p>
+                    <div class="code-box">
+                        <pre><code>INSERT INTO crescimento (ano, taxa) VALUES
+(1, 10.00),
+(2, 15.00),
+(3, 8.00),
+(4, 12.00);</code></pre>
+                    </div>
+
+                    <p>3. Verificar os dados:</p>
+                    <div class="code-box">
+                        <pre><code>SELECT * FROM crescimento;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: MÉDIA GEOMÉTRICA - CONSULTA BÁSICA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Calcular a Média Geométrica</h2>
+                <p>
+                    No SQL, <strong>NÃO EXISTE</strong> uma função nativa para média geométrica 
+                    (como <code>AVG()</code> para a média aritmética). 
+                    Precisamos usar a combinação: <strong>EXP(AVG(LN(valor)))</strong>.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">SELECT EXP(AVG(LN(1 + taxa/100))) FROM crescimento;</p>
+                    <p class="formula-desc">
+                        <strong>LN</strong> = logaritmo natural | <strong>AVG</strong> = média aritmética | 
+                        <strong>EXP</strong> = exponencial
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    EXP(AVG(LN(1 + taxa/100))) AS media_geometrica
+FROM crescimento;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,111</p>
+                    <div class="destaque-box">
+                        <p>✅ A média geométrica é <strong>1,111</strong> (taxa média de <strong>11,1%</strong>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: CONSULTA COMPLETA COM TAXA MÉDIA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Calcular a Taxa Média (%)</h2>
+                <p>
+                    Para obter a <strong>taxa média</strong> em porcentagem, subtraia 1 do resultado.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Consulta SQL</p>
+                    <p class="formula-principal">SELECT (EXP(AVG(LN(1 + taxa/100))) - 1) * 100 AS taxa_media FROM crescimento;</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    (EXP(AVG(LN(1 + taxa/100))) - 1) * 100 AS taxa_media_percentual
+FROM crescimento;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 11,1%</p>
+                    <div class="destaque-box">
+                        <p>✅ A taxa média anual de crescimento foi de <strong>11,1%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: CONSULTA DETALHADA (PASSO A PASSO)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Consulta detalhada (passo a passo)</h2>
+                <p>
+                    Para entender melhor, vamos ver cada etapa do cálculo:
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- MÉDIA GEOMÉTRICA NO SQL - PASSO A PASSO
+-- ============================================
+
+-- 1. Calcular o fator (1 + taxa) para cada ano
+SELECT 
+    ano,
+    taxa,
+    1 + taxa/100 AS fator
+FROM crescimento;
+
+-- 2. Calcular o logaritmo natural de cada fator
+SELECT 
+    ano,
+    taxa,
+    1 + taxa/100 AS fator,
+    LN(1 + taxa/100) AS log_fator
+FROM crescimento;
+
+-- 3. Calcular a média dos logaritmos
+SELECT 
+    AVG(LN(1 + taxa/100)) AS media_log
+FROM crescimento;
+
+-- 4. Aplicar a exponencial (média geométrica)
+SELECT 
+    EXP(AVG(LN(1 + taxa/100))) AS media_geometrica
+FROM crescimento;
+
+-- 5. Converter para taxa percentual
+SELECT 
+    (EXP(AVG(LN(1 + taxa/100))) - 1) * 100 AS taxa_media_percentual
+FROM crescimento;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📋 Tabela Completa</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Ano</th>
+                                <th>Taxa (%)</th>
+                                <th>Fator (x)</th>
+                                <th>LN(x)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>10%</td>
+                                <td>1,10</td>
+                                <td>0,0953</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>15%</td>
+                                <td>1,15</td>
+                                <td>0,1398</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>8%</td>
+                                <td>1,08</td>
+                                <td>0,0770</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>12%</td>
+                                <td>1,12</td>
+                                <td>0,1133</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Média LN</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong>0,1064</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="formula-box" id="paragrafo">
+                    <p class="formula-titulo">📐 Cálculo Final</p>
+                    <p class="formula-principal">G = EXP(0,1064) = <strong>1,111</strong></p>
+                    <p class="formula-desc">Taxa média = 1,111 − 1 = <strong>11,1%</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CONSULTA COMPLETA COM UNION
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consulta SQL Completa (com todos os passos)</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- MÉDIA GEOMÉTRICA NO SQL - CONSULTA COMPLETA
+-- ============================================
+
+-- Tabela de dados
+CREATE TABLE crescimento (
+    ano INT PRIMARY KEY,
+    taxa DECIMAL(5,2)
+);
+
+INSERT INTO crescimento (ano, taxa) VALUES
+(1, 10.00),
+(2, 15.00),
+(3, 8.00),
+(4, 12.00);
+
+-- ============================================
+-- CONSULTA COMPLETA COM UNION
+-- ============================================
+SELECT 
+    'Fator médio' AS descricao,
+    EXP(AVG(LN(1 + taxa/100))) AS valor
+FROM crescimento
+
+UNION ALL
+
+SELECT 
+    'Taxa média (%)' AS descricao,
+    (EXP(AVG(LN(1 + taxa/100))) - 1) * 100 AS valor
+FROM crescimento;
+
+-- ============================================
+-- CONSULTA DETALHADA (todas as etapas)
+-- ============================================
+SELECT 
+    ano,
+    taxa,
+    1 + taxa/100 AS fator,
+    LN(1 + taxa/100) AS log_fator,
+    AVG(LN(1 + taxa/100)) OVER () AS media_log,
+    EXP(AVG(LN(1 + taxa/100)) OVER ()) AS media_geometrica
+FROM crescimento
+ORDER BY ano;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS CONSULTAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Consultas SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Objetivo</th>
+                                <th>Consulta SQL</th>
+                                <th>Explicação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média Geométrica (fator)</strong></td>
+                                <td><code>SELECT EXP(AVG(LN(1 + taxa/100))) FROM crescimento;</code></td>
+                                <td>Retorna o fator médio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Taxa média (%)</strong></td>
+                                <td><code>SELECT (EXP(AVG(LN(1 + taxa/100))) - 1) * 100 FROM crescimento;</code></td>
+                                <td>Retorna a taxa em porcentagem</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Passo a passo</strong></td>
+                                <td><code>SELECT LN(1 + taxa/100) FROM crescimento;</code></td>
+                                <td>Logaritmo de cada fator</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Completa com UNION</strong></td>
+                                <td><code>SELECT ... UNION SELECT ...</code></td>
+                                <td>Exibe fator e taxa juntos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Em alguns bancos de dados (como SQL Server), a função <code>LN()</code> pode 
+                        ser substituída por <code>LOG()</code>. No PostgreSQL e MySQL, 
+                        <code>LN()</code> funciona normalmente.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A média geométrica <strong>só funciona com números positivos</strong>. 
+                            Se algum valor for <strong>zero ou negativo</strong>, a função 
+                            <code>LN()</code> retornará erro.
+                        </p>
+                        <p>
+                            <strong>Solução:</strong> Use <code>WHERE taxa > 0</code> ou trate os dados 
+                            antes de aplicar a fórmula.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="media-geometrica-excel.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula2.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="media-geometrica-python.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

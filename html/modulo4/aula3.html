@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Aula 3: Moda | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo4/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html" >Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 5</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title"> A Medida de Frequência <span class="highlight"> 'Moda'</span></h1>
+                <p class="aula-subtitle">
+                    O valor que mais aparece nos dados — a única medida para dados categóricos
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 4 - Medidas de Tendência Central</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — O QUE É A MODA?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 O que é a Moda?</h2>
+
+                <p>
+                    A <strong>moda</strong> é o <strong>valor que aparece com maior frequência</strong> 
+                    em um conjunto de dados. É a única medida de tendência central que pode ser usada 
+                    para <strong>dados categóricos</strong> (nominais e ordinais).
+                </p>
+
+                <div class="citacao-box">
+                    <p>
+                        <strong>"A moda é o valor que ocorre com maior frequência em um conjunto de 
+                        dados. Em estatística, é a única medida que pode ser utilizada com dados 
+                        de nível nominal."</strong>
+                    </p>
+                    <cite>— Larson &amp; Farber (2010, p. 56)</cite>
+                </div>
+
+                <div class="exemplo-box destaque">
+                    <h4>🎯 Exemplo prático</h4>
+                    <p>
+                        <strong>Pergunta:</strong> Qual o <strong>sabor de sorvete mais vendido</strong> 
+                        em uma sorveteria?
+                    </p>
+                    <p><strong>Dados:</strong> Chocolate, Morango, Chocolate, Baunilha, Chocolate, Morango, Chocolate</p>
+                    <p>
+                        <strong>Moda:</strong> <span class="texto-destaque">Chocolate</span> 
+                        (aparece 4 vezes)
+                    </p>
+                    <p class="texto-legenda">
+                        💡 A moda responde à pergunta: <em>"Qual é o valor mais popular?"</em>
+                    </p>
+                </div>
+
+                <div class="comparacao-inicial">
+                    <div class="comparacao-item">
+                        <span class="comparacao-icon">📊</span>
+                        <h4>Média</h4>
+                        <p>Ponto de equilíbrio</p>
+                        <p class="comparacao-tag">Dados numéricos</p>
+                    </div>
+                    <div class="comparacao-item">
+                        <span class="comparacao-icon">📌</span>
+                        <h4>Mediana</h4>
+                        <p>Valor central</p>
+                        <p class="comparacao-tag">Dados numéricos</p>
+                    </div>
+                    <div class="comparacao-item destaque">
+                        <span class="comparacao-icon">⭐</span>
+                        <h4>Moda</h4>
+                        <p>Valor mais frequente</p>
+                        <p class="comparacao-tag">Dados categóricos e numéricos</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: TIPOS DE MODA
+            ======================================== -->
+            <section id="tipos" class="aula-section">
+                <h2>2. 📋 Tipos de Moda</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-tipos">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Definição</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Amodal</strong></td>
+                                <td>Nenhum valor se repete</td>
+                                <td>{1, 2, 3, 4, 5} → <span class="text-muted">Não há moda</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unimodal</strong></td>
+                                <td>Um valor se repete mais</td>
+                                <td>{1, 2, 2, 3, 4} → <span class="text-success">Moda = 2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bimodal</strong></td>
+                                <td>Dois valores com mesma frequência máxima</td>
+                                <td>{1, 1, 2, 2, 3} → <span class="text-success">Modas = 1 e 2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Multimodal</strong></td>
+                                <td>Mais de dois valores com mesma frequência</td>
+                                <td>{1, 1, 2, 2, 3, 3, 4} → <span class="text-success">Modas = 1, 2 e 3</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: COMO CALCULAR A MODA
+            ======================================== -->
+            <section id="calculo" class="aula-section">
+                <h2>3. 📐 Como Calcular a Moda</h2>
+
+                <h3>📌 Dados Não Agrupados (Dados Brutos)</h3>
+                <p>
+                    Para dados não agrupados, basta <strong>identificar o valor que mais se repete</strong>.
+                </p>
+
+                <!-- Exemplo 1: Unimodal -->
+                <div class="exemplo-box">
+                    <h4>Exemplo 1 — Unimodal</h4>
+                    <p><strong>Dados:</strong> Notas de 7 alunos: 7, 8, 8, 9, 9, 9, 10</p>
+                    <p><strong>Contagem:</strong> 7 (1x) | 8 (2x) | 9 (3x) | 10 (1x)</p>
+                    <p><strong>Moda:</strong> <span class="texto-destaque">9</span> (aparece 3 vezes)</p>
+                    <p class="resultado-destaque">✅ A moda é <strong>9</strong> (Unimodal).</p>
+                </div>
+
+                <!-- Exemplo 2: Bimodal -->
+                <div class="exemplo-box bimodal">
+                    <h4>Exemplo 2 — Bimodal</h4>
+                    <p><strong>Dados:</strong> Idades: 22, 22, 24, 24, 25, 26</p>
+                    <p><strong>Contagem:</strong> 22 (2x) | 24 (2x) | 25 (1x) | 26 (1x)</p>
+                    <p><strong>Modas:</strong> <span class="texto-destaque-roxo">22 e 24</span> (ambas aparecem 2 vezes)</p>
+                    <p class="resultado-destaque">✅ As modas são <strong>22 e 24</strong> (Bimodal).</p>
+                </div>
+
+                <!-- Exemplo 3: Amodal -->
+                <div class="exemplo-box amodal">
+                    <h4>Exemplo 3 — Amodal</h4>
+                    <p><strong>Dados:</strong> Valores: 10, 20, 30, 40, 50</p>
+                    <p><strong>Contagem:</strong> Todos aparecem 1 vez</p>
+                    <p><strong>Moda:</strong> <span class="texto-cinza">Não há moda</span></p>
+                    <p class="resultado-destaque">✅ O conjunto é <strong>amodal</strong>.</p>
+                </div>
+
+                <h3>📌 Dados Agrupados (Tabela de Frequências)</h3>
+                <p>
+                    Para dados agrupados, a moda é a <strong>classe modal</strong> — a classe com 
+                    a <strong>maior frequência</strong>.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo — Classe Modal</h4>
+                    <p><strong>Dados:</strong> Idades de alunos em uma turma:</p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-exemplo">
+                            <thead>
+                                <tr>
+                                    <th>Classe</th>
+                                    <th>Intervalo (anos)</th>
+                                    <th>Frequência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>18 — 22</td><td>65</td></tr>
+                                <tr><td>2</td><td>22 — 26</td><td>33</td></tr>
+                                <tr><td>3</td><td>26 — 30</td><td>14</td></tr>
+                                <tr><td>4</td><td>30 — 34</td><td>6</td></tr>
+                                <tr><td>5</td><td>34 — 38</td><td>2</td></tr>
+                                <tr class="total-row"><td><strong>Total</strong></td><td></td><td><strong>120</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="classe-modal">
+                        🔵 Classe Modal: <strong>18 — 22</strong> (maior frequência = 65)
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> A maioria dos alunos (65 em 120) tem idade 
+                        entre <strong>18 e 22 anos</strong>.
+                    </p>
+                </div>
+                
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: VANTAGENS E DESVANTAGENS
+            ======================================== -->
+            <section id="vantagens-desvantagens" class="aula-section">
+                <h2>4. ✅ Vantagens e Desvantagens da Moda</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-vantagens">
+                        <thead>
+                            <tr>
+                                <th>Vantagens</th>
+                                <th>Desvantagens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>✅ <strong>Única medida</strong> para dados categóricos (nominais)</li>
+                                        <li>✅ <strong>Fácil</strong> de identificar</li>
+                                        <li>✅ <strong>Não é afetada</strong> por outliers</li>
+                                        <li>✅ <strong>Intuitiva</strong> e de fácil compreensão</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>❌ <strong>Pode não existir</strong> (amodal)</li>
+                                        <li>❌ <strong>Pode ter mais de um valor</strong> (bimodal/multimodal)</li>
+                                        <li>❌ Não considera todos os dados (apenas a frequência)</li>
+                                        <li>❌ Menos útil em análises estatísticas avançadas</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: CONEXÃO COM O HISTOGRAMA
+            ======================================== -->
+            <section id="histograma-conexao" class="aula-section">
+                <h2>5. 📊 Conexão com o Histograma</h2>
+
+                <div class="histograma-conexao">
+                    <div class="histograma-conexao-icon">📊</div>
+                    <div class="histograma-conexao-conteudo">
+                        <h4>Relembrando o Histograma (Módulo 4, Aula 4)</h4>
+                        <p>
+                            No <strong>histograma</strong>, a moda é identificada visualmente como o 
+                            <strong>pico</strong> mais alto da distribuição.
+                        </p>
+                        <ul>
+                            <li><strong>Unimodal:</strong> um único pico</li>
+                            <li><strong>Bimodal:</strong> dois picos</li>
+                            <li><strong>Multimodal:</strong> vários picos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo visual</h4>
+                    <p>
+                        No exemplo das idades, o histograma teria um <strong>pico</strong> na classe 
+                        <strong>18 — 22</strong>, indicando que a moda está nessa faixa etária.
+                    </p>
+                    <div class="histograma-simples">
+                        <div class="histo-barra altura-100">
+                            <span>65</span>
+                        </div>
+                        <div class="histo-barra altura-50">
+                            <span>33</span>
+                        </div>
+                        <div class="histo-barra altura-21">
+                            <span>14</span>
+                        </div>
+                        <div class="histo-barra altura-9">
+                            <span>6</span>
+                        </div>
+                        <div class="histo-barra altura-3">
+                            <span>2</span>
+                        </div>
+                    </div>
+                    <div class="histograma-rotulos-simples">
+                        <span>18-22</span>
+                        <span>22-26</span>
+                        <span>26-30</span>
+                        <span>30-34</span>
+                        <span>34-38</span>
+                    </div>
+                    <p class="texto-legenda">
+                        ⬆️ Pico na classe 18-22 → <strong>Moda = 18-22 anos</strong>
+                    </p>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Interpretação</h4>
+                    <p>
+                        Um histograma com <strong>dois picos</strong> (bimodal) pode indicar que os dados 
+                        vêm de <strong>duas populações diferentes</strong> — um insight importante 
+                        para análises mais profundas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: QUANDO USAR — TABELA DE DECISÃO
+            ======================================== -->
+            <section id="decisao-ferramentas" class="aula-section">
+                <h2>6. 📋 Quando Usar — Média × Mediana × Moda</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-decisao">
+                        <thead>
+                            <tr>
+                                <th>Critério</th>
+                                <th>Média</th>
+                                <th>Mediana</th>
+                                <th>Moda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dados <strong>simétricos</strong></td>
+                                <td class="text-success">✅ Ideal</td>
+                                <td class="text-success">✅ Bom</td>
+                                <td class="text-success">✅ Bom</td>
+                            </tr>
+                            <tr>
+                                <td>Dados com <strong>outliers</strong></td>
+                                <td class="text-danger">❌ Sensível</td>
+                                <td class="text-success">✅ Robusta</td>
+                                <td class="text-success">✅ Robusta</td>
+                            </tr>
+                            <tr>
+                                <td>Dados <strong>assimétricos</strong></td>
+                                <td class="text-danger">❌ Distorce</td>
+                                <td class="text-success">✅ Ideal</td>
+                                <td class="text-success">✅ Bom</td>
+                            </tr>
+                            <tr>
+                                <td>Dados <strong>categóricos</strong></td>
+                                <td class="text-danger">❌ Não se aplica</td>
+                                <td class="text-danger">❌ Não se aplica</td>
+                                <td class="text-success">✅ <strong>Única</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Dados <strong>quantitativos</strong></td>
+                                <td class="text-success">✅ Ideal</td>
+                                <td class="text-success">✅ Ideal</td>
+                                <td class="text-success">✅ Bom</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Objetivo:</strong> identificar o valor mais comum</td>
+                                <td class="text-danger">❌</td>
+                                <td class="text-danger">❌</td>
+                                <td class="text-success">✅ <strong>Ideal</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="fluxo-decisao">
+                    <h4>📊 Fluxo de Decisão</h4>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">1</span>
+                        <span>Os dados são <strong>categóricos</strong> (nominais)?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta sim">SIM → Use <strong>MODA</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">2</span>
+                        <span>Os dados são <strong>numéricos com outliers</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta sim">SIM → Use <strong>MEDIANA</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">3</span>
+                        <span>Os dados são <strong>simétricos</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta">SIM → Use <strong>MÉDIA</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">4</span>
+                        <span>Você quer saber o valor <strong>mais frequente</strong>?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta sim">SIM → Use <strong>MODA</strong></span>
+                    </div>
+                    <div class="fluxo-item">
+                        <span class="fluxo-numero">5</span>
+                        <span>Em dúvida?</span>
+                        <span class="fluxo-setas">→</span>
+                        <span class="fluxo-resposta">Calcule <strong>as três</strong> e analise o contexto!</span>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule a Moda nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular a moda nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-moda.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule moda<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-moda.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule moda<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-moda.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule moda<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a moda é a única medida de tendência central que pode ser usada com dados categóricos?"
+                    </blockquote>
+                    <blockquote>
+                        "O que significa um histograma bimodal? O que ele pode indicar sobre os dados?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação a moda seria mais útil que a média e a mediana?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A moda completa o trio 
+                        das medidas de tendência central, cada uma com seu papel específico.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo4-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>
