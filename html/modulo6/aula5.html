@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Aula 5: Distribuição t-Student | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo6/aula5.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #tab{
+            background:#dbeafe;
+            font-weight:700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="aula3.html">Aula 03</a></li>
+                        <li><a href="aula4.html">Aula 04</a></li>
+                        <li><a href="#" class="active">Aula 05</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição t-Student: <span class="highlight">A Distribuição para Amostras Pequenas</span></h1>
+                <p class="aula-subtitle">
+                    Quando o desvio padrão populacional é desconhecido
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — POR QUE A t-STUDENT EXISTE?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🎯 Por que a t-Student existe?</h2>
+
+                <div class="problema-box">
+                    <h4>⚠️ O problema</h4>
+                    <ul>
+                        <li>
+                            A distribuição normal exige que conheçamos o 
+                            <strong>desvio padrão populacional</strong> (σ)
+                        </li>
+                        <li>
+                            Na prática, muitas vezes <strong>não conhecemos</strong> σ — 
+                            apenas o desvio padrão amostral (s)
+                        </li>
+                        <li>
+                            Quando a amostra é <strong>pequena</strong> (n &lt; 30), substituir σ por s 
+                            introduz <strong>incerteza adicional</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="solucao-box">
+                    <h4>💡 A solução</h4>
+                    <p>
+                        <strong>William Gosset</strong> (1876-1937), estatístico da cervejaria Guinness, 
+                        desenvolveu a distribuição <strong>t-Student</strong> para lidar com amostras 
+                        pequenas e σ desconhecido.
+                    </p>
+                </div>
+
+                <div class="curiosidade-box">
+                    <h4>📜 O pseudônimo</h4>
+                    <p>
+                        Gosset publicou seus trabalhos sob o pseudônimo <strong>"Student"</strong> 
+                        porque a cervejaria Guinness não permitia que funcionários publicassem 
+                        com seu nome real.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: O QUE É A DISTRIBUIÇÃO t-STUDENT?
+            ======================================== -->
+            <section id="definicao" class="aula-section">
+                <h2>2. 📐 O que é a Distribuição t-Student?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A distribuição t-Student é uma distribuição de probabilidade contínua 
+                        que modela a distribuição da estatística:
+                    </p>
+                    <p class="formula-destaque">
+                        t = (x̄ - μ) / (s / √n)
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>x̄</strong> = média amostral | <strong>μ</strong> = média populacional | 
+                        <strong>s</strong> = desvio padrão amostral | <strong>n</strong> = tamanho da amostra
+                    </p>
+                </div>
+
+                <div class="caracteristicas-box">
+                    <h4>📌 Características</h4>
+                    <ul>
+                        <li>✅ <strong>Simétrica</strong> em torno de 0 (assim como a normal padrão)</li>
+                        <li>✅ <strong>Mais dispersa</strong> que a normal (caudas mais largas)</li>
+                        <li>✅ Depende de um único parâmetro: os <strong>graus de liberdade</strong> (ν)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: GRAUS DE LIBERDADE
+            ======================================== -->
+            <section id="graus-liberdade" class="aula-section">
+                <h2>3. 📊 Graus de Liberdade (ν)</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        Os <strong>graus de liberdade</strong> representam a quantidade de informação 
+                        disponível para estimar a variância.
+                    </p>
+                    <p class="formula-destaque">
+                        ν = n − 1
+                    </p>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-graus">
+                        <thead>
+                            <tr>
+                                <th>ν</th>
+                                <th>Forma da distribuição</th>
+                                <th>Comparação com a Normal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pequeno</strong> (ex: 1, 2)</td>
+                                <td>Caudas <strong>muito largas</strong></td>
+                                <td>Muito mais dispersa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Médio</strong> (ex: 10)</td>
+                                <td>Caudas <strong>moderadamente largas</strong></td>
+                                <td>Um pouco mais dispersa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Grande</strong> (ex: 30, 50)</td>
+                                <td>Praticamente igual à normal</td>
+                                <td>Quase idêntica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ν → ∞</strong></td>
+                                <td>Igual à normal</td>
+                                <td>t → Normal Padrão</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Conclusão</h4>
+                    <ul>
+                        <li>
+                            Quanto <strong>menor</strong> a amostra, <strong>mais incerteza</strong> 
+                            → caudas mais largas
+                        </li>
+                        <li>
+                            Quanto <strong>maior</strong> a amostra, <strong>menos incerteza</strong> 
+                            → aproxima-se da normal
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: COMPARAÇÃO t-STUDENT vs NORMAL
+            ======================================== -->
+            <section id="comparacao" class="aula-section">
+                <h2>4. 📊 Comparação: t-Student vs Normal</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-comparacao">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Normal (Z)</th>
+                                <th>t-Student</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Parâmetros</strong></td>
+                                <td>μ, σ</td>
+                                <td>ν (graus de liberdade)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conhece σ?</strong></td>
+                                <td>✅ Sim</td>
+                                <td>❌ Não (usa s)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tamanho da amostra</strong></td>
+                                <td>Qualquer n (se σ conhecido)</td>
+                                <td>Qualquer n (especialmente n &lt; 30)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Caudas</strong></td>
+                                <td>Fixas</td>
+                                <td>Mais largas (para ν pequeno)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aproximação</strong></td>
+                                <td>—</td>
+                                <td>t → Z quando ν → ∞</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="quando-usar-box">
+                    <h4>📌 Quando usar cada uma?</h4>
+                    <div class="grid-2col">
+                        <div class="card">
+                            <h4>✅ Use Normal (Z)</h4>
+                            <ul>
+                                <li>σ <strong>conhecido</strong> (qualquer n)</li>
+                                <li>σ desconhecido e <strong>n ≥ 30</strong> (pelo TLC)</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>✅ Use t-Student</h4>
+                            <ul>
+                                <li>σ <strong>desconhecido</strong> e <strong>n &lt; 30</strong></li>
+                                <li>σ desconhecido e <strong>n ≥ 30</strong> (opcional)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: TABELA t-STUDENT
+            ======================================== -->
+            <section id="tabela-t" class="aula-section">
+                <h2>5. 📋 Tabela t-Student</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-t">
+                        <thead>
+                            <tr>
+                                <th>ν</th>
+                                <th>t<sub>0,90</sub></th>
+                                <th>t<sub>0,95</sub></th>
+                                <th>t<sub>0,975</sub></th>
+                                <th>t<sub>0,995</sub></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>3,078</td><td>6,314</td><td>12,706</td><td>63,657</td></tr>
+                            <tr><td>2</td><td>1,886</td><td>2,920</td><td>4,303</td><td>9,925</td></tr>
+                            <tr><td>3</td><td>1,638</td><td>2,353</td><td>3,182</td><td>5,841</td></tr>
+                            <tr><td>4</td><td>1,533</td><td>2,132</td><td>2,776</td><td>4,604</td></tr>
+                            <tr><td>5</td><td>1,476</td><td>2,015</td><td>2,571</td><td>4,032</td></tr>
+                            <tr><td>6</td><td>1,440</td><td>1,943</td><td>2,447</td><td>3,707</td></tr>
+                            <tr><td>7</td><td>1,415</td><td>1,895</td><td>2,365</td><td>3,499</td></tr>
+                            <tr><td>8</td><td>1,397</td><td>1,860</td><td>2,306</td><td>3,355</td></tr>
+                            <tr><td>9</td><td>1,383</td><td>1,833</td><td>2,262</td><td>3,250</td></tr>
+                            <tr><td>10</td><td>1,372</td><td>1,812</td><td>2,228</td><td>3,169</td></tr>
+                            <tr><td>15</td><td>1,341</td><td>1,753</td><td>2,131</td><td>2,947</td></tr>
+                            <tr><td>20</td><td>1,325</td><td>1,725</td><td>2,086</td><td>2,845</td></tr>
+                            <tr><td>25</td><td>1,316</td><td>1,708</td><td>2,060</td><td>2,787</td></tr>
+                            <tr><td>30</td><td>1,310</td><td>1,697</td><td>2,042</td><td>2,750</td></tr>
+                            <tr><td>40</td><td>1,303</td><td>1,684</td><td>2,021</td><td>2,704</td></tr>
+                            <tr><td>50</td><td>1,299</td><td>1,676</td><td>2,009</td><td>2,678</td></tr>
+                            <tr><td>100</td><td>1,290</td><td>1,660</td><td>1,984</td><td>2,626</td></tr>
+                            <tr id="tab">
+                                <td>∞</td>
+                                <td>1,282</td>
+                                <td>1,645</td>
+                                <td>1,960</td>
+                                <td>2,576</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="como-ler-box">
+                    <h4>📌 Como ler</h4>
+                    <ul>
+                        <li><strong>Linha:</strong> graus de liberdade (ν = n − 1)</li>
+                        <li><strong>Coluna:</strong> nível de confiança desejado</li>
+                        <li><strong>Valor:</strong> t crítico para o nível especificado</li>
+                    </ul>
+                    <div class="exemplo-leitura">
+                        <p><strong>Exemplo:</strong> ν = 9, coluna t<sub>0,975</sub> → <strong>2,262</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>6. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1 -->
+                <h3>📌 Exemplo 1 — Encontrando o t crítico</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma amostra de <strong>n = 10</strong> elementos foi 
+                        coletada. Encontre o valor de <strong>t</strong> para um nível de confiança de 
+                        <strong>95%</strong> (bicaudal).
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular os graus de liberdade</h4>
+                                <p>ν = n − 1 = 10 − 1 = <strong>9</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar a coluna</h4>
+                                <p>Nível de confiança 95% → t<sub>0,975</sub></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Ler na tabela</h4>
+                                <p>ν = 9, coluna t<sub>0,975</sub> → <strong>2,262</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ t<sub>0,975; 9</sub> = <strong>2,262</strong>
+                    </p>
+                </div>
+
+                <!-- Exemplo 2 -->
+                <h3>📌 Exemplo 2 — Comparando com a Normal</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Compare o valor crítico para IC 95% usando 
+                        t-Student (n = 10) e Normal.
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>t-Student</h4>
+                                <p>ν = 9 → t<sub>0,975; 9</sub> = <strong>2,262</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Normal</h4>
+                                <p>Z<sub>0,975</sub> = <strong>1,960</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Comparar</h4>
+                                <p>2,262 > 1,960 → intervalo <strong>mais largo</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ O intervalo com t-Student será <strong>mais largo</strong>, refletindo a 
+                        maior incerteza.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3 -->
+                <h3>📌 Exemplo 3 — Cálculo da estatística t</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma amostra de <strong>10</strong> alunos teve 
+                        nota média <strong>7,5</strong> e desvio padrão amostral <strong>s = 1,2</strong>. 
+                        Teste se a média populacional é diferente de <strong>7,0</strong>.
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar os dados</h4>
+                                <p>n = 10 | x̄ = 7,5 | s = 1,2 | μ₀ = 7,0</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular o erro padrão</h4>
+                                <p>EP = s / √n = 1,2 / √10 = 0,379</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular t</h4>
+                                <p>t = (7,5 − 7,0) / 0,379 = <strong>1,32</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">4</span>
+                            <div class="passo-conteudo">
+                                <h4>Comparar com o crítico</h4>
+                                <p>t<sub>0,975; 9</sub> = 2,262</p>
+                                <p>1,32 < 2,262 → <strong>não rejeita</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ Não rejeitamos a hipótese de que a média é 7,0.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: PROPRIEDADES DA t-STUDENT
+            ======================================== -->
+            <section id="propriedades" class="aula-section">
+                <h2>7. 📊 Propriedades da Distribuição t</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-propriedades">
+                        <thead>
+                            <tr>
+                                <th>Propriedade</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td>0 (para ν > 1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância</strong></td>
+                                <td>ν / (ν − 2) (para ν > 2)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Assimetria</strong></td>
+                                <td>0 (simétrica)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Curtose</strong></td>
+                                <td>3 + 6/(ν − 4) (para ν > 4)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Interpretação</h4>
+                    <ul>
+                        <li>
+                            A variância é <strong>maior que 1</strong> (que é o valor da normal padrão)
+                        </li>
+                        <li>
+                            Quanto <strong>menor</strong> ν, <strong>maior</strong> a variância
+                        </li>
+                        <li>
+                            Quando ν → ∞, a variância tende a <strong>1</strong> (normal)
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 8: CONEXÕES E FERRAMENTAS
+            ======================================== -->
+            <section id="conexoes-ferramentas" class="aula-section">
+                <h2>8. 🔗 Conexões com Módulos Anteriores e Futuros</h2>
+
+                <div class="conexao-grid">
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📊</span>
+                        <div>
+                            <h4>Módulo 6 — Aula 3 (Normal)</h4>
+                            <p>
+                                A t-Student é uma <strong>generalização</strong> da normal para 
+                                σ desconhecido. Quando ν → ∞, t → Z.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📈</span>
+                        <div>
+                            <h4>Módulo 5 — Amostragem e Estimação</h4>
+                            <p>
+                                A t-Student será usada para intervalos de confiança quando 
+                                σ é desconhecido.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📊</span>
+                        <div>
+                            <h4>Módulo 9 — Intervalos de Confiança</h4>
+                            <p>
+                                O t crítico é usado no lugar do Z quando σ é desconhecido.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">🧪</span>
+                        <div>
+                            <h4>Módulo 10 — Testes de Hipótese</h4>
+                            <p>
+                                O <strong>teste t</strong> é um dos testes mais utilizados na estatística.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule t-Student nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular a distribuição t-Student nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-tstudent.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule t-Student<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-tstudent.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule t-Student<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-tstudent.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule t-Student<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a distribuição t-Student é mais adequada que a normal para amostras pequenas?"
+                    </blockquote>
+                    <blockquote>
+                        "O que acontece com a forma da t-Student quando os graus de liberdade aumentam?"
+                    </blockquote>
+                    <blockquote>
+                        "Quando você usaria a t-Student em vez da normal em um problema prático?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A distribuição t-Student é 
+                        uma ferramenta fundamental para a estatística inferencial.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula4.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

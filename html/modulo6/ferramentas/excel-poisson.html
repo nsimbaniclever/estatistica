@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Distribuição de Poisson | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula4.html">Aula 04</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="sql-poisson.html">SQL</a></li>
+                        <li><a href="python-poisson.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição de Poisson</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades de Poisson com a função POISSON.DIST
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Chamadas em um call center</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CONHECER A FUNÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Conhecer a função POISSON.DIST</h2>
+                <p>
+                    O Excel possui a função <strong><code>=POISSON.DIST()</code></strong> para calcular 
+                    probabilidades da distribuição de Poisson.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Sintaxe da função</p>
+                    <p class="formula-principal">=POISSON.DIST(k; lambda; cumulativo)</p>
+                    <p class="formula-desc">
+                        <strong>k</strong> = número de ocorrências | 
+                        <strong>lambda</strong> = taxa média (λ) | 
+                        <strong>cumulativo</strong> = FALSO (pontual) ou VERDADEIRO (acumulado)
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Parâmetros</h4>
+                    <ul>
+                        <li><strong>k:</strong> Número de ocorrências que você quer calcular</li>
+                        <li><strong>lambda:</strong> Taxa média de ocorrências no intervalo</li>
+                        <li><strong>cumulativo:</strong> 
+                            <ul>
+                                <li><strong>FALSO</strong> → Probabilidade exata de k ocorrências</li>
+                                <li><strong>VERDADEIRO</strong> → Probabilidade acumulada até k ocorrências</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: EXEMPLO 1 — PROBABILIDADE EXATA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Exemplo 1 — Probabilidade Exata</h2>
+                <p>
+                    <strong>Problema:</strong> Um call center recebe em média 3 chamadas por minuto (λ = 3). 
+                    Qual a probabilidade de receber <strong>exatamente 2 chamadas</strong> em um minuto?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>k = 2</strong> (chamadas desejadas)</li>
+                        <li><strong>lambda = 3</strong> (média por minuto)</li>
+                        <li><strong>cumulativo = FALSO</strong> (probabilidade exata)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=POISSON.DIST(2; 3; FALSO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,2241</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>22,41%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Há 22,41% de chance de receber exatamente 2 chamadas em um minuto.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 2 — PROBABILIDADE ACUMULADA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 2 — Probabilidade Acumulada</h2>
+                <p>
+                    <strong>Problema:</strong> Qual a probabilidade de receber <strong>até 2 chamadas</strong> 
+                    em um minuto (λ = 3)?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>k = 2</strong></li>
+                        <li><strong>lambda = 3</strong></li>
+                        <li><strong>cumulativo = VERDADEIRO</strong> (P(X ≤ 2))</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A2</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=POISSON.DIST(2; 3; VERDADEIRO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,4232</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de receber até 2 chamadas é <strong>42,32%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Em 42,32% dos minutos, o call center recebe 2 ou menos chamadas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 3 — AJUSTE DE INTERVALO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 3 — Ajuste de Intervalo</h2>
+                <p>
+                    <strong>Problema:</strong> Um posto de saúde atende em média 15 pacientes por hora. 
+                    Qual a probabilidade de atender <strong>exatamente 3 pacientes</strong> em <strong>10 minutos</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>Taxa original:</strong> 15 pacientes/hora</li>
+                        <li><strong>Intervalo:</strong> 10 minutos = 10/60 = 1/6 hora</li>
+                        <li><strong>λ = 15 × (1/6) = 2,5</strong></li>
+                        <li><strong>k = 3</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A3</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=POISSON.DIST(3; 2,5; FALSO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,2138</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>21,38%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Há 21,38% de chance de atender exatamente 3 pacientes em 10 minutos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: TABELA COMPLETA DE PROBABILIDADES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Tabela Completa de Probabilidades</h2>
+                <p>
+                    Podemos criar uma tabela com todas as probabilidades para λ = 3.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Na coluna A, liste os valores de k (0 a 10)</p>
+                    <p>2. Na coluna B, insira a fórmula para cada k:</p>
+                    <div class="code-box">
+                        <pre><code>=POISSON.DIST(A1; 3; FALSO)</code></pre>
+                    </div>
+                    <p>3. Na coluna C, insira a fórmula acumulada:</p>
+                    <div class="code-box">
+                        <pre><code>=POISSON.DIST(A1; 3; VERDADEIRO)</code></pre>
+                    </div>
+                    <p>4. Arraste as fórmulas para as demais linhas</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>k</th>
+                                    <th>P(X = k)</th>
+                                    <th>P(X ≤ k)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>4,98%</td><td>4,98%</td></tr>
+                                <tr><td>1</td><td>14,94%</td><td>19,92%</td></tr>
+                                <tr><td>2</td><td>22,41%</td><td>42,32%</td></tr>
+                                <tr><td>3</td><td>22,41%</td><td>64,73%</td></tr>
+                                <tr><td>4</td><td>16,81%</td><td>81,54%</td></tr>
+                                <tr><td>5</td><td>10,08%</td><td>91,62%</td></tr>
+                                <tr><td>6</td><td>5,04%</td><td>96,66%</td></tr>
+                                <tr><td>7</td><td>2,16%</td><td>98,82%</td></tr>
+                                <tr><td>8</td><td>0,81%</td><td>99,63%</td></tr>
+                                <tr><td>9</td><td>0,27%</td><td>99,90%</td></tr>
+                                <tr><td>10</td><td>0,08%</td><td>99,98%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: PARÂMETROS DA DISTRIBUIÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Parâmetros da Distribuição</h2>
+                <p>
+                    Os parâmetros da Poisson podem ser calculados diretamente com fórmulas simples.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Para λ = 3:</p>
+                    <ul>
+                        <li><strong>Média (μ):</strong> <code>=3</code> → 3</li>
+                        <li><strong>Variância (σ²):</strong> <code>=3</code> → 3</li>
+                        <li><strong>Desvio Padrão (σ):</strong> <code>=RAIZ(3)</code> → 1,73</li>
+                    </ul>
+                    <div class="destaque-box">
+                        <p>✅ Média = <strong>3</strong> | Variância = <strong>3</strong> | DP = <strong>1,73</strong></p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Observação:</strong> Na Poisson, a média e a variância são <strong>iguais</strong>!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Probabilidade Pontual</strong></td>
+                                <td><code>=POISSON.DIST(k; λ; FALSO)</code></td>
+                                <td>P(X = k)</td>
+                                <td>0,2241</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probabilidade Acumulada</strong></td>
+                                <td><code>=POISSON.DIST(k; λ; VERDADEIRO)</code></td>
+                                <td>P(X ≤ k)</td>
+                                <td>0,4232</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td><code>=λ</code></td>
+                                <td>μ = λ</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância</strong></td>
+                                <td><code>=λ</code></td>
+                                <td>σ² = λ</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvio Padrão</strong></td>
+                                <td><code>=RAIZ(λ)</code></td>
+                                <td>σ = √λ</td>
+                                <td>1,73</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>FALSO</code></strong> para calcular a probabilidade de 
+                        <strong>exatamente k</strong> ocorrências.
+                    </p>
+                    <p>
+                        Use <strong><code>VERDADEIRO</code></strong> para calcular a probabilidade de 
+                        <strong>até k</strong> ocorrências (acumulada).
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            Em versões mais antigas do Excel (2010 ou anteriores), a função se chama 
+                            <strong><code>=POISSON()</code></strong> (sem o .DIST).
+                        </p>
+                        <p>
+                            A sintaxe é a mesma: <code>=POISSON(k; λ; cumulativo)</code>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula4.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="sql-poisson.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

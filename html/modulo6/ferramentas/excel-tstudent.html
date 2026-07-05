@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Distribuição t-Student | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+        #tab{
+            background:#dbeafe;
+            font-weight:700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula5.html">Aula 05</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="sql-tstudent.html">SQL</a></li>
+                        <li><a href="python-tstudent.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição t-Student</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular valores críticos e probabilidades com a função DIST.T
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: t crítico para n=10</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CONHECER AS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Conhecer as funções do Excel para t-Student</h2>
+                <p>
+                    O Excel possui duas funções principais para a distribuição t-Student:
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Funções</p>
+                    <p class="formula-principal">=DIST.T(x; gl; caudas)</p>
+                    <p class="formula-desc">Calcula a probabilidade acumulada</p>
+                    <p class="formula-principal">=INV.T(probabilidade; gl)</p>
+                    <p class="formula-desc">Calcula o valor t (bicaudal)</p>
+                    <p class="formula-principal">=INV.T.BC(probabilidade; gl)</p>
+                    <p class="formula-desc">Calcula o valor t (unicaudal)</p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Parâmetros</h4>
+                    <ul>
+                        <li><strong>DIST.T:</strong> x, gl (graus de liberdade), caudas (1 ou 2)</li>
+                        <li><strong>INV.T:</strong> probabilidade (bicaudal), gl</li>
+                        <li><strong>INV.T.BC:</strong> probabilidade (unicaudal), gl</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: EXEMPLO 1 — T CRÍTICO (BICAUDAL)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Exemplo 1 — Encontrando o t crítico (bicaudal)</h2>
+                <p>
+                    <strong>Problema:</strong> Uma amostra de <strong>n = 10</strong> elementos foi 
+                    coletada. Encontre o valor de <strong>t</strong> para um nível de confiança de 
+                    <strong>95%</strong> (bicaudal).
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 10</strong> → ν = 9</li>
+                        <li><strong>Nível de confiança:</strong> 95%</li>
+                        <li><strong>Bicaudal</strong> → probabilidade = 0,975</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=INV.T(0,975; 9)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 2,262</p>
+                    <div class="destaque-box">
+                        <p>✅ t<sub>0,975; 9</sub> = <strong>2,262</strong></p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Para um IC 95% com n=10, use t = 2,262.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 2 — T CRÍTICO (UNICAUDAL)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 2 — Encontrando o t crítico (unicaudal)</h2>
+                <p>
+                    <strong>Problema:</strong> Encontre o valor de <strong>t</strong> para um teste 
+                    unilateral com <strong>α = 0,05</strong> e <strong>n = 15</strong>.
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 15</strong> → ν = 14</li>
+                        <li><strong>α = 0,05</strong> (unicaudal)</li>
+                        <li><strong>probabilidade = 1 − α = 0,95</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A2</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=INV.T.BC(0,95; 14)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,761</p>
+                    <div class="destaque-box">
+                        <p>✅ t<sub>0,95; 14</sub> = <strong>1,761</strong></p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Para um teste unilateral com α=0,05 e n=15, use t = 1,761.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 3 — PROBABILIDADE ACUMULADA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 3 — Calculando a probabilidade acumulada</h2>
+                <p>
+                    <strong>Problema:</strong> Com <strong>n = 10</strong> (ν = 9), qual a probabilidade 
+                    de <strong>t ≤ 2,262</strong> (bicaudal)?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>ν = 9</strong></li>
+                        <li><strong>t = 2,262</strong></li>
+                        <li><strong>caudas = 2</strong> (bicaudal)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A3</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.T(2,262; 9; 2)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,05</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>5%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> P(|t| ≥ 2,262) = 5% (α = 0,05).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: EXEMPLO 4 — COMPARAÇÃO COM A NORMAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Exemplo 4 — Comparação t vs Normal</h2>
+                <p>
+                    <strong>Problema:</strong> Compare o valor crítico para IC 95% usando 
+                    t-Student (n = 10) e Normal.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p><strong>t-Student (ν = 9):</strong></p>
+                    <div class="code-box">
+                        <pre><code>=INV.T(0,975; 9)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 2,262</p>
+
+                    <p><strong>Normal (Z):</strong></p>
+                    <div class="code-box">
+                        <pre><code>=INV.NORMP(0,975)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 1,960</p>
+
+                    <div class="destaque-box">
+                        <p>✅ t = <strong>2,262</strong> > Z = <strong>1,960</strong></p>
+                        <p>✅ O intervalo com t-Student é <strong>mais largo</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: TABELA DE VALORES CRÍTICOS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Tabela de Valores Críticos</h2>
+                <p>
+                    Podemos criar uma tabela com os valores críticos para diferentes níveis de confiança.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Na coluna A, liste os graus de liberdade (1 a 30)</p>
+                    <p>2. Na coluna B, insira a fórmula para IC 95%:</p>
+                    <div class="code-box">
+                        <pre><code>=INV.T(0,975; A1)</code></pre>
+                    </div>
+                    <p>3. Na coluna C, insira a fórmula para IC 99%:</p>
+                    <div class="code-box">
+                        <pre><code>=INV.T(0,995; A1)</code></pre>
+                    </div>
+                    <p>4. Arraste as fórmulas para as demais linhas</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>ν (gl)</th>
+                                    <th>t (95%)</th>
+                                    <th>t (99%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>12,706</td><td>63,657</td></tr>
+                                <tr><td>2</td><td>4,303</td><td>9,925</td></tr>
+                                <tr><td>3</td><td>3,182</td><td>5,841</td></tr>
+                                <tr><td>4</td><td>2,776</td><td>4,604</td></tr>
+                                <tr><td>5</td><td>2,571</td><td>4,032</td></tr>
+                                <tr><td>10</td><td>2,228</td><td>3,169</td></tr>
+                                <tr><td>20</td><td>2,086</td><td>2,845</td></tr>
+                                <tr><td>30</td><td>2,042</td><td>2,750</td></tr>
+                                <tr id="tab">
+                                    <td>∞</td>
+                                    <td>1,960</td>
+                                    <td>2,576</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Objetivo</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>t crítico (bicaudal)</strong></td>
+                                <td><code>=INV.T(probabilidade; gl)</code></td>
+                                <td>2,262</td>
+                            </tr>
+                            <tr>
+                                <td><strong>t crítico (unicaudal)</strong></td>
+                                <td><code>=INV.T.BC(probabilidade; gl)</code></td>
+                                <td>1,761</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probabilidade (bicaudal)</strong></td>
+                                <td><code>=DIST.T(t; gl; 2)</code></td>
+                                <td>0,05</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probabilidade (unicaudal)</strong></td>
+                                <td><code>=DIST.T(t; gl; 1)</code></td>
+                                <td>0,025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>INV.T()</code></strong> para valores críticos <strong>bicaudais</strong> 
+                        (intervalos de confiança).
+                    </p>
+                    <p>
+                        Use <strong><code>INV.T.BC()</code></strong> para valores críticos <strong>unicaudais</strong> 
+                        (testes de hipótese).
+                    </p>
+                    <p>
+                        Para a <strong>distribuição normal</strong>, use <code>=INV.NORMP()</code> 
+                        em vez de <code>=INV.T()</code>.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            Em versões antigas do Excel (2010 ou anteriores), a função 
+                            <strong><code>=INV.T()</code></strong> pode não existir. 
+                            Use <strong><code>=TINV(probabilidade; gl)</code></strong> para bicaudal.
+                        </p>
+                        <p>
+                            Para unicaudal, calcule <code>=TINV(2*probabilidade; gl)</code>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula5.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="sql-tstudent.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

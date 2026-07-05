@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Aula 1: Distribuição Binomial | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo6/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #paragrafo{
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        #paragrafos{
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        #paragra{
+            margin-top: 12px;
+            margin-bottom: 0;
+            font-style: italic;
+            color: #004080;
+        }
+        #listas{
+            margin: 5px 0 0 20px;
+            color: #1a3b5c;
+            font-weight: 500;
+        }
+        #tit{
+            margin-top: 0;
+            color: #004080;
+        }
+        #resumo{
+            margin-top: 25px;
+            padding: 18px 22px;
+            background: linear-gradient(135deg, #f0f7ff, #e6f0fa);
+            border-radius: 12px;
+            border: 1px solid #b8d4f0;
+        }
+        #div{
+            margin-top: 15px;
+            padding: 12px 16px;
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            border-radius: 6px;
+        }
+        #lista{
+            margin-top: 8px;
+            padding-left: 20px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição Binomial: O <span class="highlight">Modelo de Contagem de Sucessos</span></h1>
+                <p class="aula-subtitle">
+                    Quando uma variável conta o número de sucessos em n tentativas independentes
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — O EXPERIMENTO DE BERNOULLI
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🎯 Introdução — O Experimento de Bernoulli</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        Um <strong>experimento de Bernoulli</strong> é um experimento aleatório com 
+                        <strong>apenas dois resultados possíveis</strong>:
+                    </p>
+                    <ul>
+                        <li><strong>Sucesso</strong> (S) — com probabilidade <strong>p</strong></li>
+                        <li><strong>Falha</strong> (F) — com probabilidade <strong>q = 1 - p</strong></li>
+                    </ul>
+                </div>
+
+                <h3>📌 Exemplos</h3>
+                <div class="exemplos-grid">
+                    <div class="exemplo-card">
+                        <span class="exemplo-icon">🪙</span>
+                        <h4>Lançamento de moeda</h4>
+                        <p>Sucesso: Cara (p = 0,5)<br>Falha: Coroa (q = 0,5)</p>
+                    </div>
+                    <div class="exemplo-card">
+                        <span class="exemplo-icon">🔧</span>
+                        <h4>Controle de qualidade</h4>
+                        <p>Sucesso: Peça defeituosa (p = 0,08)<br>Falha: Peça boa (q = 0,92)</p>
+                    </div>
+                    <div class="exemplo-card">
+                        <span class="exemplo-icon">🗳️</span>
+                        <h4>Pesquisa eleitoral</h4>
+                        <p>Sucesso: Vota sim (p = 0,60)<br>Falha: Vota não (q = 0,40)</p>
+                    </div>
+                </div>
+
+                <div class="caracteristicas-box">
+                    <h4>📐 Características</h4>
+                    <ul>
+                        <li>A probabilidade de sucesso (<strong>p</strong>) é <strong>constante</strong> em cada ensaio</li>
+                        <li>Os ensaios são <strong>independentes</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: DEFINIÇÃO DA DISTRIBUIÇÃO BINOMIAL
+            ======================================== -->
+            <section id="definicao" class="aula-section">
+                <h2>2. 📊 A Distribuição Binomial — Definição</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>distribuição binomial</strong> descreve o <strong>número de sucessos</strong> 
+                        em uma sequência de <strong>n</strong> experimentos de Bernoulli independentes, 
+                        com probabilidade de sucesso <strong>p</strong> constante.
+                    </p>
+                </div>
+
+                <div class="variavel-box">
+                    <h4>🎲 Variável Aleatória</h4>
+                    <p>
+                        <strong>X</strong> = número de sucessos em <strong>n</strong> ensaios
+                    </p>
+                    <p>
+                        <strong>Valores possíveis:</strong> X = 0, 1, 2, ..., n
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: FÓRMULA E PARÂMETROS
+            ======================================== -->
+            <section id="formula" class="aula-section">
+                <h2>3. 📐 Fórmula da Distribuição Binomial</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula Geral</p>
+                    <p class="formula-principal">
+                        P(X = k) = C(n,k) · p<sup>k</sup> · (1-p)<sup>n-k</sup>
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>n</strong> = número de ensaios | <strong>k</strong> = número de sucessos |
+                        <strong>p</strong> = probabilidade de sucesso | <strong>C(n,k)</strong> = combinação
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">🧮 Combinação</p>
+                    <p class="formula-principal">
+                        C(n,k) = n! / (k! · (n-k)!)
+                    </p>
+                </div>
+
+                <h3>📊 Parâmetros da Distribuição</h3>
+                <div class="tabela-wrapper">
+                    <table class="tabela-parametros">
+                        <thead>
+                            <tr>
+                                <th>Parâmetro</th>
+                                <th>Fórmula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média (μ)</strong></td>
+                                <td>μ = n · p</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância (σ²)</strong></td>
+                                <td>σ² = n · p · (1-p)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvio Padrão (σ)</strong></td>
+                                <td>σ = √(n · p · (1-p))</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: CONDIÇÕES PARA APLICAR A BINOMIAL
+            ======================================== -->
+           <section id="condicoes" class="aula-section">
+                <h2>4. 📋 Condições para Aplicar a Binomial</h2>
+
+                <div class="condicoes-box">
+                    <!-- Condição 1 -->
+                    <div class="condicao-item">
+                        <span class="condicao-numero">1</span>
+                        <div class="condicao-conteudo">
+                            <h4>Número fixo de ensaios (n)</h4>
+                            <p>A quantidade de repetições do experimento deve ser <strong>fixa e conhecida</strong> antes de começar. Você decide antecipadamente quantas vezes vai repetir o teste.</p>
+                            <ul id="lista">
+                                <li>✅ <strong>Certo:</strong> "Vou lançar o dado exatamente 20 vezes."</li>
+                                <li>❌ <strong>Errado:</strong> "Vou lançar o dado até sair o número 6." <em>(Aqui o número de tentativas é aleatório → use <strong>Geométrica</strong>)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Condição 2 -->
+                    <div class="condicao-item">
+                        <span class="condicao-numero">2</span>
+                        <div class="condicao-conteudo">
+                            <h4>Dois resultados possíveis (Sucesso/Falha)</h4>
+                            <p>Cada tentativa deve ter apenas <strong>dois resultados</strong> possíveis e mutualmente exclusivos: <strong>sucesso</strong> (o que você quer contar) e <strong>fracasso</strong> (o resto).</p>
+                            <ul id="lista">
+                                <li>✅ <strong>Certo:</strong> Verificar se uma peça é <strong>Defeituosa</strong> ou <strong>Não defeituosa</strong>.</li>
+                                <li>❌ <strong>Errado:</strong> Jogar um dado comum e querer contar a frequência de cada um dos 6 números. <em>(Use <strong>Multinomial</strong>)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Condição 3 -->
+                    <div class="condicao-item">
+                        <span class="condicao-numero">3</span>
+                        <div class="condicao-conteudo">
+                            <h4>Probabilidade constante (p)</h4>
+                            <p>A probabilidade de <strong>sucesso (p)</strong> deve ser a <strong>mesma em todas as tentativas</strong>. Ela não pode mudar de um teste para o outro.</p>
+                            <ul id="lista">
+                                <li>✅ <strong>Certo:</strong> Jogar uma moeda viciada onde a chance de cara é 40%. A cada jogada, a probabilidade continua 40%.</li>
+                                <li>❌ <strong>Errado:</strong> A probabilidade de chover no Rio de Janeiro em um dia de verão é uma, mas em um dia de inverno é outra. <em>(Probabilidade não é constante)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Condição 4 -->
+                    <div class="condicao-item">
+                        <span class="condicao-numero">4</span>
+                        <div class="condicao-conteudo">
+                            <h4>Ensaios independentes</h4>
+                            <p>Cada experimento (cada "jogada") não pode influenciar os outros. O resultado de um <strong>não afeta</strong> a probabilidade do próximo.</p>
+                            <ul id="lista">
+                                <li>✅ <strong>Certo:</strong> Jogar uma moeda 10 vezes. O resultado de cada jogada é independente.</li>
+                                <li>❌ <strong>Errado:</strong> Retirar bolas de uma urna <strong>sem reposição</strong>. Se você tirar uma vermelha e não devolvê-la, a probabilidade da próxima muda. <em>(Use <strong>Hipergeométrica</strong>)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atenção Box (já existente, mas vou complementar com a regra de ouro) -->
+                <div class="atencao-box">
+                    <p>
+                        <strong>⚠️ Atenção:</strong> Se <strong>qualquer</strong> uma das 4 condições acima não for satisfeita, a Distribuição Binomial 
+                        <strong>não é o modelo adequado</strong>.
+                    </p>
+                    
+                    <!-- ⭐ NOVIDADE: Regra de Ouro que o professor adora cobrar -->
+                    <div id="div">
+                        <p id="paragrafo">
+                            <strong>💡 Regra de Ouro (Amostragem sem reposição):</strong> 
+                            Se o tamanho da sua amostra (<strong>n</strong>) for <strong>≤ 5%</strong> do tamanho da população total (<strong>N</strong>), você <strong>pode</strong> usar a Binomial como aproximação, mesmo sem reposição. 
+                            Caso contrário (n > 5% de N), a Binomial <strong>não serve</strong> e você deve usar a <strong>Hipergeométrica</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bônus: Resumo prático para o aluno testar rapidamente -->
+                <div id="resumo">
+                    <h4 id="tit">🧪 Teste Rápido: A Binomial serve para o meu problema?</h4>
+                    <p id="paragrafos">Faça estas 4 perguntas ao seu enunciado:</p>
+                    <ol id="listas">
+                        <li>O experimento tem um número <strong>fixo</strong> de repetições?</li>
+                        <li>Cada repetição tem apenas <strong>sucesso ou fracasso</strong>?</li>
+                        <li>A chance de sucesso (<strong>p</strong>) é sempre a <strong>mesma</strong>?</li>
+                        <li>Os resultados são <strong>independentes</strong>?</li>
+                    </ol>
+                    <p id="paragra">
+                        ✅ Se todas as respostas forem <strong>"SIM"</strong> → Use Binomial.<br>
+                        ❌ Se qualquer resposta for <strong>"NÃO"</strong> → Binomial não é adequada.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>5. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1 -->
+                <h3>📌 Exemplo 1 — Moeda</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma moeda honesta é lançada 5 vezes. 
+                        Qual a probabilidade de obter <strong>exatamente 3 caras</strong>?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar os parâmetros</h4>
+                                <p>n = 5 (lançamentos) | k = 3 (caras desejadas) | p = 0,5</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a combinação</h4>
+                                <p>C(5,3) = 5! / (3! · 2!) = 10</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(X=3) = 10 · (0,5)³ · (0,5)² = 10 · 0,125 · 0,25 = 0,3125</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é <strong>31,25%</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2 -->
+                <h3>📌 Exemplo 2 — Controle de Qualidade</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma fábrica, <strong>8%</strong> das peças são defeituosas. 
+                        Em uma amostra de <strong>15</strong> peças, qual a probabilidade de encontrar 
+                        <strong>exatamente 2</strong> defeituosas?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar os parâmetros</h4>
+                                <p>n = 15 | k = 2 | p = 0,08</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a combinação</h4>
+                                <p>C(15,2) = 15! / (2! · 13!) = 105</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(X=2) = 105 · (0,08)² · (0,92)¹³ ≈ 0,234</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é de aproximadamente <strong>23,4%</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3 -->
+                <h3>📌 Exemplo 3 — Pesquisa de Opinião</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma eleição, <strong>60%</strong> dos eleitores 
+                        preferem o candidato A. Em uma pesquisa com <strong>10</strong> eleitores, 
+                        qual a probabilidade de que <strong>exatamente 7</strong> prefiram o candidato A?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar os parâmetros</h4>
+                                <p>n = 10 | k = 7 | p = 0,60</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a combinação</h4>
+                                <p>C(10,7) = 10! / (7! · 3!) = 120</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(X=7) = 120 · (0,60)⁷ · (0,40)³ ≈ 0,215</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é de aproximadamente <strong>21,5%</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: VANTAGENS, LIMITAÇÕES E CONEXÕES
+            ======================================== -->
+            <section id="vantagens-conexoes" class="aula-section">
+                <h2>6. ✅ Vantagens, Limitações e Conexões</h2>
+
+                <div class="vantagens-grid">
+                    <div class="vantagem-card">
+                        <span class="vantagem-icon">✅</span>
+                        <h4>Vantagens</h4>
+                        <ul>
+                            <li>Modelo <strong>intuitivo</strong> e fácil de aplicar</li>
+                            <li>Amplamente utilizado em <strong>controle de qualidade</strong></li>
+                            <li>Base para outras distribuições</li>
+                        </ul>
+                    </div>
+
+                    <div class="vantagem-card limitacao">
+                        <span class="vantagem-icon">⚠️</span>
+                        <h4>Limitações</h4>
+                        <ul>
+                            <li>Exige <strong>independência</strong> entre os ensaios</li>
+                            <li>Exige probabilidade <strong>constante</strong></li>
+                            <li>Apenas para variáveis <strong>discretas</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>🔗 Conexão com a Probabilidade (Módulo 5)</h4>
+                    <p>
+                        A fórmula da binomial combina:
+                    </p>
+                    <ul>
+                        <li><strong>Combinação</strong> (Análise Combinatória)</li>
+                        <li><strong>Regra do Produto</strong> (Probabilidade)</li>
+                    </ul>
+                    <p>
+                        Revisão de <strong>probabilidade condicional</strong> e <strong>independência</strong>.
+                    </p>
+                </div>
+
+                <div class="conexao-box conexao-distribuicoes">
+                    <h4>📊 Conexão com outras distribuições</h4>
+                    <ul>
+                        <li><strong>Binomial → Normal:</strong> quando <strong>n</strong> é grande</li>
+                        <li><strong>Binomial → Poisson:</strong> quando <strong>p</strong> é pequeno e <strong>n</strong> é grande</li>
+                    </ul>
+                </div>
+
+                <div class="quando-usar-box">
+                    <h4>📌 Quando usar a Binomial</h4>
+                    <ul>
+                        <li>Contagem de sucessos em um número fixo de tentativas</li>
+                        <li>Processos de qualidade (defeitos)</li>
+                        <li>Pesquisas de opinião (sim/não)</li>
+                        <li>Genética (transmissão de características)</li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule probabilidade binomial nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular a probabilidade binomial nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-binomial.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule binomial<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-binomial.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule binomial<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-binomial.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule binomial<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a distribuição binomial é adequada para modelar o número de defeitos em uma amostra?"
+                    </blockquote>
+                    <blockquote>
+                        "O que acontece com a forma da distribuição binomial quando p se aproxima de 0,5?"
+                    </blockquote>
+                    <blockquote>
+                        "Se a probabilidade de sucesso não for constante, qual distribuição poderia ser usada?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A distribuição binomial é uma 
+                        das ferramentas mais importantes da estatística aplicada.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="../../modulo5/aula4.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

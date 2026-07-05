@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Distribuição Binomial | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula1.html">Aula 01</a></li>
+                        <li><a href="excel-binomial.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="python-binomial.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Binomial</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades binomiais com funções SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Lançamento de moeda</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: ENTENDENDO O DESAFIO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Entendendo o Desafio</h2>
+                <p>
+                    O SQL <strong>não possui</strong> uma função nativa para calcular a distribuição 
+                    binomial diretamente. No entanto, podemos implementar o cálculo usando 
+                    <strong>funções matemáticas</strong> e <strong>recursão</strong>.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Binomial</p>
+                    <p class="formula-principal">
+                        P(X = k) = C(n,k) · p<sup>k</sup> · (1-p)<sup>n-k</sup>
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Componentes da fórmula</h4>
+                    <ul>
+                        <li><strong>Combinação:</strong> C(n,k) = n! / (k! · (n-k)!)</li>
+                        <li><strong>Potência:</strong> p<sup>k</sup> e (1-p)<sup>n-k</sup></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: FUNÇÃO DE FATORIAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Criando a Função de Fatorial</h2>
+                <p>
+                    Para calcular a combinação, precisamos de uma função que calcule o fatorial.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 MySQL</h4>
+                    <div class="code-box">
+                        <pre><code>DELIMITER //
+
+CREATE FUNCTION fatorial(n INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE resultado INT DEFAULT 1;
+    DECLARE i INT DEFAULT 1;
+    
+    WHILE i <= n DO
+        SET resultado = resultado * i;
+        SET i = i + 1;
+    END WHILE;
+    
+    RETURN resultado;
+END //
+
+DELIMITER ;</code></pre>
+                    </div>
+
+                    <h4>📌 PostgreSQL / SQL Server</h4>
+                    <div class="code-box">
+                        <pre><code>-- PostgreSQL
+CREATE OR REPLACE FUNCTION fatorial(n INT)
+RETURNS INT AS $$
+DECLARE
+    resultado INT := 1;
+    i INT := 1;
+BEGIN
+    WHILE i <= n LOOP
+        resultado := resultado * i;
+        i := i + 1;
+    END LOOP;
+    RETURN resultado;
+END;
+$$ LANGUAGE plpgsql;
+
+-- SQL Server
+CREATE FUNCTION dbo.fatorial(@n INT)
+RETURNS INT
+AS
+BEGIN
+    DECLARE @resultado INT = 1;
+    DECLARE @i INT = 1;
+    WHILE @i <= @n
+    BEGIN
+        SET @resultado = @resultado * @i;
+        SET @i = @i + 1;
+    END
+    RETURN @resultado;
+END;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: FUNÇÃO DE COMBINAÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Função de Combinação</h2>
+                <p>
+                    Com a função fatorial, podemos criar uma função para calcular C(n,k).
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE FUNCTION combinacao(n INT, k INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN fatorial(n) / (fatorial(k) * fatorial(n - k));
+END;</code></pre>
+                    </div>
+
+                    <div class="destaque-box">
+                        <p>✅ Teste: <code>SELECT combinacao(5, 3)</code> → <strong>10</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 1 — MOEDA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 1 — Lançamento de Moeda</h2>
+                <p>
+                    <strong>Problema:</strong> Uma moeda honesta é lançada 5 vezes. 
+                    Qual a probabilidade de obter exatamente 3 caras?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 5</strong> (lançamentos)</li>
+                        <li><strong>k = 3</strong> (caras desejadas)</li>
+                        <li><strong>p = 0,5</strong> (probabilidade de cara)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    combinacao(5, 3) AS combinacao,
+    POW(0.5, 3) AS p_k,
+    POW(0.5, 2) AS q_nk,
+    combinacao(5, 3) * POW(0.5, 3) * POW(0.5, 2) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,3125 (31,25%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>31,25%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: FUNÇÃO COMPLETA PARA BINOMIAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Função Completa para Binomial</h2>
+                <p>
+                    Podemos criar uma função completa para calcular a probabilidade binomial.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE FUNCTION prob_binomial(n INT, k INT, p DECIMAL(10,4))
+RETURNS DECIMAL(10,6)
+DETERMINISTIC
+BEGIN
+    DECLARE combinacao INT;
+    DECLARE probabilidade DECIMAL(10,6);
+    
+    SET combinacao = fatorial(n) / (fatorial(k) * fatorial(n - k));
+    SET probabilidade = combinacao * POW(p, k) * POW(1 - p, n - k);
+    
+    RETURN probabilidade;
+END;</code></pre>
+                    </div>
+                    <div class="destaque-box">
+                        <p>✅ Teste: <code>SELECT prob_binomial(5, 3, 0.5)</code> → <strong>0,3125</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: EXEMPLO 2 — CONTROLE DE QUALIDADE
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Exemplo 2 — Controle de Qualidade</h2>
+                <p>
+                    <strong>Problema:</strong> Em uma fábrica, 8% das peças são defeituosas. 
+                    Em uma amostra de 15 peças, qual a probabilidade de encontrar exatamente 2 defeituosas?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 15</strong> (peças na amostra)</li>
+                        <li><strong>k = 2</strong> (defeitos desejados)</li>
+                        <li><strong>p = 0,08</strong> (probabilidade de defeito)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    prob_binomial(15, 2, 0.08) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,234 (23,4%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é de aproximadamente <strong>23,4%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 7: EXEMPLO 3 — PESQUISA DE OPINIÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 7: Exemplo 3 — Pesquisa de Opinião</h2>
+                <p>
+                    <strong>Problema:</strong> Em uma eleição, 60% dos eleitores preferem o candidato A. 
+                    Em uma pesquisa com 10 eleitores, qual a probabilidade de que exatamente 7 prefiram o candidato A?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 10</strong> (eleitores pesquisados)</li>
+                        <li><strong>k = 7</strong> (votos para A desejados)</li>
+                        <li><strong>p = 0,60</strong> (probabilidade de preferir A)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    prob_binomial(10, 7, 0.60) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,215 (21,5%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é de aproximadamente <strong>21,5%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 8: TABELA COMPLETA (SEM FUNÇÃO)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 8: Tabela Completa (Sem Função)</h2>
+                <p>
+                    Se você não quiser criar funções, pode calcular diretamente com uma consulta.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- CÁLCULO DIRETO (SEM FUNÇÕES)
+-- ============================================
+
+SET @n = 5;
+SET @k = 3;
+SET @p = 0.5;
+
+-- Calculando a combinação diretamente
+SET @comb = (SELECT fatorial(@n) / (fatorial(@k) * fatorial(@n - @k)));
+
+-- Calculando a probabilidade
+SELECT 
+    @comb AS combinacao,
+    POW(@p, @k) AS p_k,
+    POW(1 - @p, @n - @k) AS q_nk,
+    @comb * POW(@p, @k) * POW(1 - @p, @n - @k) AS probabilidade;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 9: CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- DISTRIBUIÇÃO BINOMIAL NO SQL
+-- ============================================
+
+-- 1. Função Fatorial (MySQL)
+DELIMITER //
+CREATE FUNCTION fatorial(n INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE resultado INT DEFAULT 1;
+    DECLARE i INT DEFAULT 1;
+    WHILE i <= n DO
+        SET resultado = resultado * i;
+        SET i = i + 1;
+    END WHILE;
+    RETURN resultado;
+END //
+DELIMITER ;
+
+-- 2. Função Combinação
+CREATE FUNCTION combinacao(n INT, k INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN fatorial(n) / (fatorial(k) * fatorial(n - k));
+END;
+
+-- 3. Função Probabilidade Binomial
+CREATE FUNCTION prob_binomial(n INT, k INT, p DECIMAL(10,4))
+RETURNS DECIMAL(10,6)
+DETERMINISTIC
+BEGIN
+    DECLARE combinacao INT;
+    DECLARE probabilidade DECIMAL(10,6);
+    SET combinacao = fatorial(n) / (fatorial(k) * fatorial(n - k));
+    SET probabilidade = combinacao * POW(p, k) * POW(1 - p, n - k);
+    RETURN probabilidade;
+END;
+
+-- 4. Exemplo 1: Moeda (n=5, k=3, p=0.5)
+SELECT prob_binomial(5, 3, 0.5) AS probabilidade;
+
+-- 5. Exemplo 2: Controle de Qualidade (n=15, k=2, p=0.08)
+SELECT prob_binomial(15, 2, 0.08) AS probabilidade;
+
+-- 6. Exemplo 3: Pesquisa de Opinião (n=10, k=7, p=0.60)
+SELECT prob_binomial(10, 7, 0.60) AS probabilidade;
+
+-- 7. Tabela de todas as probabilidades (n=5, p=0.5)
+SELECT 
+    k,
+    prob_binomial(5, k, 0.5) AS p_exata,
+    (SELECT SUM(prob_binomial(5, i, 0.5)) 
+     FROM (SELECT 0 AS i UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5) AS valores 
+     WHERE i <= k) AS p_acumulada
+FROM (SELECT 0 AS k UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5) AS k_valores
+ORDER BY k;
+
+-- 8. Parâmetros da Distribuição (n=5, p=0.5)
+SELECT 
+    5 * 0.5 AS media,
+    5 * 0.5 * (1 - 0.5) AS variancia,
+    SQRT(5 * 0.5 * (1 - 0.5)) AS desvio_padrao;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Função</th>
+                                <th>Descrição</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>fatorial(n)</code></td>
+                                <td>Calcula n!</td>
+                                <td>fatorial(5) = 120</td>
+                            </tr>
+                            <tr>
+                                <td><code>combinacao(n, k)</code></td>
+                                <td>Calcula C(n,k)</td>
+                                <td>combinacao(5,3) = 10</td>
+                            </tr>
+                            <tr>
+                                <td><code>prob_binomial(n, k, p)</code></td>
+                                <td>Calcula P(X = k)</td>
+                                <td>prob_binomial(5,3,0.5) = 0,3125</td>
+                            </tr>
+                            <tr>
+                                <td><code>POW(base, expoente)</code></td>
+                                <td>Potência</td>
+                                <td>POW(0.5, 3) = 0,125</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O SQL <strong>não possui</strong> função nativa para binomial. 
+                        As funções apresentadas são <strong>implementações manuais</strong> 
+                        que podem ser adaptadas para diferentes bancos de dados.
+                    </p>
+                    <p>
+                        Para cálculos mais complexos, considere usar <strong>Python</strong> ou 
+                        <strong>Excel</strong>, que possuem funções nativas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="excel-binomial.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula1.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="python-binomial.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

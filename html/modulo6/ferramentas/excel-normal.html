@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Excel - Distribuição Normal | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/excel.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Excel</a></li>
+                        <li><a href="sql-normal.html">SQL</a></li>
+                        <li><a href="python-normal.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Normal</span> no Excel</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades normais com a função DIST.NORM
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Altura de pessoas</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: CONHECER A FUNÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Conhecer a função DIST.NORM</h2>
+                <p>
+                    O Excel possui a função <strong><code>=DIST.NORM()</code></strong> para calcular 
+                    probabilidades da distribuição normal.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Sintaxe da função</p>
+                    <p class="formula-principal">=DIST.NORM(x; média; desvio_padrao; cumulativo)</p>
+                    <p class="formula-desc">
+                        <strong>x</strong> = valor para o qual se quer a probabilidade | 
+                        <strong>média</strong> = μ | <strong>desvio_padrao</strong> = σ | 
+                        <strong>cumulativo</strong> = FALSO (f.d.p.) ou VERDADEIRO (f.d.a.)
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Parâmetros</h4>
+                    <ul>
+                        <li><strong>x:</strong> O valor que você quer avaliar</li>
+                        <li><strong>média:</strong> A média da distribuição (μ)</li>
+                        <li><strong>desvio_padrao:</strong> O desvio padrão (σ)</li>
+                        <li><strong>cumulativo:</strong> 
+                            <ul>
+                                <li><strong>FALSO</strong> → Retorna o valor da f.d.p. (altura da curva)</li>
+                                <li><strong>VERDADEIRO</strong> → Retorna a probabilidade acumulada P(X ≤ x)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: EXEMPLO 1 — PROBABILIDADE ACUMULADA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Exemplo 1 — Probabilidade Acumulada</h2>
+                <p>
+                    <strong>Problema:</strong> A altura de uma população tem distribuição normal com 
+                    média 170 cm e desvio padrão 10 cm. Qual a probabilidade de uma pessoa ter 
+                    <strong>altura ≤ 180 cm</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>x = 180</strong> (altura)</li>
+                        <li><strong>média = 170</strong></li>
+                        <li><strong>desvio_padrao = 10</strong></li>
+                        <li><strong>cumulativo = VERDADEIRO</strong> (P(X ≤ x))</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A1</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.NORM(180; 170; 10; VERDADEIRO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,8413</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de uma pessoa ter altura ≤ 180 cm é <strong>84,13%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> 84,13% das pessoas têm altura até 180 cm.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 2 — PROBABILIDADE ENTRE DOIS VALORES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 2 — Probabilidade entre dois valores</h2>
+                <p>
+                    <strong>Problema:</strong> Qual a probabilidade de uma pessoa ter altura 
+                    <strong>entre 160 cm e 180 cm</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>a = 160</strong> (limite inferior)</li>
+                        <li><strong>b = 180</strong> (limite superior)</li>
+                        <li><strong>média = 170</strong></li>
+                        <li><strong>desvio_padrao = 10</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A2</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.NORM(180; 170; 10; VERDADEIRO) - DIST.NORM(160; 170; 10; VERDADEIRO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,9545 - 0,1587 = 0,7958</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de altura entre 160 cm e 180 cm é <strong>79,58%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Cerca de 79,6% das pessoas têm altura entre 160 e 180 cm.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 3 — FUNÇÃO DENSIDADE (F.D.P.)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 3 — Função Densidade (f.d.p.)</h2>
+                <p>
+                    <strong>Problema:</strong> Qual é o valor da função densidade de probabilidade 
+                    (altura da curva) para x = 170?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>x = 170</strong></li>
+                        <li><strong>média = 170</strong></li>
+                        <li><strong>desvio_padrao = 10</strong></li>
+                        <li><strong>cumulativo = FALSO</strong> (f.d.p.)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>Na célula <strong>A3</strong>, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.NORM(170; 170; 10; FALSO)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,0399</p>
+                    <div class="destaque-box">
+                        <p>✅ O valor da f.d.p. em x = 170 é <strong>0,0399</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Este é o valor da densidade no centro da distribuição 
+                        (o pico da curva).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: NORMAL PADRÃO (Z)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Normal Padrão (Z)</h2>
+                <p>
+                    Para calcular probabilidades usando a normal padrão (Z), use a função 
+                    <strong><code>=DIST.NORMP()</code></strong>.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Função para Z</p>
+                    <p class="formula-principal">=DIST.NORMP(z)</p>
+                    <p class="formula-desc">
+                        Retorna a probabilidade acumulada P(Z ≤ z) para a normal padrão (μ=0, σ=1)
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p><strong>Exemplo:</strong> Calcular P(Z ≤ 1,5)</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.NORMP(1,5)</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,9332</p>
+                    <div class="destaque-box">
+                        <p>✅ P(Z ≤ 1,5) = <strong>93,32%</strong></p>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Padronização no Excel</h4>
+                    <p>Para padronizar um valor X para Z:</p>
+                    <div class="code-box">
+                        <pre><code>=(X - média) / desvio_padrao</code></pre>
+                    </div>
+                    <p><strong>Exemplo:</strong> X = 185, μ = 170, σ = 10</p>
+                    <div class="code-box">
+                        <pre><code>=(185 - 170) / 10</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> Z = 1,5</p>
+                    <div class="destaque-box">
+                        <p>✅ X = 185 → Z = <strong>1,5</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: TABELA DE PROBABILIDADES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Tabela de Probabilidades</h2>
+                <p>
+                    Podemos criar uma tabela com as probabilidades para diferentes valores de Z.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p>1. Na coluna A, liste os valores de Z (0 a 3)</p>
+                    <p>2. Na coluna B, insira a fórmula:</p>
+                    <div class="code-box">
+                        <pre><code>=DIST.NORMP(A1)</code></pre>
+                    </div>
+                    <p>3. Arraste para as demais linhas</p>
+
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>Z</th>
+                                    <th>P(Z ≤ z)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0,0</td><td>0,5000</td></tr>
+                                <tr><td>0,5</td><td>0,6915</td></tr>
+                                <tr><td>1,0</td><td>0,8413</td></tr>
+                                <tr><td>1,5</td><td>0,9332</td></tr>
+                                <tr><td>2,0</td><td>0,9772</td></tr>
+                                <tr><td>2,5</td><td>0,9938</td></tr>
+                                <tr><td>3,0</td><td>0,9987</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FÓRMULAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Fórmulas no Excel</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Fórmula no Excel</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Acumulada</strong></td>
+                                <td><code>=DIST.NORM(x; μ; σ; VERDADEIRO)</code></td>
+                                <td>P(X ≤ x)</td>
+                                <td>0,8413</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Densidade</strong></td>
+                                <td><code>=DIST.NORM(x; μ; σ; FALSO)</code></td>
+                                <td>f.d.p. em x</td>
+                                <td>0,0399</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Z Acumulada</strong></td>
+                                <td><code>=DIST.NORMP(z)</code></td>
+                                <td>P(Z ≤ z)</td>
+                                <td>0,9332</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Z Inversa</strong></td>
+                                <td><code>=INV.NORMP(probabilidade)</code></td>
+                                <td>z tal que P(Z ≤ z) = p</td>
+                                <td>1,5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>X Inverso</strong></td>
+                                <td><code>=INV.NORM(probabilidade; μ; σ)</code></td>
+                                <td>x tal que P(X ≤ x) = p</td>
+                                <td>185</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>VERDADEIRO</code></strong> para probabilidades 
+                        <strong>acumuladas</strong> (P(X ≤ x)).
+                    </p>
+                    <p>
+                        Use <strong><code>FALSO</code></strong> para a <strong>função densidade</strong> 
+                        (altura da curva).
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A função <strong><code>=DIST.NORM()</code></strong> é a versão mais recente 
+                            do Excel. Em versões antigas, use <strong><code>=DIST.NORMP()</code></strong> 
+                            para a normal padrão e <strong><code>=DIST.NORM()</code></strong> para a normal geral.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="../aula2.html" class="btn btn-secondary">
+                    ← Voltar para a aula
+                </a>
+                <a href="sql-normal.html" class="btn btn-primary">
+                    Ver no SQL →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/excel.js"></script>
+</body>
+</html>

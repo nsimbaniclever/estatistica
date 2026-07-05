@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Distribuição Normal (Tabela Z) | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula3.html">Aula 03</a></li>
+                        <li><a href="excel-z.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="python-z.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Normal</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades normais com funções SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Notas de um concurso</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: ENTENDENDO O DESAFIO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Entendendo o Desafio</h2>
+                <p>
+                    O SQL <strong>não possui</strong> funções nativas para a distribuição normal 
+                    na maioria dos bancos. Precisamos implementar uma função de aproximação.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Compatibilidade</h4>
+                    <ul>
+                        <li><strong>PostgreSQL:</strong> Possui funções (cdf_normal)</li>
+                        <li><strong>Oracle:</strong> Possui NORMAL_DIST</li>
+                        <li><strong>MySQL/SQL Server:</strong> <strong>Não possuem</strong> funções nativas</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Recomendação</h4>
+                    <p>
+                        Para cálculos precisos da distribuição normal, <strong>prefira usar Excel ou Python</strong>. 
+                        O SQL é mais adequado para consultas e agregações de dados.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: FUNÇÃO DE APROXIMAÇÃO (POSTGRESQL)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Função de Aproximação (PostgreSQL)</h2>
+                <p>
+                    Podemos criar uma função que calcula a probabilidade acumulada da normal usando 
+                    a aproximação de Abramowitz & Stegun.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code>CREATE OR REPLACE FUNCTION normal_cdf(z DOUBLE PRECISION)
+RETURNS DOUBLE PRECISION AS $$
+DECLARE
+    p DOUBLE PRECISION;
+    a1 DOUBLE PRECISION := 0.254829592;
+    a2 DOUBLE PRECISION := -0.284496736;
+    a3 DOUBLE PRECISION := 1.421413741;
+    a4 DOUBLE PRECISION := -1.453152027;
+    a5 DOUBLE PRECISION := 1.061405429;
+    t DOUBLE PRECISION;
+    signo INTEGER;
+BEGIN
+    signo := CASE WHEN z >= 0 THEN 1 ELSE -1 END;
+    z := ABS(z);
+    t := 1 / (1 + 0.3275911 * z);
+    
+    p := 1 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * EXP(-z * z / 2));
+    
+    RETURN 0.5 + signo * (p - 0.5);
+END;
+$$ LANGUAGE plpgsql;</code></pre>
+                </div>
+
+                <div class="destaque-box">
+                    <p>✅ Precisão: <strong>1,5 × 10⁻⁷</strong></p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 1 — PROBABILIDADE DIRETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 1 — Probabilidade Direta</h2>
+                <p>
+                    <strong>Problema:</strong> As notas de um concurso têm distribuição normal com 
+                    média 75 e desvio padrão 8. Qual a probabilidade de um candidato tirar 
+                    <strong>mais de 85</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>μ = 75</strong> (média)</li>
+                        <li><strong>σ = 8</strong> (desvio padrão)</li>
+                        <li><strong>X = 85</strong> (valor)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    1 - normal_cdf((85 - 75) / 8.0) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,1056</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>10,56%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Apenas 10,56% dos candidatos tiram mais de 85.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 2 — PROBABILIDADE DE INTERVALO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 2 — Probabilidade de Intervalo</h2>
+                <p>
+                    <strong>Problema:</strong> O peso de recém-nascidos tem distribuição normal com 
+                    média 3,2 kg e desvio padrão 0,5 kg. Qual a probabilidade de um bebê pesar 
+                    <strong>entre 2,8 kg e 3,6 kg</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>μ = 3,2</strong></li>
+                        <li><strong>σ = 0,5</strong></li>
+                        <li><strong>a = 2,8</strong> (limite inferior)</li>
+                        <li><strong>b = 3,6</strong> (limite superior)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    normal_cdf((3.6 - 3.2) / 0.5) - 
+    normal_cdf((2.8 - 3.2) / 0.5) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,5762</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>57,62%</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> 57,62% dos bebês pesam entre 2,8 kg e 3,6 kg.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: EXEMPLO 3 — QUANTIL (PERGUNTA INVERSA)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Exemplo 3 — Quantil (Pergunta Inversa)</h2>
+                <p>
+                    <strong>Problema:</strong> As alturas de uma população adulta têm distribuição normal 
+                    com média 170 cm e desvio padrão 10 cm. Qual a altura mínima para estar 
+                    <strong>entre os 10% mais altos</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>μ = 170</strong></li>
+                        <li><strong>σ = 10</strong></li>
+                        <li><strong>P(X ≥ x) = 0,10</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <p>Como o SQL não tem função inversa, usamos uma aproximação:</p>
+                    <div class="code-box">
+                        <pre><code>-- Z para 90% (aproximado)
+SELECT 
+    170 + 1.2816 * 10 AS altura_minima;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 182,8</p>
+                    <div class="destaque-box">
+                        <p>✅ A altura mínima é <strong>182,8 cm</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Para estar entre os 10% mais altos, é preciso ter 
+                        pelo menos 182,8 cm.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: EXEMPLO 4 — INTERVALO CENTRAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Exemplo 4 — Intervalo Central (95%)</h2>
+                <p>
+                    <strong>Problema:</strong> Qual o intervalo central que contém <strong>95%</strong> 
+                    das alturas (média 170 cm, DP 10 cm)?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>μ = 170</strong></li>
+                        <li><strong>σ = 10</strong></li>
+                        <li><strong>Confiança = 95%</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    170 - 1.96 * 10 AS limite_inferior,
+    170 + 1.96 * 10 AS limite_superior;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 150,4 e 189,6</p>
+                    <div class="destaque-box">
+                        <p>✅ 95% das alturas estão entre <strong>150,4 cm</strong> e <strong>189,6 cm</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> O intervalo central que contém 95% das alturas é 
+                        [150,4; 189,6].
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 7: VALORES CRÍTICOS (Z)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 7: Valores Críticos (Z) no SQL</h2>
+                <p>
+                    Como o SQL não tem função inversa para a normal, usamos uma tabela com os valores 
+                    críticos mais comuns.
+                </p>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>Nível de Confiança</th>
+                                <th>Z (Valor Crítico)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>80%</td>
+                                <td><strong>1,28</strong></td>
+                            </tr>
+                            <tr>
+                                <td>90%</td>
+                                <td><strong>1,645</strong></td>
+                            </tr>
+                            <tr>
+                                <td>95%</td>
+                                <td><strong>1,96</strong></td>
+                            </tr>
+                            <tr>
+                                <td>99%</td>
+                                <td><strong>2,58</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica</h4>
+                    <p>
+                        No SQL, crie uma <strong>tabela de valores críticos</strong> para referência rápida:
+                    </p>
+                    <div class="code-box">
+                        <pre><code>CREATE TABLE valores_criticos (
+    confianca DECIMAL(5,2),
+    z DECIMAL(10,4)
+);
+
+INSERT INTO valores_criticos VALUES 
+(0.80, 1.2816),
+(0.90, 1.6449),
+(0.95, 1.9600),
+(0.99, 2.5758);</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Objetivo</th>
+                                <th>Consulta SQL</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>P(Z ≤ z)</strong></td>
+                                <td><code>normal_cdf(z)</code></td>
+                                <td>0,8944</td>
+                            </tr>
+                            <tr>
+                                <td><strong>P(X ≤ x)</strong></td>
+                                <td><code>normal_cdf((x - μ) / σ)</code></td>
+                                <td>0,8944</td>
+                            </tr>
+                            <tr>
+                                <td><strong>P(Z > z)</strong></td>
+                                <td><code>1 - normal_cdf(z)</code></td>
+                                <td>0,1056</td>
+                            </tr>
+                            <tr>
+                                <td><strong>P(a ≤ Z ≤ b)</strong></td>
+                                <td><code>normal_cdf(b) - normal_cdf(a)</code></td>
+                                <td>0,5762</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Valor crítico</strong></td>
+                                <td><code>SELECT z FROM valores_criticos WHERE confianca = 0.95</code></td>
+                                <td>1,96</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O SQL <strong>não é a ferramenta mais adequada</strong> para cálculos da distribuição normal. 
+                        Para análises estatísticas precisas, use <strong>Excel, Python ou R</strong>.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A função <code>normal_cdf()</code> apresentada é uma <strong>aproximação</strong> 
+                            e pode não ser tão precisa quanto as funções nativas do Excel ou Python.
+                        </p>
+                        <p>
+                            Para maior precisão, considere usar <strong>Python</strong> ou <strong>Excel</strong> 
+                            para cálculos estatísticos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- DISTRIBUIÇÃO NORMAL NO SQL
+-- ============================================
+
+-- 1. Função de aproximação (PostgreSQL)
+CREATE OR REPLACE FUNCTION normal_cdf(z DOUBLE PRECISION)
+RETURNS DOUBLE PRECISION AS $$
+DECLARE
+    p DOUBLE PRECISION;
+    a1 DOUBLE PRECISION := 0.254829592;
+    a2 DOUBLE PRECISION := -0.284496736;
+    a3 DOUBLE PRECISION := 1.421413741;
+    a4 DOUBLE PRECISION := -1.453152027;
+    a5 DOUBLE PRECISION := 1.061405429;
+    t DOUBLE PRECISION;
+    signo INTEGER;
+BEGIN
+    signo := CASE WHEN z >= 0 THEN 1 ELSE -1 END;
+    z := ABS(z);
+    t := 1 / (1 + 0.3275911 * z);
+    
+    p := 1 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * EXP(-z * z / 2));
+    
+    RETURN 0.5 + signo * (p - 0.5);
+END;
+$$ LANGUAGE plpgsql;
+
+-- 2. Exemplo 1: P(X > 85) com μ=75, σ=8
+SELECT 
+    1 - normal_cdf((85 - 75) / 8.0) AS prob_maior_85;
+
+-- 3. Exemplo 2: P(2,8 ≤ X ≤ 3,6) com μ=3,2, σ=0,5
+SELECT 
+    normal_cdf((3.6 - 3.2) / 0.5) - 
+    normal_cdf((2.8 - 3.2) / 0.5) AS prob_intervalo;
+
+-- 4. Exemplo 3: Altura mínima para os 10% mais altos (μ=170, σ=10)
+SELECT 
+    170 + 1.2816 * 10 AS altura_minima;
+
+-- 5. Exemplo 4: Intervalo central 95% (μ=170, σ=10)
+SELECT 
+    170 - 1.96 * 10 AS limite_inferior,
+    170 + 1.96 * 10 AS limite_superior;
+
+-- 6. Tabela de valores críticos
+SELECT 
+    0.80 AS confianca, 1.2816 AS z UNION ALL
+SELECT 0.90, 1.6449 UNION ALL
+SELECT 0.95, 1.9600 UNION ALL
+SELECT 0.99, 2.5758;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="excel-z.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula3.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="python-z.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

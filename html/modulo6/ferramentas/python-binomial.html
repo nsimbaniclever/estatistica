@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Python - Distribuição Binomial | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/python.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula1.html">Aula 01</a></li>
+                        <li><a href="excel-binomial.html">Excel</a></li>
+                        <li><a href="sql-binomial.html">SQL</a></li>
+                        <li><a href="#" class="active">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Binomial</span> no Python</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades binomiais com scipy e numpy
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Lançamento de moeda</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: IMPORTAR BIBLIOTECAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Importar as bibliotecas necessárias</h2>
+                <p>
+                    Para calcular probabilidades binomiais no Python, usamos a biblioteca 
+                    <strong>scipy.stats</strong>.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>import numpy as np
+from scipy.stats import binom
+import pandas as pd
+import matplotlib.pyplot as plt</code></pre>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 O que cada biblioteca faz</h4>
+                    <ul>
+                        <li><strong>scipy.stats.binom:</strong> Distribuição binomial</li>
+                        <li><strong>numpy:</strong> Operações matemáticas e arrays</li>
+                        <li><strong>pandas:</strong> Tabelas e DataFrames</li>
+                        <li><strong>matplotlib:</strong> Gráficos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: EXEMPLO 1 — MOEDA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Exemplo 1 — Lançamento de Moeda</h2>
+                <p>
+                    <strong>Problema:</strong> Uma moeda honesta é lançada 5 vezes. 
+                    Qual a probabilidade de obter exatamente 3 caras?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 5</strong> (lançamentos)</li>
+                        <li><strong>k = 3</strong> (caras desejadas)</li>
+                        <li><strong>p = 0,5</strong> (probabilidade de cara)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import binom
+
+# Parâmetros
+n = 5
+k = 3
+p = 0.5
+
+# Probabilidade de exatamente 3 caras
+prob_exata = binom.pmf(k, n, p)
+print(f"P(X = 3) = {prob_exata:.4f} ({prob_exata*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,3125 (31,25%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>31,25%</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Probabilidade Acumulada</h4>
+                    <p>Para calcular a probabilidade de obter <strong>até 3 caras</strong>:</p>
+                    <div class="code-box">
+                        <pre><code># Probabilidade de até 3 caras (acumulada)
+prob_acumulada = binom.cdf(k, n, p)
+print(f"P(X ≤ 3) = {prob_acumulada:.4f} ({prob_acumulada*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,8125 (81,25%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de obter até 3 caras é <strong>81,25%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 2 — CONTROLE DE QUALIDADE
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 2 — Controle de Qualidade</h2>
+                <p>
+                    <strong>Problema:</strong> Em uma fábrica, 8% das peças são defeituosas. 
+                    Em uma amostra de 15 peças, qual a probabilidade de encontrar exatamente 2 defeituosas?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 15</strong> (peças na amostra)</li>
+                        <li><strong>k = 2</strong> (defeitos desejados)</li>
+                        <li><strong>p = 0,08</strong> (probabilidade de defeito)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import binom
+
+n = 15
+k = 2
+p = 0.08
+
+prob_exata = binom.pmf(k, n, p)
+print(f"P(X = 2) = {prob_exata:.4f} ({prob_exata*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,234 (23,4%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é de aproximadamente <strong>23,4%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 3 — PESQUISA DE OPINIÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 3 — Pesquisa de Opinião</h2>
+                <p>
+                    <strong>Problema:</strong> Em uma eleição, 60% dos eleitores preferem o candidato A. 
+                    Em uma pesquisa com 10 eleitores, qual a probabilidade de que exatamente 7 prefiram o candidato A?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>n = 10</strong> (eleitores pesquisados)</li>
+                        <li><strong>k = 7</strong> (votos para A desejados)</li>
+                        <li><strong>p = 0,60</strong> (probabilidade de preferir A)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import binom
+
+n = 10
+k = 7
+p = 0.60
+
+prob_exata = binom.pmf(k, n, p)
+print(f"P(X = 7) = {prob_exata:.4f} ({prob_exata*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,215 (21,5%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é de aproximadamente <strong>21,5%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: TABELA COMPLETA COM PANDAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Tabela Completa com pandas</h2>
+                <p>
+                    Podemos criar uma tabela com todas as probabilidades para o exemplo da moeda (n=5).
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# TABELA COMPLETA DE PROBABILIDADES
+# ============================================
+
+import pandas as pd
+from scipy.stats import binom
+
+n = 5
+p = 0.5
+valores_k = list(range(0, n+1))
+
+# Criando a tabela
+tabela = pd.DataFrame({
+    'k (Nº de Caras)': valores_k,
+    'P(X = k)': [binom.pmf(k, n, p) for k in valores_k],
+    'P(X ≤ k)': [binom.cdf(k, n, p) for k in valores_k]
+})
+
+# Formatando para porcentagem
+tabela['P(X = k)'] = tabela['P(X = k)'].apply(lambda x: f"{x*100:.2f}%")
+tabela['P(X ≤ k)'] = tabela['P(X ≤ k)'].apply(lambda x: f"{x*100:.2f}%")
+
+print(tabela.to_string(index=False))</code></pre>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Resultado</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>k (Nº de Caras)</th>
+                                    <th>P(X = k)</th>
+                                    <th>P(X ≤ k)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>3,12%</td><td>3,12%</td></tr>
+                                <tr><td>1</td><td>15,62%</td><td>18,75%</td></tr>
+                                <tr><td>2</td><td>31,25%</td><td>50,00%</td></tr>
+                                <tr><td>3</td><td>31,25%</td><td>81,25%</td></tr>
+                                <tr><td>4</td><td>15,62%</td><td>96,88%</td></tr>
+                                <tr><td>5</td><td>3,12%</td><td>100,00%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: PARÂMETROS DA DISTRIBUIÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Parâmetros da Distribuição</h2>
+                <p>
+                    A biblioteca scipy também permite calcular os parâmetros da distribuição.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import binom
+
+n = 5
+p = 0.5
+
+# Criando a distribuição
+dist = binom(n, p)
+
+# Parâmetros
+media = dist.mean()
+variancia = dist.var()
+desvio = dist.std()
+
+print(f"Média (μ): {media}")
+print(f"Variância (σ²): {variancia}")
+print(f"Desvio Padrão (σ): {desvio:.4f}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong></p>
+                    <ul>
+                        <li><strong>Média:</strong> 2,5</li>
+                        <li><strong>Variância:</strong> 1,25</li>
+                        <li><strong>Desvio Padrão:</strong> 1,1180</li>
+                    </ul>
+                    <div class="destaque-box">
+                        <p>✅ Média = <strong>2,5</strong> | Variância = <strong>1,25</strong> | DP = <strong>1,12</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 7: GRÁFICO DA DISTRIBUIÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 7: Gráfico da Distribuição</h2>
+                <p>
+                    Podemos visualizar a distribuição binomial com um gráfico de barras.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# GRÁFICO DA DISTRIBUIÇÃO BINOMIAL
+# ============================================
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import binom
+
+n = 5
+p = 0.5
+
+# Valores de k e probabilidades
+k_values = np.arange(0, n+1)
+probabilidades = binom.pmf(k_values, n, p)
+
+# Criando o gráfico
+plt.figure(figsize=(8, 5))
+plt.bar(k_values, probabilidades, color='steelblue', edgecolor='black')
+plt.xlabel('Número de Caras (k)')
+plt.ylabel('Probabilidade')
+plt.title(f'Distribuição Binomial (n={n}, p={p})')
+plt.xticks(k_values)
+
+# Adicionando os valores no topo das barras
+for i, prob in enumerate(probabilidades):
+    plt.text(i, prob + 0.01, f'{prob*100:.1f}%', ha='center', fontsize=9)
+
+plt.tight_layout()
+plt.show()</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções Python</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Função Python</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Probabilidade Pontual</strong></td>
+                                <td><code>binom.pmf(k, n, p)</code></td>
+                                <td>P(X = k)</td>
+                                <td>0,3125</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probabilidade Acumulada</strong></td>
+                                <td><code>binom.cdf(k, n, p)</code></td>
+                                <td>P(X ≤ k)</td>
+                                <td>0,8125</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td><code>dist.mean()</code></td>
+                                <td>μ = n·p</td>
+                                <td>2,5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância</strong></td>
+                                <td><code>dist.var()</code></td>
+                                <td>σ² = n·p·(1-p)</td>
+                                <td>1,25</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvio Padrão</strong></td>
+                                <td><code>dist.std()</code></td>
+                                <td>σ = √(n·p·(1-p))</td>
+                                <td>1,12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>binom.pmf()</code></strong> para calcular a probabilidade de 
+                        <strong>exatamente k</strong> sucessos.
+                    </p>
+                    <p>
+                        Use <strong><code>binom.cdf()</code></strong> para calcular a probabilidade de 
+                        <strong>até k</strong> sucessos (acumulada).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CÓDIGO COMPLETO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Código Python Completo</h2>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# DISTRIBUIÇÃO BINOMIAL NO PYTHON
+# ============================================
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.stats import binom
+
+# ============================================
+# 1. EXEMPLO 1 - MOEDA
+# ============================================
+
+print("=" * 50)
+print("EXEMPLO 1 - MOEDA")
+print("=" * 50)
+
+n = 5
+k = 3
+p = 0.5
+
+# Probabilidade pontual
+prob_pontual = binom.pmf(k, n, p)
+print(f"P(X = {k}) = {prob_pontual:.4f} ({prob_pontual*100:.2f}%)")
+
+# Probabilidade acumulada
+prob_acumulada = binom.cdf(k, n, p)
+print(f"P(X ≤ {k}) = {prob_acumulada:.4f} ({prob_acumulada*100:.2f}%)")
+
+# ============================================
+# 2. EXEMPLO 2 - CONTROLE DE QUALIDADE
+# ============================================
+
+print("\n" + "=" * 50)
+print("EXEMPLO 2 - CONTROLE DE QUALIDADE")
+print("=" * 50)
+
+n = 15
+k = 2
+p = 0.08
+
+prob_exata = binom.pmf(k, n, p)
+print(f"P(X = {k}) = {prob_exata:.4f} ({prob_exata*100:.2f}%)")
+
+# ============================================
+# 3. EXEMPLO 3 - PESQUISA DE OPINIÃO
+# ============================================
+
+print("\n" + "=" * 50)
+print("EXEMPLO 3 - PESQUISA DE OPINIÃO")
+print("=" * 50)
+
+n = 10
+k = 7
+p = 0.60
+
+prob_exata = binom.pmf(k, n, p)
+print(f"P(X = {k}) = {prob_exata:.4f} ({prob_exata*100:.2f}%)")
+
+# ============================================
+# 4. TABELA COMPLETA
+# ============================================
+
+print("\n" + "=" * 50)
+print("TABELA COMPLETA (n=5, p=0.5)")
+print("=" * 50)
+
+n = 5
+p = 0.5
+valores_k = list(range(0, n+1))
+
+tabela = pd.DataFrame({
+    'k': valores_k,
+    'P(X=k)': [binom.pmf(k, n, p) for k in valores_k],
+    'P(X≤k)': [binom.cdf(k, n, p) for k in valores_k]
+})
+
+tabela['P(X=k)'] = tabela['P(X=k)'].apply(lambda x: f"{x*100:.2f}%")
+tabela['P(X≤k)'] = tabela['P(X≤k)'].apply(lambda x: f"{x*100:.2f}%")
+
+print(tabela.to_string(index=False))
+
+# ============================================
+# 5. PARÂMETROS DA DISTRIBUIÇÃO
+# ============================================
+
+print("\n" + "=" * 50)
+print("PARÂMETROS DA DISTRIBUIÇÃO")
+print("=" * 50)
+
+dist = binom(5, 0.5)
+print(f"Média (μ): {dist.mean()}")
+print(f"Variância (σ²): {dist.var()}")
+print(f"Desvio Padrão (σ): {dist.std():.4f}")
+
+# ============================================
+# 6. FUNÇÃO REUTILIZÁVEL
+# ============================================
+
+def probabilidade_binomial(n, k, p, acumulada=False):
+    """
+    Calcula a probabilidade binomial.
+    acumulada=False → P(X = k)
+    acumulada=True → P(X ≤ k)
+    """
+    if acumulada:
+        return binom.cdf(k, n, p)
+    else:
+        return binom.pmf(k, n, p)
+
+print("\n" + "=" * 50)
+print("FUNÇÃO REUTILIZÁVEL")
+print("=" * 50)
+
+print(f"P(X=3) com n=5, p=0.5: {probabilidade_binomial(5, 3, 0.5):.4f}")
+print(f"P(X≤3) com n=5, p=0.5: {probabilidade_binomial(5, 3, 0.5, acumulada=True):.4f}")
+
+# ============================================
+# 7. GRÁFICO DA DISTRIBUIÇÃO
+# ============================================
+
+n = 5
+p = 0.5
+k_values = np.arange(0, n+1)
+probabilidades = binom.pmf(k_values, n, p)
+
+plt.figure(figsize=(8, 5))
+plt.bar(k_values, probabilidades, color='steelblue', edgecolor='black')
+plt.xlabel('Número de Caras (k)')
+plt.ylabel('Probabilidade')
+plt.title(f'Distribuição Binomial (n={n}, p={p})')
+plt.xticks(k_values)
+
+for i, prob in enumerate(probabilidades):
+    plt.text(i, prob + 0.01, f'{prob*100:.1f}%', ha='center', fontsize=9)
+
+plt.tight_layout()
+plt.show()</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="sql-binomial.html" class="btn btn-secondary">
+                    ← Ver no SQL
+                </a>
+                <a href="../aula1.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/../progresso.js"></script>
+    <script src="../../js/../ferramentas/python.js"></script>
+</body>
+</html>

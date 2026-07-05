@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Distribuição de Poisson | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula4.html">Aula 04</a></li>
+                        <li><a href="excel-poisson.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="python-poisson.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição de Poisson</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades de Poisson com funções SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Chamadas em um call center</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: ENTENDENDO O DESAFIO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Entendendo o Desafio</h2>
+                <p>
+                    O SQL <strong>não possui</strong> uma função nativa para a distribuição de Poisson. 
+                    Precisamos implementar a fórmula manualmente.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula da Poisson</p>
+                    <p class="formula-principal">
+                        P(X = k) = (e⁻ᵅ · λᵏ) / k!
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Componentes da fórmula</h4>
+                    <ul>
+                        <li><strong>e⁻ᵅ:</strong> Exponencial negativa (<code>EXP(-λ)</code>)</li>
+                        <li><strong>λᵏ:</strong> Potência de λ (<code>POW(λ, k)</code>)</li>
+                        <li><strong>k!:</strong> Fatorial de k (<code>fatorial(k)</code>)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: FUNÇÃO DE FATORIAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Criando a Função de Fatorial</h2>
+                <p>
+                    Para calcular a Poisson, precisamos de uma função que calcule o fatorial.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 MySQL</h4>
+                    <div class="code-box">
+                        <pre><code>DELIMITER //
+
+CREATE FUNCTION fatorial(n INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE resultado INT DEFAULT 1;
+    DECLARE i INT DEFAULT 1;
+    
+    WHILE i <= n DO
+        SET resultado = resultado * i;
+        SET i = i + 1;
+    END WHILE;
+    
+    RETURN resultado;
+END //
+
+DELIMITER ;</code></pre>
+                    </div>
+
+                    <h4>📌 PostgreSQL</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE OR REPLACE FUNCTION fatorial(n INT)
+RETURNS INT AS $$
+DECLARE
+    resultado INT := 1;
+    i INT := 1;
+BEGIN
+    WHILE i <= n LOOP
+        resultado := resultado * i;
+        i := i + 1;
+    END LOOP;
+    RETURN resultado;
+END;
+$$ LANGUAGE plpgsql;</code></pre>
+                    </div>
+
+                    <div class="destaque-box">
+                        <p>✅ Teste: <code>SELECT fatorial(3)</code> → <strong>6</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: FUNÇÃO DE PROBABILIDADE POISSON
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Função de Probabilidade Poisson</h2>
+                <p>
+                    Com a função fatorial, podemos criar uma função para calcular a probabilidade de Poisson.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE FUNCTION poisson_prob(k INT, lambda DECIMAL(10,4))
+RETURNS DECIMAL(10,6)
+DETERMINISTIC
+BEGIN
+    DECLARE prob DECIMAL(10,6);
+    
+    SET prob = (EXP(-lambda) * POW(lambda, k)) / fatorial(k);
+    
+    RETURN prob;
+END;</code></pre>
+                    </div>
+                    <div class="destaque-box">
+                        <p>✅ Teste: <code>SELECT poisson_prob(2, 3)</code> → <strong>0,2241</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 1 — PROBABILIDADE EXATA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 1 — Probabilidade Exata</h2>
+                <p>
+                    <strong>Problema:</strong> Um call center recebe em média 3 chamadas por minuto (λ = 3). 
+                    Qual a probabilidade de receber <strong>exatamente 2 chamadas</strong> em um minuto?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>k = 2</strong></li>
+                        <li><strong>λ = 3</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT poisson_prob(2, 3) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,2241</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>22,41%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: EXEMPLO 2 — PROBABILIDADE ACUMULADA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Exemplo 2 — Probabilidade Acumulada</h2>
+                <p>
+                    <strong>Problema:</strong> Qual a probabilidade de receber <strong>até 2 chamadas</strong> 
+                    em um minuto (λ = 3)?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>λ = 3</strong></li>
+                        <li><strong>P(X ≤ 2)</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    poisson_prob(0, 3) +
+    poisson_prob(1, 3) +
+    poisson_prob(2, 3) AS probabilidade_acumulada;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,4232</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade acumulada é <strong>42,32%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: EXEMPLO 3 — AJUSTE DE INTERVALO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Exemplo 3 — Ajuste de Intervalo</h2>
+                <p>
+                    <strong>Problema:</strong> Um posto de saúde atende em média 15 pacientes por hora. 
+                    Qual a probabilidade de atender <strong>exatamente 3 pacientes</strong> em <strong>10 minutos</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>Taxa original:</strong> 15 pacientes/hora</li>
+                        <li><strong>Intervalo:</strong> 10 minutos = 10/60 = 1/6 hora</li>
+                        <li><strong>λ = 15 × (1/6) = 2,5</strong></li>
+                        <li><strong>k = 3</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Consulta SQL</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT poisson_prob(3, 2.5) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,2138</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade é <strong>21,38%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 7: TABELA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 7: Tabela Completa de Probabilidades</h2>
+                <p>
+                    Podemos criar uma tabela com todas as probabilidades para λ = 3.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- TABELA DE PROBABILIDADES DA POISSON (λ=3)
+-- ============================================
+
+WITH RECURSIVE numeros AS (
+    SELECT 0 AS k
+    UNION ALL
+    SELECT k + 1 FROM numeros WHERE k < 10
+)
+SELECT 
+    k,
+    ROUND(poisson_prob(k, 3), 4) AS p_exata,
+    ROUND(SUM(poisson_prob(i, 3)) OVER (ORDER BY k), 4) AS p_acumulada
+FROM numeros
+ORDER BY k;</code></pre>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-completa">
+                        <thead>
+                            <tr>
+                                <th>k</th>
+                                <th>P(X = k)</th>
+                                <th>P(X ≤ k)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>4,98%</td><td>4,98%</td></tr>
+                            <tr><td>1</td><td>14,94%</td><td>19,92%</td></tr>
+                            <tr><td>2</td><td>22,41%</td><td>42,32%</td></tr>
+                            <tr><td>3</td><td>22,41%</td><td>64,73%</td></tr>
+                            <tr><td>4</td><td>16,81%</td><td>81,54%</td></tr>
+                            <tr><td>5</td><td>10,08%</td><td>91,62%</td></tr>
+                            <tr><td>6</td><td>5,04%</td><td>96,66%</td></tr>
+                            <tr><td>7</td><td>2,16%</td><td>98,82%</td></tr>
+                            <tr><td>8</td><td>0,81%</td><td>99,63%</td></tr>
+                            <tr><td>9</td><td>0,27%</td><td>99,90%</td></tr>
+                            <tr><td>10</td><td>0,08%</td><td>99,98%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- DISTRIBUIÇÃO DE POISSON NO SQL
+-- ============================================
+
+-- 1. Função Fatorial (MySQL)
+DELIMITER //
+CREATE FUNCTION fatorial(n INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE resultado INT DEFAULT 1;
+    DECLARE i INT DEFAULT 1;
+    WHILE i <= n DO
+        SET resultado = resultado * i;
+        SET i = i + 1;
+    END WHILE;
+    RETURN resultado;
+END //
+DELIMITER ;
+
+-- 2. Função Probabilidade Poisson
+CREATE FUNCTION poisson_prob(k INT, lambda DECIMAL(10,4))
+RETURNS DECIMAL(10,6)
+DETERMINISTIC
+BEGIN
+    DECLARE prob DECIMAL(10,6);
+    SET prob = (EXP(-lambda) * POW(lambda, k)) / fatorial(k);
+    RETURN prob;
+END;
+
+-- 3. Exemplo 1: P(X = 2) com λ = 3
+SELECT poisson_prob(2, 3) AS prob_exata;
+
+-- 4. Exemplo 2: P(X ≤ 2) com λ = 3
+SELECT 
+    poisson_prob(0, 3) +
+    poisson_prob(1, 3) +
+    poisson_prob(2, 3) AS prob_acumulada;
+
+-- 5. Exemplo 3: λ ajustado (15/hora → 10 minutos)
+SELECT poisson_prob(3, 2.5) AS prob_ajustada;
+
+-- 6. Tabela completa (λ = 3)
+WITH RECURSIVE numeros AS (
+    SELECT 0 AS k
+    UNION ALL
+    SELECT k + 1 FROM numeros WHERE k < 10
+)
+SELECT 
+    k,
+    ROUND(poisson_prob(k, 3), 4) AS p_exata,
+    ROUND(SUM(poisson_prob(i, 3)) OVER (ORDER BY k), 4) AS p_acumulada
+FROM numeros
+ORDER BY k;
+
+-- 7. Parâmetros da distribuição (λ = 3)
+SELECT 
+    3 AS media,
+    3 AS variancia,
+    SQRT(3) AS desvio_padrao;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Função</th>
+                                <th>Descrição</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>fatorial(n)</code></td>
+                                <td>Calcula n!</td>
+                                <td>fatorial(3) = 6</td>
+                            </tr>
+                            <tr>
+                                <td><code>poisson_prob(k, λ)</code></td>
+                                <td>Calcula P(X = k)</td>
+                                <td>poisson_prob(2, 3) = 0,2241</td>
+                            </tr>
+                            <tr>
+                                <td><code>EXP(-λ)</code></td>
+                                <td>Exponencial negativa</td>
+                                <td>EXP(-3) = 0,0498</td>
+                            </tr>
+                            <tr>
+                                <td><code>POW(λ, k)</code></td>
+                                <td>Potência</td>
+                                <td>POW(3, 2) = 9</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O SQL <strong>não é a ferramenta mais adequada</strong> para cálculos da distribuição de Poisson. 
+                        Para análises estatísticas precisas, use <strong>Excel, Python ou R</strong>.
+                    </p>
+                    <p>
+                        Use o SQL para <strong>extrair, filtrar e agregar</strong> os dados, e depois 
+                        faça os cálculos em uma ferramenta especializada.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            A função <code>fatorial()</code> apresentada é uma <strong>implementação manual</strong> 
+                            que pode ser adaptada para diferentes bancos de dados.
+                        </p>
+                        <p>
+                            Em bancos como PostgreSQL, a função <code>EXP()</code> e <code>POW()</code> 
+                            funcionam normalmente.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="excel-poisson.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula4.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="python-poisson.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

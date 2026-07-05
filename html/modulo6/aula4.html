@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Aula 4: Distribuição de Poisson | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo6/aula4.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="aula3.html">Aula 03</a></li>
+                        <li><a href="#" class="active">Aula 04</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 05</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição de Poisson: <span class="highlight">Modelando Eventos Raros</span></h1>
+                <p class="aula-subtitle">
+                    Contando ocorrências em intervalos fixos de tempo, espaço ou volume
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🎯 O que é a Distribuição de Poisson?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>distribuição de Poisson</strong> é um modelo probabilístico discreto 
+                        que descreve o <strong>número de ocorrências de um evento raro</strong> 
+                        em um intervalo fixo de tempo, espaço, área ou volume.
+                    </p>
+                </div>
+
+                <div class="perguntas-box">
+                    <h4>📌 Para que serve?</h4>
+                    <ul>
+                        <li>"Quantas chamadas chegam a um call center por minuto?"</li>
+                        <li>"Quantos acidentes ocorrem em uma rodovia por mês?"</li>
+                        <li>"Quantos defeitos há em um tecido de 100 metros?"</li>
+                        <li>"Quantos clientes chegam a uma loja por hora?"</li>
+                    </ul>
+                </div>
+
+                <div class="origem-box">
+                    <h4>📜 Origem</h4>
+                    <p>
+                        Criada por <strong>Siméon-Denis Poisson</strong> (1781-1840), que derivou a 
+                        distribuição como um <strong>limite da distribuição Binomial</strong> 
+                        quando <em>n</em> é grande e <em>p</em> é pequeno.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: CONDIÇÕES PARA APLICAR
+            ======================================== -->
+            <section id="condicoes" class="aula-section">
+                <h2>2. 📋 Condições para Aplicar a Poisson</h2>
+
+                <div class="condicoes-box">
+                    <div class="condicao-item">
+                        <span class="condicao-numero">1</span>
+                        <div class="condicao-conteudo">
+                            <h4>Aleatoriedade</h4>
+                            <p>Eventos ocorrem <strong>aleatoriamente</strong> no intervalo</p>
+                        </div>
+                    </div>
+
+                    <div class="condicao-item">
+                        <span class="condicao-numero">2</span>
+                        <div class="condicao-conteudo">
+                            <h4>Independência</h4>
+                            <p>Eventos são <strong>independentes</strong> entre si</p>
+                        </div>
+                    </div>
+
+                    <div class="condicao-item">
+                        <span class="condicao-numero">3</span>
+                        <div class="condicao-conteudo">
+                            <h4>Taxa constante</h4>
+                            <p>A <strong>taxa média</strong> (λ) é constante no intervalo</p>
+                        </div>
+                    </div>
+
+                    <div class="condicao-item">
+                        <span class="condicao-numero">4</span>
+                        <div class="condicao-conteudo">
+                            <h4>Não simultaneidade</h4>
+                            <p>Dois eventos <strong>não podem ocorrer simultaneamente</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Consequência</h4>
+                    <p>
+                        A probabilidade de um evento ocorrer é <strong>proporcional</strong> ao 
+                        tamanho do intervalo.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: FÓRMULA E PARÂMETROS
+            ======================================== -->
+            <section id="formula" class="aula-section">
+                <h2>3. 📐 Fórmula da Distribuição de Poisson</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Fórmula Geral</p>
+                    <p class="formula-principal">
+                        P(X = k) = (e<sup>-λ</sup> · λ<sup>k</sup>) / k!
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>X</strong> = número de ocorrências | 
+                        <strong>k</strong> = ocorrências desejadas | 
+                        <strong>λ</strong> = taxa média | <strong>e</strong> ≈ 2,71828
+                    </p>
+                </div>
+
+                <h3>📊 Parâmetros da Distribuição</h3>
+                <div class="tabela-wrapper">
+                    <table class="tabela-parametros">
+                        <thead>
+                            <tr>
+                                <th>Parâmetro</th>
+                                <th>Fórmula</th>
+                                <th>Valor para λ = 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média (μ)</strong></td>
+                                <td>μ = λ</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância (σ²)</strong></td>
+                                <td>σ² = λ</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvio Padrão (σ)</strong></td>
+                                <td>σ = √λ</td>
+                                <td>1,73</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="destaque-box">
+                    <p>
+                        <strong>⭐ Característica especial:</strong> Na Poisson, a <strong>média</strong> e a 
+                        <strong>variância</strong> são <strong>iguais</strong>!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: RELAÇÃO BINOMIAL → POISSON
+            ======================================== -->
+            <section id="relacao-binomial" class="aula-section">
+                <h2>4. 🔗 Relação entre Binomial e Poisson</h2>
+
+                <div class="relacao-box">
+                    <p>
+                        A distribuição de Poisson pode ser vista como o <strong>limite</strong> da 
+                        Binomial quando:
+                    </p>
+                    <ul>
+                        <li><strong>n → ∞</strong> (muitos ensaios)</li>
+                        <li><strong>p → 0</strong> (probabilidade muito pequena)</li>
+                        <li><strong>n · p = λ</strong> (constante)</li>
+                    </ul>
+                </div>
+
+                <div class="regra-box">
+                    <h4>📌 Regra prática</h4>
+                    <p>
+                        Use Poisson <strong>em vez da Binomial</strong> quando:
+                    </p>
+                    <ul>
+                        <li><strong>n ≥ 50</strong></li>
+                        <li><strong>n · p ≤ 7</strong> (ou p ≤ 0,10)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <p>
+                        <strong>Binomial:</strong> n = 100, p = 0,03 → λ = 3<br>
+                        <strong>Poisson:</strong> λ = 3 (aproximação)
+                    </p>
+                    <p>
+                        A diferença entre os resultados é <strong>muito pequena</strong>, 
+                        justificando o uso da Poisson para simplificar o cálculo.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>5. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1 -->
+                <h3>📌 Exemplo 1 — Call Center</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um call center recebe em média 
+                        <strong>3 chamadas por minuto</strong> (λ = 3). 
+                        Qual a probabilidade de receber <strong>exatamente 2 chamadas</strong> 
+                        em um minuto?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar parâmetros</h4>
+                                <p>λ = 3 | k = 2</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar fórmula</h4>
+                                <p>P(X=2) = (e⁻³ · 3²) / 2!</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>e⁻³ = 0,0498 | 3² = 9 | 2! = 2</p>
+                                <p>P(X=2) = (0,0498 · 9) / 2 = 0,2241</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é <strong>22,41%</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2 -->
+                <h3>📌 Exemplo 2 — Acidentes de Trânsito</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma rodovia, ocorrem em média 
+                        <strong>2 acidentes por mês</strong> (λ = 2). 
+                        Qual a probabilidade de ocorrerem <strong>4 acidentes</strong> em um mês?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar parâmetros</h4>
+                                <p>λ = 2 | k = 4</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar fórmula</h4>
+                                <p>P(X=4) = (e⁻² · 2⁴) / 4!</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>e⁻² = 0,1353 | 2⁴ = 16 | 4! = 24</p>
+                                <p>P(X=4) = (0,1353 · 16) / 24 = 0,0902</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é <strong>9,02%</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3 -->
+                <h3>📌 Exemplo 3 — Defeitos em Tecido</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em um tecido de 100 metros, há em média 
+                        <strong>1,5 defeitos</strong> (λ = 1,5). 
+                        Qual a probabilidade de encontrar <strong>nenhum defeito</strong>?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar parâmetros</h4>
+                                <p>λ = 1,5 | k = 0</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar fórmula</h4>
+                                <p>P(X=0) = (e⁻¹'⁵ · 1,5⁰) / 0!</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>e⁻¹'⁵ = 0,2231 | 1,5⁰ = 1 | 0! = 1</p>
+                                <p>P(X=0) = 0,2231</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é <strong>22,31%</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 4 -->
+                <h3>📌 Exemplo 4 — Taxa em Intervalo Diferente</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um posto de saúde atende em média 
+                        <strong>15 pacientes por hora</strong>. Qual a probabilidade de atender 
+                        <strong>exatamente 3 pacientes</strong> em <strong>10 minutos</strong>?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Ajustar λ para 10 min</h4>
+                                <p>λ = 15 · (10/60) = 2,5</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar fórmula</h4>
+                                <p>P(X=3) = (e⁻²'⁵ · 2,5³) / 3!</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>e⁻²'⁵ = 0,0821 | 2,5³ = 15,625 | 3! = 6</p>
+                                <p>P(X=3) = (0,0821 · 15,625) / 6 = 0,2138</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ A probabilidade é <strong>21,38%</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: VANTAGENS E APLICAÇÕES
+            ======================================== -->
+            <section id="vantagens-aplicacoes" class="aula-section">
+                <h2>6. ✅ Vantagens, Limitações e Aplicações</h2>
+
+                <div class="vantagens-grid">
+                    <div class="vantagem-card">
+                        <span class="vantagem-icon">✅</span>
+                        <h4>Vantagens</h4>
+                        <ul>
+                            <li>Modelo <strong>simples</strong> e fácil de aplicar</li>
+                            <li>Único parâmetro (<strong>λ</strong>)</li>
+                            <li>Útil para <strong>eventos raros</strong> e contagens em intervalos</li>
+                        </ul>
+                    </div>
+
+                    <div class="vantagem-card limitacao">
+                        <span class="vantagem-icon">⚠️</span>
+                        <h4>Limitações</h4>
+                        <ul>
+                            <li>Exige eventos <strong>independentes</strong></li>
+                            <li>Exige taxa <strong>constante</strong> no intervalo</li>
+                            <li>Não modela eventos com <strong>"memória"</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>📊 Aplicações por Área</h3>
+                <div class="tabela-wrapper">
+                    <table class="tabela-aplicacoes">
+                        <thead>
+                            <tr>
+                                <th>Área</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Telecomunicações</strong></td>
+                                <td>Chamadas em um call center, pacotes em uma rede</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trânsito</strong></td>
+                                <td>Acidentes em uma rodovia, carros em um pedágio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Controle de qualidade</strong></td>
+                                <td>Defeitos por lote, falhas em componentes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Saúde</strong></td>
+                                <td>Casos de doença, chegadas em um pronto-socorro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comércio</strong></td>
+                                <td>Clientes em uma loja, pedidos em um e-commerce</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Seguros</strong></td>
+                                <td>Sinistros em um período, acionamentos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: CONEXÕES E FERRAMENTAS
+            ======================================== -->
+            <section id="conexoes-ferramentas" class="aula-section">
+                <h2>7. 🔗 Conexões e Ferramentas</h2>
+
+                <div class="conexao-grid">
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📚</span>
+                        <div>
+                            <h4>Módulo 5 — Probabilidade</h4>
+                            <p>Poisson utiliza conceitos de probabilidade (eventos, independência, fatorial)</p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">🎲</span>
+                        <div>
+                            <h4>Módulo 6 — Aula 1 (Binomial)</h4>
+                            <p>Poisson é o <strong>limite</strong> da Binomial quando n → ∞ e p → 0</p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📈</span>
+                        <div>
+                            <h4>Módulo 6 — Aula 3 (Normal)</h4>
+                            <p>Quando λ é <strong>grande</strong> (λ ≥ 20), Poisson aproxima-se da Normal</p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📊</span>
+                        <div>
+                            <h4>Módulo 8 — Inferência</h4>
+                            <p>Poisson será usada para modelar dados de contagem em regressão</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule probabilidades de Poisson nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular probabilidades da distribuição de Poisson nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-poisson.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule Poisson<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-poisson.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule Poisson<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-poisson.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule Poisson<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a distribuição de Poisson é adequada para modelar eventos raros?"
+                    </blockquote>
+                    <blockquote>
+                        "Qual é a relação entre a média e a variância na distribuição de Poisson?"
+                    </blockquote>
+                    <blockquote>
+                        "Em que situação você usaria Poisson em vez de Binomial?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A distribuição de Poisson é 
+                        uma ferramenta poderosa para modelar contagens e eventos raros.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula5.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

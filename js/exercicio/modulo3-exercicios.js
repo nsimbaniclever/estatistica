@@ -882,12 +882,12 @@ document.addEventListener('DOMContentLoaded', function() {
             resultadoCard.style.borderColor = 'var(--success)';
             
             btnProximoModulo.style.display = 'inline-flex';
-            btnProximoModulo.textContent = '🚀 Avançar para Módulo 5 →';
+            btnProximoModulo.textContent = '🚀 Avançar para Módulo 4 →';
             
             btnRefazer.textContent = '🔄 Refazer Exercício';
             btnRefazer.className = 'btn btn-secondary';
             
-            salvarProgresso(4, 100);
+            salvarProgresso(3, 100);
             
         } else {
             resultadoIcon.textContent = '😅';

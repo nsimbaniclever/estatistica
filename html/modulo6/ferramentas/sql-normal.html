@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no SQL - Distribuição Normal | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/sql.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="excel-normal.html">Excel</a></li>
+                        <li><a href="#" class="active">SQL</a></li>
+                        <li><a href="python-normal.html">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Normal</span> no SQL</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades normais com funções SQL
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Altura de pessoas</span>
+                    <span>⏱️ Tempo estimado: 20 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: ENTENDENDO O DESAFIO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Entendendo o Desafio</h2>
+                <p>
+                    O SQL <strong>não possui</strong> uma função nativa para a distribuição normal 
+                    como o Excel ou o Python. No entanto, alguns bancos de dados oferecem funções 
+                    aproximadas.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Compatibilidade</h4>
+                    <ul>
+                        <li><strong>PostgreSQL:</strong> Possui funções para distribuição normal</li>
+                        <li><strong>MySQL:</strong> <strong>Não possui</strong> funções nativas</li>
+                        <li><strong>SQL Server:</strong> Possui funções limitadas</li>
+                        <li><strong>Oracle:</strong> Possui funções estatísticas</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Recomendação</h4>
+                    <p>
+                        Para cálculos precisos da distribuição normal, <strong>prefira usar Excel ou Python</strong>. 
+                        O SQL é mais adequado para consultas e agregações de dados.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: POSTGRESQL — DISTRIBUIÇÃO NORMAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: PostgreSQL — Distribuição Normal</h2>
+                <p>
+                    O PostgreSQL possui funções para a distribuição normal através do módulo 
+                    <strong>tablefunc</strong> ou usando funções matemáticas.
+                </p>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Funções PostgreSQL</p>
+                    <p class="formula-principal">cdf_normal(x, média, desvio)</p>
+                    <p class="formula-desc">
+                        Retorna a probabilidade acumulada P(X ≤ x) para uma normal com média e desvio
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <p><strong>Função para calcular a normal acumulada:</strong></p>
+                    <div class="code-box">
+                        <pre><code>CREATE OR REPLACE FUNCTION cdf_normal(x DOUBLE PRECISION, media DOUBLE PRECISION, desvio DOUBLE PRECISION)
+RETURNS DOUBLE PRECISION AS $$
+DECLARE
+    z DOUBLE PRECISION;
+BEGIN
+    z := (x - media) / desvio;
+    RETURN 0.5 * (1 + erf(z / SQRT(2)));
+END;
+$$ LANGUAGE plpgsql;</code></pre>
+                    </div>
+                    <p><strong>Uso:</strong></p>
+                    <div class="code-box">
+                        <pre><code>SELECT cdf_normal(180, 170, 10) AS probabilidade;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,8413</p>
+                    <div class="destaque-box">
+                        <p>✅ P(X ≤ 180) = <strong>84,13%</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: SQL SERVER — DISTRIBUIÇÃO NORMAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: SQL Server — Distribuição Normal</h2>
+                <p>
+                    O SQL Server <strong>não possui</strong> uma função direta para a distribuição normal. 
+                    No entanto, podemos criar uma função personalizada.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Função personalizada</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE FUNCTION dbo.cdf_normal(@x FLOAT, @media FLOAT, @desvio FLOAT)
+RETURNS FLOAT
+AS
+BEGIN
+    DECLARE @z FLOAT;
+    DECLARE @resultado FLOAT;
+    
+    SET @z = (@x - @media) / @desvio;
+    
+    -- Aproximação da função erro (erf)
+    SET @resultado = 0.5 * (1 + dbo.erf(@z / SQRT(2)));
+    
+    RETURN @resultado;
+END;</code></pre>
+                    </div>
+                    <div class="destaque-box">
+                        <p>ℹ️ Nota: A função <code>erf()</code> precisa ser implementada separadamente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: ORACLE — DISTRIBUIÇÃO NORMAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Oracle — Distribuição Normal</h2>
+                <p>
+                    O Oracle possui funções para distribuição normal através do pacote 
+                    <strong>DBMS_STATS</strong>.
+                </p>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Função Oracle</p>
+                    <p class="formula-principal">NORMAL_DIST(x, media, desvio, 'CUMULATIVE')</p>
+                    <p class="formula-desc">
+                        Retorna a probabilidade acumulada P(X ≤ x)
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>SELECT 
+    NORMAL_DIST(180, 170, 10, 'CUMULATIVE') AS probabilidade
+FROM DUAL;</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,8413</p>
+                    <div class="destaque-box">
+                        <p>✅ P(X ≤ 180) = <strong>84,13%</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: MÉTODO ALTERNATIVO — APROXIMAÇÃO POLINOMIAL
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Método Alternativo — Aproximação Polinomial</h2>
+                <p>
+                    Para bancos que não têm funções nativas, podemos usar uma aproximação polinomial 
+                    da distribuição normal padrão.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Aproximação de Abramowitz & Stegun</h4>
+                    <div class="code-box">
+                        <pre><code>CREATE FUNCTION normal_cdf(z DOUBLE PRECISION)
+RETURNS DOUBLE PRECISION AS $$
+DECLARE
+    p DOUBLE PRECISION;
+    a1 DOUBLE PRECISION := 0.254829592;
+    a2 DOUBLE PRECISION := -0.284496736;
+    a3 DOUBLE PRECISION := 1.421413741;
+    a4 DOUBLE PRECISION := -1.453152027;
+    a5 DOUBLE PRECISION := 1.061405429;
+    t DOUBLE PRECISION;
+    signo INTEGER;
+BEGIN
+    signo := CASE WHEN z >= 0 THEN 1 ELSE -1 END;
+    z := ABS(z);
+    t := 1 / (1 + 0.3275911 * z);
+    
+    p := 1 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * EXP(-z * z / 2));
+    
+    RETURN 0.5 + signo * (p - 0.5);
+END;
+$$ LANGUAGE plpgsql;</code></pre>
+                    </div>
+                    <div class="destaque-box">
+                        <p>✅ Esta função tem precisão de <strong>1,5 × 10⁻⁷</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: CONSULTA COMPLETA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Consultas SQL Completas</h2>
+
+                <div class="code-box-full">
+                    <pre><code>-- ============================================
+-- DISTRIBUIÇÃO NORMAL NO SQL
+-- ============================================
+
+-- 1. PostgreSQL (com função personalizada)
+CREATE OR REPLACE FUNCTION cdf_normal(x DOUBLE PRECISION, media DOUBLE PRECISION, desvio DOUBLE PRECISION)
+RETURNS DOUBLE PRECISION AS $$
+DECLARE
+    z DOUBLE PRECISION;
+BEGIN
+    z := (x - media) / desvio;
+    RETURN 0.5 * (1 + erf(z / SQRT(2)));
+END;
+$$ LANGUAGE plpgsql;
+
+-- Uso: P(altura ≤ 180) com μ=170, σ=10
+SELECT cdf_normal(180, 170, 10) AS probabilidade;
+
+-- 2. Oracle
+SELECT NORMAL_DIST(180, 170, 10, 'CUMULATIVE') AS probabilidade FROM DUAL;
+
+-- 3. Aproximação polinomial (funciona em qualquer banco)
+SELECT normal_cdf((180 - 170) / 10.0) AS probabilidade;
+
+-- 4. Probabilidade entre dois valores
+SELECT 
+    cdf_normal(180, 170, 10) - cdf_normal(160, 170, 10) AS probabilidade_entre;
+
+-- 5. Tabela de probabilidades para diferentes Z
+WITH z_values AS (
+    SELECT 0.0 AS z UNION SELECT 0.5 UNION SELECT 1.0 UNION 
+    SELECT 1.5 UNION SELECT 2.0 UNION SELECT 2.5 UNION SELECT 3.0
+)
+SELECT 
+    z,
+    normal_cdf(z) AS probabilidade
+FROM z_values
+ORDER BY z;</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções SQL</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Banco</th>
+                                <th>Função</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>PostgreSQL</strong></td>
+                                <td><code>cdf_normal(x, μ, σ)</code></td>
+                                <td>cdf_normal(180,170,10) = 0,8413</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Oracle</strong></td>
+                                <td><code>NORMAL_DIST(x, μ, σ, 'CUMULATIVE')</code></td>
+                                <td>NORMAL_DIST(180,170,10,'CUMULATIVE') = 0,8413</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Geral</strong></td>
+                                <td><code>normal_cdf(z)</code></td>
+                                <td>normal_cdf(1) = 0,8413</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        O SQL <strong>não é a ferramenta mais adequada</strong> para cálculos da distribuição normal. 
+                        Para análises estatísticas precisas, use <strong>Excel, Python ou R</strong>.
+                    </p>
+                    <p>
+                        Use o SQL para <strong>extrair, filtrar e agregar</strong> os dados, e depois 
+                        faça os cálculos em uma ferramenta especializada.
+                    </p>
+                </div>
+
+                <div class="alerta-box">
+                    <div class="alerta-icon">⚠️</div>
+                    <div class="alerta-conteudo">
+                        <h4>Atenção!</h4>
+                        <p>
+                            O MySQL e SQL Server <strong>não possuem</strong> funções nativas para 
+                            a distribuição normal. Considere usar uma ferramenta externa para esses cálculos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="excel-normal.html" class="btn btn-secondary">
+                    ← Ver no Excel
+                </a>
+                <a href="../aula2.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+                <a href="python-normal.html" class="btn btn-primary">
+                    Ver no Python →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/sql.js"></script>
+</body>
+</html>

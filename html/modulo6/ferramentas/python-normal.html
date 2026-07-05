@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como fazer no Python - Distribuição Normal | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/ferramentas/python.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        
+        .texto-legenda {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../../index.html">Início</a></li>
+                        <li><a href="../aula2.html">Aula 02</a></li>
+                        <li><a href="excel-normal.html">Excel</a></li>
+                        <li><a href="sql-normal.html">SQL</a></li>
+                        <li><a href="#" class="active">Python</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO
+    ============================================ -->
+    <main class="ferramenta-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO ===== -->
+            <header class="ferramenta-header">
+                <h1 class="ferramenta-title">Calculando a <span class="highlight">Distribuição Normal</span> no Python</h1>
+                <p class="ferramenta-subtitle">
+                    Passo a passo para calcular probabilidades normais com scipy
+                </p>
+                <div class="ferramenta-meta">
+                    <span>📋 Exemplo: Altura de pessoas</span>
+                    <span>⏱️ Tempo estimado: 15 min</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            PASSO 1: IMPORTAR BIBLIOTECAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 1: Importar as bibliotecas necessárias</h2>
+                <p>
+                    Para trabalhar com a distribuição normal no Python, usamos a biblioteca 
+                    <strong>scipy.stats</strong>.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>import numpy as np
+from scipy.stats import norm
+import pandas as pd
+import matplotlib.pyplot as plt</code></pre>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 O que cada biblioteca faz</h4>
+                    <ul>
+                        <li><strong>scipy.stats.norm:</strong> Distribuição normal</li>
+                        <li><strong>numpy:</strong> Operações matemáticas e arrays</li>
+                        <li><strong>pandas:</strong> Tabelas e DataFrames</li>
+                        <li><strong>matplotlib:</strong> Gráficos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 2: EXEMPLO 1 — PROBABILIDADE ACUMULADA
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 2: Exemplo 1 — Probabilidade Acumulada</h2>
+                <p>
+                    <strong>Problema:</strong> A altura de uma população tem distribuição normal com 
+                    média 170 cm e desvio padrão 10 cm. Qual a probabilidade de uma pessoa ter 
+                    <strong>altura ≤ 180 cm</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>x = 180</strong> (altura)</li>
+                        <li><strong>μ = 170</strong> (média)</li>
+                        <li><strong>σ = 10</strong> (desvio padrão)</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import norm
+
+# Parâmetros
+x = 180
+mu = 170
+sigma = 10
+
+# Probabilidade acumulada P(X ≤ 180)
+prob = norm.cdf(x, mu, sigma)
+print(f"P(X ≤ 180) = {prob:.4f} ({prob*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,8413 (84,13%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de uma pessoa ter altura ≤ 180 cm é <strong>84,13%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 3: EXEMPLO 2 — PROBABILIDADE ENTRE DOIS VALORES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 3: Exemplo 2 — Probabilidade entre dois valores</h2>
+                <p>
+                    <strong>Problema:</strong> Qual a probabilidade de uma pessoa ter altura 
+                    <strong>entre 160 cm e 180 cm</strong>?
+                </p>
+
+                <div class="dados-box">
+                    <p><strong>Parâmetros:</strong></p>
+                    <ul>
+                        <li><strong>a = 160</strong> (limite inferior)</li>
+                        <li><strong>b = 180</strong> (limite superior)</li>
+                        <li><strong>μ = 170</strong></li>
+                        <li><strong>σ = 10</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import norm
+
+# Parâmetros
+a = 160
+b = 180
+mu = 170
+sigma = 10
+
+# P(160 ≤ X ≤ 180) = P(X ≤ 180) - P(X ≤ 160)
+prob = norm.cdf(b, mu, sigma) - norm.cdf(a, mu, sigma)
+print(f"P(160 ≤ X ≤ 180) = {prob:.4f} ({prob*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,7958 (79,58%)</p>
+                    <div class="destaque-box">
+                        <p>✅ A probabilidade de altura entre 160 cm e 180 cm é <strong>79,58%</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 4: EXEMPLO 3 — NORMAL PADRÃO (Z)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 4: Exemplo 3 — Normal Padrão (Z)</h2>
+                <p>
+                    <strong>Problema:</strong> Calcular P(Z ≤ 1,5) para a normal padrão.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import norm
+
+# Probabilidade acumulada para Z
+z = 1.5
+prob = norm.cdf(z)
+print(f"P(Z ≤ 1.5) = {prob:.4f} ({prob*100:.2f}%)")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,9332 (93,32%)</p>
+                    <div class="destaque-box">
+                        <p>✅ P(Z ≤ 1,5) = <strong>93,32%</strong></p>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Padronização</h4>
+                    <p>Para padronizar um valor X para Z:</p>
+                    <div class="code-box">
+                        <pre><code># Padronização
+x = 185
+mu = 170
+sigma = 10
+
+z = (x - mu) / sigma
+print(f"X = {x} → Z = {z}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> Z = 1,5</p>
+                    <div class="destaque-box">
+                        <p>✅ X = 185 → Z = <strong>1,5</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 5: FUNÇÃO DENSIDADE (F.D.P.)
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 5: Função Densidade (f.d.p.)</h2>
+                <p>
+                    <strong>Problema:</strong> Qual é o valor da função densidade no centro da distribuição?
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import norm
+
+# Valor da f.d.p. em x = 170
+x = 170
+mu = 170
+sigma = 10
+
+densidade = norm.pdf(x, mu, sigma)
+print(f"f(170) = {densidade:.4f}")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong> 0,0399</p>
+                    <div class="destaque-box">
+                        <p>✅ O valor da f.d.p. em x = 170 é <strong>0,0399</strong>.</p>
+                    </div>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Este é o pico da curva normal.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 6: TABELA COMPLETA COM PANDAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 6: Tabela Completa com pandas</h2>
+                <p>
+                    Podemos criar uma tabela com as probabilidades para diferentes valores de Z.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# TABELA DE PROBABILIDADES DA NORMAL PADRÃO
+# ============================================
+
+import pandas as pd
+from scipy.stats import norm
+
+# Valores de Z
+z_values = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+
+# Criando a tabela
+tabela = pd.DataFrame({
+    'Z': z_values,
+    'P(Z ≤ z)': [norm.cdf(z) for z in z_values],
+    'P(Z > z)': [1 - norm.cdf(z) for z in z_values]
+})
+
+# Formatando para porcentagem
+tabela['P(Z ≤ z)'] = tabela['P(Z ≤ z)'].apply(lambda x: f"{x*100:.2f}%")
+tabela['P(Z > z)'] = tabela['P(Z > z)'].apply(lambda x: f"{x*100:.2f}%")
+
+print(tabela.to_string(index=False))</code></pre>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Resultado</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-completa">
+                            <thead>
+                                <tr>
+                                    <th>Z</th>
+                                    <th>P(Z ≤ z)</th>
+                                    <th>P(Z > z)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0,0</td><td>50,00%</td><td>50,00%</td></tr>
+                                <tr><td>0,5</td><td>69,15%</td><td>30,85%</td></tr>
+                                <tr><td>1,0</td><td>84,13%</td><td>15,87%</td></tr>
+                                <tr><td>1,5</td><td>93,32%</td><td>6,68%</td></tr>
+                                <tr><td>2,0</td><td>97,72%</td><td>2,28%</td></tr>
+                                <tr><td>2,5</td><td>99,38%</td><td>0,62%</td></tr>
+                                <tr><td>3,0</td><td>99,87%</td><td>0,13%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 7: GRÁFICO DA DISTRIBUIÇÃO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 7: Gráfico da Distribuição Normal</h2>
+                <p>
+                    Podemos visualizar a distribuição normal com um gráfico.
+                </p>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# GRÁFICO DA DISTRIBUIÇÃO NORMAL
+# ============================================
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import norm
+
+mu = 170
+sigma = 10
+
+# Valores de x
+x = np.linspace(mu - 4*sigma, mu + 4*sigma, 1000)
+
+# Função densidade
+y = norm.pdf(x, mu, sigma)
+
+# Criando o gráfico
+plt.figure(figsize=(10, 6))
+plt.plot(x, y, color='steelblue', linewidth=2, label=f'N(μ={mu}, σ={sigma})')
+
+# Destacando a média
+plt.axvline(mu, color='red', linestyle='--', alpha=0.7, label=f'μ = {mu}')
+
+# Destacando os intervalos
+for i in range(1, 4):
+    plt.axvline(mu - i*sigma, color='gray', linestyle=':', alpha=0.5)
+    plt.axvline(mu + i*sigma, color='gray', linestyle=':', alpha=0.5)
+
+plt.xlabel('Altura (cm)')
+plt.ylabel('Densidade de Probabilidade')
+plt.title('Distribuição Normal - Altura')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PASSO 8: FUNÇÕES INVERSAS
+            ======================================== -->
+            <section class="passo-section">
+                <h2>Passo 8: Funções Inversas</h2>
+                <p>
+                    O Python também permite calcular o valor de Z ou X a partir de uma probabilidade.
+                </p>
+
+                <div class="exemplo-box">
+                    <h4>📌 Como fazer</h4>
+                    <div class="code-box">
+                        <pre><code>from scipy.stats import norm
+
+# Percentil 95 da normal padrão
+z_95 = norm.ppf(0.95)
+print(f"Z para 95%: {z_95:.2f}")
+
+# Percentil 95 da normal com μ=170, σ=10
+x_95 = norm.ppf(0.95, 170, 10)
+print(f"X para 95%: {x_95:.1f} cm")</code></pre>
+                    </div>
+                    <p><strong>Resultado:</strong></p>
+                    <ul>
+                        <li><strong>Z para 95%:</strong> 1,64</li>
+                        <li><strong>X para 95%:</strong> 186,4 cm</li>
+                    </ul>
+                    <div class="destaque-box">
+                        <p>✅ 95% das pessoas têm altura ≤ <strong>186,4 cm</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO DAS FUNÇÕES
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Resumo das Funções Python</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-resumo">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Função Python</th>
+                                <th>Explicação</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Acumulada</strong></td>
+                                <td><code>norm.cdf(x, μ, σ)</code></td>
+                                <td>P(X ≤ x)</td>
+                                <td>0,8413</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Densidade</strong></td>
+                                <td><code>norm.pdf(x, μ, σ)</code></td>
+                                <td>f.d.p. em x</td>
+                                <td>0,0399</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Z Acumulada</strong></td>
+                                <td><code>norm.cdf(z)</code></td>
+                                <td>P(Z ≤ z)</td>
+                                <td>0,9332</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Z Inversa</strong></td>
+                                <td><code>norm.ppf(p)</code></td>
+                                <td>z tal que P(Z ≤ z) = p</td>
+                                <td>1,5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>X Inverso</strong></td>
+                                <td><code>norm.ppf(p, μ, σ)</code></td>
+                                <td>x tal que P(X ≤ x) = p</td>
+                                <td>186,4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Dica importante</h4>
+                    <p>
+                        Use <strong><code>norm.cdf()</code></strong> para probabilidades 
+                        <strong>acumuladas</strong> (P(X ≤ x)).
+                    </p>
+                    <p>
+                        Use <strong><code>norm.pdf()</code></strong> para a <strong>função densidade</strong> 
+                        (altura da curva).
+                    </p>
+                    <p>
+                        Use <strong><code>norm.ppf()</code></strong> para encontrar o valor correspondente 
+                        a uma probabilidade (percentil).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CÓDIGO COMPLETO
+            ======================================== -->
+            <section class="passo-section">
+                <h2>📝 Código Python Completo</h2>
+
+                <div class="code-box-full">
+                    <pre><code># ============================================
+# DISTRIBUIÇÃO NORMAL NO PYTHON
+# ============================================
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+# ============================================
+# 1. PROBABILIDADE ACUMULADA
+# ============================================
+
+print("=" * 50)
+print("PROBABILIDADE ACUMULADA")
+print("=" * 50)
+
+x = 180
+mu = 170
+sigma = 10
+
+prob = norm.cdf(x, mu, sigma)
+print(f"P(X ≤ {x}) = {prob:.4f} ({prob*100:.2f}%)")
+
+# ============================================
+# 2. PROBABILIDADE ENTRE DOIS VALORES
+# ============================================
+
+print("\n" + "=" * 50)
+print("PROBABILIDADE ENTRE DOIS VALORES")
+print("=" * 50)
+
+a = 160
+b = 180
+
+prob_entre = norm.cdf(b, mu, sigma) - norm.cdf(a, mu, sigma)
+print(f"P({a} ≤ X ≤ {b}) = {prob_entre:.4f} ({prob_entre*100:.2f}%)")
+
+# ============================================
+# 3. PADRONIZAÇÃO (Z)
+# ============================================
+
+print("\n" + "=" * 50)
+print("PADRONIZAÇÃO")
+print("=" * 50)
+
+x2 = 185
+z = (x2 - mu) / sigma
+print(f"X = {x2} → Z = {z:.2f}")
+
+prob_z = norm.cdf(z)
+print(f"P(Z ≤ {z:.2f}) = {prob_z:.4f} ({prob_z*100:.2f}%)")
+
+# ============================================
+# 4. FUNÇÃO DENSIDADE
+# ============================================
+
+print("\n" + "=" * 50)
+print("FUNÇÃO DENSIDADE")
+print("=" * 50)
+
+densidade = norm.pdf(mu, mu, sigma)
+print(f"f({mu}) = {densidade:.4f}")
+
+# ============================================
+# 5. TABELA DE PROBABILIDADES
+# ============================================
+
+print("\n" + "=" * 50)
+print("TABELA DE PROBABILIDADES")
+print("=" * 50)
+
+z_values = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+tabela = pd.DataFrame({
+    'Z': z_values,
+    'P(Z ≤ z)': [norm.cdf(z) for z in z_values],
+    'P(Z > z)': [1 - norm.cdf(z) for z in z_values]
+})
+tabela['P(Z ≤ z)'] = tabela['P(Z ≤ z)'].apply(lambda x: f"{x*100:.2f}%")
+tabela['P(Z > z)'] = tabela['P(Z > z)'].apply(lambda x: f"{x*100:.2f}%")
+print(tabela.to_string(index=False))
+
+# ============================================
+# 6. FUNÇÕES INVERSAS (PERCENTIS)
+# ============================================
+
+print("\n" + "=" * 50)
+print("FUNÇÕES INVERSAS")
+print("=" * 50)
+
+z_95 = norm.ppf(0.95)
+x_95 = norm.ppf(0.95, mu, sigma)
+
+print(f"Z para 95%: {z_95:.2f}")
+print(f"X para 95%: {x_95:.1f} cm")
+
+# ============================================
+# 7. GRÁFICO
+# ============================================
+
+x_plot = np.linspace(mu - 4*sigma, mu + 4*sigma, 1000)
+y_plot = norm.pdf(x_plot, mu, sigma)
+
+plt.figure(figsize=(10, 6))
+plt.plot(x_plot, y_plot, color='steelblue', linewidth=2, label=f'N(μ={mu}, σ={sigma})')
+plt.axvline(mu, color='red', linestyle='--', alpha=0.7, label=f'μ = {mu}')
+
+# Intervalos
+cores = ['blue', 'green', 'orange']
+for i, cor in enumerate(cores, 1):
+    plt.axvline(mu - i*sigma, color='gray', linestyle=':', alpha=0.5)
+    plt.axvline(mu + i*sigma, color='gray', linestyle=':', alpha=0.5)
+    plt.axvspan(mu - i*sigma, mu + i*sigma, alpha=0.05, color=cor)
+
+plt.xlabel('Altura (cm)')
+plt.ylabel('Densidade de Probabilidade')
+plt.title('Distribuição Normal - Altura')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+# ============================================
+# 8. FUNÇÃO REUTILIZÁVEL
+# ============================================
+
+def prob_normal(x, mu, sigma, tipo='cdf'):
+    """
+    Calcula probabilidades da distribuição normal.
+    tipo: 'cdf' (acumulada) ou 'pdf' (densidade)
+    """
+    if tipo == 'cdf':
+        return norm.cdf(x, mu, sigma)
+    elif tipo == 'pdf':
+        return norm.pdf(x, mu, sigma)
+    else:
+        raise ValueError("tipo deve ser 'cdf' ou 'pdf'")
+
+print("\n" + "=" * 50)
+print("FUNÇÃO REUTILIZÁVEL")
+print("=" * 50)
+
+print(f"P(X ≤ 180): {prob_normal(180, 170, 10, 'cdf'):.4f}")
+print(f"f(170): {prob_normal(170, 170, 10, 'pdf'):.4f}")</code></pre>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NAVEGAÇÃO
+            ======================================== -->
+            <div class="navegacao-ferramenta">
+                <a href="sql-normal.html" class="btn btn-secondary">
+                    ← Ver no SQL
+                </a>
+                <a href="../aula2.html" class="btn btn-secondary">
+                    Voltar para a aula
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../../js/progresso.js"></script>
+    <script src="../../../js/ferramentas/python.js"></script>
+</body>
+</html>

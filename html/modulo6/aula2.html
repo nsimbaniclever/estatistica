@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Aula 2: Distribuição Normal (Parte 1) | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo6/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição Normal: O <span class="highlight">Sino da Estatística</span></h1>
+                <p class="aula-subtitle">
+                    Conceitos, propriedades e a Regra Empírica (68-95-99,7)
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — POR QUE A NORMAL É TÃO IMPORTANTE?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 🎯 Por que a Normal é tão importante?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>distribuição normal</strong> é um modelo probabilístico contínuo que 
+                        descreve muitos fenômenos naturais e sociais. Sua curva em forma de sino 
+                        (gaussiana) é o alicerce da <strong>inferência estatística</strong>.
+                    </p>
+                </div>
+
+                <div class="importancia-box">
+                    <h4>📌 Importância</h4>
+                    <ul>
+                        <li>Descreve fenômenos como <strong>altura, peso, QI</strong> e erros de medição</li>
+                        <li>
+                            <strong>Teorema do Limite Central:</strong> a soma de muitas variáveis 
+                            aleatórias tende à normal
+                        </li>
+                        <li>É a base para <strong>intervalos de confiança</strong> e 
+                            <strong>testes de hipótese</strong></li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-card">
+                    <span class="exemplo-icon">📊</span>
+                    <div>
+                        <h4>Exemplos de dados normais</h4>
+                        <ul>
+                            <li>Altura de pessoas</li>
+                            <li>Peso de recém-nascidos</li>
+                            <li>QI (Quociente de Inteligência)</li>
+                            <li>Erros de medição em experimentos</li>
+                            <li>Notas em provas padronizadas (ENEM, SAT)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: FUNÇÃO DENSIDADE DE PROBABILIDADE
+            ======================================== -->
+            <section id="funcao-densidade" class="aula-section">
+                <h2>2. 📐 Função Densidade de Probabilidade (f.d.p.)</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Função Densidade de Probabilidade</p>
+                    <p class="formula-principal">
+                        f(x) = (1 / (σ · √(2π))) · e<sup>-(1/2)·((x-μ)/σ)²</sup>
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>μ</strong> = média | <strong>σ</strong> = desvio padrão | 
+                        <strong>π</strong> ≈ 3,14159 | <strong>e</strong> ≈ 2,71828
+                    </p>
+                </div>
+
+                <div class="caracteristicas-box">
+                    <h4>📌 Características</h4>
+                    <ul>
+                        <li>A <strong>área total</strong> sob a curva = <strong>1</strong> (100% de probabilidade)</li>
+                        <li>A área sob a curva entre dois pontos = <strong>probabilidade</strong></li>
+                        <li>A curva é definida por <strong>dois parâmetros</strong>: μ e σ</li>
+                    </ul>
+                </div>
+
+                <div class="visualizacao-box">
+                    <h4>📊 Visualização</h4>
+                    <p>
+                        A curva normal tem forma de <strong>sino</strong>, com o pico no centro (μ) 
+                        e caudas que se estendem ao infinito.
+                    </p>
+                    <div class="curva-simples">
+                        <div class="curva-linha"></div>
+                        <div class="curva-rotulos">
+                            <span>μ - 3σ</span>
+                            <span>μ - 2σ</span>
+                            <span>μ - σ</span>
+                            <span>μ</span>
+                            <span>μ + σ</span>
+                            <span>μ + 2σ</span>
+                            <span>μ + 3σ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: PROPRIEDADES DA CURVA NORMAL
+            ======================================== -->
+            <section id="propriedades" class="aula-section">
+                <h2>3. 📋 Propriedades da Curva Normal</h2>
+
+                <div class="propriedades-grid">
+                    <div class="propriedade-item">
+                        <span class="propriedade-icon">🔄</span>
+                        <h4>Simetria</h4>
+                        <p>A curva é simétrica em torno da média (μ)</p>
+                    </div>
+
+                    <div class="propriedade-item">
+                        <span class="propriedade-icon">⚖️</span>
+                        <h4>Coincidência</h4>
+                        <p>Média = Mediana = Moda</p>
+                    </div>
+
+                    <div class="propriedade-item">
+                        <span class="propriedade-icon">♾️</span>
+                        <h4>Assintótica</h4>
+                        <p>A curva nunca toca o eixo X (vai ao infinito)</p>
+                    </div>
+
+                    <div class="propriedade-item">
+                        <span class="propriedade-icon">🔔</span>
+                        <h4>Forma de sino</h4>
+                        <p>Concentra a maior parte dos dados no centro</p>
+                    </div>
+
+                    <div class="propriedade-item">
+                        <span class="propriedade-icon">📊</span>
+                        <h4>Parâmetros</h4>
+                        <p>μ (posição) e σ (dispersão) definem a curva</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: REGRA EMPÍRICA (68-95-99,7)
+            ======================================== -->
+            <section id="regra-empirica" class="aula-section">
+                <h2>4. 📊 A Regra Empírica (68-95-99,7)</h2>
+
+                <p>
+                    Em uma distribuição normal, a Regra Empírica descreve a porcentagem de dados 
+                    em torno da média:
+                </p>
+
+                <div class="regra-empirica">
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>68% dos dados</h4>
+                            <p>Estão a <strong>1 desvio padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 1σ</p>
+                        </div>
+                    </div>
+
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>95% dos dados</h4>
+                            <p>Estão a <strong>2 desvios padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 2σ</p>
+                        </div>
+                    </div>
+
+                    <div class="regra-item">
+                        <span class="regra-icone">📌</span>
+                        <div class="regra-conteudo">
+                            <h4>99,7% dos dados</h4>
+                            <p>Estão a <strong>3 desvios padrão</strong> da média</p>
+                            <p class="regra-formula">μ ± 3σ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo</h4>
+                    <p>
+                        <strong>Altura média = 170 cm</strong> | <strong>Desvio Padrão = 10 cm</strong>
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>68%</strong> das pessoas têm altura entre 
+                            <strong>160 cm e 180 cm</strong>
+                        </li>
+                        <li>
+                            <strong>95%</strong> das pessoas têm altura entre 
+                            <strong>150 cm e 190 cm</strong>
+                        </li>
+                        <li>
+                            <strong>99,7%</strong> das pessoas têm altura entre 
+                            <strong>140 cm e 200 cm</strong>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: A NORMAL PADRÃO (Z)
+            ======================================== -->
+            <section id="normal-padrao" class="aula-section">
+                <h2>5. 📐 A Normal Padrão (Z)</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>normal padrão</strong> é a distribuição normal com 
+                        <strong>μ = 0</strong> e <strong>σ = 1</strong>. Ela permite usar uma 
+                        <strong>única tabela</strong> para todos os cálculos.
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Padronização</p>
+                    <p class="formula-principal">
+                        Z = (X - μ) / σ
+                    </p>
+                    <p class="formula-desc">
+                        Onde <strong>Z</strong> tem distribuição normal padrão: <strong>Z ~ N(0, 1)</strong>
+                    </p>
+                </div>
+
+                <div class="vantagem-box">
+                    <h4>💡 Vantagem</h4>
+                    <p>
+                        Qualquer variável normal pode ser transformada em Z, permitindo o uso 
+                        de uma <strong>única tabela</strong> de probabilidades para todos os problemas.
+                    </p>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>📌 Exemplo de Padronização</h4>
+                    <p>
+                        <strong>Dados:</strong> X ~ N(170, 10) | Queremos calcular Z para X = 185
+                    </p>
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1:</strong> Identificar μ = 170, σ = 10, X = 185</p>
+                        <p><strong>Passo 2:</strong> Aplicar a fórmula: Z = (185 - 170) / 10</p>
+                        <p><strong>Passo 3:</strong> Z = 15 / 10 = <strong>1,5</strong></p>
+                    </div>
+                    <p class="resultado-destaque">
+                        ✅ X = 185 corresponde a Z = <strong>1,5</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        Isso significa que 185 está a <strong>1,5 desvios padrão</strong> acima da média.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: CONEXÃO COM MÓDULOS ANTERIORES
+            ======================================== -->
+            <section id="conexoes" class="aula-section">
+                <h2>6. 🔗 Conexão com Módulos Anteriores</h2>
+
+                <div class="conexao-grid">
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📊</span>
+                        <div>
+                            <h4>Módulo 5 — Medidas de Dispersão</h4>
+                            <p>
+                                <strong>σ</strong> (desvio padrão) é o parâmetro de dispersão da normal. 
+                                A variância (σ²) é o parâmetro quadrático.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📈</span>
+                        <div>
+                            <h4>Módulo 4 — Medidas de Tendência Central</h4>
+                            <p>
+                                Na distribuição normal: <strong>média = mediana = moda</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">🎲</span>
+                        <div>
+                            <h4>Módulo 6 — Aula 1 (Binomial)</h4>
+                            <p>
+                                Quando <strong>n</strong> é grande, a binomial <strong>aproxima-se da normal</strong> 
+                                (Teorema do Limite Central).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: VANTAGENS, LIMITAÇÕES E FERRAMENTAS
+            ======================================== -->
+            <section id="vantagens-ferramentas" class="aula-section">
+                <h2>7. ✅ Vantagens e Limitações</h2>
+
+                <div class="vantagens-grid">
+                    <div class="vantagem-card">
+                        <span class="vantagem-icon">✅</span>
+                        <h4>Vantagens</h4>
+                        <ul>
+                            <li>Modelo <strong>simples e poderoso</strong></li>
+                            <li>Base para <strong>inferência</strong> (IC e testes)</li>
+                            <li><strong>Bem compreendida</strong> (muita teoria disponível)</li>
+                            <li><strong>Aplicável</strong> a muitos problemas</li>
+                        </ul>
+                    </div>
+
+                    <div class="vantagem-card limitacao">
+                        <span class="vantagem-icon">⚠️</span>
+                        <h4>Limitações</h4>
+                        <ul>
+                            <li>Nem todos os fenômenos são normais</li>
+                            <li><strong>Sensível</strong> a outliers</li>
+                            <li>Requer dados <strong>contínuos e simétricos</strong></li>
+                            <li>Não funciona para dados <strong>assimétricos</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="quando-nao-box">
+                    <h4>📌 Quando a Normal NÃO deve ser usada</h4>
+                    <ul>
+                        <li>Dados <strong>assimétricos</strong> (ex: renda, tempo de espera)</li>
+                        <li>Dados com muitos <strong>outliers</strong></li>
+                        <li>Dados <strong>limitados</strong> (ex: proporções próximas de 0 ou 1)</li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule probabilidades normais nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular probabilidades da distribuição normal nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-normal.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule normal<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-normal.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule normal<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-normal.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule normal<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que a distribuição normal é tão importante na estatística?"
+                    </blockquote>
+                    <blockquote>
+                        "O que significa dizer que a curva normal é 'assintótica'?"
+                    </blockquote>
+                    <blockquote>
+                        "Como a Regra Empírica pode ser usada para identificar valores atípicos (outliers)?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. A distribuição normal é 
+                        o <strong>alicerce</strong> da inferência estatística moderna.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>
