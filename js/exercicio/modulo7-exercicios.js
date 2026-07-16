@@ -1,24 +1,22 @@
 /**
- * EXERCÍCIOS - MÓDULO 7 (AMOSTRAGEM, TLC, ESTIMAÇÃO, DISTRIBUIÇÃO AMOSTRAL)
+ * EXERCÍCIOS - MÓDULO 7 (FERRAMENTAS DA PROBABILIDADE)
  *
- * 170+ perguntas no total:
- * - 40% (68 perguntas) dos Módulos anteriores (1 a 6)
- * - 60% (102 perguntas) do Módulo 7:
- *   - Aula 1: Tipos de Amostragem (25 perguntas)
- *   - Aula 2: Teorema do Limite Central (25 perguntas)
- *   - Aula 3: Estimação por Ponto (25 perguntas)
- *   - Aula 4: Distribuição Amostral (27 perguntas)
+ * 160+ perguntas no total:
+ * - 60% (96 perguntas) do Módulo 7 (Análise Combinatória, Variável Aleatória, Função de Probabilidade)
+ * - 40% (64 perguntas) dos Módulos anteriores (1, 2, 3, 4, 5, 6)
  *
  * Exibe 10 perguntas aleatórias por tentativa
  * Aprovação: 70% = 7 acertos em 10
+ * 
+ * Distribuição: 6 perguntas do Módulo 7 + 4 dos anteriores
  */
 
 document.addEventListener('DOMContentLoaded', function() {
     'use strict';
 
     // ============================================
-    // BANCO DE PERGUNTAS - MÓDULOS ANTERIORES (40% = 68 perguntas)
-    // Módulos 1 a 6
+    // BANCO DE PERGUNTAS - MÓDULOS ANTERIORES (40% = 64 perguntas)
+    // Módulos 1, 2, 3, 4, 5, 6
     // ============================================
     const PERGUNTAS_ANTERIORES = [
         // ---- MÓDULO 1: O que é Estatística? (6 perguntas) ----
@@ -84,18 +82,18 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             id: 6,
-            pergunta: 'Qual a analogia usada na aula para explicar a Estatística?',
+            pergunta: 'O que John Graunt analisou em 1662?',
             opcoes: [
-                'Dados são como minério bruto, Estatística é a refinaria',
-                'Dados são como petróleo, Estatística é a refinaria',
-                'Dados são como água, Estatística é o copo',
-                'Dados são como terra, Estatística é a semente'
+                'Registros de óbitos em Londres',
+                'Dados de nascimentos na Inglaterra',
+                'Registros de impostos',
+                'Dados de colheitas'
             ],
             correta: 0,
-            explicacao: 'A analogia usada é: dados são como minério bruto, e a Estatística é a refinaria que transforma esse minério em aço.'
+            explicacao: 'John Graunt analisou registros de óbitos em Londres, descobrindo padrões demográficos.'
         },
 
-        // ---- MÓDULO 2: Conceitos Básicos e Escalas (14 perguntas) ----
+        // ---- MÓDULO 2: Conceitos Básicos (10 perguntas) ----
         {
             id: 7,
             pergunta: 'O que é uma "população" na Estatística?',
@@ -216,58 +214,10 @@ document.addEventListener('DOMContentLoaded', function() {
             correta: 0,
             explicacao: 'A escala Intervalar permite subtrair valores e calcular diferenças.'
         },
+
+        // ---- MÓDULO 3: Frequências (10 perguntas) ----
         {
             id: 17,
-            pergunta: 'O que a escala Razão permite fazer a mais que a Intervalar?',
-            opcoes: [
-                'Determinar múltiplos (zero inerente)',
-                'Subtrair valores',
-                'Ordenar os dados',
-                'Categorizar'
-            ],
-            correta: 0,
-            explicacao: 'A escala Razão permite determinar múltiplos, pois possui zero inerente.'
-        },
-        {
-            id: 18,
-            pergunta: 'Qual é a característica crítica da escala Intervalar?',
-            opcoes: [
-                'NÃO possui zero inerente',
-                'Possui zero inerente',
-                'Não permite ordenar',
-                'Não permite subtrair'
-            ],
-            correta: 0,
-            explicacao: 'A escala Intervalar NÃO possui zero inerente. 0°C não significa "ausência de temperatura".'
-        },
-        {
-            id: 19,
-            pergunta: 'Exemplo de variável qualitativa nominal?',
-            opcoes: [
-                'Cor dos olhos',
-                'Nível de escolaridade',
-                'Grau de satisfação',
-                'Classe social'
-            ],
-            correta: 0,
-            explicacao: 'Cor dos olhos é um exemplo de variável nominal, pois não tem ordenação.'
-        },
-        {
-            id: 20,
-            pergunta: 'Exemplo de variável qualitativa ordinal?',
-            opcoes: [
-                'Nível de satisfação',
-                'Cor dos olhos',
-                'Estado civil',
-                'País de origem'
-            ],
-            correta: 0,
-            explicacao: 'Nível de satisfação é ordinal: Ruim < Regular < Bom < Ótimo.'
-        },
-
-        // ---- MÓDULO 3: Frequências (14 perguntas) ----
-        {
-            id: 21,
             pergunta: 'O que são "dados brutos"?',
             opcoes: [
                 'Dados em sua forma original, sem organização',
@@ -279,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Dados brutos são os dados em sua forma original, sem qualquer organização.'
         },
         {
-            id: 22,
+            id: 18,
             pergunta: 'O que é o "Rol" na Estatística?',
             opcoes: [
                 'A organização dos dados em ordem crescente ou decrescente',
@@ -291,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Rol é a organização dos dados em ordem crescente ou decrescente — a "primeira faxina".'
         },
         {
-            id: 23,
+            id: 19,
             pergunta: 'O que é Frequência Absoluta?',
             opcoes: [
                 'A contagem bruta de quantas vezes um valor aparece',
@@ -303,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Frequência Absoluta é a contagem bruta (o "quantas vezes se repetiu").'
         },
         {
-            id: 24,
+            id: 20,
             pergunta: 'O que é Frequência Relativa?',
             opcoes: [
                 'A proporção em relação ao todo (fr = f / n)',
@@ -315,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Frequência Relativa é a proporção em relação ao todo: fr = f / n.'
         },
         {
-            id: 25,
+            id: 21,
             pergunta: 'Qual a regra de ouro da Frequência Absoluta?',
             opcoes: [
                 'Σ fᵢ = n (soma de todas = total de elementos)',
@@ -327,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A soma de todas as Frequências Absolutas deve ser igual ao total de elementos (n).'
         },
         {
-            id: 26,
+            id: 22,
             pergunta: 'Qual a regra de ouro da Frequência Relativa?',
             opcoes: [
                 'Σ frᵢ = 1 (soma de todas = 1 ou 100%)',
@@ -339,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A soma de todas as Frequências Relativas deve ser igual a 1 (ou 100%).'
         },
         {
-            id: 27,
+            id: 23,
             pergunta: 'O que é Frequência Acumulada?',
             opcoes: [
                 'A soma progressiva das Frequências Absolutas',
@@ -351,43 +301,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Frequência Acumulada é a soma "em cascata" das Frequências Absolutas.'
         },
         {
-            id: 28,
-            pergunta: 'Qual a regra de ouro da Frequência Acumulada?',
-            opcoes: [
-                'F_última = n (última linha = total de elementos)',
-                'F_última = 1',
-                'F_última = 100%',
-                'F_última = 0'
-            ],
-            correta: 0,
-            explicacao: 'A última linha da Frequência Acumulada deve ser igual a n (total de elementos).'
-        },
-        {
-            id: 29,
-            pergunta: 'O que é Frequência Relativa Acumulada?',
-            opcoes: [
-                'A soma progressiva das Frequências Relativas',
-                'A contagem bruta de cada valor',
-                'A soma das Frequências Absolutas',
-                'A porcentagem de cada valor'
-            ],
-            correta: 0,
-            explicacao: 'Frequência Relativa Acumulada é a soma progressiva das Frequências Relativas.'
-        },
-        {
-            id: 30,
-            pergunta: 'O que significa "agrupar dados por lista"?',
-            opcoes: [
-                'Identificar valores únicos e contar quantas vezes cada um se repete',
-                'Colocar os dados em ordem crescente',
-                'Criar gráficos com os dados',
-                'Calcular a média dos dados'
-            ],
-            correta: 0,
-            explicacao: 'Agrupar por lista é identificar os valores únicos e contar quantas vezes cada um se repete.'
-        },
-        {
-            id: 31,
+            id: 24,
             pergunta: 'O que é Amplitude Total (AT)?',
             opcoes: [
                 'Valor Máximo - Valor Mínimo',
@@ -399,69 +313,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Amplitude Total é a diferença entre o maior e o menor valor: AT = Máx - Mín.'
         },
         {
-            id: 32,
-            pergunta: 'Qual a fórmula da Regra da Raiz para número de classes?',
-            opcoes: [
-                'k = √n',
-                'k = n²',
-                'k = log(n)',
-                'k = 1 + 3,322 · log(n)'
-            ],
-            correta: 0,
-            explicacao: 'A Regra da Raiz é k = √n, usada quando n ≤ 50.'
-        },
-        {
-            id: 33,
-            pergunta: 'No Excel, qual função conta quantas vezes um valor aparece?',
-            opcoes: [
-                '=CONT.SE(intervalo; "valor")',
-                '=SOMA(intervalo)',
-                '=MÉDIA(intervalo)',
-                '=MÁXIMO(intervalo)'
-            ],
-            correta: 0,
-            explicacao: '=CONT.SE conta quantas vezes um valor específico aparece em um intervalo.'
-        },
-        {
-            id: 34,
-            pergunta: 'Se uma categoria tem f = 10 em um total de n = 50, qual é a Frequência Relativa?',
-            opcoes: [
-                '0,20 (20%)',
-                '0,50 (50%)',
-                '0,10 (10%)',
-                '0,80 (80%)'
-            ],
-            correta: 0,
-            explicacao: 'fr = f / n = 10 / 50 = 0,20 = 20%.'
-        },
-
-        // ---- MÓDULO 4: Médias e Tendência Central (14 perguntas) ----
-        {
-            id: 35,
-            pergunta: 'Qual é a fórmula da média aritmética simples?',
-            opcoes: [
-                'x̄ = Σx / n',
-                'G = ⁿ√(x₁ · x₂ · ... · xₙ)',
-                'H = n / Σ(1/xᵢ)',
-                'Mo = valor mais frequente'
-            ],
-            correta: 0,
-            explicacao: 'A média aritmética simples é calculada por x̄ = Σx / n.'
-        },
-        {
-            id: 36,
-            pergunta: 'Qual é a principal desvantagem da média aritmética?',
-            opcoes: [
-                'É sensível a valores extremos (outliers)',
-                'Não funciona com números negativos',
-                'Só pode ser usada com dados qualitativos',
-                'Não permite comparação entre conjuntos'
-            ],
-            correta: 0,
-            explicacao: 'A média aritmética é extremamente sensível a valores extremos (outliers).'
-        },
-        {
-            id: 37,
+            id: 25,
             pergunta: 'O que é a mediana?',
             opcoes: [
                 'O valor central de um conjunto de dados ordenados',
@@ -473,19 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A mediana é o valor central de um conjunto de dados ordenados.'
         },
         {
-            id: 38,
-            pergunta: 'Qual é a principal vantagem da mediana sobre a média?',
-            opcoes: [
-                'É robusta a outliers (valores extremos)',
-                'Usa todos os dados',
-                'É mais fácil de calcular',
-                'É sempre um número inteiro'
-            ],
-            correta: 0,
-            explicacao: 'A mediana é robusta a outliers, não sendo afetada por valores extremos.'
-        },
-        {
-            id: 39,
+            id: 26,
             pergunta: 'O que é a moda?',
             opcoes: [
                 'O valor que aparece com maior frequência em um conjunto de dados',
@@ -496,20 +336,10 @@ document.addEventListener('DOMContentLoaded', function() {
             correta: 0,
             explicacao: 'A moda é o valor que aparece com maior frequência.'
         },
+
+        // ---- MÓDULO 4: Gráficos (10 perguntas) ----
         {
-            id: 40,
-            pergunta: 'Qual é a única medida de tendência central que pode ser usada com dados nominais?',
-            opcoes: [
-                'Moda',
-                'Mediana',
-                'Média',
-                'Todas as três'
-            ],
-            correta: 0,
-            explicacao: 'A moda é a única medida de tendência central que pode ser usada com dados nominais.'
-        },
-        {
-            id: 41,
+            id: 27,
             pergunta: 'O que é um histograma?',
             opcoes: [
                 'Um gráfico de barras que representa a distribuição de frequências de um conjunto de dados',
@@ -521,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Um histograma é um gráfico de barras que representa a distribuição de frequências de um conjunto de dados.'
         },
         {
-            id: 42,
+            id: 28,
             pergunta: 'No histograma, as barras são:',
             opcoes: [
                 'Encostadas (sem espaços)',
@@ -533,7 +363,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Em um histograma, as barras são encostadas, representando limites contínuos.'
         },
         {
-            id: 43,
+            id: 29,
             pergunta: 'O que é um Boxplot (Diagrama de Caixa)?',
             opcoes: [
                 'Um gráfico que resume a distribuição usando mínimo, Q1, mediana, Q3 e máximo',
@@ -545,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O Boxplot resume a distribuição usando 5 medidas: mínimo, Q1, mediana, Q3 e máximo.'
         },
         {
-            id: 44,
+            id: 30,
             pergunta: 'No Boxplot, o que representa a linha dentro da caixa?',
             opcoes: [
                 'A mediana',
@@ -557,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A linha dentro da caixa do Boxplot representa a mediana.'
         },
         {
-            id: 45,
+            id: 31,
             pergunta: 'O que é o IQR (Intervalo Interquartil) no Boxplot?',
             opcoes: [
                 'Q3 - Q1',
@@ -569,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'IQR = Q3 - Q1, medindo a dispersão do meio dos dados.'
         },
         {
-            id: 46,
+            id: 32,
             pergunta: 'Como são identificados os outliers no Boxplot?',
             opcoes: [
                 'Valores além das cercas: Q1 - 1,5×IQR e Q3 + 1,5×IQR',
@@ -581,45 +411,69 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Outliers são valores além das cercas: Q1 - 1,5×IQR e Q3 + 1,5×IQR.'
         },
         {
-            id: 47,
-            pergunta: 'Em uma distribuição unimodal simétrica, qual relação entre as medidas?',
+            id: 33,
+            pergunta: 'Qual é a principal vantagem da mediana sobre a média?',
             opcoes: [
-                'Média = Mediana = Moda',
-                'Média > Mediana > Moda',
-                'Média < Mediana < Moda',
-                'Não há relação'
+                'É robusta a outliers (valores extremos)',
+                'Usa todos os dados',
+                'É mais fácil de calcular',
+                'É sempre um número inteiro'
             ],
             correta: 0,
-            explicacao: 'Em uma distribuição unimodal simétrica, as três medidas são iguais.'
+            explicacao: 'A mediana é robusta a outliers, não sendo afetada por valores extremos.'
         },
         {
-            id: 48,
-            pergunta: 'Qual é a fórmula da média harmônica?',
+            id: 34,
+            pergunta: 'Para n ímpar, qual é a posição da mediana?',
             opcoes: [
-                'H = n / Σ(1/xᵢ)',
-                'G = ⁿ√(x₁ · x₂ · ... · xₙ)',
-                'x̄ = Σx / n',
-                'Mo = valor mais frequente'
+                '(n + 1) / 2',
+                'n / 2',
+                'n / 2 + 1',
+                'n - 1 / 2'
             ],
             correta: 0,
-            explicacao: 'A média harmônica é calculada por H = n / Σ(1/xᵢ).'
+            explicacao: 'Para n ímpar, a mediana está na posição (n + 1) / 2.'
+        },
+        {
+            id: 35,
+            pergunta: 'Qual é a única medida de tendência central que pode ser usada com dados nominais?',
+            opcoes: [
+                'Moda',
+                'Mediana',
+                'Média',
+                'Todas as três'
+            ],
+            correta: 0,
+            explicacao: 'A moda é a única medida de tendência central que pode ser usada com dados nominais.'
+        },
+        {
+            id: 36,
+            pergunta: 'Um conjunto de dados com um valor que se repete mais é chamado de:',
+            opcoes: [
+                'Unimodal',
+                'Bimodal',
+                'Multimodal',
+                'Amodal'
+            ],
+            correta: 0,
+            explicacao: 'Unimodal significa que há um único valor com maior frequência.'
         },
 
         // ---- MÓDULO 5: Medidas de Dispersão (10 perguntas) ----
         {
-            id: 49,
-            pergunta: 'O que é a variância populacional (σ²)?',
+            id: 37,
+            pergunta: 'O que são medidas de dispersão?',
             opcoes: [
-                'A média dos quadrados dos desvios de cada valor em relação à média populacional',
-                'A raiz quadrada da média dos desvios',
-                'A diferença entre o máximo e o mínimo',
-                'O valor que aparece com maior frequência'
+                'Estatísticas que descrevem o grau de afastamento dos valores em relação à média ou entre si',
+                'Estatísticas que indicam o valor central dos dados',
+                'Estatísticas que mostram a frequência de cada valor',
+                'Estatísticas que organizam os dados em ordem crescente'
             ],
             correta: 0,
-            explicacao: 'A variância populacional é a média dos quadrados dos desvios em relação à média populacional.'
+            explicacao: 'Medidas de dispersão descrevem o grau de afastamento dos valores em relação à média ou entre si.'
         },
         {
-            id: 50,
+            id: 38,
             pergunta: 'Qual é a fórmula da variância populacional (σ²)?',
             opcoes: [
                 'σ² = Σ(xᵢ − μ)² / N',
@@ -631,7 +485,19 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A variância populacional é σ² = Σ(xᵢ − μ)² / N.'
         },
         {
-            id: 51,
+            id: 39,
+            pergunta: 'Qual é a fórmula da variância amostral (s²)?',
+            opcoes: [
+                's² = Σ(xᵢ − x̄)² / (n−1)',
+                's² = Σ(xᵢ − x̄)² / n',
+                's² = Σ(xᵢ − μ)² / N',
+                's² = √(Σ(xᵢ − x̄)² / (n−1))'
+            ],
+            correta: 0,
+            explicacao: 'A variância amostral é s² = Σ(xᵢ − x̄)² / (n−1).'
+        },
+        {
+            id: 40,
             pergunta: 'O que é o desvio padrão?',
             opcoes: [
                 'A raiz quadrada da variância',
@@ -643,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O desvio padrão é a raiz quadrada da variância.'
         },
         {
-            id: 52,
+            id: 41,
             pergunta: 'Qual é a fórmula do desvio padrão populacional (σ)?',
             opcoes: [
                 'σ = √(Σ(xᵢ − μ)² / N)',
@@ -655,19 +521,19 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O desvio padrão populacional é σ = √(Σ(xᵢ − μ)² / N).'
         },
         {
-            id: 53,
-            pergunta: 'Qual é a Regra Empírica (68-95-99,7)?',
+            id: 42,
+            pergunta: 'Qual é a fórmula do desvio padrão amostral (s)?',
             opcoes: [
-                '68% dos dados estão a 1 DP, 95% a 2 DP, 99,7% a 3 DP da média',
-                '68% dos dados estão a 2 DP, 95% a 1 DP da média',
-                'Todos os dados estão a 1 DP da média',
-                'A média é igual à mediana'
+                's = √(Σ(xᵢ − x̄)² / (n−1))',
+                's = √(Σ(xᵢ − x̄)² / n)',
+                's = Σ(xᵢ − x̄)² / (n−1)',
+                's = √(Σ(xᵢ − μ)² / N)'
             ],
             correta: 0,
-            explicacao: 'A Regra Empírica: 68% a 1 DP, 95% a 2 DP, 99,7% a 3 DP da média.'
+            explicacao: 'O desvio padrão amostral é s = √(Σ(xᵢ − x̄)² / (n−1)).'
         },
         {
-            id: 54,
+            id: 43,
             pergunta: 'O que é o Coeficiente de Variação (CV)?',
             opcoes: [
                 'Uma medida relativa de dispersão que expressa o desvio padrão como percentual da média',
@@ -679,7 +545,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O CV expressa o desvio padrão como percentual da média.'
         },
         {
-            id: 55,
+            id: 44,
             pergunta: 'Qual é a fórmula do Coeficiente de Variação (CV)?',
             opcoes: [
                 'CV = (s / x̄) × 100',
@@ -691,1417 +557,1526 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'CV = (s / x̄) × 100, onde s é o desvio padrão e x̄ é a média.'
         },
         {
-            id: 56,
-            pergunta: 'Um CV de 10% indica que:',
+            id: 45,
+            pergunta: 'O Coeficiente de Variação é expresso em:',
             opcoes: [
-                'Os dados são homogêneos (baixa dispersão)',
-                'Os dados são heterogêneos (alta dispersão)',
-                'A média é 10',
-                'O desvio padrão é 10'
-            ],
-            correta: 0,
-            explicacao: 'Um CV de 10% indica dados homogêneos (baixa dispersão).'
-        },
-        {
-            id: 57,
-            pergunta: 'A variância é uma medida de dispersão:',
-            opcoes: [
-                'Absoluta',
-                'Relativa',
-                'Percentual',
+                'Porcentagem (%)',
+                'A mesma unidade dos dados',
+                'Unidade ao quadrado',
                 'Adimensional'
             ],
             correta: 0,
-            explicacao: 'A variância é uma medida de dispersão absoluta.'
+            explicacao: 'O CV é expresso em porcentagem (%).'
+        },
+        {
+            id: 46,
+            pergunta: 'Qual é a principal vantagem do CV sobre o desvio padrão?',
+            opcoes: [
+                'Permite comparar conjuntos com médias diferentes ou unidades diferentes',
+                'É mais fácil de calcular',
+                'É menos sensível a outliers',
+                'Usa apenas dois valores'
+            ],
+            correta: 0,
+            explicacao: 'O CV permite comparar conjuntos com médias diferentes ou unidades diferentes.'
+        },
+
+        // ---- MÓDULO 6: Probabilidade (18 perguntas) ----
+        {
+            id: 47,
+            pergunta: 'O que é probabilidade?',
+            opcoes: [
+                'Uma medida numérica que expressa a frequência relativa com que um evento ocorre ao repetirmos um experimento muitas vezes',
+                'Um palpite sobre o futuro',
+                'Uma certeza disfarçada',
+                'Uma sensação sobre o que vai acontecer'
+            ],
+            correta: 0,
+            explicacao: 'Probabilidade é uma medida numérica que expressa a frequência relativa com que um evento ocorre ao repetirmos um experimento muitas vezes.'
+        },
+        {
+            id: 48,
+            pergunta: 'Qual é a visão clássica da probabilidade (Laplace)?',
+            opcoes: [
+                'Quando todos os resultados são igualmente prováveis: P(E) = casos favoráveis / casos possíveis',
+                'A probabilidade é a frequência observada após muitas repetições',
+                'Probabilidade como crença pessoal ou conhecimento prévio',
+                'Quando os resultados são baseados em dados históricos'
+            ],
+            correta: 0,
+            explicacao: 'A visão clássica (Laplace) considera que todos os resultados são igualmente prováveis: P(E) = casos favoráveis / casos possíveis.'
+        },
+        {
+            id: 49,
+            pergunta: 'O que é o Espaço Amostral (Ω)?',
+            opcoes: [
+                'O conjunto de todos os resultados possíveis de um experimento aleatório',
+                'O conjunto de resultados que nos interessam',
+                'O conjunto de resultados impossíveis de ocorrer',
+                'O conjunto de resultados que já ocorreram'
+            ],
+            correta: 0,
+            explicacao: 'Espaço Amostral (Ω) é o conjunto de todos os resultados possíveis de um experimento aleatório.'
+        },
+        {
+            id: 50,
+            pergunta: 'Qual é a fórmula da probabilidade clássica de um evento E?',
+            opcoes: [
+                'P(E) = n(E) / n(Ω)',
+                'P(E) = n(Ω) / n(E)',
+                'P(E) = n(E) × n(Ω)',
+                'P(E) = n(E) + n(Ω)'
+            ],
+            correta: 0,
+            explicacao: 'Na probabilidade clássica, P(E) = n(E) / n(Ω), onde n(E) é o número de elementos do evento e n(Ω) é o número total de elementos do espaço amostral.'
+        },
+        {
+            id: 51,
+            pergunta: 'O que é o Evento Complementar (Eᶜ)?',
+            opcoes: [
+                'O conjunto de todos os elementos do espaço amostral que NÃO pertencem a E — o "contrário" de E',
+                'O próprio espaço amostral',
+                'O conjunto vazio',
+                'Um evento que sempre ocorre'
+            ],
+            correta: 0,
+            explicacao: 'O evento complementar (Eᶜ) é o conjunto de todos os elementos do espaço amostral que não pertencem a E. É o "contrário" ou "oposto" do evento E.'
+        },
+        {
+            id: 52,
+            pergunta: 'Qual é a fórmula da probabilidade do evento complementar?',
+            opcoes: [
+                'P(Eᶜ) = 1 − P(E)',
+                'P(Eᶜ) = P(E)',
+                'P(Eᶜ) = 1 + P(E)',
+                'P(Eᶜ) = P(E) − 1'
+            ],
+            correta: 0,
+            explicacao: 'P(Eᶜ) = 1 − P(E). A soma das probabilidades de um evento e seu complementar é sempre 1.'
+        },
+        {
+            id: 53,
+            pergunta: 'O que representa a União (A ∪ B) de dois eventos?',
+            opcoes: [
+                'O evento em que PELO MENOS UM dos eventos ocorre — palavra-chave "OU"',
+                'O evento em que AMBOS os eventos ocorrem — palavra-chave "E"',
+                'O evento em que A ocorre, mas B não',
+                'O evento em que nenhum dos dois ocorre'
+            ],
+            correta: 0,
+            explicacao: 'A União (A ∪ B) acontece quando pelo menos um dos eventos ocorre. A palavra-chave é "OU".'
+        },
+        {
+            id: 54,
+            pergunta: 'Qual é a fórmula geral da probabilidade da união de dois eventos?',
+            opcoes: [
+                'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+                'P(A ∪ B) = P(A) + P(B)',
+                'P(A ∪ B) = P(A) × P(B)',
+                'P(A ∪ B) = P(A) / P(B)'
+            ],
+            correta: 0,
+            explicacao: 'A fórmula geral da união é P(A ∪ B) = P(A) + P(B) − P(A ∩ B).'
+        },
+        {
+            id: 55,
+            pergunta: 'Dois eventos são independentes quando:',
+            opcoes: [
+                'A ocorrência de um NÃO altera a probabilidade do outro',
+                'A ocorrência de um ALTERA a probabilidade do outro',
+                'Não podem ocorrer simultaneamente',
+                'Têm a mesma probabilidade'
+            ],
+            correta: 0,
+            explicacao: 'Dois eventos são independentes quando a ocorrência de um não altera a probabilidade do outro.'
+        },
+        {
+            id: 56,
+            pergunta: 'Qual é a condição de independência entre dois eventos A e B?',
+            opcoes: [
+                'P(A ∩ B) = P(A) × P(B)',
+                'P(A ∩ B) = P(A) + P(B)',
+                'P(A ∩ B) = P(A) / P(B)',
+                'P(A ∪ B) = P(A) + P(B)'
+            ],
+            correta: 0,
+            explicacao: 'A e B são independentes se P(A ∩ B) = P(A) × P(B).'
+        },
+        {
+            id: 57,
+            pergunta: 'O que é a Probabilidade Condicional P(A|B)?',
+            opcoes: [
+                'A probabilidade de A ocorrer, dado que B já ocorreu',
+                'A probabilidade de B ocorrer, dado que A já ocorreu',
+                'A probabilidade de A e B ocorrerem juntos',
+                'A probabilidade de A ou B ocorrerem'
+            ],
+            correta: 0,
+            explicacao: 'P(A|B) é a probabilidade de A ocorrer, dado que B já ocorreu. Lê-se "probabilidade de A dado B".'
         },
         {
             id: 58,
-            pergunta: 'O desvio padrão é sensível a outliers?',
+            pergunta: 'Qual é a fórmula da Probabilidade Condicional P(A|B)?',
             opcoes: [
-                'Sim, assim como a variância',
-                'Não, é robusto a outliers',
-                'Sim, mas menos que a amplitude',
-                'Não, é igual à mediana'
+                'P(A|B) = P(A ∩ B) / P(B)',
+                'P(A|B) = P(A ∩ B) × P(B)',
+                'P(A|B) = P(A) + P(B)',
+                'P(A|B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão é sensível a outliers, assim como a variância.'
+            explicacao: 'P(A|B) = P(A ∩ B) / P(B), com P(B) > 0. É a razão entre a probabilidade da interseção e a probabilidade do condicionante.'
         },
-
-        // ---- MÓDULO 6: Distribuições de Probabilidade (10 perguntas) ----
         {
             id: 59,
-            pergunta: 'O que é a distribuição binomial?',
+            pergunta: 'O que diz o Teorema da Probabilidade Total?',
             opcoes: [
-                'Descreve o número de sucessos em uma sequência de n experimentos de Bernoulli independentes',
-                'Descreve o tempo entre eventos em um processo de Poisson',
-                'Descreve a distribuição de uma variável contínua com formato de sino',
-                'Descreve o número de eventos raros em um intervalo fixo'
+                'P(A) = Σ P(A|Bᵢ) × P(Bᵢ), onde Bᵢ particiona o espaço amostral',
+                'P(A) = P(A|B) × P(B)',
+                'P(A) = P(A) + P(B)',
+                'P(A) = P(A) × P(B)'
             ],
             correta: 0,
-            explicacao: 'A distribuição binomial descreve o número de sucessos em n experimentos de Bernoulli independentes.'
+            explicacao: 'O Teorema da Probabilidade Total afirma que P(A) = Σ P(A|Bᵢ) × P(Bᵢ), onde Bᵢ são eventos que particionam o espaço amostral.'
         },
         {
             id: 60,
-            pergunta: 'Qual é a fórmula da distribuição binomial?',
+            pergunta: 'O que diz o Teorema de Bayes?',
             opcoes: [
-                'P(X = k) = C(n,k) · p^k · (1-p)^(n-k)',
-                'P(X = k) = (e⁻ᵅ · λᵏ) / k!',
-                'P(X ≤ x) = Φ((x-μ)/σ)',
-                'f(t) = Γ((ν+1)/2) / (√(νπ) · Γ(ν/2)) · (1 + t²/ν)^-(ν+1)/2'
+                'P(A|B) = [P(B|A) × P(A)] / P(B)',
+                'P(A|B) = P(A ∩ B) / P(B)',
+                'P(A|B) = P(A) + P(B)',
+                'P(A|B) = P(A) × P(B)'
             ],
             correta: 0,
-            explicacao: 'A fórmula da binomial é P(X = k) = C(n,k) · p^k · (1-p)^(n-k).'
+            explicacao: 'O Teorema de Bayes afirma que P(A|B) = [P(B|A) × P(A)] / P(B), permitindo inverter a probabilidade condicional.'
         },
         {
             id: 61,
-            pergunta: 'O que é a distribuição normal?',
+            pergunta: 'Na fórmula de Bayes, o que representa P(A)?',
             opcoes: [
-                'Uma distribuição contínua com formato de sino, simétrica em torno da média',
-                'Uma distribuição discreta para contagem de sucessos',
-                'Uma distribuição para eventos raros em intervalos fixos',
-                'Uma distribuição para amostras pequenas com σ desconhecido'
+                'Probabilidade a priori (crença inicial antes da nova informação)',
+                'Probabilidade a posteriori (crença atualizada)',
+                'Verossimilhança (evidência)',
+                'Probabilidade total'
             ],
             correta: 0,
-            explicacao: 'A distribuição normal é contínua, com formato de sino, simétrica em torno da média.'
+            explicacao: 'P(A) é a probabilidade a priori, a crença inicial antes de observar a nova informação.'
         },
         {
             id: 62,
-            pergunta: 'Qual é a fórmula da distribuição de Poisson?',
+            pergunta: 'Na fórmula de Bayes, o que representa P(A|B)?',
             opcoes: [
-                'P(X = k) = (e⁻ᵅ · λᵏ) / k!',
-                'P(X = k) = C(n,k) · p^k · (1-p)^(n-k)',
-                'P(X ≤ x) = Φ((x-μ)/σ)',
-                'f(t) = Γ((ν+1)/2) / (√(νπ) · Γ(ν/2)) · (1 + t²/ν)^-(ν+1)/2'
+                'Probabilidade a posteriori (crença atualizada após observar B)',
+                'Probabilidade a priori',
+                'Verossimilhança',
+                'Probabilidade total'
             ],
             correta: 0,
-            explicacao: 'A fórmula da Poisson é P(X = k) = (e⁻ᵅ · λᵏ) / k!.'
+            explicacao: 'P(A|B) é a probabilidade a posteriori, a crença atualizada após observar a nova informação B.'
         },
         {
             id: 63,
-            pergunta: 'O que é a distribuição t-Student?',
+            pergunta: 'Qual é o erro mais comum ao interpretar P(A|B)?',
             opcoes: [
-                'Uma distribuição contínua usada quando o desvio padrão populacional é desconhecido',
-                'Uma distribuição para contagem de sucessos',
-                'Uma distribuição para eventos raros',
-                'Uma distribuição para dados categóricos'
+                'Confundir P(A|B) com P(B|A)',
+                'Pensar que P(A|B) = P(A) + P(B)',
+                'Pensar que P(A|B) = P(A) × P(B)',
+                'Pensar que P(A|B) = 1 − P(A)'
             ],
             correta: 0,
-            explicacao: 'A t-Student é usada quando o desvio padrão populacional é desconhecido.'
+            explicacao: 'O erro mais comum é confundir P(A|B) com P(B|A). São probabilidades diferentes! O Teorema de Bayes é a ferramenta correta para relacioná-las.'
         },
         {
             id: 64,
-            pergunta: 'Qual é o parâmetro da distribuição de Poisson?',
+            pergunta: 'Em um teste médico, o que P(Doente|Positivo) representa?',
             opcoes: [
-                'λ (lambda)',
-                'p',
-                'n',
-                'ν (graus de liberdade)'
+                'A probabilidade de a pessoa estar doente dado que o teste deu positivo',
+                'A probabilidade de o teste dar positivo dado que a pessoa está doente',
+                'A probabilidade de a pessoa estar saudável',
+                'A probabilidade de o teste dar negativo'
             ],
             correta: 0,
-            explicacao: 'O único parâmetro da Poisson é λ (lambda), a taxa média de ocorrências.'
-        },
-        {
-            id: 65,
-            pergunta: 'Qual é a normal padrão?',
-            opcoes: [
-                'μ = 0 e σ = 1',
-                'μ = 1 e σ = 0',
-                'μ = 0 e σ = 0',
-                'μ = 1 e σ = 1'
-            ],
-            correta: 0,
-            explicacao: 'A normal padrão tem μ = 0 e σ = 1.'
-        },
-        {
-            id: 66,
-            pergunta: 'Qual é o valor de Z para um intervalo de confiança de 95% (bicaudal)?',
-            opcoes: [
-                '1,96',
-                '1,645',
-                '2,58',
-                '1,28'
-            ],
-            correta: 0,
-            explicacao: 'Para IC 95% bicaudal, Z = 1,96.'
-        },
-        {
-            id: 67,
-            pergunta: 'A distribuição t-Student é usada para:',
-            opcoes: [
-                'Amostras pequenas (n < 30) com σ desconhecido',
-                'Amostras grandes com σ conhecido',
-                'Contagem de eventos raros',
-                'Dados categóricos'
-            ],
-            correta: 0,
-            explicacao: 'A t-Student é especialmente usada para amostras pequenas (n < 30) com σ desconhecido.'
-        },
-        {
-            id: 68,
-            pergunta: 'Quando λ é grande (λ ≥ 20), a Poisson se aproxima da:',
-            opcoes: [
-                'Normal',
-                'Binomial',
-                't-Student',
-                'Exponencial'
-            ],
-            correta: 0,
-            explicacao: 'Quando λ ≥ 20, a Poisson se aproxima da distribuição normal.'
+            explicacao: 'P(Doente|Positivo) é a probabilidade de a pessoa estar doente, dado que o teste deu positivo. É o que pacientes e médicos realmente querem saber.'
         }
     ];
 
     // ============================================
-    // BANCO DE PERGUNTAS - MÓDULO 7 (60% = 102 perguntas)
-    // Aula 1: Tipos de Amostragem (25 perguntas)
-    // Aula 2: Teorema do Limite Central (25 perguntas)
-    // Aula 3: Estimação por Ponto (25 perguntas)
-    // Aula 4: Distribuição Amostral (27 perguntas)
+    // BANCO DE PERGUNTAS - MÓDULO 7 (60% = 96 perguntas)
+    // Aula 1: Análise Combinatória (32 perguntas)
+    // Aula 2: Variável Aleatória (32 perguntas)
+    // Aula 3: Função de Probabilidade (32 perguntas)
     // ============================================
     const PERGUNTAS_MODULO7 = [
 
         // ==========================================
-        // AULA 1: TIPOS DE AMOSTRAGEM (25 perguntas)
+        // AULA 1: ANÁLISE COMBINATÓRIA (32 perguntas)
         // ==========================================
+
+        // ---- Princípio Fundamental da Contagem (6 perguntas) ----
         {
             id: 101,
-            pergunta: 'O que é amostragem?',
+            pergunta: 'O que diz o Princípio Fundamental da Contagem (PFC)?',
             opcoes: [
-                'O processo de selecionar uma parte da população para estudo',
-                'O processo de estudar toda a população',
-                'O processo de coletar dados qualitativos',
-                'O processo de organizar dados em tabelas'
+                'Se um evento pode ocorrer de m maneiras e outro de n maneiras, então ambos podem ocorrer juntos de m × n maneiras',
+                'Se um evento pode ocorrer de m maneiras e outro de n maneiras, então ambos podem ocorrer juntos de m + n maneiras',
+                'O número total de permutações é n!',
+                'O número de combinações é n! / (k!(n-k)!)'
             ],
             correta: 0,
-            explicacao: 'Amostragem é o processo de selecionar uma parte da população para estudo.'
+            explicacao: 'O PFC afirma que se um evento pode ocorrer de m maneiras e outro de n maneiras, então ambos podem ocorrer juntos de m × n maneiras.'
         },
         {
             id: 102,
-            pergunta: 'Qual é a diferença entre população e amostra?',
+            pergunta: 'Você tem 3 camisetas e 2 calças. De quantas formas diferentes pode se vestir?',
             opcoes: [
-                'População é o conjunto completo, amostra é um subconjunto representativo',
-                'População é um subconjunto, amostra é o conjunto completo',
-                'São sinônimos',
-                'População é sempre menor que a amostra'
+                '3 × 2 = 6 combinações',
+                '3 + 2 = 5 combinações',
+                '3! × 2! = 12 combinações',
+                '2^3 = 8 combinações'
             ],
             correta: 0,
-            explicacao: 'População é o conjunto completo de elementos que se deseja estudar, enquanto amostra é um subconjunto representativo.'
+            explicacao: 'Pelo PFC: 3 camisetas × 2 calças = 6 combinações diferentes.'
         },
         {
             id: 103,
-            pergunta: 'Por que usar amostragem em vez de estudar toda a população?',
+            pergunta: 'Uma pizzaria oferece 3 tamanhos, 4 sabores e 2 bordas. Quantas pizzas diferentes podem ser pedidas?',
             opcoes: [
-                'Economia, tempo, confiabilidade e operacionalidade',
-                'É mais preciso que estudar a população',
-                'Sempre é possível estudar toda a população',
-                'Amostras são sempre representativas'
+                '3 × 4 × 2 = 24 pizzas',
+                '3 + 4 + 2 = 9 pizzas',
+                '3! × 4! × 2! = 288 pizzas',
+                '3 × 4 × 2 × 3 = 72 pizzas'
             ],
             correta: 0,
-            explicacao: 'As vantagens da amostragem são: economia, tempo, confiabilidade e operacionalidade.'
+            explicacao: 'Pelo PFC: 3 tamanhos × 4 sabores × 2 bordas = 24 pizzas diferentes.'
         },
         {
             id: 104,
-            pergunta: 'O que é uma amostra representativa?',
+            pergunta: 'Quantas placas de carro podem ser formadas com 3 letras e 4 números? (26 letras, 10 números)',
             opcoes: [
-                'Uma amostra que reflete as características da população',
-                'Uma amostra que contém todos os elementos da população',
-                'Uma amostra escolhida aleatoriamente',
-                'Uma amostra grande'
+                '26³ × 10⁴ = 175.760.000 placas',
+                '26 + 10 = 36 placas',
+                '26³ + 10⁴ = 27.576 placas',
+                '26 × 10 × 3 × 4 = 3.120 placas'
             ],
             correta: 0,
-            explicacao: 'Uma amostra representativa reflete as características da população.'
+            explicacao: 'PFC: 26 × 26 × 26 × 10 × 10 × 10 × 10 = 26³ × 10⁴ = 175.760.000 placas.'
         },
         {
             id: 105,
-            pergunta: 'Qual é a analogia usada para explicar a amostragem?',
+            pergunta: 'O PFC é usado quando:',
             opcoes: [
-                'Provar uma colher do feijão para saber se o sal está bom',
-                'Comer a panela inteira de feijão',
-                'Jogar a comida fora',
-                'Não provar a comida'
+                'Há escolhas em sequência, independentes umas das outras',
+                'A ordem importa e todos os elementos são usados',
+                'A ordem não importa',
+                'Há repetição de elementos'
             ],
             correta: 0,
-            explicacao: 'A analogia é: provar uma colher do feijão é suficiente para saber se o sal está bom.'
+            explicacao: 'O PFC é usado quando há escolhas em sequência e as escolhas são independentes umas das outras.'
         },
         {
             id: 106,
-            pergunta: 'Qual é a regra de ouro para amostragem sem reposição?',
+            pergunta: 'Um restaurante oferece 5 entradas, 8 pratos principais e 4 sobremesas. Quantos menus completos diferentes podem ser formados?',
             opcoes: [
-                'n ≤ 5% de N',
-                'n ≥ 5% de N',
-                'n = N',
-                'n < 30'
+                '5 × 8 × 4 = 160 menus',
+                '5 + 8 + 4 = 17 menus',
+                '5! × 8! × 4! = 2.764.800 menus',
+                '5 × 8 × 4 × 3 = 480 menus'
             ],
             correta: 0,
-            explicacao: 'Se n ≤ 5% de N, a amostragem sem reposição pode ser tratada como com reposição.'
+            explicacao: 'Pelo PFC: 5 entradas × 8 pratos × 4 sobremesas = 160 menus diferentes.'
         },
+
+        // ---- Fatorial (6 perguntas) ----
         {
             id: 107,
-            pergunta: 'O que é amostragem probabilística?',
+            pergunta: 'O que é o fatorial de um número n (n!)?',
             opcoes: [
-                'Todos os elementos da população têm probabilidade conhecida e diferente de zero de serem selecionados',
-                'A seleção é feita por conveniência',
-                'A seleção é feita sem critério',
-                'Apenas elementos acessíveis são selecionados'
+                'O produto de todos os números inteiros positivos de 1 até n',
+                'A soma de todos os números inteiros de 1 até n',
+                'O número de combinações de n elementos',
+                'O número de permutações de n elementos'
             ],
             correta: 0,
-            explicacao: 'Na amostragem probabilística, todos os elementos têm probabilidade conhecida e diferente de zero de serem selecionados.'
+            explicacao: 'n! = n × (n−1) × (n−2) × ... × 2 × 1. É o produto de todos os números inteiros positivos de 1 até n.'
         },
         {
             id: 108,
-            pergunta: 'O que é amostragem aleatória simples?',
+            pergunta: 'Qual é o valor de 0!?',
             opcoes: [
-                'Cada elemento da população tem a mesma probabilidade de ser selecionado',
-                'A população é dividida em grupos e sorteados aleatoriamente',
-                'A seleção é feita em etapas',
-                'A seleção é feita por conveniência'
+                '1',
+                '0',
+                'Não está definido',
+                'Infinito'
             ],
             correta: 0,
-            explicacao: 'Na amostragem aleatória simples, cada elemento tem a mesma probabilidade de ser selecionado.'
+            explicacao: 'Por definição, 0! = 1. Isso é necessário para que as fórmulas de combinação e permutação funcionem corretamente.'
         },
         {
             id: 109,
-            pergunta: 'O que é amostragem sistemática?',
+            pergunta: 'Qual é o valor de 5!?',
             opcoes: [
-                'Seleciona elementos em intervalos regulares após um ponto de partida aleatório',
-                'Divide a população em subgrupos e seleciona aleatoriamente',
-                'Seleciona apenas elementos acessíveis',
-                'Seleciona elementos por conveniência'
+                '120',
+                '60',
+                '24',
+                '720'
             ],
             correta: 0,
-            explicacao: 'A amostragem sistemática seleciona elementos em intervalos regulares (ex: a cada 10 elementos).'
+            explicacao: '5! = 5 × 4 × 3 × 2 × 1 = 120.'
         },
         {
             id: 110,
-            pergunta: 'O que é amostragem estratificada?',
+            pergunta: 'Qual é o valor de 4!?',
             opcoes: [
-                'Divide a população em subgrupos (estratos) e seleciona aleatoriamente de cada estrato',
-                'Seleciona elementos em intervalos regulares',
-                'Seleciona apenas elementos acessíveis',
-                'Seleciona elementos por conveniência'
+                '24',
+                '12',
+                '6',
+                '120'
             ],
             correta: 0,
-            explicacao: 'A amostragem estratificada divide a população em subgrupos (estratos) e seleciona aleatoriamente de cada estrato.'
+            explicacao: '4! = 4 × 3 × 2 × 1 = 24.'
         },
         {
             id: 111,
-            pergunta: 'O que é amostragem por conglomerados?',
+            pergunta: 'Qual é o valor de 6!?',
             opcoes: [
-                'Divide a população em grupos (conglomerados) e seleciona grupos inteiros aleatoriamente',
-                'Divide a população em subgrupos e seleciona aleatoriamente de cada subgrupo',
-                'Seleciona elementos em intervalos regulares',
-                'Seleciona elementos por conveniência'
+                '720',
+                '120',
+                '360',
+                '5040'
             ],
             correta: 0,
-            explicacao: 'A amostragem por conglomerados divide a população em grupos e seleciona grupos inteiros aleatoriamente.'
+            explicacao: '6! = 6 × 5 × 4 × 3 × 2 × 1 = 720.'
         },
         {
             id: 112,
-            pergunta: 'Em qual tipo de amostragem a população é dividida em subgrupos homogêneos?',
+            pergunta: 'Qual é o valor de 3!?',
             opcoes: [
-                'Estratificada',
-                'Sistemática',
-                'Por conglomerados',
-                'Aleatória simples'
+                '6',
+                '3',
+                '9',
+                '12'
             ],
             correta: 0,
-            explicacao: 'A amostragem estratificada divide a população em subgrupos homogêneos (estratos).'
+            explicacao: '3! = 3 × 2 × 1 = 6.'
         },
+
+        // ---- Permutação Simples (6 perguntas) ----
         {
             id: 113,
-            pergunta: 'Em qual tipo de amostragem a população é dividida em grupos heterogêneos?',
+            pergunta: 'O que é uma permutação simples?',
             opcoes: [
-                'Por conglomerados',
-                'Estratificada',
-                'Sistemática',
-                'Aleatória simples'
+                'O número de formas de organizar TODOS os n elementos em uma ordem',
+                'O número de formas de escolher k elementos de n',
+                'O número de formas de organizar n elementos com repetição',
+                'O número de formas de organizar k elementos de n'
             ],
             correta: 0,
-            explicacao: 'A amostragem por conglomerados divide a população em grupos heterogêneos (conglomerados).'
+            explicacao: 'Permutação simples é o número de formas de organizar todos os n elementos em uma ordem: P(n) = n!.'
         },
         {
             id: 114,
-            pergunta: 'Qual é a principal vantagem da amostragem estratificada?',
+            pergunta: 'Qual é a fórmula da permutação simples?',
             opcoes: [
-                'Garante representação de todos os subgrupos da população',
-                'É a mais simples de aplicar',
-                'Não requer lista da população',
-                'É a mais barata'
+                'P(n) = n!',
+                'P(n) = n! / (n−k)!',
+                'P(n) = n! / k!',
+                'P(n) = (n−1)!'
             ],
             correta: 0,
-            explicacao: 'A amostragem estratificada garante que todos os subgrupos da população estejam representados.'
+            explicacao: 'A permutação simples de n elementos é P(n) = n!, pois organizamos todos os elementos.'
         },
         {
             id: 115,
-            pergunta: 'Qual é a principal vantagem da amostragem por conglomerados?',
+            pergunta: 'De quantas formas 4 pessoas podem se organizar em uma fila?',
             opcoes: [
-                'Reduz custos quando a população está geograficamente dispersa',
-                'Garante representação de todos os subgrupos',
-                'É a mais precisa',
-                'É a mais simples de analisar'
+                '4! = 24 formas',
+                '4 × 3 = 12 formas',
+                '4 + 3 + 2 + 1 = 10 formas',
+                '4² = 16 formas'
             ],
             correta: 0,
-            explicacao: 'A amostragem por conglomerados reduz custos quando a população está geograficamente dispersa.'
+            explicacao: '4 pessoas em fila: P(4) = 4! = 4 × 3 × 2 × 1 = 24 formas.'
         },
         {
             id: 116,
-            pergunta: 'O que é amostragem não probabilística?',
+            pergunta: 'De quantas formas 5 livros podem ser organizados em uma estante?',
             opcoes: [
-                'A seleção não é aleatória e não se pode calcular a probabilidade de seleção',
-                'Todos os elementos têm a mesma probabilidade de serem selecionados',
-                'A seleção é feita em intervalos regulares',
-                'A população é dividida em subgrupos'
+                '5! = 120 formas',
+                '5 × 4 = 20 formas',
+                '5 + 4 + 3 + 2 + 1 = 15 formas',
+                '5² = 25 formas'
             ],
             correta: 0,
-            explicacao: 'Na amostragem não probabilística, a seleção não é aleatória e não se pode calcular a probabilidade de seleção.'
+            explicacao: '5 livros em estante: P(5) = 5! = 5 × 4 × 3 × 2 × 1 = 120 formas.'
         },
         {
             id: 117,
-            pergunta: 'O que é amostragem por conveniência?',
+            pergunta: 'De quantas formas 3 pessoas podem se organizar em uma fila?',
             opcoes: [
-                'Seleciona os elementos mais acessíveis ou disponíveis',
-                'Divide a população em subgrupos e seleciona aleatoriamente',
-                'Seleciona elementos em intervalos regulares',
-                'Seleciona elementos por indicação de outros'
+                '3! = 6 formas',
+                '3 × 2 = 6 formas',
+                '3 + 2 + 1 = 6 formas',
+                '3² = 9 formas'
             ],
             correta: 0,
-            explicacao: 'A amostragem por conveniência seleciona os elementos mais acessíveis ou disponíveis.'
+            explicacao: '3 pessoas em fila: P(3) = 3! = 3 × 2 × 1 = 6 formas.'
         },
         {
             id: 118,
-            pergunta: 'O que é amostragem por cotas?',
+            pergunta: 'A permutação simples é usada quando:',
             opcoes: [
-                'Divide a população em subgrupos e seleciona proporcionalmente por conveniência',
-                'Seleciona elementos aleatoriamente de toda a população',
-                'Seleciona elementos em intervalos regulares',
-                'Seleciona apenas elementos acessíveis'
+                'Organizamos TODOS os elementos e a ordem importa',
+                'Escolhemos alguns elementos e a ordem importa',
+                'Escolhemos alguns elementos e a ordem não importa',
+                'Organizamos elementos com repetição'
             ],
             correta: 0,
-            explicacao: 'A amostragem por cotas divide a população em subgrupos e seleciona proporcionalmente por conveniência.'
+            explicacao: 'Permutação simples é usada quando organizamos todos os elementos e a ordem importa.'
         },
+
+        // ---- Permutação com Repetição (4 perguntas) ----
         {
             id: 119,
-            pergunta: 'O que é amostragem por julgamento (intencional)?',
+            pergunta: 'Qual é a fórmula da permutação com repetição?',
             opcoes: [
-                'O pesquisador seleciona elementos que considera representativos',
-                'A seleção é feita aleatoriamente',
-                'A seleção é feita em intervalos regulares',
-                'A seleção é feita por conveniência'
+                'P = n! / (a! × b! × c! × ...)',
+                'P = n!',
+                'P = n! / (n−k)!',
+                'P = n! / [k! × (n−k)!]'
             ],
             correta: 0,
-            explicacao: 'Na amostragem por julgamento, o pesquisador seleciona elementos que considera representativos.'
+            explicacao: 'Permutação com repetição: P = n! / (a! × b! × c! × ...), onde a, b, c são as frequências de cada elemento.'
         },
         {
             id: 120,
-            pergunta: 'O que é amostragem "bola de neve"?',
+            pergunta: 'Quantos anagramas diferentes podem ser formados com a palavra "BANANA"?',
             opcoes: [
-                'Elementos selecionados indicam outros elementos para a amostra',
-                'A seleção é feita aleatoriamente',
-                'A seleção é feita em intervalos regulares',
-                'A seleção é feita por conveniência'
+                '6! / (3! × 2!) = 60 anagramas',
+                '6! = 720 anagramas',
+                '6! / 3! = 120 anagramas',
+                '6! / 2! = 360 anagramas'
             ],
             correta: 0,
-            explicacao: 'Na amostragem "bola de neve", os elementos selecionados indicam outros elementos para a amostra.'
+            explicacao: 'BANANA tem 6 letras: B(1), A(3), N(2). P = 6! / (3! × 2!) = 720 / (6 × 2) = 60 anagramas.'
         },
         {
             id: 121,
-            pergunta: 'Qual tipo de amostragem não probabilística é mais comum em pesquisas de mercado?',
+            pergunta: 'Quantos anagramas diferentes podem ser formados com a palavra "CASA"?',
             opcoes: [
-                'Por conveniência',
-                'Bola de neve',
-                'Por julgamento',
-                'Por cotas'
+                '4! / 2! = 12 anagramas',
+                '4! = 24 anagramas',
+                '4! / 2 = 12 anagramas',
+                '4! / 3! = 4 anagramas'
             ],
             correta: 0,
-            explicacao: 'A amostragem por conveniência é muito comum em pesquisas de mercado.'
+            explicacao: 'CASA tem 4 letras: C(1), A(2), S(1). P = 4! / 2! = 24 / 2 = 12 anagramas.'
         },
         {
             id: 122,
-            pergunta: 'Qual tipo de amostragem não probabilística é usada para populações de difícil acesso?',
+            pergunta: 'Quantos anagramas diferentes podem ser formados com a palavra "MATEMATICA"?',
             opcoes: [
-                'Bola de neve',
-                'Por conveniência',
-                'Por cotas',
-                'Por julgamento'
+                '10! / (3! × 2! × 2!) = 151.200 anagramas',
+                '10! = 3.628.800 anagramas',
+                '10! / 3! = 604.800 anagramas',
+                '10! / (3! × 2!) = 302.400 anagramas'
             ],
             correta: 0,
-            explicacao: 'A amostragem "bola de neve" é usada para populações de difícil acesso.'
+            explicacao: 'MATEMATICA tem 10 letras: M(2), A(3), T(2), E(1), I(1), C(1). P = 10! / (3! × 2! × 2!) = 151.200.'
         },
+
+        // ---- Arranjo (6 perguntas) ----
         {
             id: 123,
-            pergunta: 'Qual é a principal desvantagem da amostragem não probabilística?',
+            pergunta: 'O que é um arranjo?',
             opcoes: [
-                'Não permite generalizações estatísticas para a população',
-                'É mais cara que a probabilística',
-                'É mais difícil de aplicar',
-                'Requer lista completa da população'
+                'O número de formas de escolher e ordenar k elementos de um conjunto de n elementos',
+                'O número de formas de organizar todos os n elementos',
+                'O número de formas de escolher k elementos sem considerar a ordem',
+                'O número de formas de organizar elementos com repetição'
             ],
             correta: 0,
-            explicacao: 'A principal desvantagem da amostragem não probabilística é que não permite generalizações estatísticas.'
+            explicacao: 'Arranjo é o número de formas de escolher e ordenar k elementos de um conjunto de n elementos. A ordem importa.'
         },
         {
             id: 124,
-            pergunta: 'Qual é a vantagem da amostragem não probabilística?',
+            pergunta: 'Qual é a fórmula do arranjo A(n, k)?',
             opcoes: [
-                'Mais rápida e barata que a probabilística',
-                'Permite generalizações estatísticas',
-                'É sempre representativa',
-                'É mais precisa'
+                'A(n, k) = n! / (n − k)!',
+                'A(n, k) = n!',
+                'A(n, k) = n! / k!',
+                'A(n, k) = n! / [k! × (n−k)!]'
             ],
             correta: 0,
-            explicacao: 'A amostragem não probabilística é mais rápida e barata que a probabilística.'
+            explicacao: 'A(n, k) = n! / (n − k)! é a fórmula do arranjo, onde escolhemos e ordenamos k elementos de n.'
         },
         {
             id: 125,
-            pergunta: 'Qual tipo de amostragem é preferível para estudos científicos?',
+            pergunta: 'Em uma corrida com 8 atletas, de quantas formas podem ser definidos o 1º, 2º e 3º lugares?',
             opcoes: [
-                'Probabilística',
-                'Não probabilística',
-                'Por conveniência',
-                'Bola de neve'
+                'A(8, 3) = 8! / 5! = 336 formas',
+                'C(8, 3) = 56 formas',
+                '8! = 40.320 formas',
+                '8 × 3 = 24 formas'
             ],
             correta: 0,
-            explicacao: 'A amostragem probabilística é preferível para estudos científicos.'
+            explicacao: 'Arranjo de 8 atletas, escolhendo 3 posições: A(8,3) = 8! / 5! = 8×7×6 = 336 formas.'
         },
-
-        // ==========================================
-        // AULA 2: TEOREMA DO LIMITE CENTRAL (25 perguntas)
-        // ==========================================
         {
             id: 126,
-            pergunta: 'O que afirma o Teorema do Limite Central (TLC)?',
+            pergunta: 'Quantas formas diferentes de escolher e organizar 2 livros de uma estante com 5 livros?',
             opcoes: [
-                'A soma de muitas variáveis aleatórias independentes tende à distribuição normal',
-                'Todas as variáveis aleatórias são normais',
-                'A média de uma amostra é sempre igual à média populacional',
-                'A variância de uma amostra é sempre igual à variância populacional'
+                'A(5, 2) = 5! / 3! = 20 formas',
+                'C(5, 2) = 10 formas',
+                '5! = 120 formas',
+                '5 × 2 = 10 formas'
             ],
             correta: 0,
-            explicacao: 'O TLC afirma que a soma (ou média) de muitas variáveis aleatórias independentes tende à distribuição normal.'
+            explicacao: 'A(5,2) = 5! / 3! = 5×4 = 20 formas de escolher 2 livros e organizá-los em ordem.'
         },
         {
             id: 127,
-            pergunta: 'Qual é a importância do Teorema do Limite Central?',
+            pergunta: 'Em uma competição com 10 participantes, de quantas formas podem ser definidos o 1º, 2º e 3º lugares?',
             opcoes: [
-                'Permite usar a distribuição normal para aproximar a distribuição de médias amostrais',
-                'Mostra que todas as distribuições são normais',
-                'Elimina a necessidade de amostragem',
-                'Garante que a amostra é representativa'
+                'A(10, 3) = 10! / 7! = 720 formas',
+                'C(10, 3) = 120 formas',
+                '10! = 3.628.800 formas',
+                '10 × 3 = 30 formas'
             ],
             correta: 0,
-            explicacao: 'O TLC permite usar a distribuição normal para aproximar a distribuição de médias amostrais, mesmo quando a população não é normal.'
+            explicacao: 'A(10,3) = 10! / 7! = 10×9×8 = 720 formas para o pódio.'
         },
         {
             id: 128,
-            pergunta: 'O Teorema do Limite Central se aplica a:',
+            pergunta: 'O arranjo é usado quando:',
             opcoes: [
-                'Médias de amostras grandes (n ≥ 30)',
-                'Apenas populações normais',
-                'Apenas amostras pequenas (n < 30)',
-                'Apenas dados categóricos'
+                'Escolhemos e ordenamos elementos, e a ordem importa',
+                'Organizamos todos os elementos',
+                'Escolhemos elementos sem considerar a ordem',
+                'Há repetição de elementos'
             ],
             correta: 0,
-            explicacao: 'O TLC se aplica a médias de amostras grandes (geralmente n ≥ 30).'
+            explicacao: 'Arranjo é usado quando escolhemos e ordenamos elementos, e a ordem importa.'
         },
+
+        // ---- Combinação (6 perguntas) ----
         {
             id: 129,
-            pergunta: 'Segundo o TLC, a distribuição das médias amostrais (x̄) tem média:',
+            pergunta: 'O que é uma combinação?',
             opcoes: [
-                'μ (média populacional)',
-                'μ/n',
-                'σ (desvio padrão populacional)',
-                'σ/n'
+                'O número de formas de escolher k elementos de n, sem considerar a ordem',
+                'O número de formas de escolher e ordenar k elementos de n',
+                'O número de formas de organizar todos os n elementos',
+                'O número de formas de organizar elementos com repetição'
             ],
             correta: 0,
-            explicacao: 'A média da distribuição das médias amostrais é igual à média populacional μ.'
+            explicacao: 'Combinação é o número de formas de escolher k elementos de n, sem considerar a ordem. A ordem NÃO importa.'
         },
         {
             id: 130,
-            pergunta: 'Segundo o TLC, a distribuição das médias amostrais (x̄) tem desvio padrão:',
+            pergunta: 'Qual é a fórmula da combinação C(n, k)?',
             opcoes: [
-                'σ / √n (erro padrão da média)',
-                'σ (desvio padrão populacional)',
-                'σ²',
-                'σ · √n'
+                'C(n, k) = n! / [k! × (n−k)!]',
+                'C(n, k) = n! / (n−k)!',
+                'C(n, k) = n!',
+                'C(n, k) = n! / k!'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão da distribuição das médias amostrais é σ / √n, chamado de erro padrão da média.'
+            explicacao: 'C(n, k) = n! / [k! × (n−k)!] é a fórmula da combinação, onde escolhemos k elementos de n sem considerar a ordem.'
         },
         {
             id: 131,
-            pergunta: 'O que é o erro padrão da média (EP)?',
+            pergunta: 'Em uma turma de 10 alunos, quantas comissões de 3 alunos podem ser formadas?',
             opcoes: [
-                'O desvio padrão da distribuição das médias amostrais: EP = σ / √n',
-                'A média da distribuição das médias amostrais',
-                'A variância da distribuição das médias amostrais',
-                'A diferença entre a média amostral e a populacional'
+                'C(10, 3) = 120 comissões',
+                'A(10, 3) = 720 comissões',
+                '10! = 3.628.800 comissões',
+                '10 × 3 = 30 comissões'
             ],
             correta: 0,
-            explicacao: 'O erro padrão da média é o desvio padrão da distribuição das médias amostrais: EP = σ / √n.'
+            explicacao: 'C(10,3) = 10! / (3! × 7!) = 120 comissões. A ordem dos alunos na comissão não importa.'
         },
         {
             id: 132,
-            pergunta: 'O que acontece com o erro padrão quando o tamanho da amostra (n) aumenta?',
+            pergunta: 'Quantas mãos diferentes de 5 cartas podem ser formadas de um baralho de 52 cartas?',
             opcoes: [
-                'Diminui (a distribuição fica mais concentrada)',
-                'Aumenta (a distribuição fica mais dispersa)',
-                'Permanece constante',
-                'Varia aleatoriamente'
+                'C(52, 5) ≈ 2.598.960 mãos',
+                'A(52, 5) ≈ 311.875.200 mãos',
+                '52! mãos',
+                '52 × 5 = 260 mãos'
             ],
             correta: 0,
-            explicacao: 'Quando n aumenta, o erro padrão (σ/√n) diminui, tornando a distribuição mais concentrada.'
+            explicacao: 'C(52,5) = 52! / (5! × 47!) ≈ 2.598.960 mãos. A ordem das cartas não importa.'
         },
         {
             id: 133,
-            pergunta: 'Para que tamanho de amostra o TLC é geralmente considerado válido?',
+            pergunta: 'A combinação é usada quando:',
             opcoes: [
-                'n ≥ 30',
-                'n ≥ 100',
-                'n ≥ 10',
-                'n ≥ 50'
+                'Escolhemos elementos e a ordem NÃO importa',
+                'Escolhemos e ordenamos elementos',
+                'Organizamos todos os elementos',
+                'Há repetição de elementos'
             ],
             correta: 0,
-            explicacao: 'O TLC é geralmente considerado válido para n ≥ 30.'
+            explicacao: 'Combinação é usada quando escolhemos elementos e a ordem NÃO importa.'
         },
         {
             id: 134,
-            pergunta: 'Se a população é normal, a distribuição das médias amostrais é:',
+            pergunta: 'Quantas comissões de 2 alunos podem ser formadas em uma turma de 5 alunos?',
             opcoes: [
-                'Sempre normal, independente do tamanho da amostra',
-                'Normal apenas para n ≥ 30',
-                'Não normal para n < 30',
-                'Exponencial'
+                'C(5, 2) = 10 comissões',
+                'A(5, 2) = 20 comissões',
+                '5! = 120 comissões',
+                '5 × 2 = 10 comissões'
             ],
             correta: 0,
-            explicacao: 'Se a população é normal, a distribuição das médias amostrais é sempre normal, independente do tamanho da amostra.'
+            explicacao: 'C(5,2) = 5! / (2! × 3!) = 10 comissões. A ordem dos alunos na comissão não importa.'
         },
+
+        // ---- Diferença Arranjo vs Combinação (4 perguntas) ----
         {
             id: 135,
-            pergunta: 'Se a população é assimétrica, a distribuição das médias amostrais:',
+            pergunta: 'Qual é a diferença entre arranjo e combinação?',
             opcoes: [
-                'Aproxima-se da normal para n grande (n ≥ 30)',
-                'Permanece assimétrica',
-                'Torna-se uniforme',
-                'Torna-se exponencial'
+                'Arranjo: ordem importa. Combinação: ordem NÃO importa',
+                'Arranjo: ordem NÃO importa. Combinação: ordem importa',
+                'São a mesma coisa',
+                'Arranjo usa fatorial, combinação não'
             ],
             correta: 0,
-            explicacao: 'Pelo TLC, a distribuição das médias amostrais aproxima-se da normal para n grande, mesmo para populações assimétricas.'
+            explicacao: 'Arranjo: a ordem importa (escolher e ordenar). Combinação: a ordem NÃO importa (apenas escolher).'
         },
         {
             id: 136,
-            pergunta: 'Qual é a fórmula do erro padrão da média?',
+            pergunta: 'Se a pergunta é "Quem está no grupo?", qual ferramenta usar?',
             opcoes: [
-                'EP = σ / √n',
-                'EP = σ · √n',
-                'EP = σ² / n',
-                'EP = μ / √n'
+                'Combinação, porque a ordem não importa',
+                'Arranjo, porque a ordem importa',
+                'Permutação, porque organizamos todos',
+                'PFC, porque há escolhas em sequência'
             ],
             correta: 0,
-            explicacao: 'O erro padrão da média é EP = σ / √n.'
+            explicacao: '"Quem está no grupo?" → Combinação, pois a ordem das pessoas no grupo não importa.'
         },
         {
             id: 137,
-            pergunta: 'O TLC é a base para:',
+            pergunta: 'Se a pergunta é "Quem ficou em cada posição?", qual ferramenta usar?',
             opcoes: [
-                'Intervalos de confiança e testes de hipótese',
-                'Análise de regressão',
-                'Estatística descritiva',
-                'Amostragem não probabilística'
+                'Arranjo, porque a ordem importa',
+                'Combinação, porque a ordem não importa',
+                'Permutação, porque organizamos todos',
+                'PFC, porque há escolhas em sequência'
             ],
             correta: 0,
-            explicacao: 'O TLC é a base para intervalos de confiança e testes de hipótese.'
+            explicacao: '"Quem ficou em cada posição?" → Arranjo, pois a ordem (posição) importa.'
         },
         {
             id: 138,
-            pergunta: 'A média da distribuição das médias amostrais é representada por:',
+            pergunta: 'Palavras-chave para identificar uma combinação:',
             opcoes: [
-                'μ (média populacional)',
-                'σ (desvio padrão populacional)',
-                'μx̄',
-                'σ²'
+                '"Grupo", "equipe", "comissão", "mão de cartas"',
+                '"Fila", "pódio", "ordem", "posição"',
+                '"Todos os elementos", "organizar"',
+                '"Com repetição", "anagrama"'
             ],
             correta: 0,
-            explicacao: 'A média da distribuição das médias amostrais é μ, a média populacional.'
+            explicacao: 'Palavras-chave para combinação: "grupo", "equipe", "comissão", "mão de cartas" — onde a ordem não importa.'
         },
+
+        // ==========================================
+        // AULA 2: VARIÁVEL ALEATÓRIA (32 perguntas)
+        // ==========================================
+
+        // ---- Definição e Notação (8 perguntas) ----
         {
             id: 139,
-            pergunta: 'O desvio padrão da distribuição das médias amostrais é representado por:',
+            pergunta: 'O que é uma Variável Aleatória (V.A.)?',
             opcoes: [
-                'σ / √n (erro padrão)',
-                'σ (desvio padrão populacional)',
-                'μ / √n',
-                'σ² / n'
+                'Uma função que associa um número real a cada resultado do espaço amostral',
+                'Um número aleatório qualquer',
+                'A probabilidade de um evento ocorrer',
+                'O conjunto de todos os resultados possíveis'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão da distribuição das médias amostrais é σ / √n.'
+            explicacao: 'Uma Variável Aleatória é uma função X: Ω → ℝ que associa um número real a cada resultado do espaço amostral.'
         },
         {
             id: 140,
-            pergunta: 'Qual é a relação entre o erro padrão e o tamanho da amostra?',
+            pergunta: 'Qual é a notação de uma Variável Aleatória?',
             opcoes: [
-                'EP = σ / √n (inversamente proporcional a √n)',
-                'EP = σ · √n (diretamente proporcional a √n)',
-                'EP = σ (independente de n)',
-                'EP = σ² / n'
+                'X: Ω → ℝ',
+                'X: ℝ → Ω',
+                'Ω: X → ℝ',
+                'P(X = x)'
             ],
             correta: 0,
-            explicacao: 'O erro padrão é inversamente proporcional à raiz quadrada do tamanho da amostra: EP = σ / √n.'
+            explicacao: 'A notação é X: Ω → ℝ, onde X é a variável, Ω é o espaço amostral e ℝ são os números reais.'
         },
         {
             id: 141,
-            pergunta: 'Se n aumenta de 25 para 100, o erro padrão:',
+            pergunta: 'Na notação P(X = x), o que significa X?',
             opcoes: [
-                'Reduz-se à metade (√100/√25 = 2)',
-                'Aumenta o dobro',
-                'Permanece igual',
-                'Quadruplica'
+                'A variável aleatória (antes de observarmos o resultado)',
+                'Um valor específico da variável',
+                'A probabilidade da variável',
+                'O espaço amostral'
             ],
             correta: 0,
-            explicacao: 'EP = σ/√100 = σ/10; EP = σ/√25 = σ/5. O erro padrão reduz-se à metade.'
+            explicacao: 'X (maiúsculo) representa a variável aleatória em si, antes de observarmos o resultado.'
         },
         {
             id: 142,
-            pergunta: 'O Teorema do Limite Central foi desenvolvido por:',
+            pergunta: 'Na notação P(X = x), o que significa x?',
             opcoes: [
-                'Pierre-Simon Laplace',
-                'William Gosset (Student)',
-                'Siméon Poisson',
-                'Karl Pearson'
+                'Um valor específico que a variável pode assumir',
+                'A variável aleatória',
+                'A probabilidade da variável',
+                'O espaço amostral'
             ],
             correta: 0,
-            explicacao: 'O Teorema do Limite Central foi desenvolvido por Pierre-Simon Laplace.'
+            explicacao: 'x (minúsculo) representa um valor específico que a variável aleatória X pode assumir.'
         },
         {
             id: 143,
-            pergunta: 'Para proporções, o erro padrão é:',
+            pergunta: 'Na notação P(X = 2), o que representa?',
             opcoes: [
-                'EP = √(p·(1-p)/n)',
-                'EP = p/√n',
-                'EP = (1-p)/√n',
-                'EP = √(p·n)'
+                'A probabilidade de X ser igual a 2',
+                'A variável X com valor 2',
+                'O espaço amostral com valor 2',
+                'A probabilidade de 2 ser igual a X'
             ],
             correta: 0,
-            explicacao: 'Para proporções, o erro padrão é EP = √(p·(1-p)/n).'
+            explicacao: 'P(X = 2) representa a probabilidade de a variável aleatória X assumir o valor específico 2.'
         },
         {
             id: 144,
-            pergunta: 'O TLC se aplica à distribuição de:',
+            pergunta: 'Por que precisamos de Variáveis Aleatórias?',
             opcoes: [
-                'Médias amostrais',
-                'Dados individuais',
-                'Medianas amostrais',
-                'Modas amostrais'
+                'Para transformar resultados em números e usar ferramentas matemáticas',
+                'Para tornar os experimentos mais difíceis',
+                'Para substituir a probabilidade',
+                'Para eliminar a incerteza'
             ],
             correta: 0,
-            explicacao: 'O TLC se aplica à distribuição de médias (e somas) amostrais.'
+            explicacao: 'Variáveis Aleatórias transformam resultados em números, permitindo o uso de ferramentas matemáticas e estatísticas.'
         },
         {
             id: 145,
-            pergunta: 'Qual das seguintes afirmações sobre o TLC é verdadeira?',
+            pergunta: 'Como se lê P(X > 3)?',
             opcoes: [
-                'A distribuição das médias amostrais aproxima-se da normal à medida que n cresce',
-                'A distribuição populacional deve ser normal',
-                'A distribuição das médias amostrais tem variância σ²',
-                'O TLC só se aplica a variáveis contínuas'
+                'Probabilidade de X ser maior que 3',
+                'Probabilidade de X ser igual a 3',
+                'Probabilidade de X ser menor que 3',
+                'Probabilidade de X ser diferente de 3'
             ],
             correta: 0,
-            explicacao: 'O TLC afirma que a distribuição das médias amostrais aproxima-se da normal à medida que n cresce.'
+            explicacao: 'P(X > 3) lê-se "probabilidade de X ser maior que 3".'
         },
         {
             id: 146,
-            pergunta: 'Quando a população é normal, qual é a distribuição da média amostral?',
+            pergunta: 'Como se lê P(X ≤ 5)?',
             opcoes: [
-                'Normal, para qualquer n',
-                'Aproximadamente normal, para n ≥ 30',
-                'Uniforme',
-                'Exponencial'
+                'Probabilidade de X ser menor ou igual a 5',
+                'Probabilidade de X ser igual a 5',
+                'Probabilidade de X ser maior que 5',
+                'Probabilidade de X ser diferente de 5'
             ],
             correta: 0,
-            explicacao: 'Se a população é normal, a média amostral é normal para qualquer n.'
+            explicacao: 'P(X ≤ 5) lê-se "probabilidade de X ser menor ou igual a 5".'
         },
+
+        // ---- Variável Aleatória Discreta (8 perguntas) ----
         {
             id: 147,
-            pergunta: 'O erro padrão é uma medida de:',
+            pergunta: 'O que é uma Variável Aleatória Discreta?',
             opcoes: [
-                'Variabilidade da média amostral',
-                'Variabilidade da população',
-                'Tendência central',
-                'Assimetria'
+                'Assume valores contáveis, geralmente números inteiros (0, 1, 2, ...)',
+                'Assume valores em um intervalo contínuo',
+                'Assume apenas valores negativos',
+                'Assume valores entre 0 e 1'
             ],
             correta: 0,
-            explicacao: 'O erro padrão mede a variabilidade da média amostral.'
+            explicacao: 'Variável Aleatória Discreta assume valores contáveis, geralmente números inteiros (0, 1, 2, 3, ...).'
         },
         {
             id: 148,
-            pergunta: 'Qual é a relação entre o erro padrão e a variância populacional?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Discreta?',
             opcoes: [
-                'EP² = σ² / n',
-                'EP = σ² / n',
-                'EP = σ / √n',
-                'EP² = σ² · n'
+                'Número de caras em 5 lançamentos de moeda',
+                'Altura de uma pessoa',
+                'Peso de um produto',
+                'Temperatura de uma cidade'
             ],
             correta: 0,
-            explicacao: 'O quadrado do erro padrão é a variância da média amostral: EP² = σ² / n.'
+            explicacao: 'Número de caras é discreto (0, 1, 2, 3, 4, 5). Altura, peso e temperatura são contínuos.'
         },
         {
             id: 149,
-            pergunta: 'O TLC é fundamental para a estatística porque:',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Discreta?',
             opcoes: [
-                'Permite fazer inferências sobre populações usando a distribuição normal',
-                'Elimina a necessidade de coletar dados',
-                'Garante que todas as populações são normais',
-                'Substitui a amostragem'
+                'Número de clientes em uma loja por hora',
+                'Velocidade de um carro',
+                'Tempo de espera em uma fila',
+                'Pressão arterial'
             ],
             correta: 0,
-            explicacao: 'O TLC permite fazer inferências sobre populações usando a distribuição normal.'
+            explicacao: 'Número de clientes é discreto (0, 1, 2, 3, ...). Velocidade, tempo e pressão são contínuos.'
         },
         {
             id: 150,
-            pergunta: 'Para a distribuição das médias amostrais, a variância é:',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Discreta?',
             opcoes: [
-                'σ² / n',
-                'σ / n',
-                'σ²',
-                'σ / √n'
+                'Número de filhos em uma família',
+                'Altura de uma pessoa',
+                'Peso de um produto',
+                'Temperatura de uma cidade'
             ],
             correta: 0,
-            explicacao: 'A variância da distribuição das médias amostrais é σ² / n.'
+            explicacao: 'Número de filhos é discreto (0, 1, 2, 3, ...). Altura, peso e temperatura são contínuos.'
         },
-
-        // ==========================================
-        // AULA 3: ESTIMAÇÃO POR PONTO (25 perguntas)
-        // ==========================================
         {
             id: 151,
-            pergunta: 'O que é estimação por ponto?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Discreta?',
             opcoes: [
-                'O processo de usar uma estatística amostral para estimar um parâmetro populacional',
-                'O processo de estudar toda a população',
-                'O processo de calcular a mediana',
-                'O processo de criar gráficos'
+                'Número de chamadas em um call center',
+                'Distância percorrida',
+                'Volume de água',
+                'Nível de glicose'
             ],
             correta: 0,
-            explicacao: 'Estimação por ponto é o processo de usar uma estatística amostral para estimar um parâmetro populacional.'
+            explicacao: 'Número de chamadas é discreto (0, 1, 2, 3, ...). Distância, volume e glicose são contínuos.'
         },
         {
             id: 152,
-            pergunta: 'O que é um estimador?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Discreta?',
             opcoes: [
-                'Uma estatística usada para estimar um parâmetro populacional',
-                'Um parâmetro populacional',
-                'Um erro de amostragem',
-                'Um intervalo de confiança'
+                'Número de peças defeituosas em um lote',
+                'Salário de um funcionário',
+                'Duração de uma bateria',
+                'Área de um terreno'
             ],
             correta: 0,
-            explicacao: 'Estimador é uma estatística usada para estimar um parâmetro populacional.'
+            explicacao: 'Número de peças defeituosas é discreto (0, 1, 2, ...). Salário, duração e área são contínuos.'
         },
         {
             id: 153,
-            pergunta: 'Qual é o estimador pontual da média populacional (μ)?',
+            pergunta: 'Os valores de uma variável discreta podem ser:',
             opcoes: [
-                'x̄ (média amostral)',
-                's² (variância amostral)',
-                's (desvio padrão amostral)',
-                'p̂ (proporção amostral)'
+                'Listados um a um (0, 1, 2, 3, ...)',
+                'Qualquer número real em um intervalo',
+                'Apenas números negativos',
+                'Apenas números entre 0 e 1'
             ],
             correta: 0,
-            explicacao: 'O estimador pontual da média populacional μ é a média amostral x̄.'
+            explicacao: 'Os valores de uma variável discreta podem ser listados um a um, pois são contáveis.'
         },
         {
             id: 154,
-            pergunta: 'Qual é o estimador pontual da variância populacional (σ²)?',
+            pergunta: 'Variáveis discretas normalmente contam:',
             opcoes: [
-                's² (variância amostral)',
-                'x̄ (média amostral)',
-                's (desvio padrão amostral)',
-                'p̂ (proporção amostral)'
+                'Algo (número de ocorrências, quantidade)',
+                'Medem algo (altura, peso, tempo)',
+                'Valores em um intervalo contínuo',
+                'Qualquer número real'
             ],
             correta: 0,
-            explicacao: 'O estimador pontual da variância populacional σ² é a variância amostral s².'
+            explicacao: 'Variáveis discretas normalmente contam algo (número de ocorrências, quantidade de itens).'
         },
+
+        // ---- Variável Aleatória Contínua (8 perguntas) ----
         {
             id: 155,
-            pergunta: 'Qual é o estimador pontual da proporção populacional (p)?',
+            pergunta: 'O que é uma Variável Aleatória Contínua?',
             opcoes: [
-                'p̂ (proporção amostral)',
-                'x̄ (média amostral)',
-                's² (variância amostral)',
-                's (desvio padrão amostral)'
+                'Assume valores em um intervalo contínuo, podendo ser qualquer número real',
+                'Assume valores contáveis (0, 1, 2, ...)',
+                'Assume apenas números inteiros',
+                'Assume apenas valores entre 0 e 1'
             ],
             correta: 0,
-            explicacao: 'O estimador pontual da proporção populacional p é a proporção amostral p̂.'
+            explicacao: 'Variável Aleatória Contínua assume valores em um intervalo contínuo, podendo ser qualquer número real.'
         },
         {
             id: 156,
-            pergunta: 'Qual é o estimador pontual do desvio padrão populacional (σ)?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Contínua?',
             opcoes: [
-                's (desvio padrão amostral)',
-                's² (variância amostral)',
-                'x̄ (média amostral)',
-                'p̂ (proporção amostral)'
+                'Altura de uma pessoa',
+                'Número de caras em 5 lançamentos',
+                'Número de clientes em uma loja',
+                'Número de filhos em uma família'
             ],
             correta: 0,
-            explicacao: 'O estimador pontual do desvio padrão populacional σ é o desvio padrão amostral s.'
+            explicacao: 'Altura é contínua (1,70m; 1,71m; 1,72m...). Os demais são discretos.'
         },
         {
             id: 157,
-            pergunta: 'O que é um estimador não viesado?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Contínua?',
             opcoes: [
-                'Um estimador cujo valor esperado é igual ao parâmetro populacional',
-                'Um estimador que sempre acerta o valor',
-                'Um estimador que tem variância zero',
-                'Um estimador que não usa dados'
+                'Peso de um produto',
+                'Número de chamadas em um call center',
+                'Número de peças defeituosas',
+                'Número de votos em uma eleição'
             ],
             correta: 0,
-            explicacao: 'Um estimador não viesado tem valor esperado igual ao parâmetro populacional.'
+            explicacao: 'Peso é contínuo (2,5kg; 2,51kg; 2,52kg...). Os demais são discretos.'
         },
         {
             id: 158,
-            pergunta: 'A média amostral (x̄) é um estimador:',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Contínua?',
             opcoes: [
-                'Não viesado da média populacional μ',
-                'Viesado da média populacional μ',
-                'Não viesado da variância populacional σ²',
-                'Viesado da proporção populacional p'
+                'Tempo de espera em uma fila',
+                'Número de acidentes em um cruzamento',
+                'Número de nascimentos em um hospital',
+                'Número de produtos comprados'
             ],
             correta: 0,
-            explicacao: 'A média amostral x̄ é um estimador não viesado da média populacional μ.'
+            explicacao: 'Tempo de espera é contínuo (5min; 5,1min; 5,2min...). Os demais são discretos.'
         },
         {
             id: 159,
-            pergunta: 'A variância amostral (s²) é um estimador:',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Contínua?',
             opcoes: [
-                'Não viesado da variância populacional σ²',
-                'Viesado da variância populacional σ²',
-                'Não viesado da média populacional μ',
-                'Viesado da proporção populacional p'
+                'Temperatura de uma cidade',
+                'Número de clientes em uma fila',
+                'Número de Ases em uma mão de cartas',
+                'Número de pessoas que disseram "Sim"'
             ],
             correta: 0,
-            explicacao: 'A variância amostral s² (com denominador n-1) é um estimador não viesado de σ².'
+            explicacao: 'Temperatura é contínua (25°C; 25,1°C; 25,2°C...). Os demais são discretos.'
         },
         {
             id: 160,
-            pergunta: 'Por que usamos n-1 no denominador da variância amostral?',
+            pergunta: 'Qual é um exemplo de Variável Aleatória Contínua?',
             opcoes: [
-                'Para corrigir o viés, tornando s² um estimador não viesado de σ²',
-                'Para facilitar o cálculo',
-                'Para usar números inteiros',
-                'Para tornar a variância negativa'
+                'Velocidade de um carro',
+                'Número de passageiros em um ônibus',
+                'Número de votos em uma seção eleitoral',
+                'Número de chamadas recebidas'
             ],
             correta: 0,
-            explicacao: 'Usamos n-1 para corrigir o viés, tornando s² um estimador não viesado de σ².'
+            explicacao: 'Velocidade é contínua (80km/h; 80,1km/h; 80,2km/h...). Os demais são discretos.'
         },
         {
             id: 161,
-            pergunta: 'O que é o erro de estimação (erro amostral)?',
+            pergunta: 'Os valores de uma variável contínua:',
             opcoes: [
-                'A diferença entre a estimativa e o valor real do parâmetro populacional',
-                'O desvio padrão da amostra',
-                'A média da amostra',
-                'O tamanho da amostra'
+                'Não podem ser listados um a um (são infinitos em qualquer intervalo)',
+                'Podem ser listados um a um',
+                'São apenas números inteiros',
+                'São apenas números entre 0 e 1'
             ],
             correta: 0,
-            explicacao: 'Erro de estimação é a diferença entre a estimativa e o valor real do parâmetro populacional.'
+            explicacao: 'Os valores de uma variável contínua não podem ser listados um a um, pois são infinitos em qualquer intervalo.'
         },
         {
             id: 162,
-            pergunta: 'O que é um estimador consistente?',
+            pergunta: 'Variáveis contínuas normalmente medem:',
             opcoes: [
-                'Um estimador que converge para o parâmetro populacional à medida que n aumenta',
-                'Um estimador que sempre dá o mesmo valor',
-                'Um estimador que tem variância zero',
-                'Um estimador que não depende da amostra'
+                'Algo (altura, peso, tempo, temperatura)',
+                'Contam algo (número de ocorrências)',
+                'Valores contáveis',
+                'Apenas números inteiros'
             ],
             correta: 0,
-            explicacao: 'Um estimador consistente converge para o parâmetro populacional à medida que o tamanho da amostra aumenta.'
+            explicacao: 'Variáveis contínuas normalmente medem algo (altura, peso, tempo, temperatura, etc.).'
         },
+
+        // ---- Como Construir uma Variável Aleatória (8 perguntas) ----
         {
             id: 163,
-            pergunta: 'Qual é a média amostral x̄ para os dados: 2, 4, 6, 8, 10?',
+            pergunta: 'Qual é o primeiro passo para construir uma Variável Aleatória?',
             opcoes: [
-                '6',
-                '5',
-                '7',
-                '8'
+                'Identificar o Espaço Amostral (todos os resultados possíveis)',
+                'Definir a regra de associação',
+                'Escrever a variável aleatória',
+                'Calcular as probabilidades'
             ],
             correta: 0,
-            explicacao: 'x̄ = (2+4+6+8+10)/5 = 30/5 = 6.'
+            explicacao: 'O primeiro passo é identificar o Espaço Amostral, listando todos os resultados possíveis do experimento.'
         },
         {
             id: 164,
-            pergunta: 'Qual é a proporção amostral p̂ se 30 de 100 pessoas preferem o produto?',
+            pergunta: 'Qual é o segundo passo para construir uma Variável Aleatória?',
             opcoes: [
-                '0,30 (30%)',
-                '0,70 (70%)',
-                '3,00 (300%)',
-                '0,03 (3%)'
+                'Definir a regra de associação (que número será atribuído a cada resultado)',
+                'Identificar o Espaço Amostral',
+                'Escrever a variável aleatória',
+                'Calcular as probabilidades'
             ],
             correta: 0,
-            explicacao: 'p̂ = 30/100 = 0,30 = 30%.'
+            explicacao: 'O segundo passo é definir a regra de associação, determinando que número será atribuído a cada resultado.'
         },
         {
             id: 165,
-            pergunta: 'O que é a eficiência de um estimador?',
+            pergunta: 'Qual é o terceiro passo para construir uma Variável Aleatória?',
             opcoes: [
-                'A variância do estimador (menor variância = mais eficiente)',
-                'O viés do estimador',
-                'O tamanho da amostra',
-                'A média do estimador'
+                'Escrever a variável aleatória X e seus valores possíveis',
+                'Identificar o Espaço Amostral',
+                'Definir a regra de associação',
+                'Calcular as probabilidades'
             ],
             correta: 0,
-            explicacao: 'Eficiência refere-se à variância do estimador; menor variância significa maior eficiência.'
+            explicacao: 'O terceiro passo é escrever a variável aleatória X e seus valores possíveis.'
         },
         {
             id: 166,
-            pergunta: 'A média amostral x̄ é um estimador:',
+            pergunta: 'No lançamento de duas moedas, qual é a variável aleatória para "número de caras"?',
             opcoes: [
-                'Não viesado e consistente',
-                'Viesado e inconsistente',
-                'Não viesado e inconsistente',
-                'Viesado e consistente'
+                'X ∈ {0, 1, 2}, com P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4',
+                'X ∈ {0, 1}, com P(X=0)=1/2, P(X=1)=1/2',
+                'X ∈ {1, 2, 3, 4}, com P(X)=1/4',
+                'X ∈ {CC, CK, KC, KK}'
             ],
             correta: 0,
-            explicacao: 'A média amostral é não viesada (E[x̄] = μ) e consistente (converge para μ quando n cresce).'
+            explicacao: 'Para duas moedas, X = número de caras: X ∈ {0, 1, 2}, com probabilidades 1/4, 1/2 e 1/4 respectivamente.'
         },
         {
             id: 167,
-            pergunta: 'A proporção amostral p̂ é um estimador:',
+            pergunta: 'No lançamento de uma moeda, qual é a variável aleatória para "número de caras"?',
             opcoes: [
-                'Não viesado e consistente da proporção populacional p',
-                'Viesado da proporção populacional p',
-                'Não viesado da média populacional μ',
-                'Viesado da média populacional μ'
+                'X ∈ {0, 1}, com P(X=0)=1/2, P(X=1)=1/2',
+                'X ∈ {0, 1, 2}, com P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4',
+                'X ∈ {C, K}',
+                'X ∈ {0, 1}, com P(X=0)=1/4, P(X=1)=3/4'
             ],
             correta: 0,
-            explicacao: 'A proporção amostral p̂ é não viesada (E[p̂] = p) e consistente para p.'
+            explicacao: 'Para uma moeda, X = número de caras: X ∈ {0, 1}, com probabilidades 1/2 e 1/2.'
         },
         {
             id: 168,
-            pergunta: 'Qual é a diferença entre estimador e estimativa?',
+            pergunta: 'No lançamento de um dado, qual é a variável aleatória para "número que aparece"?',
             opcoes: [
-                'Estimador é a fórmula/regra; estimativa é o valor numérico obtido',
-                'Estimador é o valor; estimativa é a fórmula',
-                'São sinônimos',
-                'Estimador é para população; estimativa é para amostra'
+                'X ∈ {1, 2, 3, 4, 5, 6}, com P(X)=1/6 para cada',
+                'X ∈ {0, 1, 2, 3, 4, 5, 6}, com P(X)=1/7 para cada',
+                'X ∈ {1, 2, 3, 4, 5, 6}, com P(X)=1/6 para pares e 0 para ímpares',
+                'X ∈ {1, 2, 3, 4, 5, 6}, com P(X)=1/6 para ímpares e 0 para pares'
             ],
             correta: 0,
-            explicacao: 'Estimador é a fórmula ou regra; estimativa é o valor numérico obtido a partir da amostra.'
+            explicacao: 'Para um dado, X = número que aparece: X ∈ {1, 2, 3, 4, 5, 6}, com P(X) = 1/6 para cada valor.'
         },
         {
             id: 169,
-            pergunta: 'O que é o viés de um estimador?',
+            pergunta: 'Qual é a variável aleatória para "número de Ases" ao tirar uma carta de um baralho?',
             opcoes: [
-                'A diferença entre o valor esperado do estimador e o parâmetro populacional',
-                'A variância do estimador',
-                'O erro padrão do estimador',
-                'O tamanho da amostra'
+                'X ∈ {0, 1}, com P(X=0)=48/52, P(X=1)=4/52',
+                'X ∈ {0, 1, 2, 3, 4}, com P(X)=1/5 para cada',
+                'X ∈ {0, 1}, com P(X=0)=4/52, P(X=1)=48/52',
+                'X ∈ {1, 2, 3, 4}, com P(X)=1/4 para cada'
             ],
             correta: 0,
-            explicacao: 'Viés é a diferença entre o valor esperado do estimador e o parâmetro populacional.'
+            explicacao: 'X = número de Ases: X ∈ {0, 1}, com P(X=0)=48/52 e P(X=1)=4/52.'
         },
         {
             id: 170,
-            pergunta: 'Se E[estimador] = parâmetro, o estimador é:',
+            pergunta: 'Qual é a diferença entre X (maiúsculo) e x (minúsculo) na notação de variável aleatória?',
             opcoes: [
-                'Não viesado',
-                'Viesado',
-                'Consistente',
-                'Eficiente'
+                'X é a variável (antes de observar), x é um valor específico',
+                'X é um valor específico, x é a variável',
+                'X é a probabilidade, x é a variável',
+                'Não há diferença, são a mesma coisa'
             ],
             correta: 0,
-            explicacao: 'Se o valor esperado do estimador é igual ao parâmetro, o estimador é não viesado.'
-        },
-        {
-            id: 171,
-            pergunta: 'Qual é o estimador pontual da diferença entre duas médias (μ₁ - μ₂)?',
-            opcoes: [
-                'x̄₁ - x̄₂',
-                'x̄₁ + x̄₂',
-                'x̄₁ · x̄₂',
-                'x̄₁ / x̄₂'
-            ],
-            correta: 0,
-            explicacao: 'O estimador pontual da diferença entre duas médias é a diferença das médias amostrais: x̄₁ - x̄₂.'
-        },
-        {
-            id: 172,
-            pergunta: 'Qual é o estimador pontual da diferença entre duas proporções (p₁ - p₂)?',
-            opcoes: [
-                'p̂₁ - p̂₂',
-                'p̂₁ + p̂₂',
-                'p̂₁ · p̂₂',
-                'p̂₁ / p̂₂'
-            ],
-            correta: 0,
-            explicacao: 'O estimador pontual da diferença entre duas proporções é p̂₁ - p̂₂.'
-        },
-        {
-            id: 173,
-            pergunta: 'O erro padrão da média amostral é:',
-            opcoes: [
-                'σ / √n (quando σ é conhecido)',
-                's / √n (quando σ é desconhecido)',
-                'Ambas as alternativas estão corretas',
-                'Nenhuma das alternativas'
-            ],
-            correta: 0,
-            explicacao: 'O erro padrão da média é σ/√n quando σ é conhecido, ou s/√n quando σ é desconhecido.'
-        },
-        {
-            id: 174,
-            pergunta: 'A variância amostral s² é um estimador:',
-            opcoes: [
-                'Não viesado de σ²',
-                'Viesado de σ²',
-                'Não viesado de μ',
-                'Viesado de μ'
-            ],
-            correta: 0,
-            explicacao: 's² (com n-1) é um estimador não viesado de σ².'
-        },
-        {
-            id: 175,
-            pergunta: 'Um bom estimador deve ter:',
-            opcoes: [
-                'Não viesado, consistente e eficiente',
-                'Grande viés e grande variância',
-                'Pequena consistência',
-                'Apenas não viesado'
-            ],
-            correta: 0,
-            explicacao: 'Um bom estimador deve ser não viesado, consistente e eficiente (baixa variância).'
+            explicacao: 'X (maiúsculo) é a variável aleatória (antes de observar). x (minúsculo) é um valor específico que a variável pode assumir.'
         },
 
         // ==========================================
-        // AULA 4: DISTRIBUIÇÃO AMOSTRAL (27 perguntas)
+        // AULA 3: FUNÇÃO DE PROBABILIDADE (32 perguntas)
         // ==========================================
+
+        // ---- Função de Probabilidade para Discretas (8 perguntas) ----
         {
-            id: 176,
-            pergunta: 'O que é uma distribuição amostral?',
+            id: 171,
+            pergunta: 'O que é a Função de Probabilidade para uma variável discreta?',
             opcoes: [
-                'A distribuição de probabilidade de uma estatística calculada a partir de amostras',
-                'A distribuição dos dados da população',
-                'A distribuição dos dados da amostra',
-                'A distribuição dos erros de amostragem'
+                'Uma função f(x) = P(X = x) que associa probabilidades a cada valor da variável',
+                'Uma função que sempre retorna 1',
+                'Uma função que retorna 0 para todos os valores',
+                'Uma função que associa probabilidades a intervalos'
             ],
             correta: 0,
-            explicacao: 'Distribuição amostral é a distribuição de probabilidade de uma estatística calculada a partir de amostras.'
+            explicacao: 'A Função de Probabilidade para variáveis discretas é f(x) = P(X = x), associando probabilidades a cada valor específico.'
+        },
+        {
+            id: 172,
+            pergunta: 'Qual é a primeira condição para uma Função de Probabilidade discreta?',
+            opcoes: [
+                'f(x) = P(X = x) ≥ 0 (não negatividade)',
+                'f(x) = P(X = x) ≤ 0',
+                'f(x) = P(X = x) = 1 para todo x',
+                'f(x) = P(X = x) = 0 para todo x'
+            ],
+            correta: 0,
+            explicacao: 'A primeira condição é a não negatividade: f(x) = P(X = x) ≥ 0 para todo x. A probabilidade nunca é negativa.'
+        },
+        {
+            id: 173,
+            pergunta: 'Qual é a segunda condição para uma Função de Probabilidade discreta?',
+            opcoes: [
+                'Σ f(x) = Σ P(X = x) = 1 (soma total = 1)',
+                'Σ f(x) = 0',
+                'Σ f(x) = n (número total de elementos)',
+                'Σ f(x) = 100'
+            ],
+            correta: 0,
+            explicacao: 'A segunda condição é que a soma de todas as probabilidades seja 1: Σ f(x) = Σ P(X = x) = 1.'
+        },
+        {
+            id: 174,
+            pergunta: 'Para uma moeda justa, qual é a função de probabilidade de X = número de caras?',
+            opcoes: [
+                'f(0) = 1/2, f(1) = 1/2',
+                'f(0) = 1/4, f(1) = 3/4',
+                'f(0) = 1/3, f(1) = 2/3',
+                'f(0) = 0, f(1) = 1'
+            ],
+            correta: 0,
+            explicacao: 'Para uma moeda justa: f(0) = P(X=0) = 1/2, f(1) = P(X=1) = 1/2.'
+        },
+        {
+            id: 175,
+            pergunta: 'Para duas moedas, qual é a função de probabilidade de X = número de caras?',
+            opcoes: [
+                'f(0) = 1/4, f(1) = 1/2, f(2) = 1/4',
+                'f(0) = 1/3, f(1) = 1/3, f(2) = 1/3',
+                'f(0) = 1/2, f(1) = 1/4, f(2) = 1/4',
+                'f(0) = 1/4, f(1) = 1/4, f(2) = 1/2'
+            ],
+            correta: 0,
+            explicacao: 'Para duas moedas: f(0) = 1/4, f(1) = 2/4 = 1/2, f(2) = 1/4.'
+        },
+        {
+            id: 176,
+            pergunta: 'Para um dado justo, qual é a função de probabilidade de X = número que aparece?',
+            opcoes: [
+                'f(x) = 1/6 para x = 1, 2, 3, 4, 5, 6',
+                'f(x) = 1/2 para x = 1, 3, 5 e 0 para x = 2, 4, 6',
+                'f(x) = 1/2 para x = 2, 4, 6 e 0 para x = 1, 3, 5',
+                'f(x) = 1 para x = 1 e 0 para os demais'
+            ],
+            correta: 0,
+            explicacao: 'Para um dado justo: f(x) = 1/6 para x = 1, 2, 3, 4, 5, 6.'
         },
         {
             id: 177,
-            pergunta: 'Qual é a diferença entre distribuição amostral e distribuição populacional?',
+            pergunta: 'Para uma urna com 5 vermelhas e 3 azuis, qual é P(X=vermelha)?',
             opcoes: [
-                'A distribuição amostral é da estatística; a populacional é dos dados individuais',
-                'São a mesma coisa',
-                'A distribuição populacional é da estatística',
-                'Não há diferença prática'
+                '5/8 = 0,625 = 62,5%',
+                '3/8 = 0,375 = 37,5%',
+                '5/3 = 1,667 = 166,7%',
+                '3/5 = 0,6 = 60%'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral é da estatística (ex: média), enquanto a populacional é dos dados individuais.'
+            explicacao: 'P(vermelha) = 5/8 = 0,625 = 62,5%.'
         },
         {
             id: 178,
-            pergunta: 'A média da distribuição amostral da média é:',
+            pergunta: 'Para uma urna com 5 vermelhas e 3 azuis, qual é P(X=azul)?',
             opcoes: [
-                'Igual à média populacional (μ)',
-                'Menor que a média populacional',
-                'Maior que a média populacional',
-                'Igual à mediana populacional'
+                '3/8 = 0,375 = 37,5%',
+                '5/8 = 0,625 = 62,5%',
+                '3/5 = 0,6 = 60%',
+                '5/3 = 1,667 = 166,7%'
             ],
             correta: 0,
-            explicacao: 'A média da distribuição amostral da média é igual à média populacional μ.'
+            explicacao: 'P(azul) = 3/8 = 0,375 = 37,5%.'
         },
+
+        // ---- Função Densidade para Contínuas (8 perguntas) ----
         {
             id: 179,
-            pergunta: 'O desvio padrão da distribuição amostral da média é chamado de:',
+            pergunta: 'O que é a Função Densidade de Probabilidade (f.d.p.)?',
             opcoes: [
-                'Erro padrão da média',
-                'Desvio padrão populacional',
-                'Desvio padrão amostral',
-                'Variância amostral'
+                'Uma função f(x) que descreve a probabilidade de uma variável contínua em intervalos',
+                'Uma função que dá a probabilidade exata de cada valor',
+                'Uma função que sempre retorna 1',
+                'Uma função que retorna 0 para todos os valores'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão da distribuição amostral da média é chamado de erro padrão da média.'
+            explicacao: 'A Função Densidade de Probabilidade descreve a probabilidade de uma variável contínua em intervalos, através da área sob a curva.'
         },
         {
             id: 180,
-            pergunta: 'A distribuição amostral da média é aproximadamente normal quando:',
+            pergunta: 'Qual é a primeira condição para uma Função Densidade de Probabilidade?',
             opcoes: [
-                'n ≥ 30 (pelo Teorema do Limite Central)',
-                'n < 10',
-                'A população é sempre normal',
-                'n = 0'
+                'f(x) ≥ 0 para todo x (não negatividade)',
+                'f(x) ≤ 0 para todo x',
+                'f(x) = 1 para todo x',
+                'f(x) = 0 para todo x'
             ],
             correta: 0,
-            explicacao: 'Pelo TLC, a distribuição amostral da média é aproximadamente normal para n ≥ 30.'
+            explicacao: 'A primeira condição é a não negatividade: f(x) ≥ 0 para todo x.'
         },
         {
             id: 181,
-            pergunta: 'A variância da distribuição amostral da média é:',
+            pergunta: 'Qual é a segunda condição para uma Função Densidade de Probabilidade?',
             opcoes: [
-                'σ² / n',
-                'σ²',
-                'σ / √n',
-                's² / n'
+                '∫ f(x) dx = 1 (área total sob a curva = 1)',
+                '∫ f(x) dx = 0',
+                'Σ f(x) = 1',
+                '∫ f(x) dx = n'
             ],
             correta: 0,
-            explicacao: 'A variância da distribuição amostral da média é σ² / n.'
+            explicacao: 'A segunda condição é que a área total sob a curva seja 1: ∫ f(x) dx = 1.'
         },
         {
             id: 182,
-            pergunta: 'O erro padrão da proporção (p̂) é:',
+            pergunta: 'Para uma variável contínua, qual é a probabilidade de um valor exato P(X = a)?',
             opcoes: [
-                'EP = √(p·(1-p)/n)',
-                'EP = p/√n',
-                'EP = (1-p)/√n',
-                'EP = √(p·n)'
+                'P(X = a) = 0',
+                'P(X = a) = 1',
+                'P(X = a) = f(a)',
+                'P(X = a) = a'
             ],
             correta: 0,
-            explicacao: 'O erro padrão da proporção é EP = √(p·(1-p)/n).'
+            explicacao: 'Para variáveis contínuas, a probabilidade de um valor exato é sempre zero: P(X = a) = 0.'
         },
         {
             id: 183,
-            pergunta: 'A distribuição amostral da proporção é aproximadamente normal quando:',
+            pergunta: 'Como calculamos P(a ≤ X ≤ b) para uma variável contínua?',
             opcoes: [
-                'n·p ≥ 5 e n·(1-p) ≥ 5',
-                'n ≥ 30',
-                'p = 0,5',
-                'n·p ≥ 10 e n·(1-p) ≥ 10'
+                'P(a ≤ X ≤ b) = ∫ f(x) dx (área sob a curva entre a e b)',
+                'P(a ≤ X ≤ b) = f(a) + f(b)',
+                'P(a ≤ X ≤ b) = f(a) × f(b)',
+                'P(a ≤ X ≤ b) = f(b) − f(a)'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral da proporção é aproximadamente normal quando n·p ≥ 5 e n·(1-p) ≥ 5.'
+            explicacao: 'Para variáveis contínuas, P(a ≤ X ≤ b) = ∫ f(x) dx, calculando a área sob a curva entre a e b.'
         },
         {
             id: 184,
-            pergunta: 'A média da distribuição amostral da proporção é:',
+            pergunta: 'Para uma distribuição uniforme contínua f(x) = 1 em [0, 1], qual é P(0 ≤ X ≤ 0,5)?',
             opcoes: [
-                'p (proporção populacional)',
-                'p̂ (proporção amostral)',
-                'μ (média populacional)',
-                'σ (desvio padrão populacional)'
+                '0,5',
+                '0,25',
+                '0,75',
+                '1'
             ],
             correta: 0,
-            explicacao: 'A média da distribuição amostral da proporção é igual à proporção populacional p.'
+            explicacao: 'P(0 ≤ X ≤ 0,5) = ∫₀⁰·⁵ 1 dx = 0,5.'
         },
         {
             id: 185,
-            pergunta: 'A variância da distribuição amostral da proporção é:',
+            pergunta: 'Para uma distribuição uniforme contínua f(x) = 1 em [0, 1], qual é P(0,25 ≤ X ≤ 0,75)?',
             opcoes: [
-                'p·(1-p)/n',
-                'p·(1-p)',
-                'p/n',
-                '(1-p)/n'
+                '0,5',
+                '0,25',
+                '0,75',
+                '1'
             ],
             correta: 0,
-            explicacao: 'A variância da distribuição amostral da proporção é p·(1-p)/n.'
+            explicacao: 'P(0,25 ≤ X ≤ 0,75) = ∫₀·²⁵⁰·⁷⁵ 1 dx = 0,5.'
         },
         {
             id: 186,
-            pergunta: 'O que acontece com a distribuição amostral quando o tamanho da amostra aumenta?',
+            pergunta: 'Qual é a diferença entre função de probabilidade (discreta) e função densidade (contínua)?',
             opcoes: [
-                'Fica mais concentrada (menor variância)',
-                'Fica mais dispersa (maior variância)',
-                'Não muda',
-                'Torna-se assimétrica'
+                'Discreta: f(x) = P(X = x). Contínua: f(x) é densidade, P(X = a) = 0',
+                'Discreta: f(x) é densidade. Contínua: f(x) = P(X = x)',
+                'Não há diferença, são a mesma coisa',
+                'Discreta: usa integral. Contínua: usa soma'
             ],
             correta: 0,
-            explicacao: 'Quando n aumenta, a variância da distribuição amostral diminui (mais concentrada).'
+            explicacao: 'Para discretas, f(x) = P(X = x). Para contínuas, f(x) é densidade e P(X = a) = 0.'
         },
+
+        // ---- Exemplos de Funções de Probabilidade (8 perguntas) ----
         {
             id: 187,
-            pergunta: 'A distribuição amostral da média é uma distribuição de:',
+            pergunta: 'Uma variável discreta X tem f(0) = 0,2, f(1) = 0,5, f(2) = 0,3. Isso é uma função de probabilidade válida?',
             opcoes: [
-                'Probabilidade da estatística x̄',
-                'Probabilidade dos dados populacionais',
-                'Probabilidade dos dados amostrais',
-                'Probabilidade dos erros'
+                'Sim, pois soma = 1 e todas as probabilidades ≥ 0',
+                'Não, pois a soma é diferente de 1',
+                'Não, pois há valores negativos',
+                'Sim, pois todas as probabilidades são positivas'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral da média é a distribuição de probabilidade da estatística x̄.'
+            explicacao: 'Sim, é válida pois 0,2 + 0,5 + 0,3 = 1 e todas as probabilidades são ≥ 0.'
         },
         {
             id: 188,
-            pergunta: 'Se a população é normal com μ = 100 e σ = 15, a distribuição amostral da média para n = 25 tem média e erro padrão:',
+            pergunta: 'Uma variável discreta X tem f(0) = 0,3, f(1) = 0,4, f(2) = 0,4. Isso é uma função de probabilidade válida?',
             opcoes: [
-                'μ = 100, EP = 15/√25 = 3',
-                'μ = 100, EP = 15',
-                'μ = 100, EP = 15/25 = 0,6',
-                'μ = 25, EP = 15'
+                'Não, pois a soma = 1,1 > 1',
+                'Sim, pois soma = 1',
+                'Sim, pois todas as probabilidades são ≥ 0',
+                'Não, pois há valores negativos'
             ],
             correta: 0,
-            explicacao: 'Média = μ = 100; EP = σ/√n = 15/√25 = 15/5 = 3.'
+            explicacao: 'Não é válida pois 0,3 + 0,4 + 0,4 = 1,1, que é maior que 1. A soma deve ser exatamente 1.'
         },
         {
             id: 189,
-            pergunta: 'A distribuição amostral da média e a distribuição populacional têm:',
+            pergunta: 'Uma variável discreta X tem f(0) = -0,1, f(1) = 0,6, f(2) = 0,5. Isso é uma função de probabilidade válida?',
             opcoes: [
-                'A mesma média, mas variâncias diferentes',
-                'Médias e variâncias diferentes',
-                'A mesma variância, mas médias diferentes',
-                'Médias e variâncias iguais'
+                'Não, pois há probabilidade negativa (-0,1)',
+                'Sim, pois soma = 1',
+                'Sim, pois todas as probabilidades são ≥ 0',
+                'Não, pois a soma = 1'
             ],
             correta: 0,
-            explicacao: 'Ambas têm a mesma média (μ), mas a variância da distribuição amostral é σ²/n (menor).'
+            explicacao: 'Não é válida pois f(0) = -0,1 é negativo. Probabilidades nunca podem ser negativas.'
         },
         {
             id: 190,
-            pergunta: 'Qual é a forma da distribuição amostral da média quando a população é normal?',
+            pergunta: 'Uma variável discreta X tem f(0) = 0,5, f(1) = 0,3, f(2) = 0,2. Qual é P(X ≤ 1)?',
             opcoes: [
-                'Normal, para qualquer tamanho de amostra',
-                'Normal, apenas para n ≥ 30',
-                'Não normal',
-                'Exponencial'
+                '0,8',
+                '0,5',
+                '0,3',
+                '0,2'
             ],
             correta: 0,
-            explicacao: 'Se a população é normal, a distribuição amostral da média é normal para qualquer n.'
+            explicacao: 'P(X ≤ 1) = f(0) + f(1) = 0,5 + 0,3 = 0,8.'
         },
         {
             id: 191,
-            pergunta: 'Qual é a forma da distribuição amostral da média quando a população não é normal?',
+            pergunta: 'Uma variável discreta X tem f(0) = 0,5, f(1) = 0,3, f(2) = 0,2. Qual é P(X > 1)?',
             opcoes: [
-                'Aproximadamente normal para n ≥ 30 (pelo TLC)',
-                'Sempre normal',
-                'Sempre não normal',
-                'Uniforme'
+                '0,2',
+                '0,5',
+                '0,8',
+                '0,3'
             ],
             correta: 0,
-            explicacao: 'Pelo TLC, a distribuição amostral da média é aproximadamente normal para n ≥ 30.'
+            explicacao: 'P(X > 1) = f(2) = 0,2.'
         },
         {
             id: 192,
-            pergunta: 'O erro padrão da diferença entre duas médias é:',
+            pergunta: 'Uma variável discreta X tem f(0) = 1/6, f(1) = 2/6, f(2) = 3/6. Qual é P(X = 1)?',
             opcoes: [
-                'EP = √(σ₁²/n₁ + σ₂²/n₂)',
-                'EP = σ₁/n₁ + σ₂/n₂',
-                'EP = √(σ₁/n₁ + σ₂/n₂)',
-                'EP = (σ₁+σ₂)/√(n₁+n₂)'
+                '2/6 = 1/3',
+                '1/6',
+                '3/6 = 1/2',
+                '2/6 = 1/3 e 3/6 = 1/2'
             ],
             correta: 0,
-            explicacao: 'O erro padrão da diferença entre duas médias é EP = √(σ₁²/n₁ + σ₂²/n₂).'
+            explicacao: 'P(X = 1) = f(1) = 2/6 = 1/3.'
         },
         {
             id: 193,
-            pergunta: 'O erro padrão da diferença entre duas proporções é:',
+            pergunta: 'Para uma distribuição uniforme contínua f(x) = 1/2 em [0, 2], qual é a área total sob a curva?',
             opcoes: [
-                'EP = √(p₁·(1-p₁)/n₁ + p₂·(1-p₂)/n₂)',
-                'EP = p₁/n₁ + p₂/n₂',
-                'EP = √(p₁/n₁ + p₂/n₂)',
-                'EP = (p₁+p₂)/√(n₁+n₂)'
+                '1',
+                '0,5',
+                '2',
+                '4'
             ],
             correta: 0,
-            explicacao: 'O erro padrão da diferença entre duas proporções é EP = √(p₁·(1-p₁)/n₁ + p₂·(1-p₂)/n₂).'
+            explicacao: 'A área total é ∫₀² (1/2) dx = (1/2) × 2 = 1.'
         },
         {
             id: 194,
-            pergunta: 'A distribuição amostral da média é importante para:',
+            pergunta: 'Para uma distribuição uniforme contínua f(x) = 1/2 em [0, 2], qual é P(0 ≤ X ≤ 1)?',
             opcoes: [
-                'Construir intervalos de confiança e testes de hipótese',
-                'Calcular a moda',
-                'Organizar dados em tabelas',
-                'Criar gráficos de barras'
+                '0,5',
+                '0,25',
+                '0,75',
+                '1'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral da média é fundamental para intervalos de confiança e testes de hipótese.'
+            explicacao: 'P(0 ≤ X ≤ 1) = ∫₀¹ (1/2) dx = (1/2) × 1 = 0,5.'
         },
+
+        // ---- Comparação Discreta vs Contínua (8 perguntas) ----
         {
             id: 195,
-            pergunta: 'Se a população tem média μ e desvio padrão σ, para amostras de tamanho n, a média amostral x̄ tem:',
+            pergunta: 'Na função de probabilidade discreta, a soma de todas as probabilidades é:',
             opcoes: [
-                'Média μ e desvio padrão σ/√n',
-                'Média μ e desvio padrão σ',
-                'Média μ/n e desvio padrão σ/√n',
-                'Média μ e desvio padrão σ²/n'
+                'Σ f(x) = 1',
+                'Σ f(x) = 0',
+                'Σ f(x) = n',
+                'Σ f(x) = 100'
             ],
             correta: 0,
-            explicacao: 'x̄ tem média μ e desvio padrão σ/√n (erro padrão).'
+            explicacao: 'Na função de probabilidade discreta, a soma de todas as probabilidades é Σ f(x) = 1.'
         },
         {
             id: 196,
-            pergunta: 'A distribuição amostral da média é uma distribuição de probabilidade:',
+            pergunta: 'Na função densidade de probabilidade contínua, a área total sob a curva é:',
             opcoes: [
-                'Contínua',
-                'Discreta',
-                'Mista',
-                'Categórica'
+                '∫ f(x) dx = 1',
+                '∫ f(x) dx = 0',
+                '∫ f(x) dx = n',
+                '∫ f(x) dx = 100'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral da média é contínua, assim como a distribuição normal.'
+            explicacao: 'Na função densidade contínua, a área total sob a curva é ∫ f(x) dx = 1.'
         },
         {
             id: 197,
-            pergunta: 'Qual é o papel do Teorema do Limite Central na distribuição amostral?',
+            pergunta: 'Para variáveis discretas, a probabilidade é calculada como:',
             opcoes: [
-                'Garante que a distribuição amostral da média é aproximadamente normal para n grande',
-                'Garante que a população é normal',
-                'Garante que a amostra é representativa',
-                'Elimina a necessidade de amostragem'
+                'P(X = x) = f(x)',
+                'P(X = x) = ∫ f(x) dx',
+                'P(X = x) = f(x) × dx',
+                'P(X = x) = 0'
             ],
             correta: 0,
-            explicacao: 'O TLC garante que a distribuição amostral da média é aproximadamente normal para n grande.'
+            explicacao: 'Para variáveis discretas, P(X = x) = f(x), onde f(x) é a função de probabilidade.'
         },
         {
             id: 198,
-            pergunta: 'Para a distribuição amostral da proporção, a média é:',
+            pergunta: 'Para variáveis contínuas, a probabilidade de um valor exato é:',
             opcoes: [
-                'p (proporção populacional)',
-                'p̂ (proporção amostral)',
-                '√p',
-                'p²'
+                'P(X = a) = 0',
+                'P(X = a) = f(a)',
+                'P(X = a) = ∫ f(x) dx',
+                'P(X = a) = f(a) × dx'
             ],
             correta: 0,
-            explicacao: 'A média da distribuição amostral da proporção é igual à proporção populacional p.'
+            explicacao: 'Para variáveis contínuas, a probabilidade de um valor exato é sempre zero: P(X = a) = 0.'
         },
         {
             id: 199,
-            pergunta: 'Para a distribuição amostral da proporção, o desvio padrão é:',
+            pergunta: 'Qual gráfico representa uma função de probabilidade discreta?',
             opcoes: [
-                '√(p·(1-p)/n)',
-                '√(p·(1-p))',
-                'p/n',
-                '√(p/n)'
+                'Barras isoladas (cada barra representa um valor)',
+                'Uma curva suave (como um sino)',
+                'Uma linha reta horizontal',
+                'Um círculo'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão da distribuição amostral da proporção é √(p·(1-p)/n).'
+            explicacao: 'Funções de probabilidade discretas são representadas por barras isoladas, cada uma representando um valor específico.'
         },
         {
             id: 200,
-            pergunta: 'A distribuição amostral da média e a distribuição amostral da proporção são:',
+            pergunta: 'Qual gráfico representa uma função densidade de probabilidade contínua?',
             opcoes: [
-                'Aproximadamente normais para amostras grandes',
-                'Sempre normais',
-                'Sempre assimétricas',
-                'Exponenciais'
+                'Uma curva suave (como um sino ou exponencial)',
+                'Barras isoladas',
+                'Uma linha reta vertical',
+                'Pontos isolados'
             ],
             correta: 0,
-            explicacao: 'Ambas são aproximadamente normais para amostras grandes (pelo TLC).'
+            explicacao: 'Funções densidade contínuas são representadas por curvas suaves, onde a área sob a curva representa probabilidade.'
         },
         {
             id: 201,
-            pergunta: 'Se n = 100, σ = 10, qual é o erro padrão da média?',
+            pergunta: 'Para variáveis discretas, a probabilidade P(X = x) pode ser:',
             opcoes: [
-                '1,0',
-                '10,0',
-                '0,1',
-                '0,01'
+                'Qualquer valor entre 0 e 1, desde que a soma seja 1',
+                'Sempre 0',
+                'Sempre 1',
+                'Apenas 0 ou 1'
             ],
             correta: 0,
-            explicacao: 'EP = σ/√n = 10/√100 = 10/10 = 1,0.'
+            explicacao: 'Para variáveis discretas, P(X = x) pode ser qualquer valor entre 0 e 1, desde que a soma de todas as probabilidades seja 1.'
         },
         {
             id: 202,
-            pergunta: 'A distribuição amostral da média é usada para:',
+            pergunta: 'Uma distribuição de probabilidade discreta é válida quando:',
             opcoes: [
-                'Estimar a média populacional a partir de amostras',
-                'Calcular a moda populacional',
-                'Organizar dados brutos',
-                'Criar histogramas'
+                'f(x) ≥ 0 para todo x e Σ f(x) = 1',
+                'f(x) ≥ 0 para todo x e Σ f(x) = 0',
+                'f(x) ≤ 0 para todo x e Σ f(x) = 1',
+                'f(x) = 1 para todo x'
             ],
             correta: 0,
-            explicacao: 'A distribuição amostral da média é usada para estimar a média populacional a partir de amostras.'
+            explicacao: 'Uma distribuição discreta é válida quando f(x) ≥ 0 (não negatividade) e Σ f(x) = 1 (soma total = 1).'
         }
     ];
 
     // ============================================
-    // COMBINA TODAS AS PERGUNTAS (170+ no total)
+    // COMBINA TODAS AS PERGUNTAS (160+ no total)
     // ============================================
     const TODAS_PERGUNTAS = [
         ...PERGUNTAS_ANTERIORES,
@@ -2153,6 +2128,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ============================================
+    // FUNÇÃO PARA SELECIONAR 6 DO MÓDULO 7 + 4 DOS ANTERIORES
+    // ============================================
+    function selecionarPerguntas() {
+        // Separa as perguntas por módulo
+        const perguntasModulo7 = PERGUNTAS_PREPARADAS.filter(p => p.id >= 101 && p.id <= 202);
+        const perguntasAnteriores = PERGUNTAS_PREPARADAS.filter(p => p.id >= 1 && p.id <= 64);
+
+        // Embaralha cada grupo
+        const mod7Embaralhadas = shuffleArray([...perguntasModulo7]);
+        const anterioresEmbaralhadas = shuffleArray([...perguntasAnteriores]);
+
+        // Seleciona 6 do módulo 7 e 4 dos anteriores
+        const selecionadas = [
+            ...mod7Embaralhadas.slice(0, 6),
+            ...anterioresEmbaralhadas.slice(0, 4)
+        ];
+
+        // Embaralha a ordem final
+        return shuffleArray(selecionadas);
+    }
+
+    // ============================================
     // ESTADO DO EXERCÍCIO
     // ============================================
     const state = {
@@ -2197,11 +2194,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return arr;
     }
 
-    function selecionarPerguntas() {
-        const perguntasEmbaralhadas = shuffle(PERGUNTAS_PREPARADAS);
-        return perguntasEmbaralhadas.slice(0, 10);
-    }
-
     function iniciarExercicio() {
         state.perguntasExibidas = selecionarPerguntas();
         state.respostas = [];
@@ -2232,6 +2224,10 @@ document.addEventListener('DOMContentLoaded', function() {
             card.id = `pergunta-${index}`;
             card.dataset.index = index;
 
+            // Identifica se é do módulo 7 ou anterior
+            const isModulo7 = pergunta.id >= 101 && pergunta.id <= 202;
+            const topicLabel = isModulo7 ? 'Módulo 7' : 'Revisão';
+
             const opcoesHTML = pergunta.opcoes.map((opcao, i) => {
                 const letra = letras[i];
                 return `
@@ -2245,7 +2241,7 @@ document.addEventListener('DOMContentLoaded', function() {
             card.innerHTML = `
                 <div class="exercise-header">
                     <span class="exercise-number">Pergunta ${index + 1} de 10</span>
-                    <span class="exercise-topic">Módulo 7</span>
+                    <span class="exercise-topic ${isModulo7 ? 'mod7' : 'revisao'}">${topicLabel}</span>
                 </div>
                 <div class="exercise-question">${pergunta.pergunta}</div>
                 <div class="exercise-options">
@@ -2343,7 +2339,7 @@ document.addEventListener('DOMContentLoaded', function() {
             resultadoCard.style.borderColor = 'var(--success)';
 
             btnProximoModulo.style.display = 'inline-flex';
-            btnProximoModulo.textContent = '🎓 Finalizar Curso →';
+            btnProximoModulo.textContent = '🚀 Avançar para Módulo 8 →';
 
             btnRefazer.textContent = '🔄 Refazer Exercício';
             btnRefazer.className = 'btn btn-secondary';
@@ -2395,9 +2391,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     btnProximoModulo.addEventListener('click', function() {
         if (state.aprovado) {
-            window.location.href = '../../index.html';
+            window.location.href = '../modulo8/aula1.html';
         } else {
-            alert('Você precisa ser aprovado para avançar!');
+            alert('Você precisa ser aprovado (7 acertos) para avançar!');
         }
     });
 
@@ -2406,10 +2402,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     iniciarExercicio();
 
-    console.log('📝 Exercícios - Módulo 7 (Amostragem, TLC, Estimação, Dist. Amostral) carregados!');
-    console.log(`📚 ${TODAS_PERGUNTAS.length} perguntas disponíveis (170+ no total)`);
+    console.log('📝 Exercícios - Módulo 7 (Ferramentas da Probabilidade) carregados!');
+    console.log(`📚 ${TODAS_PERGUNTAS.length} perguntas disponíveis (160+ no total)`);
     console.log(`📊 40% Módulos anteriores (${PERGUNTAS_ANTERIORES.length}) + 60% Módulo 7 (${PERGUNTAS_MODULO7.length})`);
-    console.log('📖 Aulas do Módulo 7: Amostragem, TLC, Estimação, Distribuição Amostral');
     console.log('🎯 Exibe 10 aleatórias por tentativa | Aprovação: 70% (7 acertos)');
+    console.log('📋 Distribuição: 6 perguntas do Módulo 7 + 4 dos módulos anteriores');
     console.log('🔄 Opções embaralhadas a cada tentativa!');
 });

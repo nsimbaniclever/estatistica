@@ -1,23 +1,25 @@
 /**
- * EXERCÍCIOS - MÓDULO 6 (DISTRIBUIÇÕES DE PROBABILIDADE)
+ * EXERCÍCIOS - MÓDULO 6 (PROBABILIDADE)
  *
- * 170+ perguntas no total:
- * - 60% (102 perguntas) do Módulo 6 (Binomial, Normal, Poisson, t-Student)
- * - 40% (68 perguntas) dos Módulos anteriores (1, 2, 3, 4, 5)
+ * 160+ perguntas no total:
+ * - 60% (96 perguntas) do Módulo 6 (Probabilidade)
+ * - 40% (64 perguntas) dos Módulos anteriores (1, 2, 3, 4, 5)
  *
  * Exibe 10 perguntas aleatórias por tentativa
  * Aprovação: 70% = 7 acertos em 10
+ * 
+ * Distribuição: 6 perguntas do Módulo 6 + 4 dos anteriores
  */
 
 document.addEventListener('DOMContentLoaded', function() {
     'use strict';
 
     // ============================================
-    // BANCO DE PERGUNTAS - MÓDULOS ANTERIORES (40% = 68 perguntas)
+    // BANCO DE PERGUNTAS - MÓDULOS ANTERIORES (40% = 64 perguntas)
     // Módulos 1, 2, 3, 4, 5
     // ============================================
     const PERGUNTAS_ANTERIORES = [
-        // ---- MÓDULO 1: O que é Estatística? (6 perguntas) ----
+        // ---- MÓDULO 1: O que é Estatística? (8 perguntas) ----
         {
             id: 1,
             pergunta: 'O que é Estatística?',
@@ -90,10 +92,34 @@ document.addEventListener('DOMContentLoaded', function() {
             correta: 0,
             explicacao: 'A analogia usada é: dados são como minério bruto, e a Estatística é a refinaria que transforma esse minério em aço.'
         },
-
-        // ---- MÓDULO 2: Conceitos Básicos e Escalas (16 perguntas) ----
         {
             id: 7,
+            pergunta: 'O que John Graunt analisou em 1662?',
+            opcoes: [
+                'Registros de óbitos em Londres',
+                'Dados de nascimentos na Inglaterra',
+                'Registros de impostos',
+                'Dados de colheitas'
+            ],
+            correta: 0,
+            explicacao: 'John Graunt analisou registros de óbitos em Londres, descobrindo padrões demográficos.'
+        },
+        {
+            id: 8,
+            pergunta: 'Para que servia a Estatística nos governos antigos?',
+            opcoes: [
+                'Para administrar reinos: cobrar impostos, planejar guerras e agricultura',
+                'Para decorar palácios',
+                'Para escrever livros de história',
+                'Para fazer arte'
+            ],
+            correta: 0,
+            explicacao: 'Governantes precisavam da Estatística para administrar seus reinos, cobrar impostos, planejar guerras e agricultura.'
+        },
+
+        // ---- MÓDULO 2: Conceitos Básicos e Escalas (14 perguntas) ----
+        {
+            id: 9,
             pergunta: 'O que é uma "população" na Estatística?',
             opcoes: [
                 'O conjunto completo de elementos que se deseja estudar',
@@ -105,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'População é o conjunto completo de todos os elementos que se deseja estudar.'
         },
         {
-            id: 8,
+            id: 10,
             pergunta: 'O que é uma "amostra" na Estatística?',
             opcoes: [
                 'Um subconjunto representativo de uma população',
@@ -117,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Amostra é um subconjunto representativo de uma população.'
         },
         {
-            id: 9,
+            id: 11,
             pergunta: 'O que é um "parâmetro" na Estatística?',
             opcoes: [
                 'Medida numérica que descreve uma característica da população',
@@ -129,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Parâmetro é uma medida numérica que descreve uma característica da população.'
         },
         {
-            id: 10,
+            id: 12,
             pergunta: 'O que é uma "estatística" (estimador) na Estatística?',
             opcoes: [
                 'Medida numérica que descreve uma característica da amostra',
@@ -141,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Estatística é uma medida numérica que descreve uma característica da amostra.'
         },
         {
-            id: 11,
+            id: 13,
             pergunta: 'O que são variáveis qualitativas?',
             opcoes: [
                 'Expressam atributos ou qualidades (não numéricas)',
@@ -153,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Variáveis qualitativas expressam atributos ou qualidades, como cor dos olhos ou estado civil.'
         },
         {
-            id: 12,
+            id: 14,
             pergunta: 'O que é uma variável quantitativa discreta?',
             opcoes: [
                 'Assume apenas valores inteiros (contagem)',
@@ -165,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Variável discreta assume apenas valores inteiros, como número de filhos.'
         },
         {
-            id: 13,
+            id: 15,
             pergunta: 'O que é uma variável quantitativa contínua?',
             opcoes: [
                 'Assume valores decimais em um intervalo (mensuração)',
@@ -177,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Variável contínua assume valores decimais, como altura ou peso.'
         },
         {
-            id: 14,
+            id: 16,
             pergunta: 'O que a escala Nominal permite fazer?',
             opcoes: [
                 'Apenas dizer se uma medida é igual ou diferente de outra',
@@ -189,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A escala Nominal permite apenas categorizar (igual ou diferente).'
         },
         {
-            id: 15,
+            id: 17,
             pergunta: 'O que a escala Ordinal permite fazer a mais que a Nominal?',
             opcoes: [
                 'Ordenar os dados (maior/menor)',
@@ -201,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A escala Ordinal permite ordenar os dados, determinando maior/menor.'
         },
         {
-            id: 16,
+            id: 18,
             pergunta: 'O que a escala Intervalar permite fazer a mais que a Ordinal?',
             opcoes: [
                 'Subtrair valores (diferenças significativas)',
@@ -213,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A escala Intervalar permite subtrair valores e calcular diferenças.'
         },
         {
-            id: 17,
+            id: 19,
             pergunta: 'O que a escala Razão permite fazer a mais que a Intervalar?',
             opcoes: [
                 'Determinar múltiplos (zero inerente)',
@@ -225,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A escala Razão permite determinar múltiplos, pois possui zero inerente.'
         },
         {
-            id: 18,
+            id: 20,
             pergunta: 'Qual é a característica crítica da escala Intervalar?',
             opcoes: [
                 'NÃO possui zero inerente',
@@ -237,7 +263,19 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A escala Intervalar NÃO possui zero inerente. 0°C não significa "ausência de temperatura".'
         },
         {
-            id: 19,
+            id: 21,
+            pergunta: 'Como identificar se uma escala é Intervalar ou Razão?',
+            opcoes: [
+                'Teste do zero: zero significa ausência da característica?',
+                'Verificar se é número ímpar',
+                'Contar as categorias',
+                'Verificar a ordem dos dados'
+            ],
+            correta: 0,
+            explicacao: 'O teste do zero: se zero significa ausência → Razão; se não → Intervalar.'
+        },
+        {
+            id: 22,
             pergunta: 'Exemplo de variável qualitativa nominal?',
             opcoes: [
                 'Cor dos olhos',
@@ -248,44 +286,8 @@ document.addEventListener('DOMContentLoaded', function() {
             correta: 0,
             explicacao: 'Cor dos olhos é um exemplo de variável nominal, pois não tem ordenação.'
         },
-        {
-            id: 20,
-            pergunta: 'Exemplo de variável qualitativa ordinal?',
-            opcoes: [
-                'Nível de satisfação',
-                'Cor dos olhos',
-                'Estado civil',
-                'País de origem'
-            ],
-            correta: 0,
-            explicacao: 'Nível de satisfação é ordinal: Ruim < Regular < Bom < Ótimo.'
-        },
-        {
-            id: 21,
-            pergunta: 'Exemplo de variável quantitativa discreta?',
-            opcoes: [
-                'Número de filhos',
-                'Altura',
-                'Peso',
-                'Temperatura'
-            ],
-            correta: 0,
-            explicacao: 'Número de filhos é uma variável discreta, pois só assume valores inteiros.'
-        },
-        {
-            id: 22,
-            pergunta: 'Exemplo de variável quantitativa contínua?',
-            opcoes: [
-                'Altura',
-                'Número de carros',
-                'Número de acidentes',
-                'Quantidade de irmãos'
-            ],
-            correta: 0,
-            explicacao: 'Altura é uma variável contínua, pois pode assumir valores decimais.'
-        },
 
-        // ---- MÓDULO 3: Frequências e Agrupamentos (16 perguntas) ----
+        // ---- MÓDULO 3: Frequências e Agrupamentos (14 perguntas) ----
         {
             id: 23,
             pergunta: 'O que são "dados brutos"?',
@@ -444,18 +446,6 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             id: 36,
-            pergunta: 'No Python com pandas, qual função conta os valores de uma coluna?',
-            opcoes: [
-                'df["coluna"].value_counts()',
-                'df["coluna"].count()',
-                'df["coluna"].sum()',
-                'df["coluna"].mean()'
-            ],
-            correta: 0,
-            explicacao: 'value_counts() conta a frequência de cada valor em uma coluna.'
-        },
-        {
-            id: 37,
             pergunta: 'Se uma categoria tem f = 10 em um total de n = 50, qual é a Frequência Relativa?',
             opcoes: [
                 '0,20 (20%)',
@@ -466,94 +456,10 @@ document.addEventListener('DOMContentLoaded', function() {
             correta: 0,
             explicacao: 'fr = f / n = 10 / 50 = 0,20 = 20%.'
         },
-        {
-            id: 38,
-            pergunta: 'O que significa uma Frequência Acumulada de 75%?',
-            opcoes: [
-                '75% dos dados estão abaixo ou até aquele valor',
-                '75% dos dados estão acima daquele valor',
-                'Apenas 25% dos dados existem',
-                'A média dos dados é 75'
-            ],
-            correta: 0,
-            explicacao: 'Frequência Acumulada de 75% significa que 75% dos dados estão abaixo ou até aquele valor.'
-        },
 
-        // ---- MÓDULO 4: Médias, Gráficos, Mediana, Moda (16 perguntas) ----
+        // ---- MÓDULO 4: Gráficos, Medidas de Tendência Central (14 perguntas) ----
         {
-            id: 39,
-            pergunta: 'Qual é a fórmula da média aritmética simples?',
-            opcoes: [
-                'x̄ = Σx / n',
-                'G = ⁿ√(x₁ · x₂ · ... · xₙ)',
-                'H = n / Σ(1/xᵢ)',
-                'Mo = valor mais frequente'
-            ],
-            correta: 0,
-            explicacao: 'A média aritmética simples é calculada por x̄ = Σx / n.'
-        },
-        {
-            id: 40,
-            pergunta: 'Qual é a principal desvantagem da média aritmética?',
-            opcoes: [
-                'É sensível a valores extremos (outliers)',
-                'Não funciona com números negativos',
-                'Só pode ser usada com dados qualitativos',
-                'Não permite comparação entre conjuntos'
-            ],
-            correta: 0,
-            explicacao: 'A média aritmética é extremamente sensível a valores extremos (outliers).'
-        },
-        {
-            id: 41,
-            pergunta: 'O que é a mediana?',
-            opcoes: [
-                'O valor central de um conjunto de dados ordenados',
-                'A soma dos valores dividida pelo número de elementos',
-                'O valor que aparece com mais frequência',
-                'A média dos valores extremos'
-            ],
-            correta: 0,
-            explicacao: 'A mediana é o valor central de um conjunto de dados ordenados.'
-        },
-        {
-            id: 42,
-            pergunta: 'Qual é a principal vantagem da mediana sobre a média?',
-            opcoes: [
-                'É robusta a outliers (valores extremos)',
-                'Usa todos os dados',
-                'É mais fácil de calcular',
-                'É sempre um número inteiro'
-            ],
-            correta: 0,
-            explicacao: 'A mediana é robusta a outliers, não sendo afetada por valores extremos.'
-        },
-        {
-            id: 43,
-            pergunta: 'O que é a moda?',
-            opcoes: [
-                'O valor que aparece com maior frequência em um conjunto de dados',
-                'O valor central de um conjunto ordenado',
-                'A soma dos valores dividida pelo número de elementos',
-                'A diferença entre o máximo e o mínimo'
-            ],
-            correta: 0,
-            explicacao: 'A moda é o valor que aparece com maior frequência.'
-        },
-        {
-            id: 44,
-            pergunta: 'Qual é a única medida de tendência central que pode ser usada com dados nominais?',
-            opcoes: [
-                'Moda',
-                'Mediana',
-                'Média',
-                'Todas as três'
-            ],
-            correta: 0,
-            explicacao: 'A moda é a única medida de tendência central que pode ser usada com dados nominais.'
-        },
-        {
-            id: 45,
+            id: 37,
             pergunta: 'O que é um histograma?',
             opcoes: [
                 'Um gráfico de barras que representa a distribuição de frequências de um conjunto de dados',
@@ -565,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Um histograma é um gráfico de barras que representa a distribuição de frequências de um conjunto de dados.'
         },
         {
-            id: 46,
+            id: 38,
             pergunta: 'No histograma, as barras são:',
             opcoes: [
                 'Encostadas (sem espaços)',
@@ -577,7 +483,79 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Em um histograma, as barras são encostadas, representando limites contínuos.'
         },
         {
-            id: 47,
+            id: 39,
+            pergunta: 'O que é a mediana?',
+            opcoes: [
+                'O valor central de um conjunto de dados ordenados',
+                'A soma dos valores dividida pelo número de elementos',
+                'O valor que aparece com mais frequência',
+                'A média dos valores extremos'
+            ],
+            correta: 0,
+            explicacao: 'A mediana é o valor central de um conjunto de dados ordenados.'
+        },
+        {
+            id: 40,
+            pergunta: 'Qual é a principal vantagem da mediana sobre a média?',
+            opcoes: [
+                'É robusta a outliers (valores extremos)',
+                'Usa todos os dados',
+                'É mais fácil de calcular',
+                'É sempre um número inteiro'
+            ],
+            correta: 0,
+            explicacao: 'A mediana é robusta a outliers, não sendo afetada por valores extremos.'
+        },
+        {
+            id: 41,
+            pergunta: 'Para n ímpar, qual é a posição da mediana?',
+            opcoes: [
+                '(n + 1) / 2',
+                'n / 2',
+                'n / 2 + 1',
+                'n - 1 / 2'
+            ],
+            correta: 0,
+            explicacao: 'Para n ímpar, a mediana está na posição (n + 1) / 2.'
+        },
+        {
+            id: 42,
+            pergunta: 'O que é a moda?',
+            opcoes: [
+                'O valor que aparece com maior frequência em um conjunto de dados',
+                'O valor central de um conjunto ordenado',
+                'A soma dos valores dividida pelo número de elementos',
+                'A diferença entre o máximo e o mínimo'
+            ],
+            correta: 0,
+            explicacao: 'A moda é o valor que aparece com maior frequência.'
+        },
+        {
+            id: 43,
+            pergunta: 'Qual é a única medida de tendência central que pode ser usada com dados nominais?',
+            opcoes: [
+                'Moda',
+                'Mediana',
+                'Média',
+                'Todas as três'
+            ],
+            correta: 0,
+            explicacao: 'A moda é a única medida de tendência central que pode ser usada com dados nominais.'
+        },
+        {
+            id: 44,
+            pergunta: 'Um conjunto de dados com um valor que se repete mais é chamado de:',
+            opcoes: [
+                'Unimodal',
+                'Bimodal',
+                'Multimodal',
+                'Amodal'
+            ],
+            correta: 0,
+            explicacao: 'Unimodal significa que há um único valor com maior frequência.'
+        },
+        {
+            id: 45,
             pergunta: 'O que é um Boxplot (Diagrama de Caixa)?',
             opcoes: [
                 'Um gráfico que resume a distribuição usando mínimo, Q1, mediana, Q3 e máximo',
@@ -589,7 +567,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O Boxplot resume a distribuição usando 5 medidas: mínimo, Q1, mediana, Q3 e máximo.'
         },
         {
-            id: 48,
+            id: 46,
             pergunta: 'No Boxplot, o que representa a linha dentro da caixa?',
             opcoes: [
                 'A mediana',
@@ -601,7 +579,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A linha dentro da caixa do Boxplot representa a mediana.'
         },
         {
-            id: 49,
+            id: 47,
             pergunta: 'O que é o IQR (Intervalo Interquartil) no Boxplot?',
             opcoes: [
                 'Q3 - Q1',
@@ -613,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'IQR = Q3 - Q1, medindo a dispersão do meio dos dados.'
         },
         {
-            id: 50,
+            id: 48,
             pergunta: 'Como são identificados os outliers no Boxplot?',
             opcoes: [
                 'Valores além das cercas: Q1 - 1,5×IQR e Q3 + 1,5×IQR',
@@ -625,7 +603,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Outliers são valores além das cercas: Q1 - 1,5×IQR e Q3 + 1,5×IQR.'
         },
         {
-            id: 51,
+            id: 49,
             pergunta: 'Em uma distribuição unimodal simétrica, qual relação entre as medidas?',
             opcoes: [
                 'Média = Mediana = Moda',
@@ -637,45 +615,33 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'Em uma distribuição unimodal simétrica, as três medidas são iguais.'
         },
         {
-            id: 52,
-            pergunta: 'Qual é a fórmula da média harmônica?',
+            id: 50,
+            pergunta: 'Qual pergunta o histograma ajuda a responder?',
             opcoes: [
-                'H = n / Σ(1/xᵢ)',
-                'G = ⁿ√(x₁ · x₂ · ... · xₙ)',
-                'x̄ = Σx / n',
-                'Mo = valor mais frequente'
+                '"Onde os dados estão concentrados?"',
+                '"Qual é a média exata?"',
+                '"Qual é a mediana exata?"',
+                '"Quantos outliers existem?"'
             ],
             correta: 0,
-            explicacao: 'A média harmônica é calculada por H = n / Σ(1/xᵢ).'
-        },
-        {
-            id: 53,
-            pergunta: 'Quando a média harmônica é mais adequada?',
-            opcoes: [
-                'Para velocidades médias em percursos com distâncias iguais',
-                'Para taxas de crescimento',
-                'Para dados categóricos',
-                'Para valores com pesos diferentes'
-            ],
-            correta: 0,
-            explicacao: 'A média harmônica é mais adequada para calcular velocidades médias em percursos com distâncias iguais.'
-        },
-        {
-            id: 54,
-            pergunta: 'Qual a relação entre as médias para o mesmo conjunto de dados positivos?',
-            opcoes: [
-                'Harmônica ≤ Geométrica ≤ Aritmética',
-                'Aritmética ≤ Geométrica ≤ Harmônica',
-                'Geométrica ≤ Aritmética ≤ Harmônica',
-                'Todas são iguais'
-            ],
-            correta: 0,
-            explicacao: 'Para o mesmo conjunto de dados positivos, H ≤ G ≤ x̄.'
+            explicacao: 'O histograma ajuda a responder: "Onde os dados estão concentrados?"'
         },
 
         // ---- MÓDULO 5: Medidas de Dispersão (14 perguntas) ----
         {
-            id: 55,
+            id: 51,
+            pergunta: 'O que são medidas de dispersão?',
+            opcoes: [
+                'Estatísticas que descrevem o grau de afastamento dos valores em relação à média ou entre si',
+                'Estatísticas que indicam o valor central dos dados',
+                'Estatísticas que mostram a frequência de cada valor',
+                'Estatísticas que organizam os dados em ordem crescente'
+            ],
+            correta: 0,
+            explicacao: 'Medidas de dispersão descrevem o grau de afastamento dos valores em relação à média ou entre si.'
+        },
+        {
+            id: 52,
             pergunta: 'O que é a Amplitude Total (AT)?',
             opcoes: [
                 'A diferença entre o maior e o menor valor de um conjunto de dados',
@@ -687,7 +653,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A Amplitude Total é a diferença entre o maior e o menor valor: AT = Máx - Mín.'
         },
         {
-            id: 56,
+            id: 53,
             pergunta: 'Qual é a fórmula da Amplitude Total?',
             opcoes: [
                 'AT = x_máx − x_mín',
@@ -699,7 +665,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A Amplitude Total é calculada por AT = x_máx − x_mín.'
         },
         {
-            id: 57,
+            id: 54,
             pergunta: 'O que é a variância populacional (σ²)?',
             opcoes: [
                 'A média dos quadrados dos desvios de cada valor em relação à média populacional',
@@ -711,7 +677,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A variância populacional é a média dos quadrados dos desvios em relação à média populacional.'
         },
         {
-            id: 58,
+            id: 55,
             pergunta: 'Qual é a fórmula da variância populacional (σ²)?',
             opcoes: [
                 'σ² = Σ(xᵢ − μ)² / N',
@@ -723,7 +689,19 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'A variância populacional é σ² = Σ(xᵢ − μ)² / N.'
         },
         {
-            id: 59,
+            id: 56,
+            pergunta: 'Qual é a fórmula da variância amostral (s²)?',
+            opcoes: [
+                's² = Σ(xᵢ − x̄)² / (n−1)',
+                's² = Σ(xᵢ − x̄)² / n',
+                's² = Σ(xᵢ − μ)² / N',
+                's² = √(Σ(xᵢ − x̄)² / (n−1))'
+            ],
+            correta: 0,
+            explicacao: 'A variância amostral é s² = Σ(xᵢ − x̄)² / (n−1).'
+        },
+        {
+            id: 57,
             pergunta: 'O que é o desvio padrão?',
             opcoes: [
                 'A raiz quadrada da variância',
@@ -735,7 +713,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O desvio padrão é a raiz quadrada da variância.'
         },
         {
-            id: 60,
+            id: 58,
             pergunta: 'Qual é a fórmula do desvio padrão populacional (σ)?',
             opcoes: [
                 'σ = √(Σ(xᵢ − μ)² / N)',
@@ -747,19 +725,31 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O desvio padrão populacional é σ = √(Σ(xᵢ − μ)² / N).'
         },
         {
-            id: 61,
-            pergunta: 'Qual é a Regra Empírica (68-95-99,7)?',
+            id: 59,
+            pergunta: 'Qual é a fórmula do desvio padrão amostral (s)?',
             opcoes: [
-                '68% dos dados estão a 1 DP, 95% a 2 DP, 99,7% a 3 DP da média',
-                '68% dos dados estão a 2 DP, 95% a 1 DP da média',
-                'Todos os dados estão a 1 DP da média',
-                'A média é igual à mediana'
+                's = √(Σ(xᵢ − x̄)² / (n−1))',
+                's = √(Σ(xᵢ − x̄)² / n)',
+                's = Σ(xᵢ − x̄)² / (n−1)',
+                's = √(Σ(xᵢ − μ)² / N)'
             ],
             correta: 0,
-            explicacao: 'A Regra Empírica: 68% a 1 DP, 95% a 2 DP, 99,7% a 3 DP da média.'
+            explicacao: 'O desvio padrão amostral é s = √(Σ(xᵢ − x̄)² / (n−1)).'
         },
         {
-            id: 62,
+            id: 60,
+            pergunta: 'Qual é a principal vantagem do desvio padrão sobre a variância?',
+            opcoes: [
+                'É expresso na mesma unidade dos dados',
+                'É mais fácil de calcular',
+                'É menos sensível a outliers',
+                'Usa apenas dois valores'
+            ],
+            correta: 0,
+            explicacao: 'O desvio padrão é expresso na mesma unidade dos dados.'
+        },
+        {
+            id: 61,
             pergunta: 'O que é o Coeficiente de Variação (CV)?',
             opcoes: [
                 'Uma medida relativa de dispersão que expressa o desvio padrão como percentual da média',
@@ -771,7 +761,7 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'O CV expressa o desvio padrão como percentual da média.'
         },
         {
-            id: 63,
+            id: 62,
             pergunta: 'Qual é a fórmula do Coeficiente de Variação (CV)?',
             opcoes: [
                 'CV = (s / x̄) × 100',
@@ -783,1324 +773,1245 @@ document.addEventListener('DOMContentLoaded', function() {
             explicacao: 'CV = (s / x̄) × 100, onde s é o desvio padrão e x̄ é a média.'
         },
         {
-            id: 64,
-            pergunta: 'Um CV de 10% indica que:',
+            id: 63,
+            pergunta: 'O Coeficiente de Variação é expresso em:',
             opcoes: [
-                'Os dados são homogêneos (baixa dispersão)',
-                'Os dados são heterogêneos (alta dispersão)',
-                'A média é 10',
-                'O desvio padrão é 10'
-            ],
-            correta: 0,
-            explicacao: 'Um CV de 10% indica dados homogêneos (baixa dispersão).'
-        },
-        {
-            id: 65,
-            pergunta: 'A variância é uma medida de dispersão:',
-            opcoes: [
-                'Absoluta',
-                'Relativa',
-                'Percentual',
+                'Porcentagem (%)',
+                'A mesma unidade dos dados',
+                'Unidade ao quadrado',
                 'Adimensional'
             ],
             correta: 0,
-            explicacao: 'A variância é uma medida de dispersão absoluta.'
+            explicacao: 'O CV é expresso em porcentagem (%).'
         },
         {
-            id: 66,
-            pergunta: 'O desvio padrão é sensível a outliers?',
+            id: 64,
+            pergunta: 'Qual é a principal vantagem do CV sobre o desvio padrão?',
             opcoes: [
-                'Sim, assim como a variância',
-                'Não, é robusto a outliers',
-                'Sim, mas menos que a amplitude',
-                'Não, é igual à mediana'
+                'Permite comparar conjuntos com médias diferentes ou unidades diferentes',
+                'É mais fácil de calcular',
+                'É menos sensível a outliers',
+                'Usa apenas dois valores'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão é sensível a outliers, assim como a variância.'
-        },
-        {
-            id: 67,
-            pergunta: 'No Excel, qual função calcula o desvio padrão amostral?',
-            opcoes: [
-                '=DESVPAD.A()',
-                '=DESVPAD.P()',
-                '=DESVPAD()',
-                '=STDEVP()'
-            ],
-            correta: 0,
-            explicacao: 'A função =DESVPAD.A() calcula o desvio padrão amostral no Excel.'
-        },
-        {
-            id: 68,
-            pergunta: 'No Python, qual parâmetro do np.std() define o denominador?',
-            opcoes: [
-                'ddof (Delta Degrees of Freedom)',
-                'axis',
-                'keepdims',
-                'out'
-            ],
-            correta: 0,
-            explicacao: 'O parâmetro ddof define o denominador: ddof=0 (populacional), ddof=1 (amostral).'
+            explicacao: 'O CV permite comparar conjuntos com médias diferentes ou unidades diferentes.'
         }
     ];
 
     // ============================================
-    // BANCO DE PERGUNTAS - MÓDULO 6 (60% = 102 perguntas)
-    // Aula 1: Binomial (28 perguntas)
-    // Aula 2: Normal Parte 1 (18 perguntas)
-    // Aula 3: Normal Tabela Z (20 perguntas)
-    // Aula 4: Poisson (18 perguntas)
-    // Aula 5: t-Student (18 perguntas)
+    // BANCO DE PERGUNTAS - MÓDULO 6 (60% = 96 perguntas)
+    // Aula 1: Fundamentos (24 perguntas)
+    // Aula 2: Operações (24 perguntas)
+    // Aula 3: Condicional (24 perguntas)
+    // Aula 4: Bayes (24 perguntas)
     // ============================================
     const PERGUNTAS_MODULO6 = [
 
         // ==========================================
-        // AULA 1: DISTRIBUIÇÃO BINOMIAL (28 perguntas)
+        // AULA 1: FUNDAMENTOS DA PROBABILIDADE (24 perguntas)
         // ==========================================
+
+        // ---- O que é Probabilidade (4 perguntas) ----
         {
             id: 101,
-            pergunta: 'O que é um experimento de Bernoulli?',
+            pergunta: 'O que é probabilidade?',
             opcoes: [
-                'Um experimento aleatório com apenas dois resultados possíveis: sucesso ou falha',
-                'Um experimento com mais de dois resultados possíveis',
-                'Um experimento que sempre dá certo',
-                'Um experimento que só pode ser feito uma vez'
+                'Uma medida numérica que expressa a frequência relativa com que um evento ocorre ao repetirmos um experimento muitas vezes',
+                'Um palpite sobre o futuro',
+                'Uma certeza disfarçada',
+                'Uma sensação sobre o que vai acontecer'
             ],
             correta: 0,
-            explicacao: 'Um experimento de Bernoulli tem apenas dois resultados possíveis: sucesso (S) ou falha (F).'
+            explicacao: 'Probabilidade é uma medida numérica que expressa a frequência relativa com que um evento ocorre ao repetirmos um experimento muitas vezes.'
         },
         {
             id: 102,
-            pergunta: 'Em um experimento de Bernoulli, qual é a probabilidade de falha?',
+            pergunta: 'Qual é a visão clássica da probabilidade (Laplace)?',
             opcoes: [
-                'q = 1 - p',
-                'q = p',
-                'q = 1 + p',
-                'q = 1 / p'
+                'Quando todos os resultados são igualmente prováveis: P(E) = casos favoráveis / casos possíveis',
+                'A probabilidade é a frequência observada após muitas repetições',
+                'Probabilidade como crença pessoal ou conhecimento prévio',
+                'Quando os resultados são baseados em dados históricos'
             ],
             correta: 0,
-            explicacao: 'A probabilidade de falha é q = 1 - p, onde p é a probabilidade de sucesso.'
+            explicacao: 'A visão clássica (Laplace) considera que todos os resultados são igualmente prováveis: P(E) = casos favoráveis / casos possíveis.'
         },
         {
             id: 103,
-            pergunta: 'O que é a distribuição binomial?',
+            pergunta: 'Qual é a visão frequentista da probabilidade?',
             opcoes: [
-                'Descreve o número de sucessos em uma sequência de n experimentos de Bernoulli independentes',
-                'Descreve o tempo entre eventos em um processo de Poisson',
-                'Descreve a distribuição de uma variável contínua com formato de sino',
-                'Descreve o número de eventos raros em um intervalo fixo'
+                'A probabilidade é a frequência observada após muitas repetições: P(E) = número de vezes que E ocorreu / número total de repetições',
+                'Quando todos os resultados são igualmente prováveis',
+                'Probabilidade como crença pessoal ou conhecimento prévio',
+                'Baseada apenas em teoria, sem dados'
             ],
             correta: 0,
-            explicacao: 'A distribuição binomial descreve o número de sucessos em n experimentos de Bernoulli independentes.'
+            explicacao: 'A visão frequentista calcula a probabilidade a partir de dados reais: P(E) = número de vezes que E ocorreu / número total de repetições.'
         },
         {
             id: 104,
-            pergunta: 'Qual é a fórmula da distribuição binomial?',
+            pergunta: 'Qual é a visão subjetiva da probabilidade?',
             opcoes: [
-                'P(X = k) = C(n,k) · p^k · (1-p)^(n-k)',
-                'P(X = k) = (e⁻ᵅ · λᵏ) / k!',
-                'P(X ≤ x) = Φ((x-μ)/σ)',
-                'f(t) = Γ((ν+1)/2) / (√(νπ) · Γ(ν/2)) · (1 + t²/ν)^-(ν+1)/2'
+                'Probabilidade como crença pessoal ou conhecimento prévio, baseada em experiência e informação disponível',
+                'Quando todos os resultados são igualmente prováveis',
+                'A probabilidade é a frequência observada após muitas repetições',
+                'Baseada apenas em dados históricos'
             ],
             correta: 0,
-            explicacao: 'A fórmula da binomial é P(X = k) = C(n,k) · p^k · (1-p)^(n-k).'
+            explicacao: 'A visão subjetiva reflete o grau de crença de uma pessoa, baseado em sua experiência e informação disponível.'
         },
+
+        // ---- Espaço Amostral (Ω) (5 perguntas) ----
         {
             id: 105,
-            pergunta: 'O que representa C(n,k) na fórmula da binomial?',
+            pergunta: 'O que é o Espaço Amostral (Ω)?',
             opcoes: [
-                'O número de combinações de n elementos tomados k a k',
-                'A probabilidade de sucesso',
-                'A probabilidade de falha',
-                'O número total de ensaios'
+                'O conjunto de todos os resultados possíveis de um experimento aleatório',
+                'O conjunto de resultados que nos interessam',
+                'O conjunto de resultados impossíveis de ocorrer',
+                'O conjunto de resultados que já ocorreram'
             ],
             correta: 0,
-            explicacao: 'C(n,k) = n! / (k! · (n-k)!) representa o número de combinações.'
+            explicacao: 'Espaço Amostral (Ω) é o conjunto de todos os resultados possíveis de um experimento aleatório.'
         },
         {
             id: 106,
-            pergunta: 'Qual é a média da distribuição binomial?',
+            pergunta: 'Qual é o espaço amostral no lançamento de um dado de 6 faces?',
             opcoes: [
-                'μ = n · p',
-                'μ = n · (1-p)',
-                'μ = p',
-                'μ = n'
+                'Ω = {1, 2, 3, 4, 5, 6}',
+                'Ω = {1, 2, 3, 4, 5}',
+                'Ω = {2, 4, 6}',
+                'Ω = {1, 3, 5}'
             ],
             correta: 0,
-            explicacao: 'A média da binomial é μ = n · p.'
+            explicacao: 'No lançamento de um dado de 6 faces, o espaço amostral é Ω = {1, 2, 3, 4, 5, 6}, com n(Ω) = 6.'
         },
         {
             id: 107,
-            pergunta: 'Qual é a variância da distribuição binomial?',
+            pergunta: 'Qual é o espaço amostral no lançamento de duas moedas?',
             opcoes: [
-                'σ² = n · p · (1-p)',
-                'σ² = n · p',
-                'σ² = p · (1-p)',
-                'σ² = n · (1-p)'
+                'Ω = {CC, CK, KC, KK}',
+                'Ω = {C, K}',
+                'Ω = {CC, KK}',
+                'Ω = {Cara, Coroa}'
             ],
             correta: 0,
-            explicacao: 'A variância da binomial é σ² = n · p · (1-p).'
+            explicacao: 'No lançamento de duas moedas, o espaço amostral é Ω = {CC, CK, KC, KK}, com n(Ω) = 4.'
         },
         {
             id: 108,
-            pergunta: 'Uma moeda honesta é lançada 5 vezes. Qual a probabilidade de obter exatamente 3 caras?',
+            pergunta: 'O que significa n(Ω) na notação de probabilidade?',
             opcoes: [
-                '31,25%',
-                '50%',
-                '25%',
-                '10%'
+                'O número total de elementos (resultados possíveis) do espaço amostral',
+                'O número de elementos do evento',
+                'A probabilidade do evento',
+                'O número de experimentos realizados'
             ],
             correta: 0,
-            explicacao: 'P(X=3) = C(5,3) · (0,5)³ · (0,5)² = 10 · 0,125 · 0,25 = 0,3125 = 31,25%.'
+            explicacao: 'n(Ω) representa o número total de elementos (resultados possíveis) do espaço amostral.'
         },
         {
             id: 109,
-            pergunta: 'Em uma fábrica, 8% das peças são defeituosas. Em uma amostra de 15 peças, qual a probabilidade de encontrar exatamente 2 defeituosas?',
+            pergunta: 'Se um resultado não está no espaço amostral (Ω), o que podemos afirmar?',
             opcoes: [
-                '23,4%',
-                '15,2%',
-                '30,1%',
-                '8,0%'
+                'É impossível de acontecer',
+                'É certo de acontecer',
+                'Tem probabilidade 50%',
+                'Pode acontecer com baixa probabilidade'
             ],
             correta: 0,
-            explicacao: 'P(X=2) = C(15,2) · (0,08)² · (0,92)¹³ ≈ 0,234 = 23,4%.'
+            explicacao: 'Tudo que não está em Ω é impossível de acontecer. Se um resultado não está no espaço amostral, ele simplesmente não pode ocorrer.'
         },
+
+        // ---- Evento (E) (5 perguntas) ----
         {
             id: 110,
-            pergunta: 'Em uma eleição, 60% dos eleitores preferem o candidato A. Em uma pesquisa com 10 eleitores, qual a probabilidade de que exatamente 7 prefiram o candidato A?',
+            pergunta: 'O que é um Evento (E) na probabilidade?',
             opcoes: [
-                '21,5%',
-                '30,0%',
-                '15,0%',
-                '25,0%'
+                'Qualquer subconjunto do espaço amostral — o resultado que nos interessa',
+                'O conjunto de todos os resultados possíveis',
+                'O conjunto de resultados impossíveis',
+                'A probabilidade de um resultado ocorrer'
             ],
             correta: 0,
-            explicacao: 'P(X=7) = C(10,7) · (0,60)⁷ · (0,40)³ ≈ 0,215 = 21,5%.'
+            explicacao: 'Evento (E) é qualquer subconjunto do espaço amostral. É o resultado ou conjunto de resultados que nos interessa.'
         },
         {
             id: 111,
-            pergunta: 'Quais são as condições para aplicar a distribuição binomial?',
+            pergunta: 'Qual é a fórmula da probabilidade clássica de um evento E?',
             opcoes: [
-                'Número fixo de ensaios, dois resultados, probabilidade constante, independência',
-                'Número variável de ensaios, dois resultados, probabilidade variável',
-                'Número fixo de ensaios, mais de dois resultados, probabilidade constante',
-                'Número fixo de ensaios, dois resultados, dependência entre ensaios'
+                'P(E) = n(E) / n(Ω)',
+                'P(E) = n(Ω) / n(E)',
+                'P(E) = n(E) × n(Ω)',
+                'P(E) = n(E) + n(Ω)'
             ],
             correta: 0,
-            explicacao: 'As condições são: (1) número fixo de ensaios, (2) dois resultados, (3) probabilidade constante, (4) independência.'
+            explicacao: 'Na probabilidade clássica, P(E) = n(E) / n(Ω), onde n(E) é o número de elementos do evento e n(Ω) é o número total de elementos do espaço amostral.'
         },
         {
             id: 112,
-            pergunta: 'O que acontece se a probabilidade de sucesso não for constante?',
+            pergunta: 'No lançamento de um dado, qual a probabilidade de sair um número par?',
             opcoes: [
-                'A distribuição binomial não pode ser aplicada',
-                'A distribuição binomial ainda pode ser aplicada',
-                'A média da binomial é alterada',
-                'A variância da binomial é alterada'
+                '3/6 = 1/2 = 50%',
+                '2/6 = 1/3 = 33,3%',
+                '4/6 = 2/3 = 66,7%',
+                '1/6 = 16,7%'
             ],
             correta: 0,
-            explicacao: 'Se a probabilidade de sucesso não for constante, a distribuição binomial não é o modelo adequado.'
+            explicacao: 'Evento E = "sair número par" = {2, 4, 6} → n(E) = 3. n(Ω) = 6. P(E) = 3/6 = 1/2 = 50%.'
         },
         {
             id: 113,
-            pergunta: 'No Excel, qual função calcula a probabilidade binomial exata?',
+            pergunta: 'No lançamento de um dado, qual a probabilidade de sair um número maior que 4?',
             opcoes: [
-                '=DIST.BINOM(k; n; p; FALSO)',
-                '=DIST.BINOM(k; n; p; VERDADEIRO)',
-                '=POISSON.DIST(k; λ; FALSO)',
-                '=DIST.NORM(x; μ; σ; VERDADEIRO)'
+                '2/6 = 1/3 = 33,3%',
+                '3/6 = 1/2 = 50%',
+                '1/6 = 16,7%',
+                '4/6 = 2/3 = 66,7%'
             ],
             correta: 0,
-            explicacao: '=DIST.BINOM(k; n; p; FALSO) calcula a probabilidade exata P(X = k).'
+            explicacao: 'Evento E = "sair número maior que 4" = {5, 6} → n(E) = 2. n(Ω) = 6. P(E) = 2/6 = 1/3 = 33,3%.'
         },
         {
             id: 114,
-            pergunta: 'No Excel, qual função calcula a probabilidade binomial acumulada?',
+            pergunta: 'Em uma urna com 5 bolas vermelhas e 3 azuis, qual a probabilidade de retirar uma bola azul?',
             opcoes: [
-                '=DIST.BINOM(k; n; p; VERDADEIRO)',
-                '=DIST.BINOM(k; n; p; FALSO)',
-                '=POISSON.DIST(k; λ; VERDADEIRO)',
-                '=DIST.NORM(x; μ; σ; VERDADEIRO)'
+                '3/8 = 37,5%',
+                '5/8 = 62,5%',
+                '3/5 = 60%',
+                '5/3 = 166,7%'
             ],
             correta: 0,
-            explicacao: '=DIST.BINOM(k; n; p; VERDADEIRO) calcula a probabilidade acumulada P(X ≤ k).'
+            explicacao: 'Total de bolas = 5 + 3 = 8. Bolas azuis = 3. P(Azul) = 3/8 = 37,5%.'
         },
+
+        // ---- Evento Certo e Impossível (5 perguntas) ----
         {
             id: 115,
-            pergunta: 'No Python, qual função calcula a probabilidade binomial exata com scipy?',
+            pergunta: 'O que é o Evento Certo (Ω)?',
             opcoes: [
-                'binom.pmf(k, n, p)',
-                'binom.cdf(k, n, p)',
-                'poisson.pmf(k, λ)',
-                'norm.cdf(x, μ, σ)'
+                'O próprio espaço amostral — evento que sempre ocorre',
+                'O conjunto vazio — evento que nunca ocorre',
+                'Um subconjunto qualquer de Ω',
+                'Um evento com probabilidade 0'
             ],
             correta: 0,
-            explicacao: 'binom.pmf(k, n, p) calcula a probabilidade exata P(X = k).'
+            explicacao: 'Evento Certo (Ω) é o próprio espaço amostral, o evento que sempre ocorre. P(Ω) = 1 = 100%.'
         },
         {
             id: 116,
-            pergunta: 'No Python, qual função calcula a probabilidade binomial acumulada com scipy?',
+            pergunta: 'Qual é a probabilidade do Evento Certo (Ω)?',
             opcoes: [
-                'binom.cdf(k, n, p)',
-                'binom.pmf(k, n, p)',
-                'poisson.cdf(k, λ)',
-                'norm.cdf(x, μ, σ)'
+                '1 (100%)',
+                '0 (0%)',
+                '0,5 (50%)',
+                'Depende do experimento'
             ],
             correta: 0,
-            explicacao: 'binom.cdf(k, n, p) calcula a probabilidade acumulada P(X ≤ k).'
+            explicacao: 'P(Ω) = 1 = 100%. O evento certo sempre ocorre.'
         },
         {
             id: 117,
-            pergunta: 'Qual é a regra de ouro da amostragem sem reposição para usar a binomial?',
+            pergunta: 'O que é o Evento Impossível (∅)?',
             opcoes: [
-                'n ≤ 5% de N (tamanho da amostra ≤ 5% da população)',
-                'n ≥ 5% de N',
-                'n = N',
-                'n < 30'
+                'O conjunto vazio — evento que nunca ocorre',
+                'O próprio espaço amostral — evento que sempre ocorre',
+                'Um subconjunto qualquer de Ω',
+                'Um evento com probabilidade 1'
             ],
             correta: 0,
-            explicacao: 'Se n ≤ 5% de N, podemos usar a binomial como aproximação, mesmo sem reposição.'
+            explicacao: 'Evento Impossível (∅) é o conjunto vazio, o evento que nunca ocorre. P(∅) = 0 = 0%.'
         },
         {
             id: 118,
-            pergunta: 'Se a amostragem é sem reposição e n > 5% de N, qual distribuição deve ser usada?',
+            pergunta: 'Qual é a probabilidade do Evento Impossível (∅)?',
             opcoes: [
-                'Hipergeométrica',
-                'Binomial',
-                'Poisson',
-                'Normal'
+                '0 (0%)',
+                '1 (100%)',
+                '0,5 (50%)',
+                'Depende do experimento'
             ],
             correta: 0,
-            explicacao: 'Quando n > 5% de N, a binomial não serve e devemos usar a distribuição hipergeométrica.'
+            explicacao: 'P(∅) = 0 = 0%. O evento impossível nunca ocorre.'
         },
         {
             id: 119,
-            pergunta: 'Em um experimento binomial, os ensaios devem ser:',
+            pergunta: 'Para qualquer evento E, qual é o intervalo de valores possíveis para P(E)?',
             opcoes: [
-                'Independentes',
-                'Dependentes',
-                'Alternados',
-                'Realizados em ordem alfabética'
+                '0 ≤ P(E) ≤ 1',
+                '0 < P(E) < 1',
+                'P(E) ≥ 0',
+                'P(E) ≤ 1'
             ],
             correta: 0,
-            explicacao: 'Os ensaios em um experimento binomial devem ser independentes.'
+            explicacao: 'Para qualquer evento E, 0 ≤ P(E) ≤ 1. P(E) = 0 para evento impossível e P(E) = 1 para evento certo.'
         },
+
+        // ---- Evento Complementar (Eᶜ) (5 perguntas) ----
         {
             id: 120,
-            pergunta: 'A probabilidade de sucesso na binomial é representada por:',
+            pergunta: 'O que é o Evento Complementar (Eᶜ)?',
             opcoes: [
-                'p',
-                'q',
-                'n',
-                'k'
+                'O conjunto de todos os elementos do espaço amostral que NÃO pertencem a E — o "contrário" de E',
+                'O próprio espaço amostral',
+                'O conjunto vazio',
+                'Um evento que sempre ocorre'
             ],
             correta: 0,
-            explicacao: 'A probabilidade de sucesso é representada por p.'
+            explicacao: 'O evento complementar (Eᶜ) é o conjunto de todos os elementos do espaço amostral que não pertencem a E. É o "contrário" ou "oposto" do evento E.'
         },
         {
             id: 121,
-            pergunta: 'O número de ensaios na binomial é representado por:',
+            pergunta: 'Qual é a fórmula da probabilidade do evento complementar?',
             opcoes: [
-                'n',
-                'k',
-                'p',
-                'q'
+                'P(Eᶜ) = 1 − P(E)',
+                'P(Eᶜ) = P(E)',
+                'P(Eᶜ) = 1 + P(E)',
+                'P(Eᶜ) = P(E) − 1'
             ],
             correta: 0,
-            explicacao: 'O número de ensaios é representado por n.'
+            explicacao: 'P(Eᶜ) = 1 − P(E). A soma das probabilidades de um evento e seu complementar é sempre 1.'
         },
         {
             id: 122,
-            pergunta: 'O número de sucessos desejado na binomial é representado por:',
+            pergunta: 'No lançamento de um dado, qual é o complementar do evento E = "sair número par"?',
             opcoes: [
-                'k',
-                'n',
-                'p',
-                'q'
+                'Eᶜ = "sair número ímpar" = {1, 3, 5}',
+                'Eᶜ = "sair número par" = {2, 4, 6}',
+                'Eᶜ = "sair número 7" = ∅',
+                'Eᶜ = Ω = {1, 2, 3, 4, 5, 6}'
             ],
             correta: 0,
-            explicacao: 'O número de sucessos desejado é representado por k.'
+            explicacao: 'E = {2, 4, 6} → Eᶜ = {1, 3, 5} = "sair número ímpar". P(Eᶜ) = 1 − 3/6 = 3/6 = 50%.'
         },
         {
             id: 123,
-            pergunta: 'Qual é a soma de todas as probabilidades em uma distribuição binomial?',
+            pergunta: 'Se a probabilidade de chover é 30%, qual é a probabilidade de NÃO chover?',
             opcoes: [
-                '1 (ou 100%)',
-                '0',
-                'n',
-                'p'
+                '70%',
+                '30%',
+                '0%',
+                '100%'
             ],
             correta: 0,
-            explicacao: 'A soma de todas as probabilidades em qualquer distribuição é 1 (ou 100%).'
+            explicacao: 'P(Não chover) = 1 − P(Chover) = 1 − 0,30 = 0,70 = 70%. O evento "não chover" é o complementar de "chover".'
         },
         {
             id: 124,
-            pergunta: 'A distribuição binomial é uma distribuição:',
+            pergunta: 'Qual é a diferença entre Evento Complementar (Eᶜ) e Evento Impossível (∅)?',
             opcoes: [
-                'Discreta',
-                'Contínua',
-                'Mista',
-                'Categórica'
+                'Eᶜ TEM elementos de Ω (é real, pode acontecer); ∅ NÃO TEM elementos (é imaginário, nunca acontece)',
+                'Eᶜ é impossível; ∅ é o complementar',
+                'Não há diferença, são a mesma coisa',
+                'Eᶜ tem probabilidade 0; ∅ tem probabilidade 1'
             ],
             correta: 0,
-            explicacao: 'A distribuição binomial é discreta, pois assume valores inteiros (0, 1, 2, ..., n).'
+            explicacao: 'Eᶜ tem elementos de Ω (é real, pode acontecer); ∅ não tem elementos (é imaginário, nunca acontece). O complementar é o "oposto" dentro do universo de possibilidades; o impossível está fora do universo.'
         },
+
+        // ==========================================
+        // AULA 2: OPERAÇÕES COM EVENTOS (24 perguntas)
+        // ==========================================
+
+        // ---- União (A ∪ B) (6 perguntas) ----
         {
             id: 125,
-            pergunta: 'Quando a distribuição binomial se aproxima da distribuição normal?',
+            pergunta: 'O que representa a União (A ∪ B) de dois eventos?',
             opcoes: [
-                'Quando n é grande (n ≥ 30)',
-                'Quando n é pequeno (n < 10)',
-                'Quando p = 0',
-                'Quando p = 1'
+                'O evento em que PELO MENOS UM dos eventos ocorre — palavra-chave "OU"',
+                'O evento em que AMBOS os eventos ocorrem — palavra-chave "E"',
+                'O evento em que A ocorre, mas B não',
+                'O evento em que nenhum dos dois ocorre'
             ],
             correta: 0,
-            explicacao: 'Pelo Teorema do Limite Central, a binomial se aproxima da normal quando n é grande (n ≥ 30).'
+            explicacao: 'A União (A ∪ B) acontece quando pelo menos um dos eventos ocorre. A palavra-chave é "OU".'
         },
         {
             id: 126,
-            pergunta: 'Qual é a fórmula da combinação C(n,k) para a binomial?',
+            pergunta: 'Qual é a fórmula geral da probabilidade da união de dois eventos?',
             opcoes: [
-                'C(n,k) = n! / (k! · (n-k)!)',
-                'C(n,k) = n! / (k! · (n-k)!)',
-                'C(n,k) = n! / (k! · (n-k)!)',
-                'C(n,k) = n! / (k! · (n-k)!)'
+                'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+                'P(A ∪ B) = P(A) + P(B)',
+                'P(A ∪ B) = P(A) × P(B)',
+                'P(A ∪ B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: 'C(n,k) = n! / (k! · (n-k)!) é a fórmula da combinação.'
+            explicacao: 'A fórmula geral da união é P(A ∪ B) = P(A) + P(B) − P(A ∩ B).'
         },
         {
             id: 127,
-            pergunta: 'Em um lançamento de moeda honesta 5 vezes, qual é a probabilidade de obter 4 ou 5 caras?',
+            pergunta: 'Se A e B são mutuamente exclusivos (A ∩ B = ∅), qual é a fórmula da união?',
             opcoes: [
-                '18,75%',
-                '31,25%',
-                '6,25%',
-                '12,5%'
+                'P(A ∪ B) = P(A) + P(B)',
+                'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+                'P(A ∪ B) = P(A) × P(B)',
+                'P(A ∪ B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: 'P(X=4) + P(X=5) = C(5,4)·0,5⁵ + C(5,5)·0,5⁵ = 5·0,03125 + 1·0,03125 = 0,1875 = 18,75%.'
+            explicacao: 'Se A e B são mutuamente exclusivos, P(A ∩ B) = 0, então P(A ∪ B) = P(A) + P(B).'
         },
         {
             id: 128,
-            pergunta: 'A probabilidade de falha q na binomial é igual a:',
+            pergunta: 'No lançamento de um dado, qual a probabilidade de sair 1 OU 6?',
             opcoes: [
-                '1 - p',
-                'p - 1',
-                '1 / p',
-                'p / 1'
+                '2/6 = 1/3 = 33,3%',
+                '1/6 = 16,7%',
+                '3/6 = 50%',
+                '4/6 = 66,7%'
             ],
             correta: 0,
-            explicacao: 'q = 1 - p, onde p é a probabilidade de sucesso.'
+            explicacao: 'P(1) = 1/6, P(6) = 1/6, P(1 ∩ 6) = 0 (mutuamente exclusivos). P(1 ∪ 6) = 1/6 + 1/6 = 2/6 = 1/3.'
         },
-
-        // ==========================================
-        // AULA 2: DISTRIBUIÇÃO NORMAL PARTE 1 (18 perguntas)
-        // ==========================================
         {
             id: 129,
-            pergunta: 'A distribuição normal é conhecida como:',
+            pergunta: 'Em um baralho, qual a probabilidade de tirar um Rei OU uma carta de Copas?',
             opcoes: [
-                'Curva em forma de sino (gaussiana)',
-                'Curva em forma de J',
-                'Curva em forma de U',
-                'Curva exponencial'
+                '4/52 + 13/52 − 1/52 = 16/52 = 4/13 ≈ 30,8%',
+                '4/52 + 13/52 = 17/52 ≈ 32,7%',
+                '4/52 × 13/52 = 52/2704 ≈ 1,9%',
+                '13/52 = 25%'
             ],
             correta: 0,
-            explicacao: 'A distribuição normal é conhecida como curva em forma de sino ou gaussiana.'
+            explicacao: 'P(Rei) = 4/52, P(Copas) = 13/52, P(Rei ∩ Copas) = 1/52 (Rei de Copas). P(Rei ∪ Copas) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13.'
         },
         {
             id: 130,
-            pergunta: 'Qual é a forma da curva normal?',
+            pergunta: 'Dois eventos são mutuamente exclusivos quando:',
             opcoes: [
-                'Forma de sino, simétrica, com caudas que se estendem ao infinito',
-                'Forma de J, assimétrica',
-                'Forma de U, simétrica',
-                'Exponencial, crescente'
+                'Não podem ocorrer simultaneamente (A ∩ B = ∅)',
+                'Um ocorre quando o outro ocorre',
+                'São independentes',
+                'Têm a mesma probabilidade'
             ],
             correta: 0,
-            explicacao: 'A curva normal tem forma de sino, é simétrica e tem caudas que se estendem ao infinito.'
+            explicacao: 'Dois eventos são mutuamente exclusivos quando não podem ocorrer simultaneamente, ou seja, A ∩ B = ∅.'
         },
+
+        // ---- Interseção (A ∩ B) (6 perguntas) ----
         {
             id: 131,
-            pergunta: 'Na distribuição normal, média, mediana e moda são:',
+            pergunta: 'O que representa a Interseção (A ∩ B) de dois eventos?',
             opcoes: [
-                'Iguais',
-                'Diferentes',
-                'Sempre em ordem crescente',
-                'Sempre em ordem decrescente'
+                'O evento em que AMBOS os eventos ocorrem — palavra-chave "E"',
+                'O evento em que PELO MENOS UM ocorre — palavra-chave "OU"',
+                'O evento em que A ocorre, mas B não',
+                'O evento em que nenhum dos dois ocorre'
             ],
             correta: 0,
-            explicacao: 'Na distribuição normal, média = mediana = moda.'
+            explicacao: 'A Interseção (A ∩ B) acontece quando ambos os eventos ocorrem simultaneamente. A palavra-chave é "E".'
         },
         {
             id: 132,
-            pergunta: 'Qual é a área total sob a curva normal?',
+            pergunta: 'Se A e B são independentes, qual é a fórmula da interseção?',
             opcoes: [
-                '1 (ou 100%)',
-                '0',
-                'Infinito',
-                'Depende da média'
+                'P(A ∩ B) = P(A) × P(B)',
+                'P(A ∩ B) = P(A) + P(B)',
+                'P(A ∩ B) = P(A) / P(B)',
+                'P(A ∩ B) = P(A) − P(B)'
             ],
             correta: 0,
-            explicacao: 'A área total sob a curva normal é sempre 1 (ou 100%).'
+            explicacao: 'Se A e B são independentes, P(A ∩ B) = P(A) × P(B).'
         },
         {
             id: 133,
-            pergunta: 'Os parâmetros da distribuição normal são:',
+            pergunta: 'Se A e B são dependentes, qual é a fórmula da interseção?',
             opcoes: [
-                'μ (média) e σ (desvio padrão)',
-                'n e p',
-                'λ',
-                'ν (graus de liberdade)'
+                'P(A ∩ B) = P(A) × P(B|A)',
+                'P(A ∩ B) = P(A) × P(B)',
+                'P(A ∩ B) = P(A) + P(B)',
+                'P(A ∩ B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: 'Os parâmetros da distribuição normal são μ (média) e σ (desvio padrão).'
+            explicacao: 'Se A e B são dependentes, P(A ∩ B) = P(A) × P(B|A), onde P(B|A) é a probabilidade condicional de B dado A.'
         },
         {
             id: 134,
-            pergunta: 'A distribuição normal é:',
+            pergunta: 'Qual a probabilidade de sair Cara em uma moeda E número 6 em um dado?',
             opcoes: [
-                'Simétrica em torno da média (μ)',
-                'Assimétrica à direita',
-                'Assimétrica à esquerda',
-                'Não tem eixo de simetria'
+                '1/2 × 1/6 = 1/12 ≈ 8,3%',
+                '1/2 + 1/6 = 2/3 ≈ 66,7%',
+                '1/2 / 1/6 = 3 = 300%',
+                '1/2 − 1/6 = 1/3 ≈ 33,3%'
             ],
             correta: 0,
-            explicacao: 'A distribuição normal é simétrica em torno da média (μ).'
+            explicacao: 'Os eventos são independentes. P(Cara) = 1/2, P(6) = 1/6. P(Cara ∩ 6) = 1/2 × 1/6 = 1/12 ≈ 8,3%.'
         },
         {
             id: 135,
-            pergunta: 'A curva normal nunca toca o eixo X. Essa propriedade é chamada de:',
+            pergunta: 'Uma urna tem 5 bolas vermelhas e 3 azuis. Qual a probabilidade de tirar vermelha E azul (nesta ordem) COM reposição?',
             opcoes: [
-                'Assintótica',
-                'Simétrica',
-                'Contínua',
-                'Discreta'
+                '5/8 × 3/8 = 15/64 ≈ 23,4%',
+                '5/8 × 3/7 = 15/56 ≈ 26,8%',
+                '5/8 + 3/8 = 8/8 = 100%',
+                '5/8 × 5/8 = 25/64 ≈ 39,1%'
             ],
             correta: 0,
-            explicacao: 'A curva normal é assintótica ao eixo X, nunca o toca.'
+            explicacao: 'Com reposição, os eventos são independentes. P(1ª V) = 5/8, P(2ª A) = 3/8. P(V ∩ A) = 5/8 × 3/8 = 15/64.'
         },
         {
             id: 136,
-            pergunta: 'A Regra Empírica (68-95-99,7) se aplica a:',
+            pergunta: 'Uma urna tem 5 bolas vermelhas e 3 azuis. Qual a probabilidade de tirar vermelha E azul (nesta ordem) SEM reposição?',
             opcoes: [
-                'Distribuições normais (formato de sino)',
-                'Qualquer distribuição',
-                'Distribuições assimétricas',
-                'Distribuições discretas'
+                '5/8 × 3/7 = 15/56 ≈ 26,8%',
+                '5/8 × 3/8 = 15/64 ≈ 23,4%',
+                '5/8 + 3/7 = 59/56 ≈ 105,4%',
+                '5/8 × 4/7 = 20/56 ≈ 35,7%'
             ],
             correta: 0,
-            explicacao: 'A Regra Empírica se aplica a distribuições normais (formato de sino).'
+            explicacao: 'Sem reposição, os eventos são dependentes. P(1ª V) = 5/8, P(2ª A | 1ª V) = 3/7. P(V ∩ A) = 5/8 × 3/7 = 15/56.'
         },
+
+        // ---- Diferença (A − B) (6 perguntas) ----
         {
             id: 137,
-            pergunta: 'Na Regra Empírica, qual é o intervalo que contém 68% dos dados?',
+            pergunta: 'O que representa a Diferença (A − B) de dois eventos?',
             opcoes: [
-                'μ ± 1σ',
-                'μ ± 2σ',
-                'μ ± 3σ',
-                'μ ± 0,5σ'
+                'O evento em que A ocorre, mas B NÃO ocorre — "A, mas não B"',
+                'O evento em que ambos ocorrem — "E"',
+                'O evento em que pelo menos um ocorre — "OU"',
+                'O evento em que nenhum ocorre'
             ],
             correta: 0,
-            explicacao: '68% dos dados estão a 1 desvio padrão da média: μ ± 1σ.'
+            explicacao: 'A Diferença (A − B) acontece quando A ocorre, mas B não ocorre. As palavras-chave são "A, mas não B", "somente A", "apenas A".'
         },
         {
             id: 138,
-            pergunta: 'Na Regra Empírica, qual é o intervalo que contém 95% dos dados?',
+            pergunta: 'Qual é a fórmula da probabilidade da diferença A − B?',
             opcoes: [
-                'μ ± 2σ',
-                'μ ± 1σ',
-                'μ ± 3σ',
-                'μ ± 0,5σ'
+                'P(A − B) = P(A) − P(A ∩ B)',
+                'P(A − B) = P(A) + P(B)',
+                'P(A − B) = P(A) × P(B)',
+                'P(A − B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: '95% dos dados estão a 2 desvios padrão da média: μ ± 2σ.'
+            explicacao: 'P(A − B) = P(A) − P(A ∩ B).'
         },
         {
             id: 139,
-            pergunta: 'Na Regra Empírica, qual é o intervalo que contém 99,7% dos dados?',
+            pergunta: 'Em uma turma, 60% gostam de Matemática, 50% gostam de Português e 30% gostam de ambos. Qual a probabilidade de sortear alguém que goste SOMENTE de Matemática?',
             opcoes: [
-                'μ ± 3σ',
-                'μ ± 2σ',
-                'μ ± 1σ',
-                'μ ± 0,5σ'
+                '0,6 − 0,3 = 0,3 = 30%',
+                '0,6 + 0,3 = 0,9 = 90%',
+                '0,6 × 0,3 = 0,18 = 18%',
+                '0,6 / 0,3 = 2 = 200%'
             ],
             correta: 0,
-            explicacao: '99,7% dos dados estão a 3 desvios padrão da média: μ ± 3σ.'
+            explicacao: 'P(M − P) = P(M) − P(M ∩ P) = 0,6 − 0,3 = 0,3 = 30%.'
         },
         {
             id: 140,
-            pergunta: 'Qual é a relação entre variância e desvio padrão na normal?',
+            pergunta: 'Qual a diferença entre Diferença (A − B) e Complementar (Eᶜ)?',
             opcoes: [
-                'σ = √(σ²)',
-                'σ² = √(σ)',
-                'σ = σ²',
-                'Não há relação'
+                'Diferença: "A, mas não B" (depende de B). Complementar: "tudo que não é A" (depende apenas de A)',
+                'São a mesma coisa',
+                'Diferença é o oposto de complementar',
+                'Complementar é "A, mas não B"'
             ],
             correta: 0,
-            explicacao: 'O desvio padrão é a raiz quadrada da variância: σ = √(σ²).'
+            explicacao: 'Diferença (A − B) é "A, mas não B" — depende de B. Complementar (Eᶜ) é "tudo que não é E" — depende apenas de E.'
         },
         {
             id: 141,
-            pergunta: 'Em uma distribuição normal, a área sob a curva entre -∞ e μ é:',
+            pergunta: 'Em um baralho, qual a probabilidade de tirar um Rei, mas NÃO uma carta de Copas?',
             opcoes: [
-                '0,5 (50%)',
-                '0,25 (25%)',
-                '0,75 (75%)',
-                '1,0 (100%)'
+                '4/52 − 1/52 = 3/52 ≈ 5,8%',
+                '4/52 = 7,7%',
+                '13/52 = 25%',
+                '4/52 + 1/52 = 5/52 ≈ 9,6%'
             ],
             correta: 0,
-            explicacao: 'Pela simetria da normal, a área até a média é 50%.'
+            explicacao: 'P(Rei) = 4/52, P(Rei ∩ Copas) = 1/52 (Rei de Copas). P(Rei − Copas) = 4/52 − 1/52 = 3/52.'
         },
         {
             id: 142,
-            pergunta: 'A distribuição normal é uma distribuição de probabilidade:',
+            pergunta: 'Em uma pesquisa, 70% gostam de café e 40% gostam de chá. Sabendo que 20% gostam de ambos, qual a probabilidade de uma pessoa gostar SOMENTE de café?',
             opcoes: [
-                'Contínua',
-                'Discreta',
-                'Mista',
-                'Categórica'
+                '0,7 − 0,2 = 0,5 = 50%',
+                '0,7 + 0,2 = 0,9 = 90%',
+                '0,7 × 0,2 = 0,14 = 14%',
+                '0,7 / 0,2 = 3,5 = 350%'
             ],
             correta: 0,
-            explicacao: 'A distribuição normal é contínua, pois pode assumir qualquer valor real.'
+            explicacao: 'P(Café − Chá) = P(Café) − P(Café ∩ Chá) = 0,7 − 0,2 = 0,5 = 50%.'
         },
+
+        // ---- Independência (6 perguntas) ----
         {
             id: 143,
-            pergunta: 'O Teorema do Limite Central afirma que:',
+            pergunta: 'Dois eventos são independentes quando:',
             opcoes: [
-                'A soma de muitas variáveis aleatórias tende à normal',
-                'Todas as variáveis são normais',
-                'A média de qualquer amostra é normal',
-                'A variância de qualquer amostra é normal'
+                'A ocorrência de um NÃO altera a probabilidade do outro',
+                'A ocorrência de um ALTERA a probabilidade do outro',
+                'Não podem ocorrer simultaneamente',
+                'Têm a mesma probabilidade'
             ],
             correta: 0,
-            explicacao: 'O Teorema do Limite Central afirma que a soma de muitas variáveis aleatórias tende à distribuição normal.'
+            explicacao: 'Dois eventos são independentes quando a ocorrência de um não altera a probabilidade do outro.'
         },
         {
             id: 144,
-            pergunta: 'Exemplos de dados que seguem a distribuição normal:',
+            pergunta: 'Qual é a condição de independência entre dois eventos A e B?',
             opcoes: [
-                'Altura de pessoas, QI, erros de medição',
-                'Renda, tempo de espera, notas em provas fáceis',
-                'Idade de aposentados, peso de recém-nascidos',
-                'Temperatura em Celsius, volume de vendas'
+                'P(A ∩ B) = P(A) × P(B)',
+                'P(A ∩ B) = P(A) + P(B)',
+                'P(A ∩ B) = P(A) / P(B)',
+                'P(A ∪ B) = P(A) + P(B)'
             ],
             correta: 0,
-            explicacao: 'Altura de pessoas, QI e erros de medição são exemplos clássicos de dados normais.'
+            explicacao: 'A e B são independentes se P(A ∩ B) = P(A) × P(B).'
         },
         {
             id: 145,
-            pergunta: 'A área sob a curva normal entre μ - σ e μ + σ é aproximadamente:',
+            pergunta: 'Qual é a condição de independência usando probabilidade condicional?',
             opcoes: [
-                '68%',
-                '95%',
-                '99,7%',
-                '50%'
+                'P(A|B) = P(A)',
+                'P(A|B) = P(B)',
+                'P(A|B) = P(A) + P(B)',
+                'P(A|B) = 0'
             ],
             correta: 0,
-            explicacao: 'Pela Regra Empírica, aproximadamente 68% dos dados estão entre μ - σ e μ + σ.'
+            explicacao: 'A e B são independentes se P(A|B) = P(A). Saber que B ocorreu não altera a probabilidade de A.'
         },
         {
             id: 146,
-            pergunta: 'Quando a distribuição normal NÃO deve ser usada?',
+            pergunta: 'Lançar uma moeda e lançar um dado são exemplos de eventos:',
             opcoes: [
-                'Em dados assimétricos ou com muitos outliers',
-                'Em dados simétricos',
-                'Em dados com média igual à mediana',
-                'Em dados com formato de sino'
+                'Independentes, pois um não afeta o outro',
+                'Dependentes, pois um afeta o outro',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: 'A normal não deve ser usada em dados assimétricos ou com muitos outliers.'
+            explicacao: 'Lançar uma moeda e lançar um dado são eventos independentes, pois o resultado de um não afeta o resultado do outro.'
         },
-
-        // ==========================================
-        // AULA 3: DISTRIBUIÇÃO NORMAL - TABELA Z (20 perguntas)
-        // ==========================================
         {
             id: 147,
-            pergunta: 'O que é a normal padrão (Z)?',
+            pergunta: 'Retirar duas cartas de um baralho SEM reposição são eventos:',
             opcoes: [
-                'Uma distribuição normal com μ = 0 e σ = 1',
-                'Uma distribuição normal com μ = 1 e σ = 0',
-                'Uma distribuição binomial',
-                'Uma distribuição de Poisson'
+                'Dependentes, pois a primeira retirada altera a probabilidade da segunda',
+                'Independentes, pois uma não afeta a outra',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: 'A normal padrão tem μ = 0 e σ = 1.'
+            explicacao: 'Retirar cartas sem reposição são eventos dependentes, pois a primeira retirada altera o número total de cartas e a probabilidade da segunda.'
         },
         {
             id: 148,
-            pergunta: 'Qual é a fórmula de padronização para a normal?',
+            pergunta: 'Retirar duas cartas de um baralho COM reposição são eventos:',
             opcoes: [
-                'Z = (X - μ) / σ',
-                'Z = (X + μ) / σ',
-                'Z = (X - μ) * σ',
-                'Z = (X + μ) * σ'
+                'Independentes, pois a composição do baralho não muda',
+                'Dependentes, pois uma afeta a outra',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: 'A padronização é Z = (X - μ) / σ.'
+            explicacao: 'Retirar cartas com reposição são eventos independentes, pois a composição do baralho não muda após cada retirada.'
         },
+
+        // ==========================================
+        // AULA 3: PROBABILIDADE CONDICIONAL (24 perguntas)
+        // ==========================================
+
+        // ---- Definição de Probabilidade Condicional (6 perguntas) ----
         {
             id: 149,
-            pergunta: 'Na tabela Z, o que é representado?',
+            pergunta: 'O que é a Probabilidade Condicional P(A|B)?',
             opcoes: [
-                'A área sob a curva da média até o valor de Z',
-                'A área sob a curva de 0 a 1',
-                'A área sob a curva de -∞ a +∞',
-                'A área sob a curva de -1 a 1'
+                'A probabilidade de A ocorrer, dado que B já ocorreu',
+                'A probabilidade de B ocorrer, dado que A já ocorreu',
+                'A probabilidade de A e B ocorrerem juntos',
+                'A probabilidade de A ou B ocorrerem'
             ],
             correta: 0,
-            explicacao: 'A tabela Z representa a área sob a curva da média (0) até o valor de Z.'
+            explicacao: 'P(A|B) é a probabilidade de A ocorrer, dado que B já ocorreu. Lê-se "probabilidade de A dado B".'
         },
         {
             id: 150,
-            pergunta: 'Qual é o valor de Z para um intervalo de confiança de 95% (bicaudal)?',
+            pergunta: 'Qual é a fórmula da Probabilidade Condicional P(A|B)?',
             opcoes: [
-                '1,96',
-                '1,645',
-                '2,58',
-                '1,28'
+                'P(A|B) = P(A ∩ B) / P(B)',
+                'P(A|B) = P(A ∩ B) × P(B)',
+                'P(A|B) = P(A) + P(B)',
+                'P(A|B) = P(A) / P(B)'
             ],
             correta: 0,
-            explicacao: 'Para IC 95% bicaudal, Z = 1,96.'
+            explicacao: 'P(A|B) = P(A ∩ B) / P(B), com P(B) > 0. É a razão entre a probabilidade da interseção e a probabilidade do condicionante.'
         },
         {
             id: 151,
-            pergunta: 'Qual é o valor de Z para um intervalo de confiança de 99% (bicaudal)?',
+            pergunta: 'Qual a condição necessária para calcular P(A|B)?',
             opcoes: [
-                '2,58',
-                '1,96',
-                '1,645',
-                '1,28'
+                'P(B) > 0',
+                'P(A) > 0',
+                'P(A ∩ B) > 0',
+                'P(A) = P(B)'
             ],
             correta: 0,
-            explicacao: 'Para IC 99% bicaudal, Z = 2,58.'
+            explicacao: 'Para calcular P(A|B), é necessário que P(B) > 0. Não podemos condicionar a um evento impossível.'
         },
         {
             id: 152,
-            pergunta: 'Qual é o valor de Z para um teste unilateral com α = 0,05?',
+            pergunta: 'No lançamento de um dado, qual a probabilidade de sair 2, dado que saiu um número par?',
             opcoes: [
-                '1,645',
-                '1,96',
-                '2,58',
-                '1,28'
+                '1/3 ≈ 33,3%',
+                '1/6 ≈ 16,7%',
+                '1/2 = 50%',
+                '1/4 = 25%'
             ],
             correta: 0,
-            explicacao: 'Para teste unilateral com α = 0,05, Z = 1,645.'
+            explicacao: 'A = {2}, B = {2,4,6}. A ∩ B = {2}. P(A|B) = P(A ∩ B) / P(B) = (1/6) / (3/6) = 1/3.'
         },
         {
             id: 153,
-            pergunta: 'P(Z ≤ 1,0) é aproximadamente:',
+            pergunta: 'Em um baralho, qual a probabilidade de tirar um Rei, dado que a carta é de Copas?',
             opcoes: [
-                '84,13%',
-                '50%',
-                '68%',
-                '95%'
+                '1/13 ≈ 7,7%',
+                '4/52 ≈ 7,7%',
+                '1/52 ≈ 1,9%',
+                '13/52 = 25%'
             ],
             correta: 0,
-            explicacao: 'P(Z ≤ 1,0) = 0,5 + 0,3413 = 0,8413 = 84,13%.'
+            explicacao: 'A = "Rei", B = "Copas". A ∩ B = "Rei de Copas" (1 carta). P(A|B) = (1/52) / (13/52) = 1/13.'
         },
         {
             id: 154,
-            pergunta: 'P(Z ≥ 1,0) é aproximadamente:',
+            pergunta: 'O que acontece com o espaço amostral na probabilidade condicional?',
             opcoes: [
-                '15,87%',
-                '84,13%',
-                '50%',
-                '68%'
+                'O espaço amostral se reduz a B (o evento condicionante)',
+                'O espaço amostral se expande',
+                'O espaço amostral permanece o mesmo',
+                'O espaço amostral se torna Ω − B'
             ],
             correta: 0,
-            explicacao: 'P(Z ≥ 1,0) = 1 - P(Z ≤ 1,0) = 1 - 0,8413 = 0,1587 = 15,87%.'
+            explicacao: 'Na probabilidade condicional, o espaço amostral se reduz ao evento condicionante B. Passamos a considerar apenas os resultados em que B ocorreu.'
         },
+
+        // ---- Teorema da Probabilidade Total (6 perguntas) ----
         {
             id: 155,
-            pergunta: 'P(-1 ≤ Z ≤ 1) é aproximadamente:',
+            pergunta: 'O que diz o Teorema da Probabilidade Total?',
             opcoes: [
-                '68,26%',
-                '95%',
-                '99,7%',
-                '50%'
+                'P(A) = Σ P(A|Bᵢ) × P(Bᵢ), onde Bᵢ particiona o espaço amostral',
+                'P(A) = P(A|B) × P(B)',
+                'P(A) = P(A) + P(B)',
+                'P(A) = P(A) × P(B)'
             ],
             correta: 0,
-            explicacao: 'P(-1 ≤ Z ≤ 1) = 2 × 0,3413 = 0,6826 = 68,26%.'
+            explicacao: 'O Teorema da Probabilidade Total afirma que P(A) = Σ P(A|Bᵢ) × P(Bᵢ), onde Bᵢ são eventos que particionam o espaço amostral.'
         },
         {
             id: 156,
-            pergunta: 'Como calcular P(X ≤ x) usando a tabela Z?',
+            pergunta: 'O Teorema da Probabilidade Total é útil quando:',
             opcoes: [
-                'Padronizar X para Z = (X - μ)/σ e ler P(Z ≤ z) na tabela',
-                'Usar diretamente a tabela com X',
-                'Multiplicar X por σ',
-                'Dividir X por μ'
+                'Não sabemos P(A) diretamente, mas conhecemos P(A|Bᵢ) e P(Bᵢ)',
+                'Conhecemos apenas P(A)',
+                'Os eventos são independentes',
+                'Os eventos são mutuamente exclusivos'
             ],
             correta: 0,
-            explicacao: 'Padronize X para Z e use a tabela Z para P(Z ≤ z).'
+            explicacao: 'O Teorema da Probabilidade Total é útil quando não sabemos P(A) diretamente, mas conhecemos as probabilidades condicionais P(A|Bᵢ) e as probabilidades P(Bᵢ) de uma partição do espaço amostral.'
         },
         {
             id: 157,
-            pergunta: 'As notas de um concurso têm média 75 e desvio padrão 8. Qual a probabilidade de um candidato tirar mais de 85?',
+            pergunta: 'Uma fábrica tem 3 máquinas. M1 produz 40% com 2% de defeito, M2 produz 35% com 3% de defeito, M3 produz 25% com 4% de defeito. Qual a probabilidade de uma peça ser defeituosa?',
             opcoes: [
-                '10,56%',
-                '89,44%',
-                '15,87%',
-                '84,13%'
+                '0,02×0,40 + 0,03×0,35 + 0,04×0,25 = 0,0285 = 2,85%',
+                '0,02 + 0,03 + 0,04 = 0,09 = 9%',
+                '0,40 + 0,35 + 0,25 = 1 = 100%',
+                '0,02×0,40 = 0,008 = 0,8%'
             ],
             correta: 0,
-            explicacao: 'Z = (85-75)/8 = 1,25. P(Z > 1,25) = 1 - 0,8944 = 0,1056 = 10,56%.'
+            explicacao: 'P(D) = P(D|M1)×P(M1) + P(D|M2)×P(M2) + P(D|M3)×P(M3) = 0,02×0,40 + 0,03×0,35 + 0,04×0,25 = 0,008 + 0,0105 + 0,010 = 0,0285 = 2,85%.'
         },
         {
             id: 158,
-            pergunta: 'O peso de recém-nascidos tem média 3,2 kg e desvio padrão 0,5 kg. Qual a probabilidade de um bebê pesar entre 2,8 kg e 3,6 kg?',
+            pergunta: 'Em uma população, 2% têm uma doença. Um teste tem sensibilidade 95% e especificidade 90%. Qual é a probabilidade de um teste dar positivo?',
             opcoes: [
-                '57,62%',
-                '95%',
-                '68%',
-                '84,13%'
+                '0,95×0,02 + 0,10×0,98 = 0,117 = 11,7%',
+                '0,95×0,02 = 0,019 = 1,9%',
+                '0,10×0,98 = 0,098 = 9,8%',
+                '0,95 + 0,10 = 1,05 = 105%'
             ],
             correta: 0,
-            explicacao: 'Z₁ = (2,8-3,2)/0,5 = -0,8, Z₂ = (3,6-3,2)/0,5 = 0,8. P(-0,8 ≤ Z ≤ 0,8) = 2 × 0,2881 = 0,5762 = 57,62%.'
+            explicacao: 'P(Positivo) = P(Positivo|Doente)×P(Doente) + P(Positivo|Saudável)×P(Saudável) = 0,95×0,02 + 0,10×0,98 = 0,019 + 0,098 = 0,117 = 11,7%.'
         },
         {
             id: 159,
-            pergunta: 'As alturas têm média 170 cm e desvio padrão 10 cm. Qual a altura mínima para estar entre os 10% mais altos?',
+            pergunta: 'O Teorema da Probabilidade Total é uma aplicação de qual conceito?',
             opcoes: [
-                '182,8 cm',
-                '170 cm',
-                '190 cm',
-                '175 cm'
+                'Probabilidade Condicional',
+                'Independência',
+                'Eventos Mutuamente Exclusivos',
+                'Evento Complementar'
             ],
             correta: 0,
-            explicacao: 'P(Z ≤ z) = 0,90 → z = 1,28. X = 170 + 1,28 × 10 = 182,8 cm.'
+            explicacao: 'O Teorema da Probabilidade Total é uma aplicação direta da Probabilidade Condicional, combinando probabilidades condicionais com as probabilidades de uma partição.'
         },
         {
             id: 160,
-            pergunta: 'Qual o intervalo central que contém 95% das alturas (μ=170, σ=10)?',
+            pergunta: 'Para aplicar o Teorema da Probabilidade Total, os eventos Bᵢ devem:',
             opcoes: [
-                '[150,4; 189,6]',
-                '[160; 180]',
-                '[140; 200]',
-                '[155; 185]'
+                'Particionar o espaço amostral (ser mutuamente exclusivos e cobrir todo Ω)',
+                'Ser independentes entre si',
+                'Ser complementares',
+                'Ter a mesma probabilidade'
             ],
             correta: 0,
-            explicacao: 'Z = 1,96. X = 170 ± 1,96 × 10 = [150,4; 189,6].'
+            explicacao: 'Para aplicar o Teorema da Probabilidade Total, os eventos Bᵢ devem particionar o espaço amostral, ou seja, ser mutuamente exclusivos e juntos cobrirem todo Ω.'
         },
+
+        // ---- Independência via Condicional (6 perguntas) ----
         {
             id: 161,
-            pergunta: 'No Excel, qual função calcula P(Z ≤ z) para a normal padrão?',
+            pergunta: 'Como podemos verificar independência usando probabilidade condicional?',
             opcoes: [
-                '=DIST.NORMP(z)',
-                '=DIST.NORM(z; 0; 1; VERDADEIRO)',
-                '=INV.NORMP(p)',
-                '=DIST.NORM(z; 0; 1; FALSO)'
+                'Verificando se P(A|B) = P(A)',
+                'Verificando se P(A|B) = P(B)',
+                'Verificando se P(A|B) = 0',
+                'Verificando se P(A|B) = 1'
             ],
             correta: 0,
-            explicacao: '=DIST.NORMP(z) calcula P(Z ≤ z) para a normal padrão.'
+            explicacao: 'A e B são independentes se P(A|B) = P(A). Saber que B ocorreu não altera a probabilidade de A.'
         },
         {
             id: 162,
-            pergunta: 'No Excel, qual função encontra o valor de Z para uma probabilidade?',
+            pergunta: 'Se P(A|B) = P(A), então A e B são:',
             opcoes: [
-                '=INV.NORMP(probabilidade)',
-                '=DIST.NORMP(z)',
-                '=DIST.NORM(x; μ; σ; VERDADEIRO)',
-                '=INV.NORM(probabilidade; μ; σ)'
+                'Independentes',
+                'Dependentes',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: '=INV.NORMP(probabilidade) encontra Z tal que P(Z ≤ z) = probabilidade.'
+            explicacao: 'Se P(A|B) = P(A), os eventos A e B são independentes. A ocorrência de B não altera a probabilidade de A.'
         },
         {
             id: 163,
-            pergunta: 'No Python, qual função calcula P(Z ≤ z) com scipy?',
+            pergunta: 'Se P(A|B) ≠ P(A), então A e B são:',
             opcoes: [
-                'norm.cdf(z)',
-                'norm.pdf(z)',
-                'norm.ppf(z)',
-                'norm.rvs(z)'
+                'Dependentes',
+                'Independentes',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: 'norm.cdf(z) calcula P(Z ≤ z) para a normal padrão.'
+            explicacao: 'Se P(A|B) ≠ P(A), os eventos A e B são dependentes. A ocorrência de B altera a probabilidade de A.'
         },
         {
             id: 164,
-            pergunta: 'No Python, qual função encontra o valor de Z para uma probabilidade?',
+            pergunta: 'Dois eventos independentes têm P(A) = 0,3 e P(B) = 0,4. Qual é P(A|B)?',
             opcoes: [
-                'norm.ppf(probabilidade)',
-                'norm.cdf(probabilidade)',
-                'norm.pdf(probabilidade)',
-                'norm.rvs(probabilidade)'
+                '0,3',
+                '0,4',
+                '0,12',
+                '0,7'
             ],
             correta: 0,
-            explicacao: 'norm.ppf(probabilidade) encontra Z tal que P(Z ≤ z) = probabilidade.'
+            explicacao: 'Se A e B são independentes, P(A|B) = P(A) = 0,3. Saber que B ocorreu não altera a probabilidade de A.'
         },
         {
             id: 165,
-            pergunta: 'O que significa Z = 1,96 na prática?',
+            pergunta: 'Se P(A) = 0,6 e P(B) = 0,5, e A e B são independentes, qual é P(A ∩ B)?',
             opcoes: [
-                'O valor está a 1,96 desvios padrão acima da média',
-                'O valor está a 1,96 desvios padrão abaixo da média',
-                'O valor é a média',
-                'O valor é a moda'
+                '0,6 × 0,5 = 0,3 = 30%',
+                '0,6 + 0,5 = 1,1 = 110%',
+                '0,6 / 0,5 = 1,2 = 120%',
+                '0,6 − 0,5 = 0,1 = 10%'
             ],
             correta: 0,
-            explicacao: 'Z = 1,96 significa que o valor está a 1,96 desvios padrão acima da média.'
+            explicacao: 'Se A e B são independentes, P(A ∩ B) = P(A) × P(B) = 0,6 × 0,5 = 0,3 = 30%.'
         },
         {
             id: 166,
-            pergunta: 'A distribuição normal padrão tem:',
+            pergunta: 'A ocorrência de A ALTERA a probabilidade de B. Isso significa que A e B são:',
             opcoes: [
-                'Média 0 e desvio padrão 1',
-                'Média 1 e desvio padrão 0',
-                'Média 0 e desvio padrão 0',
-                'Média 1 e desvio padrão 1'
+                'Dependentes',
+                'Independentes',
+                'Mutuamente exclusivos',
+                'Complementares'
             ],
             correta: 0,
-            explicacao: 'A normal padrão tem μ = 0 e σ = 1.'
+            explicacao: 'Se a ocorrência de A altera a probabilidade de B, os eventos são dependentes.'
         },
 
-        // ==========================================
-        // AULA 4: DISTRIBUIÇÃO DE POISSON (18 perguntas)
-        // ==========================================
+        // ---- Exemplos Práticos de Condicional (6 perguntas) ----
         {
             id: 167,
-            pergunta: 'O que é a distribuição de Poisson?',
+            pergunta: 'Em uma urna com 5 vermelhas e 3 azuis, qual a probabilidade de a segunda bola ser azul, dado que a primeira foi vermelha (SEM reposição)?',
             opcoes: [
-                'Um modelo discreto que descreve o número de ocorrências de um evento raro em um intervalo fixo',
-                'Um modelo contínuo com formato de sino',
-                'Um modelo para o número de sucessos em n tentativas',
-                'Um modelo para dados categóricos'
+                '3/7 ≈ 42,9%',
+                '3/8 = 37,5%',
+                '5/8 = 62,5%',
+                '4/7 ≈ 57,1%'
             ],
             correta: 0,
-            explicacao: 'A distribuição de Poisson descreve o número de ocorrências de um evento raro em um intervalo fixo.'
+            explicacao: 'Após retirar uma vermelha sem reposição, restam 4 vermelhas e 3 azuis (total 7). P(2ª Azul | 1ª Vermelha) = 3/7 ≈ 42,9%.'
         },
         {
             id: 168,
-            pergunta: 'Qual é o parâmetro da distribuição de Poisson?',
+            pergunta: 'Qual a probabilidade de uma pessoa ter uma doença, dado que o teste deu positivo, com P(Doente) = 2%, P(Positivo|Doente) = 95%, P(Positivo|Saudável) = 10%?',
             opcoes: [
-                'λ (lambda)',
-                'p',
-                'n',
-                'ν (graus de liberdade)'
+                '16,2%',
+                '95%',
+                '2%',
+                '11,7%'
             ],
             correta: 0,
-            explicacao: 'O único parâmetro da Poisson é λ (lambda), a taxa média de ocorrências.'
+            explicacao: 'P(Doente|Positivo) = [0,95 × 0,02] / [0,95×0,02 + 0,10×0,98] = 0,019 / 0,117 = 0,1624 = 16,2%.'
         },
         {
             id: 169,
-            pergunta: 'Qual é a fórmula da distribuição de Poisson?',
+            pergunta: 'O que a probabilidade condicional nos permite fazer na prática?',
             opcoes: [
-                'P(X = k) = (e⁻ᵅ · λᵏ) / k!',
-                'P(X = k) = C(n,k) · p^k · (1-p)^(n-k)',
-                'P(X ≤ x) = Φ((x-μ)/σ)',
-                'f(t) = Γ((ν+1)/2) / (√(νπ) · Γ(ν/2)) · (1 + t²/ν)^-(ν+1)/2'
+                'Atualizar a probabilidade de um evento à luz de uma nova informação',
+                'Prever o futuro com certeza',
+                'Ignorar informações anteriores',
+                'Calcular apenas probabilidades simples'
             ],
             correta: 0,
-            explicacao: 'A fórmula da Poisson é P(X = k) = (e⁻ᵅ · λᵏ) / k!.'
+            explicacao: 'A probabilidade condicional nos permite atualizar a probabilidade de um evento à luz de uma nova informação, refinando nossas estimativas.'
         },
         {
             id: 170,
-            pergunta: 'Qual é a média da distribuição de Poisson?',
+            pergunta: 'Qual a probabilidade de sair um número ímpar em um dado, dado que saiu um número primo?',
             opcoes: [
-                'μ = λ',
-                'μ = λ²',
-                'μ = √λ',
-                'μ = 1/λ'
+                '2/3 ≈ 66,7%',
+                '1/3 ≈ 33,3%',
+                '1/2 = 50%',
+                '3/6 = 50%'
             ],
             correta: 0,
-            explicacao: 'A média da Poisson é μ = λ.'
+            explicacao: 'A = {1,3,5} (ímpares), B = {2,3,5} (primos). A ∩ B = {3,5}. P(A|B) = 2/3 ≈ 66,7%.'
         },
         {
             id: 171,
-            pergunta: 'Qual é a variância da distribuição de Poisson?',
+            pergunta: 'Se P(A|B) = 0,8 e P(B) = 0,25, qual é P(A ∩ B)?',
             opcoes: [
-                'σ² = λ',
-                'σ² = λ²',
-                'σ² = √λ',
-                'σ² = 1/λ'
+                '0,8 × 0,25 = 0,2 = 20%',
+                '0,8 / 0,25 = 3,2 = 320%',
+                '0,8 + 0,25 = 1,05 = 105%',
+                '0,8 − 0,25 = 0,55 = 55%'
             ],
             correta: 0,
-            explicacao: 'A variância da Poisson é σ² = λ. Média e variância são iguais!'
+            explicacao: 'P(A ∩ B) = P(A|B) × P(B) = 0,8 × 0,25 = 0,2 = 20%.'
         },
         {
             id: 172,
-            pergunta: 'Uma característica especial da Poisson é:',
+            pergunta: 'Qual é a diferença entre P(A|B) e P(B|A)?',
             opcoes: [
-                'Média = Variância',
-                'Média = Desvio Padrão',
-                'Variância = Desvio Padrão',
-                'Média = 0'
+                'São probabilidades diferentes e, em geral, não são iguais',
+                'São sempre iguais',
+                'São a mesma coisa',
+                'P(A|B) = 1 − P(B|A)'
             ],
             correta: 0,
-            explicacao: 'Na Poisson, a média e a variância são iguais (μ = σ² = λ).'
-        },
-        {
-            id: 173,
-            pergunta: 'Quando a Poisson aproxima a Binomial?',
-            opcoes: [
-                'Quando n ≥ 50 e p ≤ 0,10 (λ = n·p)',
-                'Quando n é pequeno',
-                'Quando p é grande',
-                'Quando n = p'
-            ],
-            correta: 0,
-            explicacao: 'A Poisson aproxima a Binomial quando n ≥ 50 e p ≤ 0,10.'
-        },
-        {
-            id: 174,
-            pergunta: 'Um call center recebe em média 3 chamadas por minuto. Qual a probabilidade de receber exatamente 2 chamadas? (λ=3, k=2)',
-            opcoes: [
-                '22,41%',
-                '14,94%',
-                '33,33%',
-                '10,08%'
-            ],
-            correta: 0,
-            explicacao: 'P(X=2) = (e⁻³ · 3²) / 2! = (0,0498 · 9) / 2 = 0,2241 = 22,41%.'
-        },
-        {
-            id: 175,
-            pergunta: 'Em uma rodovia, ocorrem em média 2 acidentes por mês. Qual a probabilidade de ocorrerem 4 acidentes? (λ=2, k=4)',
-            opcoes: [
-                '9,02%',
-                '18,04%',
-                '27,07%',
-                '4,51%'
-            ],
-            correta: 0,
-            explicacao: 'P(X=4) = (e⁻² · 2⁴) / 4! = (0,1353 · 16) / 24 = 0,0902 = 9,02%.'
-        },
-        {
-            id: 176,
-            pergunta: 'Em um tecido de 100 metros, há em média 1,5 defeitos. Qual a probabilidade de encontrar nenhum defeito? (λ=1,5, k=0)',
-            opcoes: [
-                '22,31%',
-                '33,47%',
-                '11,15%',
-                '44,62%'
-            ],
-            correta: 0,
-            explicacao: `P(X=0) = (e⁻¹'⁵ · 1,5⁰) / 0! = 0,2231 = 22,31%.`
-        },
-        {
-            id: 177,
-            pergunta: 'Um posto de saúde atende em média 15 pacientes por hora. Qual a probabilidade de atender exatamente 3 pacientes em 10 minutos?',
-            opcoes: [
-                '21,38%',
-                '32,07%',
-                '10,69%',
-                '42,76%'
-            ],
-            correta: 0,
-            explicacao: `λ = 15 × (10/60) = 2,5. P(X=3) = (e⁻²'⁵ · 2,5³) / 6 = 0,2138 = 21,38%.`
-        },
-        {
-            id: 178,
-            pergunta: 'Na Poisson, a probabilidade de um evento ocorrer é:',
-            opcoes: [
-                'Proporcional ao tamanho do intervalo',
-                'Inversamente proporcional ao tamanho do intervalo',
-                'Constante independente do intervalo',
-                'Zero fora do intervalo'
-            ],
-            correta: 0,
-            explicacao: 'A probabilidade é proporcional ao tamanho do intervalo.'
-        },
-        {
-            id: 179,
-            pergunta: 'As condições para aplicar a Poisson são:',
-            opcoes: [
-                'Aleatoriedade, independência, taxa constante, não simultaneidade',
-                'Número fixo de ensaios, dois resultados, probabilidade constante',
-                'Dados contínuos, simetria, formato de sino',
-                'Amostras pequenas, σ desconhecido'
-            ],
-            correta: 0,
-            explicacao: 'As condições são: aleatoriedade, independência, taxa constante e não simultaneidade.'
-        },
-        {
-            id: 180,
-            pergunta: 'No Excel, qual função calcula a probabilidade de Poisson exata?',
-            opcoes: [
-                '=POISSON.DIST(k; λ; FALSO)',
-                '=POISSON.DIST(k; λ; VERDADEIRO)',
-                '=DIST.BINOM(k; n; p; FALSO)',
-                '=DIST.NORM(x; μ; σ; FALSO)'
-            ],
-            correta: 0,
-            explicacao: '=POISSON.DIST(k; λ; FALSO) calcula P(X = k).'
-        },
-        {
-            id: 181,
-            pergunta: 'No Python, qual função calcula a probabilidade de Poisson exata com scipy?',
-            opcoes: [
-                'poisson.pmf(k, λ)',
-                'poisson.cdf(k, λ)',
-                'binom.pmf(k, n, p)',
-                'norm.cdf(x, μ, σ)'
-            ],
-            correta: 0,
-            explicacao: 'poisson.pmf(k, λ) calcula P(X = k).'
-        },
-        {
-            id: 182,
-            pergunta: 'A distribuição de Poisson é uma distribuição:',
-            opcoes: [
-                'Discreta',
-                'Contínua',
-                'Mista',
-                'Categórica'
-            ],
-            correta: 0,
-            explicacao: 'A Poisson é discreta, pois assume valores inteiros (0, 1, 2, ...).'
-        },
-        {
-            id: 183,
-            pergunta: 'Quando λ é grande (λ ≥ 20), a Poisson se aproxima da:',
-            opcoes: [
-                'Normal',
-                'Binomial',
-                't-Student',
-                'Exponencial'
-            ],
-            correta: 0,
-            explicacao: 'Quando λ ≥ 20, a Poisson se aproxima da distribuição normal.'
-        },
-        {
-            id: 184,
-            pergunta: 'A Poisson é usada para modelar:',
-            opcoes: [
-                'Eventos raros e contagens em intervalos',
-                'Número de sucessos em n tentativas',
-                'Dados contínuos com formato de sino',
-                'Amostras pequenas com σ desconhecido'
-            ],
-            correta: 0,
-            explicacao: 'A Poisson modela eventos raros e contagens em intervalos fixos.'
+            explicacao: 'P(A|B) e P(B|A) são probabilidades diferentes e, em geral, não são iguais. O Teorema de Bayes é a ferramenta para relacioná-las.'
         },
 
         // ==========================================
-        // AULA 5: DISTRIBUIÇÃO t-STUDENT (18 perguntas)
+        // AULA 4: TEOREMA DE BAYES (24 perguntas)
         // ==========================================
+
+        // ---- O Teorema de Bayes (6 perguntas) ----
         {
-            id: 185,
-            pergunta: 'Quem desenvolveu a distribuição t-Student?',
+            id: 173,
+            pergunta: 'O que diz o Teorema de Bayes?',
             opcoes: [
-                'William Gosset (publicou como "Student")',
-                'Karl Pearson',
-                'Siméon Poisson',
-                'Abraham de Moivre'
+                'P(A|B) = [P(B|A) × P(A)] / P(B)',
+                'P(A|B) = P(A ∩ B) / P(B)',
+                'P(A|B) = P(A) + P(B)',
+                'P(A|B) = P(A) × P(B)'
             ],
             correta: 0,
-            explicacao: 'William Gosset, da cervejaria Guinness, desenvolveu a distribuição t sob o pseudônimo "Student".'
+            explicacao: 'O Teorema de Bayes afirma que P(A|B) = [P(B|A) × P(A)] / P(B), permitindo inverter a probabilidade condicional.'
+        },
+        {
+            id: 174,
+            pergunta: 'O Teorema de Bayes permite:',
+            opcoes: [
+                'Inverter a probabilidade condicional: calcular P(A|B) a partir de P(B|A)',
+                'Calcular apenas P(A ∩ B)',
+                'Calcular a probabilidade de eventos independentes',
+                'Calcular a probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'O Teorema de Bayes permite inverter a probabilidade condicional, calculando P(A|B) a partir de P(B|A), P(A) e P(B).'
+        },
+        {
+            id: 175,
+            pergunta: 'Na fórmula de Bayes P(A|B) = [P(B|A) × P(A)] / P(B), o que representa P(A)?',
+            opcoes: [
+                'Probabilidade a priori (crença inicial antes da nova informação)',
+                'Probabilidade a posteriori (crença atualizada)',
+                'Verossimilhança (evidência)',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(A) é a probabilidade a priori, a crença inicial antes de observar a nova informação.'
+        },
+        {
+            id: 176,
+            pergunta: 'Na fórmula de Bayes P(A|B) = [P(B|A) × P(A)] / P(B), o que representa P(B|A)?',
+            opcoes: [
+                'Verossimilhança (probabilidade de observar a evidência B dado que A é verdadeiro)',
+                'Probabilidade a priori',
+                'Probabilidade a posteriori',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(B|A) é a verossimilhança, a probabilidade de observar a evidência B dado que A é verdadeiro.'
+        },
+        {
+            id: 177,
+            pergunta: 'Na fórmula de Bayes P(A|B) = [P(B|A) × P(A)] / P(B), o que representa P(A|B)?',
+            opcoes: [
+                'Probabilidade a posteriori (crença atualizada após observar B)',
+                'Probabilidade a priori',
+                'Verossimilhança',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(A|B) é a probabilidade a posteriori, a crença atualizada após observar a nova informação B.'
+        },
+        {
+            id: 178,
+            pergunta: 'Qual é a relação entre Probabilidade Condicional e Teorema de Bayes?',
+            opcoes: [
+                'Bayes é uma aplicação da Probabilidade Condicional que permite inverter a ordem dos eventos',
+                'São conceitos independentes e não relacionados',
+                'Bayes substitui a Probabilidade Condicional',
+                'Bayes é uma negação da Probabilidade Condicional'
+            ],
+            correta: 0,
+            explicacao: 'O Teorema de Bayes é uma aplicação da Probabilidade Condicional que permite inverter a ordem dos eventos, calculando P(A|B) a partir de P(B|A).'
+        },
+
+        // ---- Terminologia de Bayes (6 perguntas) ----
+        {
+            id: 179,
+            pergunta: 'Na terminologia de Bayes, o que é a probabilidade "a priori"?',
+            opcoes: [
+                'A probabilidade ANTES de observar a nova informação (crença inicial)',
+                'A probabilidade DEPOIS de observar a nova informação (crença atualizada)',
+                'A probabilidade da evidência',
+                'A probabilidade do evento condicionante'
+            ],
+            correta: 0,
+            explicacao: 'A probabilidade "a priori" é a crença inicial, a probabilidade antes de observar a nova informação.'
+        },
+        {
+            id: 180,
+            pergunta: 'Na terminologia de Bayes, o que é a probabilidade "a posteriori"?',
+            opcoes: [
+                'A probabilidade DEPOIS de observar a nova informação (crença atualizada)',
+                'A probabilidade ANTES de observar a nova informação (crença inicial)',
+                'A probabilidade da evidência',
+                'A probabilidade do evento condicionante'
+            ],
+            correta: 0,
+            explicacao: 'A probabilidade "a posteriori" é a crença atualizada, a probabilidade depois de observar a nova informação.'
+        },
+        {
+            id: 181,
+            pergunta: 'Na terminologia de Bayes, o que é a "verossimilhança"?',
+            opcoes: [
+                'A probabilidade de observar a evidência, dado que a hipótese é verdadeira (P(B|A))',
+                'A probabilidade da hipótese antes da evidência',
+                'A probabilidade da hipótese depois da evidência',
+                'A probabilidade total da evidência'
+            ],
+            correta: 0,
+            explicacao: 'Verossimilhança é a probabilidade de observar a evidência B, dado que a hipótese A é verdadeira: P(B|A).'
+        },
+        {
+            id: 182,
+            pergunta: 'P(Doente) = 2% é um exemplo de:',
+            opcoes: [
+                'Probabilidade a priori',
+                'Probabilidade a posteriori',
+                'Verossimilhança',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(Doente) = 2% é a probabilidade a priori, a crença inicial antes do teste.'
+        },
+        {
+            id: 183,
+            pergunta: 'P(Doente|Positivo) = 16,2% é um exemplo de:',
+            opcoes: [
+                'Probabilidade a posteriori',
+                'Probabilidade a priori',
+                'Verossimilhança',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(Doente|Positivo) = 16,2% é a probabilidade a posteriori, a crença atualizada após o teste positivo.'
+        },
+        {
+            id: 184,
+            pergunta: 'P(Positivo|Doente) = 95% é um exemplo de:',
+            opcoes: [
+                'Verossimilhança',
+                'Probabilidade a priori',
+                'Probabilidade a posteriori',
+                'Probabilidade total'
+            ],
+            correta: 0,
+            explicacao: 'P(Positivo|Doente) = 95% é a verossimilhança, a probabilidade do teste dar positivo dado que a pessoa está doente.'
+        },
+
+        // ---- Aplicações de Bayes (6 perguntas) ----
+        {
+            id: 185,
+            pergunta: 'Em um teste médico, o que P(Doente|Positivo) representa?',
+            opcoes: [
+                'A probabilidade de a pessoa estar doente dado que o teste deu positivo',
+                'A probabilidade de o teste dar positivo dado que a pessoa está doente',
+                'A probabilidade de a pessoa estar saudável',
+                'A probabilidade de o teste dar negativo'
+            ],
+            correta: 0,
+            explicacao: 'P(Doente|Positivo) é a probabilidade de a pessoa estar doente, dado que o teste deu positivo. É o que pacientes e médicos realmente querem saber.'
         },
         {
             id: 186,
-            pergunta: 'A distribuição t-Student é usada quando:',
+            pergunta: 'Em um filtro de spam, P(Spam|Oferta) representa:',
             opcoes: [
-                'O desvio padrão populacional (σ) é desconhecido',
-                'O desvio padrão populacional é conhecido',
-                'A amostra é grande (n ≥ 30)',
-                'Os dados são categóricos'
+                'A probabilidade de um e-mail ser spam dado que contém a palavra "oferta"',
+                'A probabilidade de um e-mail conter "oferta" dado que é spam',
+                'A probabilidade de um e-mail ser normal',
+                'A probabilidade de um e-mail não conter "oferta"'
             ],
             correta: 0,
-            explicacao: 'A t-Student é usada quando o desvio padrão populacional é desconhecido.'
+            explicacao: 'P(Spam|Oferta) é a probabilidade de um e-mail ser spam, dado que contém a palavra "oferta".'
         },
         {
             id: 187,
-            pergunta: 'Qual é o parâmetro da distribuição t-Student?',
+            pergunta: 'Em uma fábrica, P(M₁|Defeito) representa:',
             opcoes: [
-                'ν (graus de liberdade)',
-                'μ (média)',
-                'σ (desvio padrão)',
-                'λ (lambda)'
+                'A probabilidade de a peça ter sido produzida pela Máquina 1, dado que é defeituosa',
+                'A probabilidade de a peça ser defeituosa, dado que foi produzida pela Máquina 1',
+                'A probabilidade de a peça ser produzida pela Máquina 1',
+                'A probabilidade de a peça ser defeituosa'
             ],
             correta: 0,
-            explicacao: 'O parâmetro da t-Student é ν (graus de liberdade).'
+            explicacao: 'P(M₁|Defeito) é a probabilidade de a peça ter sido produzida pela Máquina 1, dado que é defeituosa.'
         },
         {
             id: 188,
-            pergunta: 'Os graus de liberdade (ν) na t-Student são calculados como:',
+            pergunta: 'Por que o Teorema de Bayes é importante na medicina?',
             opcoes: [
-                'ν = n - 1',
-                'ν = n',
-                'ν = n + 1',
-                'ν = 2n'
+                'Permite calcular a probabilidade real de uma doença dado um resultado de teste, considerando a prevalência da doença',
+                'Substitui a necessidade de testes',
+                'Garante 100% de precisão nos diagnósticos',
+                'Ignora a prevalência da doença'
             ],
             correta: 0,
-            explicacao: 'Os graus de liberdade são ν = n - 1.'
+            explicacao: 'O Teorema de Bayes é crucial na medicina porque permite calcular a probabilidade real de uma doença dado um resultado de teste, considerando a prevalência da doença na população.'
         },
         {
             id: 189,
-            pergunta: 'Comparada à normal padrão, a distribuição t-Student tem:',
+            pergunta: 'O que acontece com P(Doente|Positivo) quando a doença é muito rara (P(Doente) muito pequena)?',
             opcoes: [
-                'Caudas mais largas (mais dispersa)',
-                'Caudas mais estreitas (menos dispersa)',
-                'A mesma forma que a normal',
-                'Forma diferente sem caudas'
+                'P(Doente|Positivo) também será pequena, mesmo com alta sensibilidade do teste',
+                'P(Doente|Positivo) será alta, independentemente da raridade',
+                'P(Doente|Positivo) será igual à sensibilidade do teste',
+                'P(Doente|Positivo) será igual à especificidade do teste'
             ],
             correta: 0,
-            explicacao: 'A t-Student tem caudas mais largas que a normal, especialmente para ν pequeno.'
+            explicacao: 'Quando a doença é muito rara, P(Doente|Positivo) será pequena, mesmo com alta sensibilidade, porque a maioria dos positivos será falsos positivos.'
         },
         {
             id: 190,
-            pergunta: 'O que acontece com a t-Student quando ν → ∞?',
+            pergunta: 'Em um filtro de spam, P(Spam) = 10%, P(Oferta|Spam) = 90%, P(Oferta|Normal) = 5%. Qual é P(Spam|Oferta)?',
             opcoes: [
-                'Aproxima-se da normal padrão',
-                'Aproxima-se da binomial',
-                'Aproxima-se da Poisson',
-                'Aproxima-se da exponencial'
+                '66,7%',
+                '90%',
+                '10%',
+                '5%'
             ],
             correta: 0,
-            explicacao: 'Quando ν → ∞, a t-Student se aproxima da normal padrão.'
+            explicacao: 'P(Oferta) = 0,90×0,10 + 0,05×0,90 = 0,135. P(Spam|Oferta) = 0,90×0,10 / 0,135 = 0,09 / 0,135 = 0,6667 = 66,7%.'
         },
+
+        // ---- Erros Comuns e Interpretação (6 perguntas) ----
         {
             id: 191,
-            pergunta: 'Para n = 10 (ν = 9), qual é o valor crítico t para IC 95% (bicaudal)?',
+            pergunta: 'Qual é o erro mais comum ao interpretar P(A|B)?',
             opcoes: [
-                '2,262',
-                '1,960',
-                '1,645',
-                '2,58'
+                'Confundir P(A|B) com P(B|A)',
+                'Pensar que P(A|B) = P(A) + P(B)',
+                'Pensar que P(A|B) = P(A) × P(B)',
+                'Pensar que P(A|B) = 1 − P(A)'
             ],
             correta: 0,
-            explicacao: 'Para ν = 9 e 95% bicaudal, t = 2,262.'
+            explicacao: 'O erro mais comum é confundir P(A|B) com P(B|A). São probabilidades diferentes! O Teorema de Bayes é a ferramenta correta para relacioná-las.'
         },
         {
             id: 192,
-            pergunta: 'Para n = 10 (ν = 9), compare t_0,975 com Z_0,975 (1,96). O que observamos?',
+            pergunta: 'A probabilidade de uma pessoa ter uma doença dado que o teste deu positivo é:',
             opcoes: [
-                't = 2,262 > 1,96 (intervalo mais largo)',
-                't = 1,96 = Z (iguais)',
-                't = 1,645 < 1,96 (intervalo mais estreito)',
-                't = 2,58 > 1,96 (intervalo mais largo)'
+                'Geralmente menor que a sensibilidade do teste quando a doença é rara',
+                'Sempre igual à sensibilidade do teste',
+                'Sempre maior que a sensibilidade do teste',
+                'Independente da prevalência da doença'
             ],
             correta: 0,
-            explicacao: 't = 2,262 > 1,96, indicando que a t-Student produz intervalos mais largos.'
+            explicacao: 'Quando a doença é rara, P(Doente|Positivo) é geralmente menor que a sensibilidade do teste, devido aos falsos positivos.'
         },
         {
             id: 193,
-            pergunta: 'A t-Student é uma distribuição:',
+            pergunta: 'O que o Teorema de Bayes nos ensina sobre atualização de crenças?',
             opcoes: [
-                'Simétrica em torno de 0',
-                'Assimétrica à direita',
-                'Assimétrica à esquerda',
-                'Não tem eixo de simetria'
+                'Devemos atualizar nossas crenças à medida que nova informação chega, ponderando a evidência corretamente',
+                'Devemos ignorar novas informações',
+                'Devemos sempre manter nossas crenças iniciais',
+                'A evidência não deve influenciar nossas crenças'
             ],
             correta: 0,
-            explicacao: 'A t-Student é simétrica em torno de 0, assim como a normal padrão.'
+            explicacao: 'O Teorema de Bayes nos ensina a atualizar nossas crenças à medida que nova informação chega, ponderando a evidência corretamente.'
         },
         {
             id: 194,
-            pergunta: 'No Excel, qual função encontra o valor t crítico bicaudal?',
+            pergunta: 'Se P(A) = 0,01, P(B|A) = 0,99 e P(B) = 0,02, qual é P(A|B)?',
             opcoes: [
-                '=INV.T(probabilidade; gl)',
-                '=INV.T.BC(probabilidade; gl)',
-                '=DIST.T(t; gl; caudas)',
-                '=INV.NORMP(probabilidade)'
+                '0,01 × 0,99 / 0,02 = 0,495 = 49,5%',
+                '0,01 × 0,02 / 0,99 = 0,0002 = 0,02%',
+                '0,99 / 0,02 = 49,5 = 4950%',
+                '0,01 / 0,02 = 0,5 = 50%'
             ],
             correta: 0,
-            explicacao: '=INV.T(probabilidade; gl) encontra o t crítico bicaudal.'
+            explicacao: 'P(A|B) = [P(B|A) × P(A)] / P(B) = [0,99 × 0,01] / 0,02 = 0,0099 / 0,02 = 0,495 = 49,5%.'
         },
         {
             id: 195,
-            pergunta: 'No Excel, qual função calcula a probabilidade t acumulada?',
+            pergunta: 'Qual é a importância do Teorema de Bayes na inteligência artificial?',
             opcoes: [
-                '=DIST.T(t; gl; caudas)',
-                '=DIST.T.BC(t; gl; caudas)',
-                '=INV.T(probabilidade; gl)',
-                '=INV.NORMP(probabilidade)'
+                'Permite que sistemas aprendam e atualizem suas crenças com novos dados',
+                'Substitui todos os algoritmos de IA',
+                'Garante 100% de precisão em todas as predições',
+                'Não tem aplicação em IA'
             ],
             correta: 0,
-            explicacao: '=DIST.T(t; gl; caudas) calcula a probabilidade t acumulada.'
+            explicacao: 'O Teorema de Bayes é fundamental em IA porque permite que sistemas aprendam e atualizem suas crenças à medida que novos dados são observados.'
         },
         {
             id: 196,
-            pergunta: 'No Python, qual função encontra o valor t crítico com scipy?',
+            pergunta: 'O Teorema de Bayes é usado para:',
             opcoes: [
-                't.ppf(probabilidade, ν)',
-                't.cdf(t, ν)',
-                't.pdf(t, ν)',
-                't.rvs(ν)'
+                'Atualizar probabilidades com nova informação',
+                'Calcular apenas probabilidades simples',
+                'Determinar a certeza absoluta de eventos',
+                'Ignorar informações anteriores'
             ],
             correta: 0,
-            explicacao: 't.ppf(probabilidade, ν) encontra o valor t crítico.'
-        },
-        {
-            id: 197,
-            pergunta: 'No Python, qual função calcula a probabilidade t acumulada com scipy?',
-            opcoes: [
-                't.cdf(t, ν)',
-                't.ppf(probabilidade, ν)',
-                't.pdf(t, ν)',
-                't.rvs(ν)'
-            ],
-            correta: 0,
-            explicacao: 't.cdf(t, ν) calcula a probabilidade t acumulada.'
-        },
-        {
-            id: 198,
-            pergunta: 'A t-Student é usada para:',
-            opcoes: [
-                'Amostras pequenas (n < 30) com σ desconhecido',
-                'Amostras grandes com σ conhecido',
-                'Contagem de eventos raros',
-                'Dados categóricos'
-            ],
-            correta: 0,
-            explicacao: 'A t-Student é especialmente usada para amostras pequenas (n < 30) com σ desconhecido.'
-        },
-        {
-            id: 199,
-            pergunta: 'Por que William Gosset usou o pseudônimo "Student"?',
-            opcoes: [
-                'A cervejaria Guinness não permitia que funcionários publicassem com seu nome real',
-                'Ele queria homenagear seus alunos',
-                'Era um nome fictício para proteger sua identidade',
-                'Ele não tinha formação acadêmica'
-            ],
-            correta: 0,
-            explicacao: 'Gosset usou "Student" porque a Guinness não permitia que funcionários publicassem com seu nome real.'
-        },
-        {
-            id: 200,
-            pergunta: 'A média da distribuição t-Student é:',
-            opcoes: [
-                '0 (para ν > 1)',
-                '1',
-                'ν',
-                'Não existe'
-            ],
-            correta: 0,
-            explicacao: 'A média da t-Student é 0 para ν > 1.'
-        },
-        {
-            id: 201,
-            pergunta: 'Quanto menor o grau de liberdade (ν), a t-Student é:',
-            opcoes: [
-                'Mais dispersa (caudas mais largas)',
-                'Menos dispersa (caudas mais estreitas)',
-                'Igual à normal',
-                'Mais concentrada no centro'
-            ],
-            correta: 0,
-            explicacao: 'Quanto menor ν, mais dispersa é a t-Student, com caudas mais largas.'
-        },
-        {
-            id: 202,
-            pergunta: 'Para ν = 30, a t-Student é praticamente igual à:',
-            opcoes: [
-                'Normal padrão',
-                'Binomial',
-                'Poisson',
-                'Exponencial'
-            ],
-            correta: 0,
-            explicacao: 'Para ν ≥ 30, a t-Student é praticamente igual à normal padrão.'
+            explicacao: 'O Teorema de Bayes é usado para atualizar probabilidades com nova informação, refinando nossas estimativas à medida que mais dados são observados.'
         }
     ];
 
     // ============================================
-    // COMBINA TODAS AS PERGUNTAS (170+ no total)
+    // COMBINA TODAS AS PERGUNTAS (160+ no total)
     // ============================================
     const TODAS_PERGUNTAS = [
         ...PERGUNTAS_ANTERIORES,
@@ -2152,6 +2063,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ============================================
+    // FUNÇÃO PARA SELECIONAR 6 DO MÓDULO 6 + 4 DOS ANTERIORES
+    // ============================================
+    function selecionarPerguntas() {
+        // Separa as perguntas por módulo
+        const perguntasModulo6 = PERGUNTAS_PREPARADAS.filter(p => p.id >= 101 && p.id <= 196);
+        const perguntasAnteriores = PERGUNTAS_PREPARADAS.filter(p => p.id >= 1 && p.id <= 64);
+
+        // Embaralha cada grupo
+        const mod6Embaralhadas = shuffleArray([...perguntasModulo6]);
+        const anterioresEmbaralhadas = shuffleArray([...perguntasAnteriores]);
+
+        // Seleciona 6 do módulo 6 e 4 dos anteriores
+        const selecionadas = [
+            ...mod6Embaralhadas.slice(0, 6),
+            ...anterioresEmbaralhadas.slice(0, 4)
+        ];
+
+        // Embaralha a ordem final
+        return shuffleArray(selecionadas);
+    }
+
+    // ============================================
     // ESTADO DO EXERCÍCIO
     // ============================================
     const state = {
@@ -2196,11 +2129,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return arr;
     }
 
-    function selecionarPerguntas() {
-        const perguntasEmbaralhadas = shuffle(PERGUNTAS_PREPARADAS);
-        return perguntasEmbaralhadas.slice(0, 10);
-    }
-
     function iniciarExercicio() {
         state.perguntasExibidas = selecionarPerguntas();
         state.respostas = [];
@@ -2231,6 +2159,10 @@ document.addEventListener('DOMContentLoaded', function() {
             card.id = `pergunta-${index}`;
             card.dataset.index = index;
 
+            // Identifica se é do módulo 6 ou anterior
+            const isModulo6 = pergunta.id >= 101 && pergunta.id <= 196;
+            const topicLabel = isModulo6 ? 'Módulo 6' : 'Revisão';
+
             const opcoesHTML = pergunta.opcoes.map((opcao, i) => {
                 const letra = letras[i];
                 return `
@@ -2244,7 +2176,7 @@ document.addEventListener('DOMContentLoaded', function() {
             card.innerHTML = `
                 <div class="exercise-header">
                     <span class="exercise-number">Pergunta ${index + 1} de 10</span>
-                    <span class="exercise-topic">Módulo 6</span>
+                    <span class="exercise-topic ${isModulo6 ? 'mod6' : 'revisao'}">${topicLabel}</span>
                 </div>
                 <div class="exercise-question">${pergunta.pergunta}</div>
                 <div class="exercise-options">
@@ -2396,7 +2328,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (state.aprovado) {
             window.location.href = '../modulo7/aula1.html';
         } else {
-            alert('Você precisa ser aprovado para avançar!');
+            alert('Você precisa ser aprovado (7 acertos) para avançar!');
         }
     });
 
@@ -2405,9 +2337,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     iniciarExercicio();
 
-    console.log('📝 Exercícios - Módulo 6 (Distribuições de Probabilidade) carregados!');
-    console.log(`📚 ${TODAS_PERGUNTAS.length} perguntas disponíveis (170+ no total)`);
+    console.log('📝 Exercícios - Módulo 6 (Probabilidade) carregados!');
+    console.log(`📚 ${TODAS_PERGUNTAS.length} perguntas disponíveis (160+ no total)`);
     console.log(`📊 40% Módulos anteriores (${PERGUNTAS_ANTERIORES.length}) + 60% Módulo 6 (${PERGUNTAS_MODULO6.length})`);
     console.log('🎯 Exibe 10 aleatórias por tentativa | Aprovação: 70% (7 acertos)');
+    console.log('📋 Distribuição: 6 perguntas do Módulo 6 + 4 dos módulos anteriores');
     console.log('🔄 Opções embaralhadas a cada tentativa!');
 });

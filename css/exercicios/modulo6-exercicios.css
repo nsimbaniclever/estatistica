@@ -1,5 +1,5 @@
 /* ============================================
-   EXERCÍCIOS - MÓDULO 6 (DISTRIBUIÇÕES DE PROBABILIDADE)
+   EXERCÍCIOS - MÓDULO 6 (PROBABILIDADE)
    Estilos específicos para a página de exercícios
    ============================================ */
 
@@ -166,10 +166,19 @@
 
 .exercise-topic {
     font-size: 0.75rem;
-    color: var(--gray-400);
-    background: var(--gray-100);
     padding: 2px 12px;
     border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.exercise-topic.mod6 {
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.exercise-topic.revisao {
+    color: var(--gray-500);
+    background: var(--gray-100);
 }
 
 .exercise-question {
