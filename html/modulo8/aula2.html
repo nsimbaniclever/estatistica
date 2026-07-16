@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Aula 2: Distribuição Bernoulli | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo8/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #bar1{width: 10%;}
+        #bar2{width: 30%;}
+        #bar3{width: 50%;}
+        #bar4{width: 70%;}
+        #bar5{width: 90%;}
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Distribuição <span class="highlight">Bernoulli</span></h1>
+                <p class="aula-subtitle">
+                    O alicerce de todas as distribuições discretas — o experimento de sucesso ou falha
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 8 - Distribuições de Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            REVISÃO RÁPIDA
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida</h2>
+
+                <p>
+                    Antes de iniciarmos, vamos relembrar os conceitos que vamos usar:
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔢</span>
+                        <h4>Variável Aleatória Discreta</h4>
+                        <p>
+                            Assume <strong>valores contáveis</strong> (0, 1, 2, 3, ...).
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> Número de caras em lançamentos
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📊</span>
+                        <h4>Função de Probabilidade</h4>
+                        <p>
+                            <strong>f(x) = P(X = x)</strong> — soma de todas as probabilidades = 1
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> f(0)=1/4, f(1)=1/2, f(2)=1/4
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Distribuição de Probabilidade</h4>
+                        <p>
+                            <strong>Modelo matemático</strong> que descreve como as probabilidades 
+                            se distribuem entre os valores.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
+                    <p>
+                        <em>"Como modelamos um experimento com apenas dois resultados possíveis?"</em>
+                    </p>
+                    <p>
+                        A <strong>Distribuição Bernoulli</strong> é a mais simples de todas as 
+                        distribuições de probabilidade. Ela descreve um <strong>único experimento</strong> 
+                        com apenas <strong>dois resultados</strong> possíveis: <strong>sucesso</strong> 
+                        ou <strong>falha</strong>.
+                    </p>
+                    <p>
+                        <strong>Exemplo:</strong> Lançar uma moeda → cara (sucesso) ou coroa (falha).<br>
+                        <strong>Exemplo:</strong> Teste de qualidade → peça boa (sucesso) ou defeituosa (falha).
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            O QUE É A DISTRIBUIÇÃO BERNOULLI?
+            ======================================== -->
+            <section id="o-que-e" class="aula-section">
+                <h2>📌 O Que é a Distribuição Bernoulli?</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        Uma variável aleatória <strong>X</strong> segue uma <strong>distribuição 
+                        Bernoulli</strong> com parâmetro <strong>p</strong> (0 ≤ p ≤ 1) se ela 
+                        assume apenas dois valores:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>X = 1</strong> (sucesso) com probabilidade <strong>p</strong></p>
+                        <p><strong>X = 0</strong> (falha) com probabilidade <strong>1 − p</strong></p>
+                    </div>
+                    <p>
+                        Notação:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>X ~ Bernoulli(p)</strong></p>
+                    </div>
+                    <p class="explicacao">
+                        💡 <strong>Leitura:</strong> "A variável X segue uma distribuição Bernoulli 
+                        com probabilidade de sucesso p."
+                    </p>
+                </div>
+
+                <div class="analogia-box">
+                    <h4>🎯 Analogia</h4>
+                    <p>
+                        Imagine uma <strong>caixa de presente</strong> que pode estar:
+                    </p>
+                    <ul>
+                        <li><strong>X = 1:</strong> com presente (sucesso)</li>
+                        <li><strong>X = 0:</strong> vazia (falha)</li>
+                    </ul>
+                    <p>
+                        O parâmetro <strong>p</strong> é a <strong>probabilidade</strong> de a caixa 
+                        conter um presente.
+                    </p>
+                    <p>
+                        Se p = 0,7, então 70% das caixas têm presente e 30% estão vazias.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            FUNÇÃO DE PROBABILIDADE
+            ======================================== -->
+            <section id="funcao" class="aula-section">
+                <h2>📐 Função de Probabilidade da Bernoulli</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Fórmula</h4>
+                    <p>
+                        A função de probabilidade da distribuição Bernoulli é:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(X = x) = p<sup>x</sup> × (1 − p)<sup>1−x</sup></strong></p>
+                    </div>
+                    <p>
+                        Para <strong>x = 0</strong> ou <strong>x = 1</strong>.
+                    </p>
+                    <p>
+                        Isso significa:
+                    </p>
+                    <ul>
+                        <li><strong>P(X = 1)</strong> = p (sucesso)</li>
+                        <li><strong>P(X = 0)</strong> = 1 − p (falha)</li>
+                    </ul>
+                </div>
+
+                <h3>📊 Exemplo: Lançamento de uma Moeda</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Lançar uma moeda uma vez.
+                    </p>
+                    <p>
+                        <strong>X</strong> = 1 se sair cara, 0 se sair coroa.
+                    </p>
+                    <p>
+                        <strong>p</strong> = probabilidade de sair cara = 0,5
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>Resultado</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>Cara</td>
+                                    <td>0,5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0</strong></td>
+                                    <td>Coroa</td>
+                                    <td>0,5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> P(X=1) + P(X=0) = 0,5 + 0,5 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>X ~ Bernoulli(0,5)</strong> — moeda justa
+                    </p>
+                </div>
+
+                <h3>📊 Exemplo: Moeda Viciada</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Lançar uma moeda viciada onde a probabilidade 
+                        de sair cara é 0,7.
+                    </p>
+                    <p>
+                        <strong>X</strong> = 1 se sair cara, 0 se sair coroa.
+                    </p>
+                    <p>
+                        <strong>p</strong> = 0,7
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>Resultado</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>Cara</td>
+                                    <td>0,7</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0</strong></td>
+                                    <td>Coroa</td>
+                                    <td>0,3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> 0,7 + 0,3 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>X ~ Bernoulli(0,7)</strong> — moeda viciada
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CARACTERÍSTICAS DA BERNOULLI
+            ======================================== -->
+            <section id="caracteristicas" class="aula-section">
+                <h2>📊 Características da Distribuição Bernoulli</h2>
+
+                <p>
+                    A distribuição Bernoulli é caracterizada por <strong>apenas um parâmetro</strong>:
+                    a probabilidade de sucesso <strong>p</strong>.
+                </p>
+
+                <div class="caracteristicas-grid">
+                    <div class="caracteristica-card">
+                        <span class="caracteristica-icon">📐</span>
+                        <h4>Parâmetro</h4>
+                        <p>
+                            <strong>p</strong> = probabilidade de sucesso (0 ≤ p ≤ 1)
+                        </p>
+                        <div class="caracteristica-detalhe">
+                            <p><strong>Exemplos:</strong></p>
+                            <ul>
+                                <li>p = 0,5 → moeda justa</li>
+                                <li>p = 0,7 → moeda viciada</li>
+                                <li>p = 0,1 → evento raro</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="caracteristica-card">
+                        <span class="caracteristica-icon">📊</span>
+                        <h4>Média (Esperança)</h4>
+                        <div class="formula-destaque">
+                            <p><strong>E(X) = p</strong></p>
+                        </div>
+                        <div class="caracteristica-detalhe">
+                            <p><strong>Exemplo:</strong> Se p = 0,7, em média, 70% dos resultados são sucessos.</p>
+                        </div>
+                    </div>
+
+                    <div class="caracteristica-card">
+                        <span class="caracteristica-icon">📐</span>
+                        <h4>Variância</h4>
+                        <div class="formula-destaque">
+                            <p><strong>Var(X) = p × (1 − p)</strong></p>
+                        </div>
+                        <div class="caracteristica-detalhe">
+                            <p><strong>Exemplo:</strong> Se p = 0,5, Var(X) = 0,5 × 0,5 = 0,25</p>
+                        </div>
+                    </div>
+
+                    <div class="caracteristica-card">
+                        <span class="caracteristica-icon">📏</span>
+                        <h4>Desvio Padrão</h4>
+                        <div class="formula-destaque">
+                            <p><strong>σ = √(p × (1 − p))</strong></p>
+                        </div>
+                        <div class="caracteristica-detalhe">
+                            <p><strong>Exemplo:</strong> Se p = 0,5, σ = √(0,25) = 0,5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Interpretação</h4>
+                    <ul>
+                        <li>
+                            <strong>Média p:</strong> Se você repetir o experimento muitas vezes, 
+                            a proporção de sucessos será aproximadamente p.
+                        </li>
+                        <li>
+                            <strong>Variância p(1−p):</strong> É máxima quando p = 0,5 (máxima incerteza) 
+                            e mínima quando p = 0 ou p = 1 (certeza).
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            MUITOS EXEMPLOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>📊 MUITOS Exemplos da Distribuição Bernoulli</h2>
+
+                <p>
+                    A distribuição Bernoulli aparece em <strong>inúmeras situações</strong> do dia a dia. 
+                    Vamos ver muitos exemplos!
+                </p>
+
+                <h3>🔢 Exemplos com p Conhecido</h3>
+
+                <div class="exemplos-grid">
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">1</span>
+                        <h4>🪙 Moeda</h4>
+                        <p><strong>X</strong> = 1 se cara, 0 se coroa</p>
+                        <p><strong>p</strong> = 0,5 (moeda justa)</p>
+                        <p><strong>X ~ Bernoulli(0,5)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">2</span>
+                        <h4>🎲 Dado</h4>
+                        <p><strong>X</strong> = 1 se sair 6, 0 caso contrário</p>
+                        <p><strong>p</strong> = 1/6 ≈ 0,1667</p>
+                        <p><strong>X ~ Bernoulli(1/6)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">3</span>
+                        <h4>🃏 Baralho</h4>
+                        <p><strong>X</strong> = 1 se tirar um Rei, 0 caso contrário</p>
+                        <p><strong>p</strong> = 4/52 = 1/13 ≈ 0,0769</p>
+                        <p><strong>X ~ Bernoulli(1/13)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">4</span>
+                        <h4>🏭 Controle de Qualidade</h4>
+                        <p><strong>X</strong> = 1 se peça é defeituosa, 0 se boa</p>
+                        <p><strong>p</strong> = 0,02 (2% de defeito)</p>
+                        <p><strong>X ~ Bernoulli(0,02)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">5</span>
+                        <h4>👶 Nascimento</h4>
+                        <p><strong>X</strong> = 1 se nasce menina, 0 se menino</p>
+                        <p><strong>p</strong> ≈ 0,488 (probabilidade de nascer menina)</p>
+                        <p><strong>X ~ Bernoulli(0,488)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">6</span>
+                        <h4>📊 Pesquisa</h4>
+                        <p><strong>X</strong> = 1 se vota no candidato A, 0 caso contrário</p>
+                        <p><strong>p</strong> = 0,45 (45% de intenção de voto)</p>
+                        <p><strong>X ~ Bernoulli(0,45)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">7</span>
+                        <h4>🏥 Diagnóstico</h4>
+                        <p><strong>X</strong> = 1 se teste é positivo, 0 se negativo</p>
+                        <p><strong>p</strong> = 0,95 (sensibilidade do teste)</p>
+                        <p><strong>X ~ Bernoulli(0,95)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">8</span>
+                        <h4>📱 Clique em Anúncio</h4>
+                        <p><strong>X</strong> = 1 se clica, 0 se não clica</p>
+                        <p><strong>p</strong> = 0,03 (taxa de clique de 3%)</p>
+                        <p><strong>X ~ Bernoulli(0,03)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">9</span>
+                        <h4>💊 Efeito de Medicamento</h4>
+                        <p><strong>X</strong> = 1 se paciente melhora, 0 se não melhora</p>
+                        <p><strong>p</strong> = 0,8 (80% de eficácia)</p>
+                        <p><strong>X ~ Bernoulli(0,8)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">10</span>
+                        <h4>🌤️ Previsão do Tempo</h4>
+                        <p><strong>X</strong> = 1 se chove, 0 se não chove</p>
+                        <p><strong>p</strong> = 0,3 (30% de chance de chuva)</p>
+                        <p><strong>X ~ Bernoulli(0,3)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">11</span>
+                        <h4>🚦 Semáforo</h4>
+                        <p><strong>X</strong> = 1 se está verde, 0 se está vermelho</p>
+                        <p><strong>p</strong> = 0,6 (60% do tempo está verde)</p>
+                        <p><strong>X ~ Bernoulli(0,6)</strong></p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">12</span>
+                        <h4>🎯 Arremesso</h4>
+                        <p><strong>X</strong> = 1 se acerta a cesta, 0 se erra</p>
+                        <p><strong>p</strong> = 0,75 (75% de acerto)</p>
+                        <p><strong>X ~ Bernoulli(0,75)</strong></p>
+                    </div>
+                </div>
+
+                <h3>📊 Comparação: Diferentes Valores de p</h3>
+
+                <!-- COMPARAÇÃO: DIFERENTES VALORES DE p -->
+<div class="comparacao-p-box">
+    <h4>📊 Comparação: Diferentes Valores de p</h4>
+    
+    <div class="comparacao-p-grid">
+        <!-- p = 0,1 -->
+        <div class="p-item">
+            <div class="p-linha">
+                <span class="p-rotulo">p = 0,1</span>
+                <div class="p-barra-track">
+                    <div class="p-barra" id="bar1">
+                    </div>
+                </div>
+                <span class="p-valor">10%</span>
+            </div>
+            <span class="p-desc">Evento raro</span>
+        </div>
+
+        <!-- p = 0,3 -->
+        <div class="p-item">
+            <div class="p-linha">
+                <span class="p-rotulo">p = 0,3</span>
+                <div class="p-barra-track">
+                    <div class="p-barra" id="bar2"></div>
+                </div>
+                <span class="p-valor">30%</span>
+            </div>
+            <span class="p-desc">Desfavorável</span>
+        </div>
+
+        <!-- p = 0,5 -->
+        <div class="p-item">
+            <div class="p-linha">
+                <span class="p-rotulo">p = 0,5</span>
+                <div class="p-barra-track">
+                    <div class="p-barra" id="bar3"></div>
+                </div>
+                <span class="p-valor">50%</span>
+            </div>
+            <span class="p-desc">Máxima incerteza</span>
+        </div>
+
+        <!-- p = 0,7 -->
+        <div class="p-item">
+            <div class="p-linha">
+                <span class="p-rotulo">p = 0,7</span>
+                <div class="p-barra-track">
+                    <div class="p-barra" id="bar4"></div>
+                </div>
+                <span class="p-valor">70%</span>
+            </div>
+            <span class="p-desc">Favorável</span>
+        </div>
+
+        <!-- p = 0,9 -->
+        <div class="p-item">
+            <div class="p-linha">
+                <span class="p-rotulo">p = 0,9</span>
+                <div class="p-barra-track">
+                    <div class="p-barra" id="bar5"></div>
+                </div>
+                <span class="p-valor">90%</span>
+            </div>
+            <span class="p-desc">Quase certeza</span>
+        </div>
+    </div>
+
+    <p class="comparacao-legenda">
+        💡 <strong>Quanto maior p, maior a probabilidade de sucesso.</strong> 
+        Quando p = 0,5, a incerteza é máxima (variância máxima).
+    </p>
+</div>
+            </section>
+
+            <!-- ========================================
+            CONEXÃO COM A BINOMIAL
+            ======================================== -->
+            <section id="conexao" class="aula-section">
+                <h2>🔗 Conexão com a Distribuição Binomial</h2>
+
+                <div class="conexao-box">
+                    <h4>📌 A Bernoulli é o Alicerce da Binomial</h4>
+                    <p>
+                        A <strong>Distribuição Bernoulli</strong> é um <strong>caso particular</strong> 
+                        da <strong>Distribuição Binomial</strong> quando o número de experimentos é 
+                        <strong>n = 1</strong>.
+                    </p>
+                    <div class="formula-destaque">
+                        <p><strong>Bernoulli(p) = Binomial(n=1, p)</strong></p>
+                    </div>
+                    <p>
+                        Ou seja, a Binomial é simplesmente a <strong>soma</strong> de n variáveis 
+                        Bernoulli independentes com o mesmo parâmetro p.
+                    </p>
+                    <div class="conexao-exemplo">
+                        <p><strong>Exemplo:</strong></p>
+                        <ul>
+                            <li>Lançar <strong>1</strong> moeda → <strong>Bernoulli</strong></li>
+                            <li>Lançar <strong>n</strong> moedas → <strong>Binomial</strong></li>
+                        </ul>
+                    </div>
+                    <p class="texto-legenda">
+                        💡 <strong>Na próxima aula:</strong> Vamos aprender a Distribuição Binomial, 
+                        que é a <strong>generalização</strong> da Bernoulli para <strong>n</strong> 
+                        experimentos independentes.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a aula sobre a Distribuição Bernoulli. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>O que é a Bernoulli</h4>
+                                <p>
+                                    É uma distribuição que modela um <strong>único experimento</strong> 
+                                    com <strong>dois resultados</strong>: sucesso (1) ou falha (0).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Função de Probabilidade</h4>
+                                <p>
+                                    <strong>P(X = 1) = p</strong> (sucesso)<br>
+                                    <strong>P(X = 0) = 1 − p</strong> (falha)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📊</span>
+                            <div>
+                                <h4>Características</h4>
+                                <p>
+                                    <strong>Média:</strong> E(X) = p<br>
+                                    <strong>Variância:</strong> Var(X) = p × (1 − p)<br>
+                                    <strong>Desvio:</strong> σ = √(p × (1 − p))
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔗</span>
+                            <div>
+                                <h4>Conexão com a Binomial</h4>
+                                <p>
+                                    A Bernoulli é o <strong>caso particular</strong> da Binomial 
+                                    quando <strong>n = 1</strong>. A Binomial é a <strong>soma</strong> 
+                                    de n variáveis Bernoulli.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-resumo-box">
+                        <h4>📊 Resumo da Bernoulli</h4>
+                        <div class="tabela-wrapper">
+                            <table class="tabela-resumo">
+                                <thead>
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Parâmetro</strong></td>
+                                        <td>p (0 ≤ p ≤ 1)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Valores</strong></td>
+                                        <td>0 (falha) e 1 (sucesso)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>P(X = 1)</strong></td>
+                                        <td>p</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>P(X = 0)</strong></td>
+                                        <td>1 − p</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Média</strong></td>
+                                        <td>p</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Variância</strong></td>
+                                        <td>p × (1 − p)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Notação</strong></td>
+                                        <td>X ~ Bernoulli(p)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A Distribuição Bernoulli é o átomo da probabilidade discreta. 
+                            Simples, mas poderosa — dela nascem todas as outras distribuições 
+                            que contam sucessos."</em>
+                        </p>
+                    </div>
+
+                    <div class="proximo-previa">
+                        <h4>🚀 Na Próxima Aula</h4>
+                        <p>
+                            Vamos estudar a <strong>Distribuição Binomial</strong> — a generalização 
+                            da Bernoulli para <strong>n experimentos independentes</strong>.
+                        </p>
+                        <p>
+                            <strong>Pergunta que vamos responder:</strong> 
+                            "Qual a probabilidade de obter k sucessos em n tentativas?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo8-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

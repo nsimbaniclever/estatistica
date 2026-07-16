@@ -1,0 +1,1743 @@
+/* ============================================
+   MÓDULO 8 - AULA 1: INTRODUÇÃO ÀS DISTRIBUIÇÕES DE PROBABILIDADE
+   Estilos específicos para a aula
+   ============================================ */
+
+.aula-container {
+    padding: 120px 0 60px;
+    min-height: 100vh;
+    background: var(--gray-50);
+}
+
+.aula-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.aula-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.aula-title .highlight {
+    color: var(--primary);
+}
+
+.aula-subtitle {
+    font-size: 1.15rem;
+    color: var(--gray-500);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+}
+
+.aula-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    flex-wrap: wrap;
+}
+
+.aula-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.aula-section {
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.aula-section:last-of-type {
+    border-bottom: none;
+}
+
+.aula-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.aula-section h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 30px 0 16px;
+}
+
+.aula-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 16px 0 8px;
+}
+
+.aula-section p {
+    color: var(--gray-600);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.aula-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.aula-section ul li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    color: var(--gray-600);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.aula-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.aula-section ul li strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   REVISÃO GRID
+   ============================================ */
+.revisao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.revisao-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.revisao-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.revisao-card .revisao-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.revisao-card h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.revisao-card p {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.revisao-card p strong {
+    color: var(--gray-800);
+}
+
+.revisao-card .revisao-exemplo {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.revisao-card .revisao-exemplo strong {
+    color: var(--gray-700);
+}
+
+/* ============================================
+   PERGUNTA MOTIVADORA
+   ============================================ */
+.pergunta-motivadora {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+}
+
+.pergunta-motivadora h4 {
+    color: var(--primary-light);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.pergunta-motivadora p {
+    color: var(--gray-300);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+.pergunta-motivadora p strong {
+    color: white;
+}
+
+.pergunta-motivadora p em {
+    color: var(--primary-light);
+}
+
+/* ============================================
+   DEFINIÇÃO FORMAL BOX
+   ============================================ */
+.definicao-formal-box {
+    background: #f0f4ff;
+    border: 2px solid #667eea;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+}
+
+.definicao-formal-box h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+.definicao-formal-box p {
+    font-size: 1rem;
+    color: var(--gray-700);
+    margin: 4px 0;
+}
+
+.definicao-formal-box p strong {
+    color: var(--gray-800);
+}
+
+.definicao-formal-box .formula-principal {
+    text-align: center;
+    padding: 12px;
+    background: white;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    margin: 8px 0;
+}
+
+.definicao-formal-box .formula-principal p {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+.definicao-formal-box .explicacao {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #fef3c7;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid #f59e0b;
+}
+
+.definicao-formal-box .explicacao strong {
+    color: #92400e;
+}
+
+/* ============================================
+   ANALOGIA BOX
+   ============================================ */
+.analogia-box {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.analogia-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.analogia-box p {
+    font-size: 0.98rem;
+    color: var(--gray-700);
+    margin: 4px 0;
+}
+
+.analogia-box p strong {
+    color: #92400e;
+}
+
+.analogia-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.analogia-box ul li {
+    padding: 4px 0 4px 24px;
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.analogia-box ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: #92400e;
+}
+
+.analogia-box ul li strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   CONEXÃO BOX
+   ============================================ */
+.conexao-box {
+    background: #f0f7ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.conexao-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.conexao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.conexao-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.conexao-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.conexao-item .conexao-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.conexao-item h4 {
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.conexao-item p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.conexao-item p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   SERVIÇOS GRID
+   ============================================ */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.servico-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.servico-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.servico-card .servico-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.servico-card h4 {
+    font-size: 1rem;
+    color: var(--gray-800);
+    margin: 0 0 6px 0;
+}
+
+.servico-card p {
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.servico-card p strong {
+    color: var(--gray-800);
+}
+
+.servico-card .servico-exemplo {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-top: 8px;
+    border-left: 3px solid var(--primary);
+    text-align: left;
+}
+
+.servico-card .servico-exemplo p {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.servico-card .servico-exemplo p strong {
+    color: var(--gray-700);
+}
+
+/* ============================================
+   INSIGHT BOX
+   ============================================ */
+.insight-box {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.insight-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.insight-box p {
+    font-size: 0.98rem;
+    color: var(--gray-700);
+    margin: 4px 0;
+}
+
+.insight-box p strong {
+    color: #92400e;
+}
+
+/* ============================================
+   APLICAÇÕES GRID
+   ============================================ */
+.aplicacoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.aplicacao-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.aplicacao-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.aplicacao-card .aplicacao-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.aplicacao-card h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 6px 0;
+}
+
+.aplicacao-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+.aplicacao-card ul li {
+    padding: 3px 0 3px 20px;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    position: relative;
+    text-align: left;
+}
+
+.aplicacao-card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+}
+
+/* ============================================
+   DIVISÃO PRINCIPAL BOX
+   ============================================ */
+.divisao-principal-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    border: 1px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.divisao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.divisao-item {
+    background: var(--gray-50);
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.divisao-item h4 {
+    font-size: 1.05rem;
+    color: var(--gray-800);
+    margin: 0 0 6px 0;
+}
+
+.divisao-item h4 .destaque-discreta {
+    color: #3b82f6;
+}
+
+.divisao-item h4 .destaque-continua {
+    color: #22c55e;
+}
+
+.divisao-item p {
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    margin: 4px 0;
+}
+
+.divisao-item .exemplo-divisao {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin: 6px 0;
+    border: 1px solid var(--gray-200);
+}
+
+.divisao-item .exemplo-divisao p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 0 0 4px 0;
+}
+
+.divisao-item .exemplo-divisao ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.divisao-item .exemplo-divisao ul li {
+    padding: 2px 0 2px 20px;
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.divisao-item .exemplo-divisao ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+}
+
+.divisao-item .caracteristica {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.divisao-item .distribuicoes-lista {
+    margin-top: 8px;
+}
+
+.divisao-item .distribuicoes-lista p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 0 0 4px 0;
+}
+
+.divisao-item .distribuicoes-lista ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.divisao-item .distribuicoes-lista ul li {
+    padding: 2px 0 2px 20px;
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.divisao-item .distribuicoes-lista ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+}
+
+.divisao-item .distribuicoes-lista ul li strong {
+    color: var(--gray-800);
+}
+
+.divisao-item.discreta {
+    border-left: 4px solid #3b82f6;
+}
+
+.divisao-item.continua {
+    border-left: 4px solid #22c55e;
+}
+
+/* ============================================
+   MAPA MENTAL BOX
+   ============================================ */
+.mapa-mental-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    border: 1px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.mapa-mental-box .mapa-nodo {
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.mapa-mental-box .mapa-nodo:hover {
+    transform: scale(1.02);
+}
+
+.mapa-mental-box .mapa-nodo.principal {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    margin-bottom: 16px;
+}
+
+.mapa-mental-box .mapa-nodo.principal h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+.mapa-mental-box .mapa-nodo.principal .mapa-sub {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    margin: 2px 0 0;
+}
+
+.mapa-mental-box .mapa-ramificacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mapa-mental-box .mapa-ramo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mapa-mental-box .mapa-nodo.secundario {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.mapa-mental-box .mapa-nodo.secundario.discreta {
+    background: #dbeafe;
+    border: 2px solid #3b82f6;
+}
+
+.mapa-mental-box .mapa-nodo.secundario.discreta h4 {
+    color: #1d4ed8;
+}
+
+.mapa-mental-box .mapa-nodo.secundario.continua {
+    background: #d1fae5;
+    border: 2px solid #22c55e;
+}
+
+.mapa-mental-box .mapa-nodo.secundario.continua h4 {
+    color: #065f46;
+}
+
+.mapa-mental-box .mapa-nodo.secundario h4 {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.mapa-mental-box .mapa-nodo.secundario p {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    margin: 2px 0 0;
+}
+
+.mapa-mental-box .mapa-filhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+.mapa-mental-box .mapa-nodo.terciario {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+    transition: var(--transition);
+}
+
+.mapa-mental-box .mapa-nodo.terciario:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.mapa-mental-box .mapa-nodo.terciario h5 {
+    font-size: 0.8rem;
+    color: var(--gray-800);
+    margin: 0;
+}
+
+.mapa-mental-box .mapa-nodo.terciario p {
+    font-size: 0.65rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.mapa-mental-box .mapa-nodo.terciario.destaque-normal {
+    background: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.mapa-mental-box .mapa-nodo.terciario.destaque-normal h5 {
+    color: #92400e;
+}
+
+/* ============================================
+   FLUXOGRAMA BOX
+   ============================================ */
+.fluxograma-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    border: 1px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.fluxograma-box h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+}
+
+.fluxo-item {
+    margin-top: 12px;
+}
+
+.fluxo-pergunta {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    text-align: center;
+    padding: 10px;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+}
+
+.fluxo-ramificacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.fluxo-opcao {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--gray-200);
+}
+
+.fluxo-opcao .fluxo-rotulo {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gray-200);
+    margin-bottom: 8px;
+}
+
+.fluxo-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fluxo-sub {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    border: 1px solid var(--gray-200);
+}
+
+.fluxo-sub span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+.fluxo-sub span strong {
+    color: var(--primary);
+}
+
+.fluxo-sub-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+    padding-left: 16px;
+}
+
+.fluxo-sub-opcoes span {
+    font-size: 0.82rem;
+}
+
+.fluxo-sub-opcoes span strong {
+    color: var(--primary);
+}
+
+/* ============================================
+   RESUMO FINAL
+   ============================================ */
+.resumo-final-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    border: 2px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.resumo-final-box p {
+    font-size: 1.02rem;
+    color: var(--gray-600);
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+.resumo-final-box p strong {
+    color: var(--gray-800);
+}
+
+.resumo-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.resumo-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--gray-50);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+}
+
+.resumo-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.resumo-item .resumo-item-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.resumo-item h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.resumo-item p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.resumo-item p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   TABELA RESUMO DIST
+   ============================================ */
+.tabela-resumo-box {
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border: 1px solid var(--gray-200);
+}
+
+.tabela-resumo-box h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+}
+
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.tabela-resumo-dist {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.tabela-resumo-dist thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-resumo-dist th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-resumo-dist td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+}
+
+.tabela-resumo-dist tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-resumo-dist tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-resumo-dist td:first-child {
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.tabela-resumo-dist td:nth-child(2) {
+    font-weight: 600;
+}
+
+.tabela-resumo-dist td:nth-child(2):contains("Discreta") {
+    color: #3b82f6;
+}
+
+.tabela-resumo-dist td:nth-child(2):contains("Contínua") {
+    color: #22c55e;
+}
+
+/* ============================================
+   MENSAGEM FINAL E PRÓXIMO
+   ============================================ */
+.mensagem-final {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.mensagem-final p {
+    font-size: 1.05rem;
+    color: var(--gray-300);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.mensagem-final p em {
+    color: var(--primary-light);
+}
+
+.proximo-previa {
+    background: #f0f7ff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 16px;
+    border: 2px solid #3b82f6;
+}
+
+.proximo-previa h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: #1d4ed8;
+}
+
+.proximo-previa p {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    margin: 4px 0;
+}
+
+.proximo-previa p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   NAVEGAÇÃO
+   ============================================ */
+.navegacao-aula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    min-width: 180px;
+    justify-content: center;
+    flex: 1;
+}
+
+.navegacao-aula .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    order: 1;
+}
+
+.navegacao-aula .btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.navegacao-aula .btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    order: 2;
+}
+
+.navegacao-aula .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+#btnIrExercicios {
+    background: var(--warning);
+}
+
+#btnIrExercicios:hover {
+    background: #d97706;
+}
+
+#btnProximaAula {
+    background: var(--success);
+}
+
+#btnProximaAula:hover {
+    background: #16a34a;
+}
+
+/* ============================================
+   PROGRESSO
+   ============================================ */
+.aula-progresso {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.progresso-texto span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progresso-track {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 1024px) {
+    .aula-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .aula-container {
+        padding: 100px 0 40px;
+    }
+
+    .aula-title {
+        font-size: 1.8rem;
+    }
+
+    .aula-subtitle {
+        font-size: 1rem;
+    }
+
+    .aula-meta {
+        gap: 16px;
+        font-size: 0.8rem;
+    }
+
+    .aula-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .aula-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .revisao-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .conexao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .aplicacoes-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .divisao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-mental-box .mapa-ramificacao {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .fluxo-ramificacao {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .navegacao-aula {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navegacao-aula .btn {
+        width: 100%;
+        min-width: unset;
+        flex: none;
+    }
+
+    .navegacao-aula .btn-secondary {
+        order: 2;
+    }
+
+    .navegacao-aula .btn-primary {
+        order: 1;
+    }
+
+    .definicao-formal-box {
+        padding: 16px 18px;
+    }
+
+    .definicao-formal-box .formula-principal p {
+        font-size: 1.1rem;
+    }
+
+    .resumo-final-box {
+        padding: 18px 20px;
+    }
+
+    .resumo-final-box p {
+        font-size: 0.95rem;
+    }
+
+    .resumo-item {
+        padding: 12px 14px;
+    }
+
+    .resumo-item h4 {
+        font-size: 0.88rem;
+    }
+
+    .resumo-item p {
+        font-size: 0.85rem;
+    }
+
+    .mensagem-final p {
+        font-size: 0.95rem;
+    }
+
+    .pergunta-motivadora {
+        padding: 16px 18px;
+    }
+
+    .pergunta-motivadora p {
+        font-size: 0.95rem;
+    }
+
+    .servico-card {
+        padding: 14px 16px;
+    }
+
+    .servico-card p {
+        font-size: 0.88rem;
+    }
+
+    .aplicacao-card {
+        padding: 12px 14px;
+    }
+
+    .aplicacao-card h4 {
+        font-size: 0.88rem;
+    }
+
+    .divisao-item {
+        padding: 14px 16px;
+    }
+
+    .divisao-item h4 {
+        font-size: 0.95rem;
+    }
+
+    .divisao-item p {
+        font-size: 0.88rem;
+    }
+
+    .divisao-item .exemplo-divisao ul li {
+        font-size: 0.78rem;
+    }
+
+    .divisao-item .distribuicoes-lista ul li {
+        font-size: 0.78rem;
+    }
+
+    .mapa-mental-box {
+        padding: 16px 18px;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario {
+        min-width: 60px;
+        padding: 4px 8px;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario h5 {
+        font-size: 0.7rem;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario p {
+        font-size: 0.6rem;
+    }
+
+    .analogia-box {
+        padding: 12px 16px;
+    }
+
+    .analogia-box p {
+        font-size: 0.92rem;
+    }
+
+    .analogia-box ul li {
+        font-size: 0.85rem;
+    }
+
+    .insight-box {
+        padding: 12px 14px;
+    }
+
+    .insight-box p {
+        font-size: 0.92rem;
+    }
+
+    .conexao-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .conexao-item .conexao-icon {
+        font-size: 1.4rem;
+    }
+
+    .conexao-item h4 {
+        font-size: 0.85rem;
+    }
+
+    .conexao-item p {
+        font-size: 0.82rem;
+    }
+
+    .fluxograma-box {
+        padding: 16px 18px;
+    }
+
+    .fluxograma-box h4 {
+        font-size: 0.88rem;
+    }
+
+    .fluxo-pergunta {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+
+    .fluxo-opcao {
+        padding: 10px 12px;
+    }
+
+    .fluxo-opcao .fluxo-rotulo {
+        font-size: 0.9rem;
+    }
+
+    .fluxo-sub span {
+        font-size: 0.8rem;
+    }
+
+    .fluxo-sub-opcoes span {
+        font-size: 0.78rem;
+    }
+
+    .tabela-resumo-dist {
+        font-size: 0.75rem;
+    }
+
+    .tabela-resumo-dist th,
+    .tabela-resumo-dist td {
+        padding: 4px 8px;
+    }
+
+    .proximo-previa {
+        padding: 12px 16px;
+    }
+
+    .proximo-previa h4 {
+        font-size: 0.88rem;
+    }
+
+    .proximo-previa p {
+        font-size: 0.88rem;
+    }
+
+    .tabela-resumo-box {
+        padding: 12px 14px;
+    }
+
+    .tabela-resumo-box h4 {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aula-title {
+        font-size: 1.5rem;
+    }
+
+    .aula-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+    }
+
+    .revisao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aplicacoes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .definicao-formal-box {
+        padding: 12px 14px;
+    }
+
+    .definicao-formal-box .formula-principal p {
+        font-size: 0.95rem;
+    }
+
+    .definicao-formal-box .explicacao {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .resumo-final-box {
+        padding: 14px 16px;
+    }
+
+    .resumo-final-box p {
+        font-size: 0.9rem;
+    }
+
+    .resumo-item {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .resumo-item .resumo-item-icon {
+        font-size: 1.2rem;
+    }
+
+    .resumo-item h4 {
+        font-size: 0.85rem;
+    }
+
+    .resumo-item p {
+        font-size: 0.82rem;
+    }
+
+    .mensagem-final {
+        padding: 14px 16px;
+    }
+
+    .mensagem-final p {
+        font-size: 0.88rem;
+    }
+
+    .navegacao-aula .btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .progresso-texto {
+        font-size: 0.75rem;
+    }
+
+    .pergunta-motivadora {
+        padding: 12px 14px;
+    }
+
+    .pergunta-motivadora h4 {
+        font-size: 0.8rem;
+    }
+
+    .pergunta-motivadora p {
+        font-size: 0.88rem;
+    }
+
+    .servico-card {
+        padding: 12px 14px;
+    }
+
+    .servico-card h4 {
+        font-size: 0.92rem;
+    }
+
+    .servico-card p {
+        font-size: 0.85rem;
+    }
+
+    .servico-card .servico-exemplo p {
+        font-size: 0.8rem;
+    }
+
+    .aplicacao-card {
+        padding: 10px 12px;
+    }
+
+    .aplicacao-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .aplicacao-card ul li {
+        font-size: 0.8rem;
+    }
+
+    .divisao-item {
+        padding: 12px 14px;
+    }
+
+    .divisao-item h4 {
+        font-size: 0.9rem;
+    }
+
+    .divisao-item p {
+        font-size: 0.85rem;
+    }
+
+    .divisao-item .exemplo-divisao ul li {
+        font-size: 0.75rem;
+    }
+
+    .divisao-item .distribuicoes-lista ul li {
+        font-size: 0.75rem;
+    }
+
+    .divisao-item .caracteristica {
+        font-size: 0.8rem;
+    }
+
+    .mapa-mental-box {
+        padding: 12px 14px;
+    }
+
+    .mapa-mental-box .mapa-nodo.principal h3 {
+        font-size: 0.95rem;
+    }
+
+    .mapa-mental-box .mapa-nodo.principal .mapa-sub {
+        font-size: 0.7rem;
+    }
+
+    .mapa-mental-box .mapa-nodo.secundario h4 {
+        font-size: 0.85rem;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario {
+        min-width: 50px;
+        padding: 3px 6px;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario h5 {
+        font-size: 0.65rem;
+    }
+
+    .mapa-mental-box .mapa-nodo.terciario p {
+        font-size: 0.55rem;
+    }
+
+    .analogia-box {
+        padding: 10px 12px;
+    }
+
+    .analogia-box p {
+        font-size: 0.85rem;
+    }
+
+    .analogia-box ul li {
+        font-size: 0.8rem;
+    }
+
+    .insight-box {
+        padding: 10px 12px;
+    }
+
+    .insight-box p {
+        font-size: 0.88rem;
+    }
+
+    .conexao-item {
+        padding: 10px 12px;
+    }
+
+    .conexao-item .conexao-icon {
+        font-size: 1.2rem;
+    }
+
+    .conexao-item h4 {
+        font-size: 0.82rem;
+    }
+
+    .conexao-item p {
+        font-size: 0.78rem;
+    }
+
+    .fluxograma-box {
+        padding: 12px 14px;
+    }
+
+    .fluxograma-box h4 {
+        font-size: 0.85rem;
+    }
+
+    .fluxo-pergunta {
+        font-size: 0.88rem;
+        padding: 6px 10px;
+    }
+
+    .fluxo-opcao {
+        padding: 8px 10px;
+    }
+
+    .fluxo-opcao .fluxo-rotulo {
+        font-size: 0.85rem;
+    }
+
+    .fluxo-sub {
+        padding: 6px 10px;
+    }
+
+    .fluxo-sub span {
+        font-size: 0.75rem;
+    }
+
+    .fluxo-sub-opcoes span {
+        font-size: 0.72rem;
+    }
+
+    .tabela-resumo-dist {
+        font-size: 0.65rem;
+    }
+
+    .tabela-resumo-dist th,
+    .tabela-resumo-dist td {
+        padding: 3px 6px;
+    }
+
+    .proximo-previa {
+        padding: 10px 12px;
+    }
+
+    .proximo-previa h4 {
+        font-size: 0.85rem;
+    }
+
+    .proximo-previa p {
+        font-size: 0.85rem;
+    }
+
+    .tabela-resumo-box {
+        padding: 10px 12px;
+    }
+
+    .tabela-resumo-box h4 {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 9 - Aula 4: Teste para Proporção (Uma Amostra) | EstatísticaLab</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo9/aula4.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+        #tab {
+            background: #dbeafe;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="aula3.html">Aula 03</a></li>
+                        <li><a href="#" class="active">Aula 04</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 05</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 10</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Teste para Proporção: <span class="highlight">Uma Amostra</span></h1>
+                <p class="aula-subtitle">
+                    Testando afirmações sobre a proporção populacional com dados categóricos
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 9 - Testes de Hipótese</span>
+                    <span>🔗 Pré-requisito: IC para Proporção</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Introdução — Testando uma Proporção</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        O <strong>teste para proporção</strong> é utilizado para testar uma afirmação
+                        sobre a <strong>proporção populacional</strong> (p) com base em uma amostra
+                        aleatória de dados categóricos.
+                    </p>
+                </div>
+
+                <h3>📋 Quando usar?</h3>
+                <ul>
+                    <li>Dados <strong>categóricos</strong> (sucesso/falha, sim/não, aprovado/reprovado)</li>
+                    <li>Amostra <strong>aleatória simples</strong> da população</li>
+                    <li>Condições de <strong>normalidade</strong> satisfeitas</li>
+                </ul>
+
+                <div class="exemplos-box">
+                    <h4>📌 Exemplos de perguntas</h4>
+                    <ul>
+                        <li>50% dos eleitores votam no candidato A?</li>
+                        <li>A proporção de peças defeituosas é inferior a 5%?</li>
+                        <li>Mais de 60% dos clientes estão satisfeitos?</li>
+                        <li>A proporção de fumantes reduziu após a campanha?</li>
+                    </ul>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>🔗 Conexão com Módulo 8 — Aula 3</h4>
+                    <ul>
+                        <li>
+                            No <strong>Intervalo de Confiança</strong>, estimamos o parâmetro p com
+                            uma margem de erro.
+                        </li>
+                        <li>
+                            No <strong>Teste para Proporção</strong>, decidimos se um valor
+                            <strong>hipotético</strong> para p é plausível.
+                        </li>
+                        <li>
+                            A <strong>estatística de teste</strong> Z é a mesma usada no IC:
+                            a diferença entre p̂ e p₀, padronizada pelo erro padrão.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: ESTATÍSTICA DE TESTE
+            ======================================== -->
+            <section id="estatistica-z" class="aula-section">
+                <h2>2. 📐 Estatística de Teste para Proporção</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Estatística Z para Proporção</p>
+                    <p class="formula-principal">
+                        z = (p̂ − p₀) / √(p₀ · (1−p₀) / n)
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>p̂</strong> = proporção amostral (x/n) |
+                        <strong>p₀</strong> = valor hipotético da proporção populacional |
+                        <strong>n</strong> = tamanho da amostra
+                    </p>
+                </div>
+
+                <div class="condicoes-box">
+                    <h4>📋 Condições para usar a aproximação normal</h4>
+                    <ul>
+                        <li><strong>n · p₀ ≥ 5</strong></li>
+                        <li><strong>n · (1−p₀) ≥ 5</strong></li>
+                    </ul>
+                    <p>
+                        Essas condições garantem que a distribuição amostral de p̂ é
+                        <strong>aproximadamente normal</strong>.
+                    </p>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Interpretação</h4>
+                    <ul>
+                        <li>
+                            z mede <strong>quantos erros padrão</strong> a proporção amostral
+                            está distante do valor hipotético (p₀).
+                        </li>
+                        <li>
+                            Quanto <strong>maior</strong> o valor absoluto de z, mais
+                            <strong>forte</strong> a evidência contra H₀.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: TIPOS DE TESTE E REGRAS DE DECISÃO
+            ======================================== -->
+            <section id="tipos-teste" class="aula-section">
+                <h2>3. 📊 Tipos de Teste e Regras de Decisão</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-decisao">
+                        <thead>
+                            <tr>
+                                <th>Tipo de teste</th>
+                                <th>H₁</th>
+                                <th>Rejeitar H₀ se</th>
+                                <th>Valor crítico (α=0,05)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bicaudal</strong></td>
+                                <td>p ≠ p₀</td>
+                                <td>|z| > z<sub>α/2</sub></td>
+                                <td>z<sub>0,025</sub> = <strong>1,96</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unicaudal à direita</strong></td>
+                                <td>p > p₀</td>
+                                <td>z > z<sub>α</sub></td>
+                                <td>z<sub>0,05</sub> = <strong>1,645</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unicaudal à esquerda</strong></td>
+                                <td>p < p₀</td>
+                                <td>z < −z<sub>α</sub></td>
+                                <td>−z<sub>0,05</sub> = <strong>−1,645</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-z-critico">
+                        <thead>
+                            <tr>
+                                <th>Nível de confiança</th>
+                                <th>α</th>
+                                <th>Bicaudal (z<sub>α/2</sub>)</th>
+                                <th>Unicaudal (z<sub>α</sub>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>90%</td>
+                                <td>0,10</td>
+                                <td>1,645</td>
+                                <td>1,282</td>
+                            </tr>
+                            <tr id="tab">
+                                <td><strong>95%</strong></td>
+                                <td><strong>0,05</strong></td>
+                                <td><strong>1,96</strong></td>
+                                <td><strong>1,645</strong></td>
+                            </tr>
+                            <tr>
+                                <td>99%</td>
+                                <td>0,01</td>
+                                <td>2,575</td>
+                                <td>2,326</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="regra-box">
+                    <h4>📌 Resumo da Regra de Decisão</h4>
+                    <ul>
+                        <li>
+                            <strong>Valor crítico:</strong> compare z calculado com z<sub>crítico</sub>
+                        </li>
+                        <li>
+                            <strong>p-valor:</strong> probabilidade de obter um valor tão extremo
+                            quanto o observado, assumindo H₀ verdadeira
+                        </li>
+                        <li>
+                            <strong>Regra:</strong> p-valor ≤ α → Rejeitar H₀
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: P-VALOR
+            ======================================== -->
+            <section id="p-valor" class="aula-section">
+                <h2>4. 📊 Cálculo do p-valor</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Cálculo do p-valor</p>
+                    <ul class="formula-lista">
+                        <li><strong>Bicaudal:</strong> 2 · P(Z ≥ |z|)</li>
+                        <li><strong>Unicaudal à direita:</strong> P(Z ≥ z)</li>
+                        <li><strong>Unicaudal à esquerda:</strong> P(Z ≤ z)</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Regra de decisão via p-valor</h4>
+                    <ul>
+                        <li>
+                            <span class="text-success">✅</span> <strong>p-valor ≤ α</strong> →
+                            <strong>Rejeitar</strong> H₀ (evidência significativa)
+                        </li>
+                        <li>
+                            <span class="text-danger">❌</span> <strong>p-valor > α</strong> →
+                            <strong>Não rejeitar</strong> H₀ (evidência insuficiente)
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: PASSO A PASSO
+            ======================================== -->
+            <section id="passo-a-passo" class="aula-section">
+                <h2>5. 📋 Passo a Passo do Teste para Proporção</h2>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Definir as hipóteses</h4>
+                            <p>H₀: p = p₀ | H₁: p ≠ p₀ (ou >, ou <)</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Escolher o nível de significância (α)</h4>
+                            <p>Geralmente α = 0,05 ou α = 0,01</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Verificar as condições</h4>
+                            <p>n·p₀ ≥ 5 e n·(1−p₀) ≥ 5</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a estatística de teste</h4>
+                            <p>z = (p̂ − p₀) / √(p₀·(1−p₀)/n)</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">5</span>
+                        <div class="passo-conteudo">
+                            <h4>Encontrar o valor crítico ou p-valor</h4>
+                            <p>Usar a tabela Z ou software estatístico</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">6</span>
+                        <div class="passo-conteudo">
+                            <h4>Tomar a decisão</h4>
+                            <p>Comparar z com z<sub>crítico</sub> ou p-valor com α</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">7</span>
+                        <div class="passo-conteudo">
+                            <h4>Interpretar o resultado</h4>
+                            <p>Responder no contexto do problema</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>6. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1: Bicaudal -->
+                <h3>📌 Exemplo 1 — Teste Bicaudal</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um candidato afirma que tem <strong>50%</strong>
+                        das intenções de voto. Uma pesquisa com <strong>400 eleitores</strong>
+                        mostrou que <strong>180</strong> votariam nele. Teste a afirmação com
+                        α = 0,05.
+                    </p>
+
+                    <div class="dados-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>p̂ = 180/400 = <strong>0,45</strong></li>
+                            <li>p₀ = <strong>0,50</strong></li>
+                            <li>n = <strong>400</strong></li>
+                            <li>α = 0,05 | bicaudal → z<sub>0,025</sub> = <strong>1,96</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Condições):</strong></p>
+                        <ul>
+                            <li>n·p₀ = 400·0,50 = <strong>200</strong> ≥ 5 ✅</li>
+                            <li>n·(1−p₀) = 400·0,50 = <strong>200</strong> ≥ 5 ✅</li>
+                        </ul>
+                        <p><strong>Passo 2 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: p = 0,50</li>
+                            <li>H₁: p ≠ 0,50 (bicaudal)</li>
+                        </ul>
+                        <p><strong>Passo 3 (Estatística de teste):</strong></p>
+                        <p>z = (0,45 − 0,50) / √(0,50·0,50/400) = −0,05 / 0,025 = <strong>−2,00</strong></p>
+                        <p><strong>Passo 4 (Decisão):</strong></p>
+                        <p>|z| = 2,00 > 1,96 → <strong>Rejeitar H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ <strong>Conclusão:</strong> Há evidência suficiente, ao nível de 5%, para
+                        rejeitar a afirmação do candidato.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2: Unicaudal à Direita -->
+                <h3>📌 Exemplo 2 — Teste Unicaudal à Direita</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma empresa afirma que <strong>mais de 60%</strong>
+                        dos clientes estão satisfeitos. Uma amostra de <strong>250 clientes</strong>
+                        mostrou que <strong>165</strong> estão satisfeitos. Teste com α = 0,05.
+                    </p>
+
+                    <div class="dados-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>p̂ = 165/250 = <strong>0,66</strong></li>
+                            <li>p₀ = <strong>0,60</strong></li>
+                            <li>n = <strong>250</strong></li>
+                            <li>α = 0,05 | unicaudal à direita → z<sub>0,05</sub> = <strong>1,645</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Condições):</strong></p>
+                        <ul>
+                            <li>n·p₀ = 250·0,60 = <strong>150</strong> ≥ 5 ✅</li>
+                            <li>n·(1−p₀) = 250·0,40 = <strong>100</strong> ≥ 5 ✅</li>
+                        </ul>
+                        <p><strong>Passo 2 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: p = 0,60 (ou p ≤ 0,60)</li>
+                            <li>H₁: p > 0,60 (unicaudal à direita)</li>
+                        </ul>
+                        <p><strong>Passo 3 (Estatística de teste):</strong></p>
+                        <p>z = (0,66 − 0,60) / √(0,60·0,40/250) = 0,06 / 0,0310 = <strong>1,94</strong></p>
+                        <p><strong>Passo 4 (Decisão):</strong></p>
+                        <p>z = 1,94 > 1,645 → <strong>Rejeitar H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ <strong>Conclusão:</strong> Há evidência suficiente, ao nível de 5%, para
+                        apoiar a afirmação da empresa.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3: p-valor -->
+                <h3>📌 Exemplo 3 — Teste com p-valor</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma cidade, a proporção de fumantes era de
+                        <strong>25%</strong>. Após uma campanha, uma amostra de <strong>200 pessoas</strong>
+                        mostrou que <strong>42</strong> são fumantes. A campanha foi eficaz (reduziu
+                        a proporção)? Use α = 0,05.
+                    </p>
+
+                    <div class="dados-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>p̂ = 42/200 = <strong>0,21</strong></li>
+                            <li>p₀ = <strong>0,25</strong></li>
+                            <li>n = <strong>200</strong></li>
+                            <li>α = 0,05 | unicaudal à esquerda → −z<sub>0,05</sub> = <strong>−1,645</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Condições):</strong></p>
+                        <ul>
+                            <li>n·p₀ = 200·0,25 = <strong>50</strong> ≥ 5 ✅</li>
+                            <li>n·(1−p₀) = 200·0,75 = <strong>150</strong> ≥ 5 ✅</li>
+                        </ul>
+                        <p><strong>Passo 2 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: p = 0,25 (ou p ≥ 0,25)</li>
+                            <li>H₁: p < 0,25 (unicaudal à esquerda)</li>
+                        </ul>
+                        <p><strong>Passo 3 (Estatística de teste):</strong></p>
+                        <p>z = (0,21 − 0,25) / √(0,25·0,75/200) = −0,04 / 0,0306 = <strong>−1,31</strong></p>
+                        <p><strong>Passo 4 (p-valor):</strong></p>
+                        <p>P(Z < −1,31) = <strong>0,0951</strong></p>
+                        <p><strong>Passo 5 (Decisão):</strong></p>
+                        <p>p-valor = 0,0951 > α = 0,05 → <strong>Não rejeitar H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ❌ <strong>Conclusão:</strong> Não há evidência suficiente para afirmar que
+                        a campanha reduziu a proporção de fumantes.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: CONEXÃO COM IC + FERRAMENTAS
+            ======================================== -->
+            <section id="conexao-ic" class="aula-section">
+                <h2>7. 🔗 Conexão com Intervalos de Confiança</h2>
+
+                <div class="conexao-box">
+                    <h4>📊 IC para Proporção</h4>
+                    <ul>
+                        <li>
+                            <strong>IC 95%:</strong> p̂ ± 1,96 · √(p̂·(1−p̂)/n)
+                        </li>
+                        <li>
+                            Se p₀ está <strong>dentro</strong> do IC → <strong>Não rejeitar</strong> H₀
+                        </li>
+                        <li>
+                            Se p₀ está <strong>fora</strong> do IC → <strong>Rejeitar</strong> H₀
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Atenção à diferença!</h4>
+                    <ul>
+                        <li>
+                            O IC para proporção usa <strong>p̂</strong> no erro padrão
+                            (√(p̂·(1−p̂)/n))
+                        </li>
+                        <li>
+                            O teste para proporção usa <strong>p₀</strong> no erro padrão
+                            (√(p₀·(1−p₀)/n))
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo com o Exemplo 1</h4>
+                    <p>
+                        <strong>IC 95% para p:</strong> 0,45 ± 1,96 · √(0,45·0,55/400) = 0,45 ± 0,0488
+                    </p>
+                    <p><strong>IC:</strong> 0,4012 < p < 0,4988</p>
+                    <p>
+                        O IC <strong>não contém</strong> 0,50 → <strong>rejeita H₀</strong>
+                        (mesma conclusão!)
+                    </p>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <div class="botoes-ferramentas">
+                    <h4>🛠️ Realize o teste para proporção nas ferramentas</h4>
+                    <p class="botoes-subtitulo">
+                        Aprenda a implementar o teste para proporção nas principais ferramentas:
+                    </p>
+
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-teste-proporcao.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Realize teste para proporção<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-teste-proporcao.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Realize teste para proporção<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-teste-proporcao.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Realize teste para proporção<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                RESUMO
+                ============================================ -->
+                <div class="resumo-box">
+                    <h4>📝 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            <strong>Estatística:</strong> z = (p̂ − p₀) / √(p₀·(1−p₀)/n)
+                        </li>
+                        <li>
+                            <strong>Condições:</strong> n·p₀ ≥ 5 e n·(1−p₀) ≥ 5
+                        </li>
+                        <li>
+                            <strong>Tipos:</strong> Bicaudal (≠), Unicaudal à direita (>),
+                            Unicaudal à esquerda (<)
+                        </li>
+                        <li>
+                            <strong>Decisão:</strong> Compare z com z<sub>crítico</sub> ou
+                            p-valor com α
+                        </li>
+                        <li>
+                            <strong>Conexão:</strong> O IC para proporção é o complemento
+                            do teste — se p₀ está no IC, não rejeita H₀
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                REFLEXÃO FINAL + NAVEGAÇÃO
+                ============================================ -->
+                <section id="reflexao-final" class="aula-section">
+                    <h2>💭 Reflexão final</h2>
+
+                    <div class="reflexao-box">
+                        <p>
+                            <strong>Perguntas para você:</strong>
+                        </p>
+                        <blockquote>
+                            "Por que usamos a aproximação normal para testar proporções?"
+                        </blockquote>
+                        <blockquote>
+                            "Qual a diferença entre usar p̂ e p₀ no cálculo do erro padrão?"
+                        </blockquote>
+                        <blockquote>
+                            "Como interpretar um p-valor = 0,03 em um teste unicaudal à direita?"
+                        </blockquote>
+                        <p>
+                            Reserve um momento para pensar nessas perguntas. O teste para proporção
+                            é <strong>fundamental</strong> em pesquisas de opinião, controle de qualidade
+                            e muitas outras áreas que trabalham com dados categóricos.
+                        </p>
+                    </div>
+
+                    <!-- ============================================
+                    🚀 BOTÕES DE NAVEGAÇÃO
+                    ============================================ -->
+                    <div class="navegacao-aula">
+                        <a href="aula3.html" class="btn btn-secondary">
+                            ← Aula anterior
+                        </a>
+
+                        <a href="../exercicios/modulo9-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                            🏃‍➡️ Ir para os Exercícios
+                        </a>
+
+                        <a href="aula5.html" class="btn btn-primary" id="btnIrExercicios1">
+                            📝 Ir para próxima aula →
+                        </a>
+                    </div>
+
+                    <!-- Barra de progresso da aula -->
+                    <div class="aula-progresso">
+                        <div class="progresso-texto">
+                            <span>Progresso da aula</span>
+                            <span id="progressoPercentual">0%</span>
+                        </div>
+                        <div class="progresso-track">
+                            <div class="progresso-fill" id="progressoFill"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

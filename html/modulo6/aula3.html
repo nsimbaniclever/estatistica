@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 6 - Aula 3: Distribuição Normal — Tabela Z e Aplicações | EstatísticaLab</title>
+    <title>Módulo 6 - Aula 3: Probabilidade Condicional | EstatísticaLab</title>
     
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/modulo6/aula3.css">
@@ -15,9 +15,6 @@
     <style>
         #progressoFill {
             width: 0%;
-        }
-        #tab{
-            background:#dbeafe;
         }
     </style>
 </head>
@@ -39,9 +36,8 @@
                         <li><a href="aula1.html">Aula 01</a></li>
                         <li><a href="aula2.html">Aula 02</a></li>
                         <li><a href="#" class="active">Aula 03</a></li>
-                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 04</a></li>
-                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 05</a></li>
-                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 7</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
                     </ul>
                 </nav>
             </div>
@@ -56,610 +52,740 @@
 
             <!-- ===== TÍTULO DA AULA ===== -->
             <header class="aula-header">
-                <h1 class="aula-title">Distribuição Normal: <span class="highlight">Tabela Z e Aplicações</span></h1>
+                <h1 class="aula-title">Probabilidade <span class="highlight">Condicional</span></h1>
                 <p class="aula-subtitle">
-                    Calculando probabilidades com a curva normal
+                    Como a ocorrência de um evento altera a probabilidade de outro — atualizando crenças com nova informação
                 </p>
                 <div class="aula-meta">
                     <span>⏱️ Tempo estimado: 55 min</span>
-                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                    <span>📊 Módulo 6 - Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
                 </div>
             </header>
 
             <!-- ========================================
-            TÓPICO 1: REVISÃO — A NORMAL PADRÃO (Z)
+            REVISÃO RÁPIDA – OPERAÇÕES E INDEPENDÊNCIA
             ======================================== -->
             <section id="revisao" class="aula-section">
-                <h2>1. 📌 Revisão — A Normal Padrão (Z)</h2>
+                <h2>📌 Revisão Rápida: O que já sabemos</h2>
 
-                <div class="revisao-box">
+                <p>
+                    Antes de mergulharmos na Probabilidade Condicional, vamos relembrar rapidamente 
+                    o que vimos nas aulas anteriores.
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔗</span>
+                        <h4>União (A ∪ B) — "OU"</h4>
+                        <p>
+                            <strong>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Se mutuamente exclusivos: P(A ∪ B) = P(A) + P(B)
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔗</span>
+                        <h4>Interseção (A ∩ B) — "E"</h4>
+                        <p>
+                            <strong>Independentes:</strong> P(A ∩ B) = P(A) × P(B)
+                        </p>
+                        <p>
+                            <strong>Dependentes:</strong> P(A ∩ B) = P(A) × P(B|A)
+                        </p>
+                        <p class="revisao-detalhe">
+                            ⚡ Note que <strong>P(B|A)</strong> apareceu! É exatamente a <strong>probabilidade condicional</strong> que vamos estudar hoje.
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔄</span>
+                        <h4>Independência</h4>
+                        <p>
+                            A e B são independentes se:
+                        </p>
+                        <p>
+                            <strong>P(A ∩ B) = P(A) × P(B)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Ou equivalentemente: <strong>P(A|B) = P(A)</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="regra-ouro-revisao">
+                    <h4>🌟 O que veremos hoje</h4>
                     <p>
-                        A <strong>normal padrão</strong> tem <strong>μ = 0</strong> e <strong>σ = 1</strong>.
+                        A <strong>Probabilidade Condicional</strong> nos responde: 
+                        <em>"Como a probabilidade de um evento muda quando <strong>sabemos</strong> que outro evento já ocorreu?"</em>
                     </p>
                     <p>
-                        <strong>Padronização:</strong> Z = (X - μ) / σ
+                        Exemplo: <em>"Qual a probabilidade de uma pessoa ter uma doença, <strong>dado que</strong> o teste deu positivo?"</em>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 1 – O QUE É PROBABILIDADE CONDICIONAL?
+            ======================================== -->
+            <section id="definicao" class="aula-section">
+                <h2>1. 📌 O Que é Probabilidade Condicional?</h2>
+
+                <p>
+                    Vamos pensar juntos em uma situação do dia a dia.
+                </p>
+
+                <div class="reflexao-box">
+                    <h4>🤔 Imagine a seguinte situação</h4>
+                    <p>
+                        Você está em uma cidade onde a probabilidade de chover em um dia qualquer é 30%.
                     </p>
                     <p>
-                        A variável Z permite usar uma <strong>única tabela</strong> para todos os problemas.
+                        Agora, você acorda, olha pela janela e vê <strong>nuvens escuras</strong> no céu.
+                    </p>
+                    <p>
+                        <strong>A probabilidade de chover HOJE mudou?</strong>
                     </p>
                 </div>
 
-                <div class="vantagem-box">
-                    <h4>💡 Por que padronizar?</h4>
+                <div class="definicao-box">
+                    <h4>📌 A Resposta</h4>
+                    <p>
+                        <strong>SIM!</strong> A probabilidade de chover <strong>dado que</strong> você viu nuvens escuras 
+                        é muito maior do que 30%. Você atualizou sua crença com base em <strong>nova informação</strong>.
+                    </p>
+                    <p>
+                        Essa é a essência da <strong>Probabilidade Condicional</strong>: 
+                        <em>atualizar a probabilidade de um evento à luz de uma nova informação.</em>
+                    </p>
+                </div>
+
+                <div class="definicao-formal-box">
+                    <h4>📐 Definição Formal</h4>
+                    <p>
+                        A <strong>probabilidade condicional</strong> de um evento A ocorrer, 
+                        <strong>dado que</strong> o evento B já ocorreu, é denotada por:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A|B) = P(A ∩ B) / P(B)</strong></p>
+                    </div>
+                    <p>Onde:</p>
                     <ul>
-                        <li>Qualquer variável normal pode ser transformada em Z</li>
-                        <li>A tabela Z é <strong>universal</strong> (funciona para qualquer problema)</li>
+                        <li><strong>P(A|B)</strong> = probabilidade de A, dado B</li>
+                        <li><strong>P(A ∩ B)</strong> = probabilidade de A e B ocorrerem juntos</li>
+                        <li><strong>P(B)</strong> = probabilidade de B ocorrer</li>
+                    </ul>
+                    <p class="condicao">
+                        ⚠️ <strong>Condição:</strong> P(B) > 0 (não podemos condicionar a um evento impossível)
+                    </p>
+                </div>
+
+                <div class="leitura-box">
+                    <h4>📖 Como ler P(A|B)</h4>
+                    <ul>
+                        <li>"Probabilidade de A <strong>dado</strong> B"</li>
+                        <li>"Probabilidade de A <strong>condicionada</strong> a B"</li>
+                        <li>"Probabilidade de A <strong>sabendo que</strong> B ocorreu"</li>
+                        <li>"Probabilidade de A <strong>na ocorrência de</strong> B"</li>
                     </ul>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 2: A TABELA Z — ESTRUTURA E LEITURA
+            PARTE 2 – COMO A PROBABILIDADE MUDA
             ======================================== -->
-            <section id="tabela-z" class="aula-section">
-                <h2>2. 📋 A Tabela Z — Estrutura e Leitura</h2>
+            <section id="como-muda" class="aula-section">
+                <h2>2. 📊 Como a Probabilidade Muda com Nova Informação</h2>
 
-                <div class="tabela-z-explicacao">
+                <p>
+                    A grande pergunta: <strong>o que acontece com P(A) quando sabemos que B ocorreu?</strong>
+                </p>
+
+                <div class="comparacao-prob-box">
+                    <div class="prob-item incondicional">
+                        <h4>📌 P(A) — Probabilidade Incondicional</h4>
+                        <p>
+                            É a probabilidade de A <strong>sem nenhuma informação adicional</strong>.
+                        </p>
+                        <div class="exemplo">
+                            <p><strong>Exemplo:</strong> P(chover) = 30%</p>
+                            <p><em>Sem saber se há nuvens ou não.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="prob-item condicional">
+                        <h4>📌 P(A|B) — Probabilidade Condicional</h4>
+                        <p>
+                            É a probabilidade de A <strong>sabendo que B ocorreu</strong>.
+                        </p>
+                        <div class="exemplo">
+                            <p><strong>Exemplo:</strong> P(chover | nuvens escuras) = 70%</p>
+                            <p><em>Sabendo que há nuvens escuras.</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Insight Fundamental</h4>
                     <p>
-                        A tabela Z fornece a <strong>área sob a curva</strong> da média (0) até o valor de Z.
+                        A Probabilidade Condicional <strong>reduz o espaço amostral</strong>.
                     </p>
-                    <ul>
-                        <li><strong>Linha:</strong> primeira casa decimal de Z (0,0; 0,1; ...; 3,0)</li>
-                        <li><strong>Coluna:</strong> segunda casa decimal de Z (0,00; 0,01; ...; 0,09)</li>
-                        <li><strong>Valor:</strong> P(0 ≤ Z ≤ z) — área da média até Z</li>
-                    </ul>
-                </div>
-
-                <div class="tabela-z-exemplo">
-                    <h4>📌 Exemplos de leitura</h4>
-                    <div class="exemplo-leitura">
-                        <p><strong>Z = 1,96</strong> → linha 1,9 + coluna 0,06 → <strong>0,4750</strong></p>
-                        <p><strong>Z = 2,58</strong> → linha 2,5 + coluna 0,08 → <strong>0,4951</strong></p>
-                        <p><strong>Z = 1,64</strong> → linha 1,6 + coluna 0,04 → <strong>0,4495</strong></p>
+                    <p>
+                        Quando condicionamos a B, <strong>passamos a considerar apenas os resultados em que B ocorreu</strong>.
+                        O novo espaço amostral é B, não mais Ω.
+                    </p>
+                    <div class="visualizacao">
+                        <p><strong>Ω (todos os resultados)</strong> → <strong>B (apenas onde B ocorre)</strong></p>
+                        <p>Dentro de B, olhamos para A ∩ B.</p>
                     </div>
                 </div>
 
-                <div class="tabela-z-visual">
-                    <h4>📊 Estrutura da Tabela Z</h4>
-                    <div class="tabela-wrapper">
-                        <table class="tabela-z">
-                            <thead>
-                                <tr>
-                                    <th>Z</th>
-                                    <th>0,00</th>
-                                    <th>0,01</th>
-                                    <th>0,02</th>
-                                    <th>0,03</th>
-                                    <th>0,04</th>
-                                    <th>0,05</th>
-                                    <th>0,06</th>
-                                    <th>0,07</th>
-                                    <th>0,08</th>
-                                    <th>0,09</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>0,0</strong></td>
-                                    <td>0,0000</td>
-                                    <td>0,0040</td>
-                                    <td>0,0080</td>
-                                    <td>0,0120</td>
-                                    <td>0,0160</td>
-                                    <td>0,0199</td>
-                                    <td>0,0239</td>
-                                    <td>0,0279</td>
-                                    <td>0,0319</td>
-                                    <td>0,0359</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>0,5</strong></td>
-                                    <td>0,1915</td>
-                                    <td>0,1950</td>
-                                    <td>0,1985</td>
-                                    <td>0,2019</td>
-                                    <td>0,2054</td>
-                                    <td>0,2088</td>
-                                    <td>0,2123</td>
-                                    <td>0,2157</td>
-                                    <td>0,2190</td>
-                                    <td>0,2224</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>1,0</strong></td>
-                                    <td>0,3413</td>
-                                    <td>0,3438</td>
-                                    <td>0,3461</td>
-                                    <td>0,3485</td>
-                                    <td>0,3508</td>
-                                    <td>0,3531</td>
-                                    <td>0,3554</td>
-                                    <td>0,3577</td>
-                                    <td>0,3599</td>
-                                    <td>0,3621</td>
-                                </tr>
-                                <tr id="tab">
-                                    <td><strong>1,9</strong></td>
-                                    <td>0,4713</td>
-                                    <td>0,4719</td>
-                                    <td>0,4726</td>
-                                    <td>0,4732</td>
-                                    <td>0,4738</td>
-                                    <td>0,4744</td>
-                                    <td><strong>0,4750</strong></td>
-                                    <td>0,4756</td>
-                                    <td>0,4761</td>
-                                    <td>0,4767</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>2,5</strong></td>
-                                    <td>0,4938</td>
-                                    <td>0,4940</td>
-                                    <td>0,4941</td>
-                                    <td>0,4943</td>
-                                    <td>0,4945</td>
-                                    <td>0,4946</td>
-                                    <td>0,4948</td>
-                                    <td>0,4949</td>
-                                    <td><strong>0,4951</strong></td>
-                                    <td>0,4952</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>3,0</strong></td>
-                                    <td>0,4987</td>
-                                    <td>0,4987</td>
-                                    <td>0,4987</td>
-                                    <td>0,4988</td>
-                                    <td>0,4988</td>
-                                    <td>0,4989</td>
-                                    <td>0,4989</td>
-                                    <td>0,4989</td>
-                                    <td>0,4990</td>
-                                    <td>0,4990</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <!-- Visualização com Venn -->
+                <div class="venn-condicional-box">
+                    <h4>📊 Visualização da Probabilidade Condicional</h4>
+                    <div class="venn-container">
+                        <div class="venn-outer">
+                            <span class="venn-label-omega">Ω</span>
+                            <div class="venn-b">
+                                <span class="venn-label-b">B</span>
+                                <div class="venn-a-b">
+                                    <span class="venn-label-ab">A ∩ B</span>
+                                </div>
+                            </div>
+                            <div class="venn-a-only">
+                                <span class="venn-label-a">A</span>
+                            </div>
+                        </div>
+                        <div class="venn-explicacao">
+                            <p>
+                                <strong>P(A|B)</strong> = área de <span class="destaque-ab">A ∩ B</span> dentro de <span class="destaque-b">B</span>
+                            </p>
+                            <p>
+                                O espaço amostral <strong>encolhe</strong> de Ω para B.
+                            </p>
+                        </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 3 – EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>3. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1: Dado -->
+                <h3>📌 Exemplo 1: Dado — Probabilidade Condicional Simples</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> No lançamento de um dado, qual a probabilidade de sair o número 2, <strong>dado que</strong> saiu um número par?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Identificar Ω</h4>
+                                <p>Ω = {1, 2, 3, 4, 5, 6} → n(Ω) = 6</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Definir os eventos</h4>
+                                <p>A = "sair o número 2" = {2} → n(A) = 1</p>
+                                <p>B = "sair um número par" = {2, 4, 6} → n(B) = 3</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a interseção</h4>
+                                <p>A ∩ B = {2} → n(A ∩ B) = 1</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">4</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(A|B) = P(A ∩ B) / P(B) = (1/6) / (3/6) = <strong>1/3 ≈ 33,3%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ P(sair 2 | sair par) = <strong>1/3 ≈ 33,3%</strong>
+                    </p>
                     <p class="texto-legenda">
-                        <strong>Destaque:</strong> Z = 1,96 → valor 0,4750 | Z = 2,58 → valor 0,4951
+                        <strong>Interpretação:</strong> Sabendo que saiu um número par (2, 4 ou 6), a chance de ser o 2 é de 1 em 3.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2: Baralho -->
+                <h3>📌 Exemplo 2: Baralho — Probabilidade Condicional</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Qual a probabilidade de tirar um Rei, <strong>dado que</strong> a carta é de Copas?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Definir os eventos</h4>
+                                <p>A = "tirar um Rei" → n(A) = 4</p>
+                                <p>B = "tirar uma carta de Copas" → n(B) = 13</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a interseção</h4>
+                                <p>A ∩ B = "Rei de Copas" → n(A ∩ B) = 1</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(A|B) = P(A ∩ B) / P(B) = (1/52) / (13/52) = <strong>1/13 ≈ 7,7%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ P(Rei | Copas) = <strong>1/13 ≈ 7,7%</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Entre as 13 cartas de Copas, apenas 1 é Rei. A chance é 1/13.
+                    </p>
+                    <p class="texto-legenda">
+                        💡 <strong>Compare com P(Rei) = 4/52 ≈ 7,7%</strong> — neste caso, P(Rei|Copas) = P(Rei)! 
+                        Isso significa que Rei e Copas são <strong>independentes</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3: Doença e Teste -->
+                <h3>📌 Exemplo 3: Diagnóstico Médico — Aplicação Real</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma população, 2% das pessoas têm uma doença. 
+                        Um teste para detectar a doença tem as seguintes características:
+                    </p>
+                    <ul>
+                        <li><strong>Sensibilidade:</strong> P(Teste + | Doente) = 95%</li>
+                        <li><strong>Especificidade:</strong> P(Teste − | Saudável) = 90%</li>
+                    </ul>
+                    <p>
+                        <strong>Pergunta:</strong> Qual a probabilidade de uma pessoa estar doente, 
+                        <strong>dado que</strong> o teste deu positivo?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Organizar os dados</h4>
+                                <p>P(Doente) = 0,02 → P(Saudável) = 0,98</p>
+                                <p>P(Positivo | Doente) = 0,95</p>
+                                <p>P(Negativo | Saudável) = 0,90 → P(Positivo | Saudável) = 0,10</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular P(Positivo) — Teorema da Probabilidade Total</h4>
+                                <p>P(Positivo) = P(Positivo|Doente) × P(Doente) + P(Positivo|Saudável) × P(Saudável)</p>
+                                <p>P(Positivo) = 0,95 × 0,02 + 0,10 × 0,98 = 0,019 + 0,098 = <strong>0,117</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a interseção</h4>
+                                <p>P(Doente ∩ Positivo) = P(Positivo|Doente) × P(Doente) = 0,95 × 0,02 = <strong>0,019</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">4</span>
+                            <div class="passo-conteudo">
+                                <h4>Aplicar a fórmula</h4>
+                                <p>P(Doente|Positivo) = P(Doente ∩ Positivo) / P(Positivo)</p>
+                                <p>P(Doente|Positivo) = 0,019 / 0,117 = <strong>0,1624 ≈ 16,2%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ P(Doente | Positivo) = <strong>16,2%</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Mesmo com um teste positivo, a chance de a pessoa 
+                        realmente estar doente é de apenas <strong>16,2%</strong>! Isso ocorre porque a 
+                        doença é rara (2%) e o teste tem falsos positivos (10%).
+                    </p>
+                    <div class="alerta-box">
+                        <span class="alerta-icon">⚠️</span>
+                        <div class="alerta-conteudo">
+                            <h4>Lição Importante</h4>
+                            <p>
+                                Este é um exemplo clássico que mostra por que <strong>P(Doente|Positivo)</strong> 
+                                é muito diferente de <strong>P(Positivo|Doente)</strong>!
+                            </p>
+                            <p>
+                                <strong>Não confunda</strong> a probabilidade condicional nos dois sentidos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exemplo 4: Urna -->
+                <h3>📌 Exemplo 4: Urna — Com e Sem Reposição</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma urna tem 5 bolas vermelhas e 3 azuis. 
+                        Retiram-se 2 bolas <strong>SEM reposição</strong>.
+                    </p>
+                    <p>
+                        <strong>Pergunta:</strong> Qual a probabilidade de a segunda bola ser azul, 
+                        <strong>dado que</strong> a primeira foi vermelha?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Definir os eventos</h4>
+                                <p>A = "1ª bola vermelha"</p>
+                                <p>B = "2ª bola azul"</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular a condicional</h4>
+                                <p>
+                                    Se a 1ª bola foi vermelha e <strong>não houve reposição</strong>, 
+                                    restam 4 vermelhas e 3 azuis (total = 7).
+                                </p>
+                                <p>P(B|A) = 3/7 ≈ <strong>42,9%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ P(2ª azul | 1ª vermelha) = <strong>3/7 ≈ 42,9%</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Compare com P(2ª azul) = 3/8 = 37,5%</strong> — a probabilidade 
+                        <strong>aumentou</strong> porque uma vermelha foi retirada, alterando a composição da urna.
                     </p>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 3: CÁLCULO DE PROBABILIDADES
+            PARTE 4 – INDEPENDÊNCIA E CONDICIONAL
             ======================================== -->
-            <section id="calculo-probabilidades" class="aula-section">
-                <h2>3. 📐 Cálculo de Probabilidades com a Normal</h2>
+            <section id="independencia" class="aula-section">
+                <h2>4. 🔗 Independência e Probabilidade Condicional</h2>
+
+                <p>
+                    A Probabilidade Condicional nos dá uma maneira <strong>alternativa</strong> e 
+                    muitas vezes mais intuitiva de verificar a <strong>independência</strong> entre eventos.
+                </p>
+
+                <div class="definicao-box">
+                    <h4>📌 Eventos Independentes</h4>
+                    <p>
+                        Dois eventos A e B são <strong>independentes</strong> se, e somente se:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A|B) = P(A)</strong></p>
+                    </div>
+                    <p>
+                        Ou equivalentemente:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(B|A) = P(B)</strong></p>
+                    </div>
+                    <p>
+                        Em palavras: <em>"Saber que B ocorreu não altera a probabilidade de A."</em>
+                    </p>
+                </div>
 
                 <div class="tabela-wrapper">
-                    <table class="tabela-padroes">
+                    <table class="tabela-independencia">
                         <thead>
                             <tr>
-                                <th>Situação</th>
-                                <th>Fórmula</th>
+                                <th>Condição</th>
+                                <th>Relação</th>
                                 <th>Exemplo</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>P(Z ≤ z)</strong></td>
-                                <td>Área da tabela + 0,5</td>
-                                <td>P(Z ≤ 1,0) = 0,5 + 0,3413 = <strong>0,8413</strong></td>
+                                <td><strong>Independentes</strong></td>
+                                <td>P(A|B) = P(A)</td>
+                                <td>P(Cara | Moeda justa) = 1/2</td>
                             </tr>
                             <tr>
-                                <td><strong>P(Z ≥ z)</strong></td>
-                                <td>1 - P(Z ≤ z)</td>
-                                <td>P(Z ≥ 1,0) = 1 - 0,8413 = <strong>0,1587</strong></td>
+                                <td><strong>Dependentes</strong></td>
+                                <td>P(A|B) ≠ P(A)</td>
+                                <td>P(Doente | Teste +) ≠ P(Doente)</td>
                             </tr>
                             <tr>
-                                <td><strong>P(Z ≤ -z)</strong></td>
-                                <td>P(Z ≥ z)</td>
-                                <td>P(Z ≤ -1,0) = <strong>0,1587</strong></td>
+                                <td><strong>Mutuamente Exclusivos</strong></td>
+                                <td>P(A|B) = 0</td>
+                                <td>P(1 | 6 no dado) = 0</td>
                             </tr>
                             <tr>
-                                <td><strong>P(z₁ ≤ Z ≤ z₂)</strong></td>
-                                <td>P(Z ≤ z₂) - P(Z ≤ z₁)</td>
-                                <td>P(-1 ≤ Z ≤ 1) = 0,8413 - 0,1587 = <strong>0,6826</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 4: PASSO A PASSO
-            ======================================== -->
-            <section id="passo-a-passo" class="aula-section">
-                <h2>4. 📋 Passo a Passo — Como Resolver Problemas</h2>
-
-                <div class="passos-wrapper">
-                    <div class="passo-item">
-                        <span class="passo-numero">1</span>
-                        <div class="passo-conteudo">
-                            <h4>Identificar os parâmetros</h4>
-                            <p>X (variável original), μ (média) e σ (desvio padrão)</p>
-                        </div>
-                    </div>
-
-                    <div class="passo-item">
-                        <span class="passo-numero">2</span>
-                        <div class="passo-conteudo">
-                            <h4>Padronizar</h4>
-                            <p>Z = (X - μ) / σ</p>
-                        </div>
-                    </div>
-
-                    <div class="passo-item">
-                        <span class="passo-numero">3</span>
-                        <div class="passo-conteudo">
-                            <h4>Identificar a área/probabilidade</h4>
-                            <p>Determinar se é P(Z ≤ z), P(Z ≥ z) ou P(z₁ ≤ Z ≤ z₂)</p>
-                        </div>
-                    </div>
-
-                    <div class="passo-item">
-                        <span class="passo-numero">4</span>
-                        <div class="passo-conteudo">
-                            <h4>Usar a tabela Z</h4>
-                            <p>Encontrar a área correspondente na tabela</p>
-                        </div>
-                    </div>
-
-                    <div class="passo-item">
-                        <span class="passo-numero">5</span>
-                        <div class="passo-conteudo">
-                            <h4>Interpretar o resultado</h4>
-                            <p>Responder a pergunta no contexto do problema</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 5: EXEMPLOS PRÁTICOS
-            ======================================== -->
-            <section id="exemplos" class="aula-section">
-                <h2>5. 📊 Exemplos Práticos</h2>
-
-                <!-- Exemplo 1 -->
-                <h3>📌 Exemplo 1 — Probabilidade Direta</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> As notas de um concurso têm distribuição normal com 
-                        média 75 e desvio padrão 8. Qual a probabilidade de um candidato tirar 
-                        <strong>mais de 85</strong>?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Parâmetros</h4>
-                                <p>μ = 75, σ = 8, X > 85</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Padronizar</h4>
-                                <p>Z = (85 - 75) / 8 = 1,25</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Tabela Z</h4>
-                                <p>P(0 ≤ Z ≤ 1,25) = 0,3944</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">4</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>P(Z > 1,25) = 1 - (0,5 + 0,3944) = 0,1056</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>10,56%</strong>.
-                    </p>
-                </div>
-
-                <!-- Exemplo 2 -->
-                <h3>📌 Exemplo 2 — Probabilidade de Intervalo</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> O peso de recém-nascidos tem distribuição normal com 
-                        média 3,2 kg e desvio padrão 0,5 kg. Qual a probabilidade de um bebê pesar 
-                        <strong>entre 2,8 kg e 3,6 kg</strong>?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Parâmetros</h4>
-                                <p>μ = 3,2, σ = 0,5, 2,8 < X < 3,6</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Padronizar</h4>
-                                <p>Z₁ = (2,8 - 3,2)/0,5 = -0,8</p>
-                                <p>Z₂ = (3,6 - 3,2)/0,5 = 0,8</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Tabela Z</h4>
-                                <p>P(0 ≤ Z ≤ 0,8) = 0,2881</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">4</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>P(-0,8 ≤ Z ≤ 0,8) = 2 × 0,2881 = <strong>0,5762</strong></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>57,62%</strong>.
-                    </p>
-                </div>
-
-                <!-- Exemplo 3 -->
-                <h3>📌 Exemplo 3 — Quantil (Pergunta Inversa)</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> As alturas de uma população adulta têm distribuição normal 
-                        com média 170 cm e desvio padrão 10 cm. Qual a altura mínima para estar 
-                        <strong>entre os 10% mais altos</strong>?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Parâmetros</h4>
-                                <p>μ = 170, σ = 10, P(X ≥ x) = 0,10</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Encontrar Z</h4>
-                                <p>P(Z ≤ z) = 0,90 → z ≈ 1,28</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Converter para X</h4>
-                                <p>X = 170 + 1,28 × 10 = 182,8</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A altura mínima é <strong>182,8 cm</strong>.
-                    </p>
-                </div>
-
-                <!-- Exemplo 4 -->
-                <h3>📌 Exemplo 4 — Intervalo Central (95%)</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> Qual o intervalo central que contém <strong>95%</strong> 
-                        das alturas (média 170 cm, DP 10 cm)?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Parâmetros</h4>
-                                <p>μ = 170, σ = 10, P(-z ≤ Z ≤ z) = 0,95</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Encontrar Z</h4>
-                                <p>P(Z ≤ z) = 0,975 → z = 1,96</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Converter para X</h4>
-                                <p>X₁ = 170 - 1,96×10 = 150,4</p>
-                                <p>X₂ = 170 + 1,96×10 = 189,6</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ 95% das alturas estão entre <strong>150,4 cm</strong> e <strong>189,6 cm</strong>.
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 6: QUANTIS DA NORMAL
-            ======================================== -->
-            <section id="quantis" class="aula-section">
-                <h2>6. 📊 Quantis da Normal — Valores Críticos</h2>
-
-                <div class="definicao-box">
-                    <p>
-                        <strong>Z<sub>α</sub></strong> é o valor tal que <strong>P(Z ≤ Z<sub>α</sub>) = α</strong>
-                    </p>
-                </div>
-
-                <div class="tabela-wrapper">
-                    <table class="tabela-quantis">
-                        <thead>
-                            <tr>
-                                <th>α</th>
-                                <th>Z<sub>α</sub></th>
-                                <th>Uso</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>0,975</td>
-                                <td><strong>1,96</strong></td>
-                                <td>IC 95% (bicaudal)</td>
-                            </tr>
-                            <tr>
-                                <td>0,995</td>
-                                <td><strong>2,58</strong></td>
-                                <td>IC 99% (bicaudal)</td>
-                            </tr>
-                            <tr>
-                                <td>0,95</td>
-                                <td><strong>1,645</strong></td>
-                                <td>IC 90% / Teste unilateral</td>
-                            </tr>
-                            <tr>
-                                <td>0,90</td>
-                                <td><strong>1,28</strong></td>
-                                <td>IC 80%</td>
-                            </tr>
-                            <tr>
-                                <td>0,99</td>
-                                <td><strong>2,33</strong></td>
-                                <td>Teste unilateral 99%</td>
+                                <td><strong>Evento Certo</strong></td>
+                                <td>P(A|Ω) = P(A)</td>
+                                <td>P(Par | Ω no dado) = 3/6</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="insight-box">
-                    <h4>💡 Uso prático</h4>
-                    <ul>
-                        <li><strong>Z = 1,96</strong> → Intervalo de Confiança 95%</li>
-                        <li><strong>Z = 2,58</strong> → Intervalo de Confiança 99%</li>
-                        <li><strong>Z = 1,645</strong> → Teste de Hipótese unilateral (5%)</li>
-                    </ul>
+                <div class="resumo-independencia-box">
+                    <h4>📋 Resumo: Independência vs Dependência</h4>
+                    <div class="comparacao-grid">
+                        <div class="comparacao-item independente">
+                            <h5>✅ Independentes</h5>
+                            <ul>
+                                <li>P(A|B) = P(A)</li>
+                                <li>P(B|A) = P(B)</li>
+                                <li>P(A ∩ B) = P(A) × P(B)</li>
+                                <li>Saber de B <strong>NÃO</strong> altera A</li>
+                            </ul>
+                        </div>
+                        <div class="comparacao-item dependente">
+                            <h5>🔗 Dependentes</h5>
+                            <ul>
+                                <li>P(A|B) ≠ P(A)</li>
+                                <li>P(B|A) ≠ P(B)</li>
+                                <li>P(A ∩ B) = P(A) × P(B|A)</li>
+                                <li>Saber de B <strong>ALTERA</strong> A</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 7: CONEXÕES E FERRAMENTAS
+            PARTE 5 – TEOREMA DA PROBABILIDADE TOTAL
             ======================================== -->
-            <section id="conexoes-ferramentas" class="aula-section">
-                <h2>7. 🔗 Conexões com Módulos Anteriores e Futuros</h2>
+            <section id="probabilidade-total" class="aula-section">
+                <h2>5. 📐 Teorema da Probabilidade Total</h2>
 
-                <div class="conexao-grid">
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📚</span>
-                        <div>
-                            <h4>Módulo 6 — Aula 2 (Normal Parte 1)</h4>
-                            <p>Padronização Z = (X - μ)/σ já apresentada. Agora aplicamos na prática.</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📈</span>
-                        <div>
-                            <h4>Módulo 8 — Amostragem e Estimação</h4>
-                            <p>A normal será usada para estimar parâmetros populacionais.</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📊</span>
-                        <div>
-                            <h4>Módulo 9 — Intervalos de Confiança</h4>
-                            <p>Z<sub>0,975</sub> = 1,96 é o valor crítico para IC 95%.</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">🧪</span>
-                        <div>
-                            <h4>Módulo 10 — Testes de Hipótese</h4>
-                            <p>Z<sub>0,95</sub> = 1,645 é o valor crítico para teste unilateral.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ============================================
-                FERRAMENTAS
-                ============================================ -->
-                <h3>🛠️ Calcule probabilidades normais nas ferramentas</h3>
                 <p>
-                    Aprenda a calcular probabilidades da distribuição normal nas principais ferramentas:
+                    Muitas vezes, não sabemos diretamente P(A), mas conhecemos P(A|B) e P(B) para 
+                    diferentes eventos B que <strong>particionam</strong> o espaço amostral.
                 </p>
 
-                <div class="botoes-ferramentas">
-                    <div class="botoes-container">
-                        <a href="ferramentas/excel-z.html" class="btn-ferramenta excel">
-                            <span class="btn-icon">📊</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no Excel</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <div class="definicao-formal-box">
+                    <h4>📌 O Teorema</h4>
+                    <p>
+                        Se B₁, B₂, ..., Bₙ são eventos que <strong>dividem</strong> o espaço amostral 
+                        (são mutuamente exclusivos e juntos formam Ω), então:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A) = P(A|B₁) × P(B₁) + P(A|B₂) × P(B₂) + ... + P(A|Bₙ) × P(Bₙ)</strong></p>
+                    </div>
+                    <p>
+                        Em palavras: <em>"A probabilidade de A é a média ponderada das probabilidades 
+                        de A em cada parte da partição."</em>
+                    </p>
+                </div>
 
-                        <a href="ferramentas/sql-z.html" class="btn-ferramenta sql">
-                            <span class="btn-icon">🐬</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no SQL</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <h3>📊 Exemplo: Diagrama de Árvore</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma fábrica tem 3 máquinas que produzem peças.
+                    </p>
+                    <ul>
+                        <li>Máquina 1: produz 40% das peças, com 2% de defeito</li>
+                        <li>Máquina 2: produz 35% das peças, com 3% de defeito</li>
+                        <li>Máquina 3: produz 25% das peças, com 4% de defeito</li>
+                    </ul>
+                    <p>
+                        <strong>Pergunta:</strong> Qual a probabilidade de uma peça escolhida ao acaso ser defeituosa?
+                    </p>
 
-                        <a href="ferramentas/python-z.html" class="btn-ferramenta python">
-                            <span class="btn-icon">🐍</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no Python</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                    <div class="arvore-box">
+                        <div class="arvore-nivel">
+                            <div class="arvore-item">
+                                <span class="arvore-rotulo">Máquina 1</span>
+                                <span class="arvore-prob">40%</span>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Defeituosa</span>
+                                    <span class="arvore-prob">2%</span>
+                                    <span class="arvore-resultado">= 0,8%</span>
+                                </div>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Boa</span>
+                                    <span class="arvore-prob">98%</span>
+                                    <span class="arvore-resultado">= 39,2%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arvore-nivel">
+                            <div class="arvore-item">
+                                <span class="arvore-rotulo">Máquina 2</span>
+                                <span class="arvore-prob">35%</span>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Defeituosa</span>
+                                    <span class="arvore-prob">3%</span>
+                                    <span class="arvore-resultado">= 1,05%</span>
+                                </div>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Boa</span>
+                                    <span class="arvore-prob">97%</span>
+                                    <span class="arvore-resultado">= 33,95%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arvore-nivel">
+                            <div class="arvore-item">
+                                <span class="arvore-rotulo">Máquina 3</span>
+                                <span class="arvore-prob">25%</span>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Defeituosa</span>
+                                    <span class="arvore-prob">4%</span>
+                                    <span class="arvore-resultado">= 1,0%</span>
+                                </div>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Boa</span>
+                                    <span class="arvore-prob">96%</span>
+                                    <span class="arvore-resultado">= 24,0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resultado-final-box">
+                        <p><strong>P(Defeituosa)</strong> = 0,8% + 1,05% + 1,0% = <strong>2,85%</strong></p>
+                    </div>
+
+                    <p class="texto-legenda">
+                        💡 <strong>Interpretação:</strong> A probabilidade total de uma peça ser defeituosa 
+                        é a <strong>média ponderada</strong> das taxas de defeito de cada máquina, 
+                        ponderada pela produção de cada uma.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 6 – RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a aula de Probabilidade Condicional. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>Probabilidade Condicional</h4>
+                                <p>
+                                    <strong>P(A|B) = P(A ∩ B) / P(B)</strong><br>
+                                    É a probabilidade de A <strong>dado que</strong> B ocorreu. 
+                                    O espaço amostral se reduz a B.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔗</span>
+                            <div>
+                                <h4>Independência</h4>
+                                <p>
+                                    A e B são independentes se <strong>P(A|B) = P(A)</strong>.<br>
+                                    Saber de B <strong>NÃO</strong> altera a probabilidade de A.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Teorema da Probabilidade Total</h4>
+                                <p>
+                                    <strong>P(A) = Σ P(A|Bᵢ) × P(Bᵢ)</strong><br>
+                                    Permite calcular P(A) a partir de probabilidades condicionais 
+                                    em uma partição do espaço amostral.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">⚠️</span>
+                            <div>
+                                <h4>Erro Comum</h4>
+                                <p>
+                                    <strong>Não confunda P(A|B) com P(B|A)!</strong><br>
+                                    São probabilidades diferentes e, em geral, não são iguais.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A probabilidade condicional é a arte de atualizar crenças. 
+                            Cada nova informação é uma oportunidade de refinar nossas estimativas 
+                            e tomar decisões melhores."</em>
+                        </p>
                     </div>
                 </div>
             </section>
 
             <!-- ========================================
-            REFLEXÃO FINAL + NAVEGAÇÃO
+            SEÇÃO 7 – PRÓXIMO PASSO
             ======================================== -->
-            <section id="reflexao-final" class="aula-section">
-                <h2>💭 Reflexão final</h2>
+            <section id="proximo-passo" class="aula-section">
+                <h2>🚀 Próximo Passo</h2>
 
-                <div class="reflexao-box">
-                    <p>
-                        <strong>Perguntas para você:</strong>
-                    </p>
-                    <blockquote>
-                        "Por que a padronização é importante para calcular probabilidades na distribuição normal?"
-                    </blockquote>
-                    <blockquote>
-                        "Como a tabela Z pode ser usada para encontrar o valor de um percentil?"
-                    </blockquote>
-                    <blockquote>
-                        "Qual é a relação entre Z = 1,96 e o intervalo de confiança de 95%?"
-                    </blockquote>
-                    <p>
-                        Reserve um momento para pensar nessas perguntas. A tabela Z é uma ferramenta 
-                        poderosa que será usada em toda a estatística inferencial.
-                    </p>
+                <div class="proximo-box">
+                    <div class="proximo-conteudo">
+                        <span class="proximo-icon">📚</span>
+                        <div>
+                            <h4>Teorema de Bayes</h4>
+                            <p>
+                                Na próxima aula, aprenderemos o <strong>Teorema de Bayes</strong>, 
+                                que nos permite <strong>inverter</strong> as probabilidades condicionais.
+                            </p>
+                            <p>
+                                Se hoje aprendemos P(A|B), com Bayes seremos capazes de calcular 
+                                <strong>P(B|A)</strong> a partir de P(A|B), P(A) e P(B).
+                            </p>
+                            <p class="proximo-destaque">
+                                🔑 <strong>Pergunta que vamos responder:</strong> "Como calcular 
+                                P(Doente | Teste +) a partir de P(Teste + | Doente)?"
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- ============================================
-                🚀 BOTÕES DE NAVEGAÇÃO
-                ============================================ -->
+                <!-- Navegação -->
                 <div class="navegacao-aula">
                     <a href="aula2.html" class="btn btn-secondary">
                         ← Aula anterior
@@ -669,12 +795,12 @@
                         🏃‍➡️ Ir para os Exercícios
                     </a>
 
-                    <a href="aula4.html" class="btn btn-primary" id="btnIrExercicios1">
-                        📝 Ir para próxima aula →
+                    <a href="aula4.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
                     </a>
                 </div>
 
-                <!-- Barra de progresso da aula -->
+                <!-- Barra de progresso -->
                 <div class="aula-progresso">
                     <div class="progresso-texto">
                         <span>Progresso da aula</span>
@@ -716,5 +842,6 @@
     ============================================ -->
     <script src="../../js/progresso.js"></script>
     <script src="../../js/modulo2/aula1.js"></script>
+
 </body>
 </html>

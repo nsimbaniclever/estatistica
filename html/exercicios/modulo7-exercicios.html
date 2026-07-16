@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7 - Exercícios: Amostragem e Estimação | EstatísticaLab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/exercicios/modulo7-exercicios.css">
+
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../modulo7/aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">📝 Exercício</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - EXERCÍCIOS
+    ============================================ -->
+    <main class="exercicios-container">
+        <div class="container">
+
+            <!-- ===== HEADER ===== -->
+            <header class="exercicios-header">
+                <div class="exercicios-badge">📝 EXERCÍCIOS</div>
+                <h1 class="exercicios-title">Teste seus <span class="highlight">conhecimentos</span></h1>
+                <p class="exercicios-subtitle">
+                    Responda as <strong>10 perguntas aleatórias</strong> sobre Amostragem, Teorema do Limite Central e Estimação.
+                    Você precisa acertar <strong>7</strong> (70%) para avançar.
+                </p>
+                <div class="exercicios-meta">
+                    <span>📊 Módulo 7 - Amostragem e Estimação</span>
+                    <span>🎯 7/10 para aprovação</span>
+                    <span id="tentativaInfo">🔄 Tentativa 1</span>
+                </div>
+                <div class="exercicios-meta" id="exercicio-met">
+                    <span>📚 170+ perguntas disponíveis • 10 aleatórias por tentativa</span>
+                    <span>📊 60% Módulo 7 + 40% Módulos anteriores</span>
+                </div>
+            </header>
+
+            <!-- ===== PROGRESSO ===== -->
+            <div class="progresso-exercicios">
+                <div class="progresso-info">
+                    <span>📈 Progresso</span>
+                    <span id="progressoTexto">0/10 respondidas</span>
+                </div>
+                <div class="progresso-track-exercicios">
+                    <div class="progresso-fill-exercicios" id="progressoFillExercicios"></div>
+                </div>
+            </div>
+
+            <!-- ===== GRID ===== -->
+            <div class="exercicios-grid" id="exerciciosGrid">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <!-- ===== RESULTADO ===== -->
+            <div class="resultado-container" id="resultadoContainer">
+                <div class="resultado-card" id="resultadoCard">
+                    <span class="resultado-icon" id="resultadoIcon">🎉</span>
+                    <h2 class="resultado-titulo" id="resultadoTitulo">Parabéns!</h2>
+                    <p class="resultado-mensagem" id="resultadoMensagem">Você acertou X de 10 perguntas!</p>
+                    <div class="resultado-stats">
+                        <div class="resultado-stat">
+                            <span class="resultado-number acertos" id="resultadoAcertos">0</span>
+                            <span class="resultado-label">✅ Acertos</span>
+                        </div>
+                        <div class="resultado-stat">
+                            <span class="resultado-number erros" id="resultadoErros">0</span>
+                            <span class="resultado-label">❌ Erros</span>
+                        </div>
+                        <div class="resultado-stat">
+                            <span class="resultado-number percentual" id="resultadoPercentual">0%</span>
+                            <span class="resultado-label">📊 Aproveitamento</span>
+                        </div>
+                    </div>
+                    <div class="resultado-actions" id="resultadoActions">
+                        <button class="btn btn-secondary" id="btnRefazer">🔄 Tentar Novamente</button>
+                        <a href="../modulo7/aula1.html" class="btn btn-secondary" id="btnRevisar">📚 Revisar Conteúdo</a>
+                        <button class="btn btn-success" id="btnProximoModulo">🚀 Finalizar Curso →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/exercicio/modulo7-exercicios.js"></script>
+
+</body>
+</html>

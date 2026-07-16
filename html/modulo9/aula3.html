@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 9 - Aula 2: Teste Z para uma Média | EstatísticaLab</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo9/aula3.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="../modulo8/aula1.html">Módulo 8</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 10</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h2>Teste Z para uma Média: <span class="highlight">σ Conhecido</span></h2>
+                <p>Testando hipóteses sobre a média populacional quando o desvio padrão é conhecido</p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 9 - Testes de Hipótese</span>
+                    <span>🔗 Pré-requisito: IC para Média (σ conhecido)</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Quando usar o Teste Z para Média?</h2>
+
+                <p>
+                    O <strong>teste Z para uma média</strong> é utilizado quando queremos testar
+                    uma hipótese sobre a <strong>média populacional</strong> (μ) e
+                    conhecemos o <strong>desvio padrão populacional</strong> (σ).
+                </p>
+
+                <div class="definicao-box">
+                    <p><strong>Condições de aplicação:</strong></p>
+                    <ul>
+                        <li>✅ σ <strong>conhecido</strong> (desvio padrão populacional)</li>
+                        <li>✅ Amostra <strong>aleatória simples</strong></li>
+                        <li>✅ <strong>n ≥ 30</strong> (TLC) ou população <strong>normal</strong></li>
+                    </ul>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>🔗 Conexão com Módulo 8 — Aula 1</h4>
+                    <ul>
+                        <li>O teste Z é o <strong>oposto</strong> do Intervalo de Confiança para média com σ conhecido</li>
+                        <li>O IC <strong>estima</strong> o parâmetro; o teste <strong>decide</strong> sobre uma hipótese</li>
+                        <li>A <strong>estatística de teste</strong> Z é a mesma usada no IC: <strong>Z = (x̄ − μ₀) / (σ/√n)</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: ESTRUTURA DO TESTE Z
+            ======================================== -->
+            <section id="estrutura" class="aula-section">
+                <h2>2. 📐 Estrutura do Teste Z</h2>
+
+                <h3>📋 Estatística de Teste</h3>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Estatística Z</p>
+                    <p class="formula-principal">Z = (x̄ − μ₀) / (σ / √n)</p>
+                    <p class="formula-desc">
+                        Onde: <strong>x̄</strong> = média amostral | <strong>μ₀</strong> = valor testado |
+                        <strong>σ</strong> = desvio padrão populacional | <strong>n</strong> = tamanho da amostra
+                    </p>
+                </div>
+
+                <h3>📋 Hipóteses</h3>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-hipoteses">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>H₀ (Hipótese Nula)</th>
+                                <th>H₁ (Hipótese Alternativa)</th>
+                                <th>Região Crítica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bicaudal</strong></td>
+                                <td>μ = μ₀</td>
+                                <td>μ ≠ μ₀</td>
+                                <td>|Z| > Z<sub>α/2</sub></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unicaudal à direita</strong></td>
+                                <td>μ ≤ μ₀</td>
+                                <td>μ > μ₀</td>
+                                <td>Z > Z<sub>α</sub></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unicaudal à esquerda</strong></td>
+                                <td>μ ≥ μ₀</td>
+                                <td>μ < μ₀</td>
+                                <td>Z < -Z<sub>α</sub></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Lembre-se</h4>
+                    <ul>
+                        <li><strong>H₀</strong> (Hipótese Nula) — a hipótese que queremos testar. Sempre contém a <strong>igualdade</strong> (=, ≤, ≥)</li>
+                        <li><strong>H₁</strong> (Hipótese Alternativa) — o que queremos <strong>provar</strong> ou detectar (≠, >, <)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: NÍVEL DE SIGNIFICÂNCIA E VALORES CRÍTICOS
+            ======================================== -->
+            <section id="valores-criticos" class="aula-section">
+                <h2>3. 📊 Nível de Significância e Valores Críticos</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        O <strong>nível de significância</strong> (α) é a probabilidade de
+                        <strong>rejeitar H₀</strong> quando ela é verdadeira (erro tipo I).
+                    </p>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-z-critico">
+                        <thead>
+                            <tr>
+                                <th>Nível de confiança</th>
+                                <th>α</th>
+                                <th>Bicaudal (Z<sub>α/2</sub>)</th>
+                                <th>Unicaudal (Z<sub>α</sub>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>90%</td>
+                                <td>0,10</td>
+                                <td>1,645</td>
+                                <td>1,282</td>
+                            </tr>
+                            <tr>
+                                <td><strong>95%</strong></td>
+                                <td><strong>0,05</strong></td>
+                                <td><strong>1,96</strong></td>
+                                <td><strong>1,645</strong></td>
+                            </tr>
+                            <tr>
+                                <td>99%</td>
+                                <td>0,01</td>
+                                <td>2,576</td>
+                                <td>2,326</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>📌 Regra de Decisão</h4>
+                    <ul>
+                        <li><strong>Valor crítico:</strong> compara-se com a estatística Z calculada</li>
+                        <li><strong>p-valor:</strong> probabilidade de obter um valor tão extremo quanto o observado, assumindo H₀ verdadeira</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: PASSO A PASSO
+            ======================================== -->
+            <section id="passo-a-passo" class="aula-section">
+                <h2>4. 📋 Passo a Passo do Teste Z</h2>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Formular as hipóteses</h4>
+                            <p>Escrever H₀ e H₁ com base no problema</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Definir o nível de significância (α)</h4>
+                            <p>Escolher α (geralmente 0,05 ou 0,01)</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Calcular a estatística Z</h4>
+                            <p>Z = (x̄ − μ₀) / (σ/√n)</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">4</span>
+                        <div class="passo-conteudo">
+                            <h4>Encontrar o valor crítico ou p-valor</h4>
+                            <p>Usar a tabela Z ou software</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">5</span>
+                        <div class="passo-conteudo">
+                            <h4>Tomar a decisão</h4>
+                            <p>Comparar Z com Z<sub>crítico</sub> ou p-valor com α</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">6</span>
+                        <div class="passo-conteudo">
+                            <h4>Interpretar o resultado</h4>
+                            <p>Responder no contexto do problema</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>5. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1: Bicaudal -->
+                <h3>📌 Exemplo 1 — Teste Bicaudal</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma fábrica afirma que suas peças têm peso médio de
+                        <strong>50 g</strong>. Desconfia-se que o peso médio é diferente. Uma amostra de
+                        <strong>36 peças</strong> teve média x̄ = 48,5 g. Sabe-se que σ = 4,5 g.
+                        Teste a hipótese com α = 0,05.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>n = 36 | x̄ = 48,5 | σ = 4,5</li>
+                            <li>μ₀ = 50 | α = 0,05</li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: μ = 50 (peso médio é 50 g)</li>
+                            <li>H₁: μ ≠ 50 (peso médio é diferente de 50 g) — <strong>bicaudal</strong></li>
+                        </ul>
+                        <p><strong>Passo 2 (α):</strong> α = 0,05 → Z<sub>0,025</sub> = 1,96</p>
+                        <p><strong>Passo 3 (Z calculado):</strong> Z = (48,5 − 50) / (4,5/√36) = −1,5 / 0,75 = <strong>−2,00</strong></p>
+                        <p><strong>Passo 4 (Decisão):</strong> |−2,00| = 2,00 > 1,96 → <strong>Rejeita H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">✅ Rejeita H₀. Há evidências de que o peso médio das peças é diferente de 50 g.</p>
+                </div>
+
+                <!-- Exemplo 2: Unicaudal à direita -->
+                <h3>📌 Exemplo 2 — Teste Unicaudal à Direita</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um novo método de ensino alega que a nota média dos alunos
+                        é <strong>superior a 70</strong>. Uma amostra de <strong>40 alunos</strong> teve
+                        média x̄ = 73,5. Sabe-se que σ = 8,0. Teste a hipótese com α = 0,05.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>n = 40 | x̄ = 73,5 | σ = 8,0</li>
+                            <li>μ₀ = 70 | α = 0,05</li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: μ ≤ 70 (nota média é ≤ 70)</li>
+                            <li>H₁: μ > 70 (nota média é > 70) — <strong>unicaudal à direita</strong></li>
+                        </ul>
+                        <p><strong>Passo 2 (α):</strong> α = 0,05 → Z<sub>0,05</sub> = 1,645</p>
+                        <p><strong>Passo 3 (Z calculado):</strong> Z = (73,5 − 70) / (8/√40) = 3,5 / 1,265 = <strong>2,77</strong></p>
+                        <p><strong>Passo 4 (Decisão):</strong> 2,77 > 1,645 → <strong>Rejeita H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">✅ Rejeita H₀. Há evidências de que a nota média é superior a 70.</p>
+                </div>
+
+                <!-- Exemplo 3: Unicaudal à esquerda -->
+                <h3>📌 Exemplo 3 — Teste Unicaudal à Esquerda</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma empresa afirma que o tempo médio de entrega é
+                        <strong>no máximo 48 horas</strong>. Uma amostra de <strong>50 entregas</strong>
+                        teve média x̄ = 46,2 horas. Sabe-se que σ = 6,0 horas. Teste a hipótese com α = 0,01.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>n = 50 | x̄ = 46,2 | σ = 6,0</li>
+                            <li>μ₀ = 48 | α = 0,01</li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Hipóteses):</strong></p>
+                        <ul>
+                            <li>H₀: μ ≥ 48 (tempo médio é ≥ 48 horas)</li>
+                            <li>H₁: μ < 48 (tempo médio é < 48 horas) — <strong>unicaudal à esquerda</strong></li>
+                        </ul>
+                        <p><strong>Passo 2 (α):</strong> α = 0,01 → −Z<sub>0,01</sub> = −2,326</p>
+                        <p><strong>Passo 3 (Z calculado):</strong> Z = (46,2 − 48) / (6/√50) = −1,8 / 0,849 = <strong>−2,12</strong></p>
+                        <p><strong>Passo 4 (Decisão):</strong> −2,12 > −2,326 → <strong>Não rejeita H₀</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">❌ Não rejeita H₀. Não há evidências suficientes de que o tempo médio seja inferior a 48 horas.</p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: CONEXÃO COM INTERVALOS DE CONFIANÇA
+            ======================================== -->
+            <section id="conexao-ic" class="aula-section">
+                <h2>6. 🔗 Conexão com Intervalos de Confiança</h2>
+
+                <div class="conexao-box">
+                    <h4>📊 IC para Média (σ conhecido)</h4>
+                    <ul>
+                        <li><strong>IC:</strong> x̄ ± Z<sub>α/2</sub> · (σ/√n)</li>
+                        <li><strong>Teste Z:</strong> Z = (x̄ − μ₀) / (σ/√n)</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Relação entre IC e Teste</h4>
+                    <ul>
+                        <li>Se o <strong>intervalo de confiança</strong> <strong>contém</strong> o valor testado (μ₀), <strong>não rejeita</strong> H₀</li>
+                        <li>Se o <strong>intervalo de confiança</strong> <strong>não contém</strong> o valor testado (μ₀), <strong>rejeita</strong> H₀</li>
+                    </ul>
+                </div>
+
+                <div class="exemplo-box">
+                    <h4>Exemplo</h4>
+                    <p>
+                        <strong>IC 95% para o Exemplo 1:</strong> 48,5 ± 1,96 · 0,75 = 48,5 ± 1,47
+                        → <strong>47,03 < μ < 49,97</strong>
+                    </p>
+                    <p>O IC <strong>não contém</strong> 50 → <strong>rejeita H₀</strong> (mesma conclusão!)</p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: FERRAMENTAS
+            ======================================== -->
+            <section id="ferramentas" class="aula-section">
+                <h2>7. 🛠️ Ferramentas</h2>
+
+                <div class="botoes-ferramentas">
+                    <h4>📌 Calcule o Teste Z nas ferramentas</h4>
+                    <p class="botoes-subtitulo">
+                        Clique nos botões abaixo para ver como implementar o teste Z
+                        em cada ferramenta:
+                    </p>
+
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-z-teste.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule teste Z<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-z-teste.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule teste Z<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-z-teste.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule teste Z<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 8: RESUMO
+            ======================================== -->
+            <section id="resumo" class="aula-section">
+                <h2>8. 📝 Resumo</h2>
+
+                <div class="resumo-box">
+                    <h3>📌 Teste Z para uma Média — σ Conhecido</h3>
+                    <ul>
+                        <li><strong>Estatística:</strong> Z = (x̄ − μ₀) / (σ/√n)</li>
+                        <li><strong>Quando usar:</strong> σ conhecido e n ≥ 30</li>
+                        <li><strong>Tipos:</strong> Bicaudal (≠), Unicaudal à direita (>), Unicaudal à esquerda (<)</li>
+                        <li><strong>Decisão:</strong> Compare Z com Z<sub>crítico</sub> ou p-valor com α</li>
+                        <li><strong>Conexão:</strong> Mesma lógica do IC para média com σ conhecido</li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo9-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula4.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

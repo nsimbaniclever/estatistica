@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Aula 5: Análise Combinatória | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo7/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Análise <span class="highlight">Combinatória</span></h1>
+                <p class="aula-subtitle">
+                    A arte de contar possibilidades — princípios fundamentais para calcular probabilidades
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 6 - Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            REVISÃO RÁPIDA – ONDE ESTAMOS
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida: Onde Estamos</h2>
+
+                <p>
+                    Até agora, aprendemos a calcular probabilidades usando as fórmulas:
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Probabilidade Clássica</h4>
+                        <p>
+                            <strong>P(E) = n(E) / n(Ω)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Precisamos saber <strong>quantos</strong> resultados existem no evento 
+                            e no espaço amostral.
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔗</span>
+                        <h4>Operações com Eventos</h4>
+                        <p>
+                            <strong>União:</strong> P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+                        </p>
+                        <p>
+                            <strong>Interseção:</strong> P(A ∩ B) = P(A) × P(B|A)
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🤔</span>
+                        <h4>O Desafio</h4>
+                        <p>
+                            E quando o espaço amostral é <strong>muito grande</strong> para listar 
+                            todos os resultados?
+                        </p>
+                        <p class="revisao-detalhe">
+                            <strong>Exemplo:</strong> De quantas formas podemos organizar 10 livros 
+                            em uma estante? São 3.628.800 possibilidades!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
+                    <p>
+                        <em>"Como contar possibilidades sem precisar listar todas uma a uma?"</em>
+                    </p>
+                    <p>
+                        A <strong>Análise Combinatória</strong> é a ferramenta que nos permite 
+                        <strong>contar</strong> o número de formas de organizar, combinar e 
+                        escolher elementos — sem precisar enumerar cada caso.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 1 – PRINCÍPIO FUNDAMENTAL DA CONTAGEM
+            ======================================== -->
+            <section id="pfc" class="aula-section">
+                <h2>1. 📐 Princípio Fundamental da Contagem (PFC)</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 O Princípio</h4>
+                    <p>
+                        Se um evento pode ocorrer de <strong>m</strong> maneiras diferentes e, 
+                        para cada uma dessas, um segundo evento pode ocorrer de <strong>n</strong> 
+                        maneiras diferentes, então os dois eventos podem ocorrer juntos de 
+                        <strong>m × n</strong> maneiras diferentes.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>Total = m × n × p × ...</strong></p>
+                    </div>
+                    <p>
+                        Em palavras: <em>"Se há a formas de fazer uma coisa e b formas de fazer outra, 
+                        há a × b formas de fazer ambas."</em>
+                    </p>
+                </div>
+
+                <h3>📊 Exemplos do PFC</h3>
+
+                <div class="exemplos-pfc-grid">
+                    <div class="exemplo-pfc">
+                        <span class="exemplo-icon">👕</span>
+                        <h4>Exemplo 1: Roupas</h4>
+                        <p>
+                            <strong>Problema:</strong> Você tem 3 camisetas e 2 calças. 
+                            De quantas formas diferentes pode se vestir?
+                        </p>
+                        <ul>
+                            <li>Camisetas: 3 opções</li>
+                            <li>Calças: 2 opções</li>
+                            <li class="resultado"><strong>Total = 3 × 2 = 6 combinações</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-pfc">
+                        <span class="exemplo-icon">🍕</span>
+                        <h4>Exemplo 2: Pizza</h4>
+                        <p>
+                            <strong>Problema:</strong> Uma pizzaria oferece 3 tamanhos, 
+                            4 sabores e 2 bordas. Quantas pizzas diferentes podem ser pedidas?
+                        </p>
+                        <ul>
+                            <li>Tamanhos: 3 opções</li>
+                            <li>Sabores: 4 opções</li>
+                            <li>Bordas: 2 opções</li>
+                            <li class="resultado"><strong>Total = 3 × 4 × 2 = 24 pizzas</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-pfc">
+                        <span class="exemplo-icon">🔢</span>
+                        <h4>Exemplo 3: Placas de Carro</h4>
+                        <p>
+                            <strong>Problema:</strong> Quantas placas de carro podem ser formadas 
+                            com 3 letras e 4 números?
+                        </p>
+                        <ul>
+                            <li>Letras: 26 × 26 × 26 = 17.576</li>
+                            <li>Números: 10 × 10 × 10 × 10 = 10.000</li>
+                            <li class="resultado"><strong>Total = 17.576 × 10.000 = 175.760.000 placas</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Quando usar o PFC</h4>
+                    <ul>
+                        <li><strong>Eventos em sequência:</strong> "E então..."</li>
+                        <li><strong>Escolhas independentes:</strong> uma escolha não afeta a outra</li>
+                        <li><strong>Multiplicação:</strong> sempre que houver "camadas" de decisões</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 2 – FATORIAL
+            ======================================== -->
+            <section id="fatorial" class="aula-section">
+                <h2>2. 📐 Fatorial (n!)</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        O <strong>fatorial</strong> de um número natural n, denotado por <strong>n!</strong>, 
+                        é o produto de todos os números inteiros positivos de 1 até n.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>n! = n × (n−1) × (n−2) × ... × 2 × 1</strong></p>
+                    </div>
+                    <p><strong>Casos especiais:</strong></p>
+                    <ul>
+                        <li><strong>0! = 1</strong> (por definição, para que as fórmulas funcionem)</li>
+                        <li><strong>1! = 1</strong></li>
+                        <li><strong>2! = 2 × 1 = 2</strong></li>
+                        <li><strong>3! = 3 × 2 × 1 = 6</strong></li>
+                        <li><strong>4! = 4 × 3 × 2 × 1 = 24</strong></li>
+                        <li><strong>5! = 5 × 4 × 3 × 2 × 1 = 120</strong></li>
+                    </ul>
+                </div>
+
+                <h3>📊 Exemplo: Permutação de Livros</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> De quantas formas diferentes podemos organizar 
+                        5 livros em uma estante?
+                    </p>
+                    <ul>
+                        <li>Para o primeiro lugar: 5 opções</li>
+                        <li>Para o segundo lugar: 4 opções (um já foi usado)</li>
+                        <li>Para o terceiro lugar: 3 opções</li>
+                        <li>Para o quarto lugar: 2 opções</li>
+                        <li>Para o quinto lugar: 1 opção</li>
+                        <li class="resultado"><strong>Total = 5 × 4 × 3 × 2 × 1 = 5! = 120 formas</strong></li>
+                    </ul>
+                    <p class="texto-legenda">
+                        💡 <strong>Interpretação:</strong> 5! = 120 significa que há 120 maneiras 
+                        diferentes de organizar os 5 livros.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 3 – PERMUTAÇÃO
+            ======================================== -->
+            <section id="permutacao" class="aula-section">
+                <h2>3. 📐 Permutação</h2>
+
+                <h3>3.1. Permutação Simples (sem repetição)</h3>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>permutação</strong> de n elementos é o número de formas de 
+                        <strong>organizar</strong> (ordenar) todos os n elementos.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(n) = n!</strong></p>
+                    </div>
+                    <p>
+                        Onde: <strong>n</strong> = número total de elementos.
+                    </p>
+                </div>
+
+                <h4>📊 Exemplo: 4 Pessoas em uma Fila</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> De quantas formas 4 pessoas podem se organizar 
+                        em uma fila?
+                    </p>
+                    <ul>
+                        <li>n = 4</li>
+                        <li class="resultado"><strong>P(4) = 4! = 4 × 3 × 2 × 1 = 24 formas</strong></li>
+                    </ul>
+                </div>
+
+                <h3>3.2. Permutação com Repetição</h3>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        Quando alguns elementos são <strong>repetidos</strong>, o número de 
+                        permutações é dividido pelos fatoriais das repetições.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(n; a, b, c, ...) = n! / (a! × b! × c! × ...)</strong></p>
+                    </div>
+                    <p>
+                        Onde: <strong>n</strong> = total de elementos | <strong>a, b, c</strong> = 
+                        quantas vezes cada elemento se repete.
+                    </p>
+                </div>
+
+                <h4>📊 Exemplo: Anagramas da Palavra "BANANA"</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Quantos anagramas diferentes podem ser formados 
+                        com a palavra "BANANA"?
+                    </p>
+                    <ul>
+                        <li>n = 6 letras</li>
+                        <li>B: 1 vez</li>
+                        <li>A: 3 vezes</li>
+                        <li>N: 2 vezes</li>
+                        <li class="resultado"><strong>P = 6! / (3! × 2!) = 720 / (6 × 2) = 720 / 12 = 60 anagramas</strong></li>
+                    </ul>
+                    <p class="texto-legenda">
+                        💡 <strong>Interpretação:</strong> Existem 60 formas diferentes de reorganizar 
+                        as letras da palavra "BANANA".
+                    </p>
+                </div>
+
+                <h3>3.3. Arranjo (Permutação com Escolha)</h3>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        O <strong>arranjo</strong> é o número de formas de <strong>escolher e ordenar</strong> 
+                        k elementos de um conjunto de n elementos.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>A(n, k) = n! / (n − k)!</strong></p>
+                    </div>
+                    <p>
+                        Onde: <strong>n</strong> = total de elementos | <strong>k</strong> = quantidade a escolher.
+                    </p>
+                    <p class="condicao">
+                        ⚠️ <strong>Importante:</strong> A <strong>ordem</strong> importa!
+                    </p>
+                </div>
+
+                <h4>📊 Exemplo: Pódio de Corrida</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma corrida com 8 atletas, de quantas formas 
+                        diferentes podem ser definidos o 1º, 2º e 3º lugares (pódio)?
+                    </p>
+                    <ul>
+                        <li>n = 8 atletas</li>
+                        <li>k = 3 posições (1º, 2º, 3º)</li>
+                        <li class="resultado"><strong>A(8, 3) = 8! / (8 − 3)! = 8! / 5! = 8 × 7 × 6 = 336 formas</strong></li>
+                    </ul>
+                    <p class="texto-legenda">
+                        💡 <strong>Interpretação:</strong> Há 336 possibilidades diferentes para o pódio.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 4 – COMBINAÇÃO
+            ======================================== -->
+            <section id="combinacao" class="aula-section">
+                <h2>4. 📐 Combinação</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>combinação</strong> é o número de formas de <strong>escolher</strong> 
+                        k elementos de um conjunto de n elementos, <strong>sem considerar a ordem</strong>.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>C(n, k) = n! / [k! × (n − k)!]</strong></p>
+                    </div>
+                    <p>
+                        Onde: <strong>n</strong> = total de elementos | <strong>k</strong> = quantidade a escolher.
+                    </p>
+                    <p class="condicao">
+                        ⚠️ <strong>Importante:</strong> A <strong>ordem NÃO importa</strong>!
+                    </p>
+                </div>
+
+                <h3>📊 Exemplos de Combinação</h3>
+
+                <div class="exemplos-combinacao-grid">
+                    <div class="exemplo-combinacao">
+                        <h4>Exemplo 1: Comissão</h4>
+                        <p>
+                            <strong>Problema:</strong> Em uma turma de 10 alunos, quantas comissões 
+                            de 3 alunos podem ser formadas?
+                        </p>
+                        <ul>
+                            <li>n = 10 alunos</li>
+                            <li>k = 3 alunos</li>
+                            <li class="resultado"><strong>C(10, 3) = 10! / (3! × 7!) = 120 comissões</strong></li>
+                        </ul>
+                        <p class="explicacao">
+                            💡 <strong>Por que é combinação?</strong> A ordem dos alunos na comissão 
+                            NÃO importa. O grupo {João, Maria, Pedro} é o mesmo que {Maria, Pedro, João}.
+                        </p>
+                    </div>
+
+                    <div class="exemplo-combinacao">
+                        <h4>Exemplo 2: Mãos de Poker</h4>
+                        <p>
+                            <strong>Problema:</strong> Quantas mãos diferentes de 5 cartas podem 
+                            ser formadas de um baralho de 52 cartas?
+                        </p>
+                        <ul>
+                            <li>n = 52 cartas</li>
+                            <li>k = 5 cartas</li>
+                            <li class="resultado"><strong>C(52, 5) = 52! / (5! × 47!) = 2.598.960 mãos</strong></li>
+                        </ul>
+                        <p class="explicacao">
+                            💡 <strong>Por que é combinação?</strong> A ordem das cartas na mão 
+                            NÃO importa. O conjunto {Ás, Rei, Dama, Valete, 10} é a mesma mão 
+                            em qualquer ordem.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="comparacao-arranjo-combinacao-box">
+                    <h4>📊 Arranjo vs Combinação — Quando usar qual?</h4>
+                    <div class="comparacao-grid">
+                        <div class="comparacao-item arranjo">
+                            <h5>📌 Arranjo (A)</h5>
+                            <ul>
+                                <li><strong>Ordem importa</strong></li>
+                                <li><strong>Escolher e ordenar</strong></li>
+                                <li><strong>Fórmula:</strong> A(n,k) = n! / (n−k)!</li>
+                                <li><strong>Exemplo:</strong> Pódio (1º, 2º, 3º)</li>
+                                <li><strong>Pergunta:</strong> "Quem ficou em cada posição?"</li>
+                            </ul>
+                        </div>
+                        <div class="comparacao-item combinacao">
+                            <h5>📌 Combinação (C)</h5>
+                            <ul>
+                                <li><strong>Ordem NÃO importa</strong></li>
+                                <li><strong>Escolher apenas</strong></li>
+                                <li><strong>Fórmula:</strong> C(n,k) = n! / [k! × (n−k)!]</li>
+                                <li><strong>Exemplo:</strong> Grupo de trabalho</li>
+                                <li><strong>Pergunta:</strong> "Quem está no grupo?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="regra-mnemonic">
+                        <p>
+                            🧠 <strong>Dica:</strong> Se a ordem importa → <strong>Arranjo</strong>.<br>
+                            Se a ordem NÃO importa → <strong>Combinação</strong>.
+                        </p>
+                        <p>
+                            📌 Outra dica: Palavras-chave — "organizar", "fila", "pódio" → Arranjo.<br>
+                            "Grupo", "equipe", "comissão" → Combinação.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 5 – RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a aula de Análise Combinatória. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Princípio Fundamental da Contagem</h4>
+                                <p>
+                                    <strong>Total = m × n × p × ...</strong><br>
+                                    Usado quando há escolhas em sequência, independentes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Fatorial</h4>
+                                <p>
+                                    <strong>n! = n × (n−1) × ... × 1</strong><br>
+                                    Base para todas as outras fórmulas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Permutação</h4>
+                                <p>
+                                    <strong>P(n) = n!</strong> — organizar TODOS os elementos.<br>
+                                    <strong>Com repetição:</strong> P = n! / (a! × b! × ...)<br>
+                                    <strong>Arranjo:</strong> A(n,k) = n! / (n−k)! — ordem importa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Combinação</h4>
+                                <p>
+                                    <strong>C(n,k) = n! / [k! × (n−k)!]</strong><br>
+                                    Ordem NÃO importa — apenas escolher.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🎯</span>
+                            <div>
+                                <h4>Arranjo vs Combinação</h4>
+                                <p>
+                                    <strong>Arranjo:</strong> ordem importa → A(n,k)<br>
+                                    <strong>Combinação:</strong> ordem NÃO importa → C(n,k)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A Análise Combinatória é a arte de contar sem contar. 
+                            Com as ferramentas certas, podemos calcular o número de 
+                            possibilidades em um piscar de olhos."</em>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            SEÇÃO 6 – PRÓXIMO PASSO
+            ======================================== -->
+            <section id="proximo-passo" class="aula-section">
+                <h2>🚀 Próximo Passo</h2>
+
+                <div class="proximo-box">
+                    <div class="proximo-conteudo">
+                        <span class="proximo-icon">📚</span>
+                        <div>
+                            <h4>Distribuição Binomial</h4>
+                            <p>
+                                No próximo modulo, aplicaremos todo o conhecimento de 
+                                <strong>Análise Combinatória</strong> para estudar a 
+                                <strong>Distribuições</strong>
+                            </p>
+                            <p>
+                                Você vai aprender como calcular a probabilidade de obter 
+                                um número específico de "sucessos" em uma sequência de 
+                                experimentos independentes.
+                            </p>
+                            <p class="proximo-destaque">
+                                🔑 <strong>Pergunta que vamos responder:</strong> 
+                                "Qual a probabilidade de obter exatamente 3 caras em 5 
+                                lançamentos de uma moeda?"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="navegacao-aula">
+                    <a href="aula4.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

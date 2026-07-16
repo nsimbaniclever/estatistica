@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 6 - Aula 1: Distribuição Binomial | EstatísticaLab</title>
+    <title>Módulo 6 - Aula 1: Fundamentos da Probabilidade | EstatísticaLab</title>
     
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/modulo6/aula1.css">
@@ -15,49 +15,6 @@
     <style>
         #progressoFill {
             width: 0%;
-        }
-        #paragrafo{
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        #paragrafos{
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-        #paragra{
-            margin-top: 12px;
-            margin-bottom: 0;
-            font-style: italic;
-            color: #004080;
-        }
-        #listas{
-            margin: 5px 0 0 20px;
-            color: #1a3b5c;
-            font-weight: 500;
-        }
-        #tit{
-            margin-top: 0;
-            color: #004080;
-        }
-        #resumo{
-            margin-top: 25px;
-            padding: 18px 22px;
-            background: linear-gradient(135deg, #f0f7ff, #e6f0fa);
-            border-radius: 12px;
-            border: 1px solid #b8d4f0;
-        }
-        #div{
-            margin-top: 15px;
-            padding: 12px 16px;
-            background-color: #fff3cd;
-            border-left: 5px solid #ffc107;
-            border-radius: 6px;
-        }
-        #lista{
-            margin-top: 8px;
-            padding-left: 20px;
-            color: #555;
-            font-size: 0.95rem;
         }
     </style>
 </head>
@@ -80,7 +37,6 @@
                         <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
                         <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
                         <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
-                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
                         <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
                     </ul>
                 </nav>
@@ -96,476 +52,1113 @@
 
             <!-- ===== TÍTULO DA AULA ===== -->
             <header class="aula-header">
-                <h1 class="aula-title">Distribuição Binomial: O <span class="highlight">Modelo de Contagem de Sucessos</span></h1>
+                <h1 class="aula-title">Fundamentos da <span class="highlight">Probabilidade</span></h1>
                 <p class="aula-subtitle">
-                    Quando uma variável conta o número de sucessos em n tentativas independentes
+                    Uma jornada do conceito à prática — entendendo a medida da incerteza
                 </p>
                 <div class="aula-meta">
-                    <span>⏱️ Tempo estimado: 55 min</span>
-                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 6 - Probabilidade</span>
+                    <span>🎯 Fundamentos</span>
                 </div>
             </header>
 
             <!-- ========================================
-            TÓPICO 1: INTRODUÇÃO — O EXPERIMENTO DE BERNOULLI
+            PARTE 1 – O QUE É PROBABILIDADE?
             ======================================== -->
             <section id="introducao" class="aula-section">
-                <h2>1. 🎯 Introdução — O Experimento de Bernoulli</h2>
+                <h2>1. 📌 O Que é Probabilidade?</h2>
+
+                <div class="reflexao-box">
+                    <h4>🤔 Pergunta provocadora</h4>
+                    <p>
+                        <em>"O que significa dizer que hoje há 70% de chance de cair chuva?"</em>
+                    </p>
+                </div>
+
+                <p>
+                    Vamos pensar juntos sobre essa pergunta. Quando você ouve no noticiário que 
+                    "há 70% de probabilidade de chuva", o que vem à sua mente? Muitas pessoas 
+                    respondem: "Ah, quer dizer que vai chover bastante!" ou "É quase certeza, né?". 
+                    Mas será que é isso mesmo?
+                </p>
+
+                <p>
+                    Já parou para pensar por que usamos números para falar sobre incerteza? 
+                    Por que não dizemos simplesmente "vai chover" ou "não vai chover"?
+                </p>
+
+                <p>
+                    A resposta é fascinante: a <strong>probabilidade é a linguagem que inventamos 
+                    para conversar com o futuro</strong>. É a ferramenta que nos permite navegar 
+                    em um mundo que não é previsível com certeza absoluta.
+                </p>
+
+                <div class="alerta-box alerta-aviso">
+                    <span class="alerta-icon">⚠️</span>
+                    <div class="alerta-conteudo">
+                        <h4>O Que Probabilidade NÃO É</h4>
+                        <p>No senso comum, as pessoas frequentemente confundem probabilidade com:</p>
+                        <ul>
+                            <li><strong>Um palpite:</strong> "Acho que vai chover hoje."</li>
+                            <li><strong>Uma sensação:</strong> "Sinto que essa aposta vai dar certo."</li>
+                            <li><strong>Uma certeza disfarçada:</strong> "70%? Então vai chover com certeza."</li>
+                        </ul>
+                    </div>
+                </div>
 
                 <div class="definicao-box">
+                    <h4>✅ O Que Probabilidade REALMENTE É</h4>
                     <p>
-                        Um <strong>experimento de Bernoulli</strong> é um experimento aleatório com 
-                        <strong>apenas dois resultados possíveis</strong>:
-                    </p>
-                    <ul>
-                        <li><strong>Sucesso</strong> (S) — com probabilidade <strong>p</strong></li>
-                        <li><strong>Falha</strong> (F) — com probabilidade <strong>q = 1 - p</strong></li>
-                    </ul>
-                </div>
-
-                <h3>📌 Exemplos</h3>
-                <div class="exemplos-grid">
-                    <div class="exemplo-card">
-                        <span class="exemplo-icon">🪙</span>
-                        <h4>Lançamento de moeda</h4>
-                        <p>Sucesso: Cara (p = 0,5)<br>Falha: Coroa (q = 0,5)</p>
-                    </div>
-                    <div class="exemplo-card">
-                        <span class="exemplo-icon">🔧</span>
-                        <h4>Controle de qualidade</h4>
-                        <p>Sucesso: Peça defeituosa (p = 0,08)<br>Falha: Peça boa (q = 0,92)</p>
-                    </div>
-                    <div class="exemplo-card">
-                        <span class="exemplo-icon">🗳️</span>
-                        <h4>Pesquisa eleitoral</h4>
-                        <p>Sucesso: Vota sim (p = 0,60)<br>Falha: Vota não (q = 0,40)</p>
-                    </div>
-                </div>
-
-                <div class="caracteristicas-box">
-                    <h4>📐 Características</h4>
-                    <ul>
-                        <li>A probabilidade de sucesso (<strong>p</strong>) é <strong>constante</strong> em cada ensaio</li>
-                        <li>Os ensaios são <strong>independentes</strong></li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 2: DEFINIÇÃO DA DISTRIBUIÇÃO BINOMIAL
-            ======================================== -->
-            <section id="definicao" class="aula-section">
-                <h2>2. 📊 A Distribuição Binomial — Definição</h2>
-
-                <div class="definicao-box">
-                    <p>
-                        A <strong>distribuição binomial</strong> descreve o <strong>número de sucessos</strong> 
-                        em uma sequência de <strong>n</strong> experimentos de Bernoulli independentes, 
-                        com probabilidade de sucesso <strong>p</strong> constante.
-                    </p>
-                </div>
-
-                <div class="variavel-box">
-                    <h4>🎲 Variável Aleatória</h4>
-                    <p>
-                        <strong>X</strong> = número de sucessos em <strong>n</strong> ensaios
+                        <strong>Probabilidade é uma medida numérica que expressa a frequência relativa 
+                        com que um evento ocorre ao repetirmos um experimento muitas vezes.</strong>
                     </p>
                     <p>
-                        <strong>Valores possíveis:</strong> X = 0, 1, 2, ..., n
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 3: FÓRMULA E PARÂMETROS
-            ======================================== -->
-            <section id="formula" class="aula-section">
-                <h2>3. 📐 Fórmula da Distribuição Binomial</h2>
-
-                <div class="formula-box">
-                    <p class="formula-titulo">📐 Fórmula Geral</p>
-                    <p class="formula-principal">
-                        P(X = k) = C(n,k) · p<sup>k</sup> · (1-p)<sup>n-k</sup>
-                    </p>
-                    <p class="formula-desc">
-                        Onde: <strong>n</strong> = número de ensaios | <strong>k</strong> = número de sucessos |
-                        <strong>p</strong> = probabilidade de sucesso | <strong>C(n,k)</strong> = combinação
+                        Em outras palavras: probabilidade não é sobre o que <em>achamos</em> que vai 
+                        acontecer, mas sim sobre o que <em>tende a acontecer</em> quando observamos 
+                        muitos casos semelhantes.
                     </p>
                 </div>
 
-                <div class="formula-box">
-                    <p class="formula-titulo">🧮 Combinação</p>
-                    <p class="formula-principal">
-                        C(n,k) = n! / (k! · (n-k)!)
-                    </p>
-                </div>
+                <!-- As 3 Visões -->
+                <h3>📐 As 3 Visões da Probabilidade</h3>
 
-                <h3>📊 Parâmetros da Distribuição</h3>
-                <div class="tabela-wrapper">
-                    <table class="tabela-parametros">
-                        <thead>
-                            <tr>
-                                <th>Parâmetro</th>
-                                <th>Fórmula</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Média (μ)</strong></td>
-                                <td>μ = n · p</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Variância (σ²)</strong></td>
-                                <td>σ² = n · p · (1-p)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Desvio Padrão (σ)</strong></td>
-                                <td>σ = √(n · p · (1-p))</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 4: CONDIÇÕES PARA APLICAR A BINOMIAL
-            ======================================== -->
-           <section id="condicoes" class="aula-section">
-                <h2>4. 📋 Condições para Aplicar a Binomial</h2>
-
-                <div class="condicoes-box">
-                    <!-- Condição 1 -->
-                    <div class="condicao-item">
-                        <span class="condicao-numero">1</span>
-                        <div class="condicao-conteudo">
-                            <h4>Número fixo de ensaios (n)</h4>
-                            <p>A quantidade de repetições do experimento deve ser <strong>fixa e conhecida</strong> antes de começar. Você decide antecipadamente quantas vezes vai repetir o teste.</p>
-                            <ul id="lista">
-                                <li>✅ <strong>Certo:</strong> "Vou lançar o dado exatamente 20 vezes."</li>
-                                <li>❌ <strong>Errado:</strong> "Vou lançar o dado até sair o número 6." <em>(Aqui o número de tentativas é aleatório → use <strong>Geométrica</strong>)</em></li>
+                <div class="visao-grid">
+                    <div class="visao-card visao-classica">
+                        <span class="visao-icon">📐</span>
+                        <h4>1. Visão Clássica (Laplace)</h4>
+                        <p class="visao-destaque">"Quando todos os resultados são igualmente prováveis"</p>
+                        <p>Esta é a visão que aprendemos primeiro, geralmente com dados e moedas.</p>
+                        <div class="visao-formula">
+                            <p><strong>Fórmula:</strong> P(E) = casos favoráveis / casos possíveis</p>
+                        </div>
+                        <div class="visao-exemplo">
+                            <p><strong>Exemplo:</strong> Qual a probabilidade de tirar um 5 em um dado de 6 faces?</p>
+                            <ul>
+                                <li>Casos favoráveis: 1 (apenas o número 5)</li>
+                                <li>Casos possíveis: 6 (os números 1, 2, 3, 4, 5, 6)</li>
+                                <li>P(5) = 1/6 ≈ 0,1667 ou <strong>16,67%</strong></li>
                             </ul>
                         </div>
+                        <p class="visao-insight">
+                            💡 <strong>O segredo aqui:</strong> Essa abordagem só funciona quando cada 
+                            resultado tem a MESMA chance de ocorrer. Um dado honesto, uma moeda justa, 
+                            um baralho bem embaralhado.
+                        </p>
                     </div>
 
-                    <!-- Condição 2 -->
-                    <div class="condicao-item">
-                        <span class="condicao-numero">2</span>
-                        <div class="condicao-conteudo">
-                            <h4>Dois resultados possíveis (Sucesso/Falha)</h4>
-                            <p>Cada tentativa deve ter apenas <strong>dois resultados</strong> possíveis e mutualmente exclusivos: <strong>sucesso</strong> (o que você quer contar) e <strong>fracasso</strong> (o resto).</p>
-                            <ul id="lista">
-                                <li>✅ <strong>Certo:</strong> Verificar se uma peça é <strong>Defeituosa</strong> ou <strong>Não defeituosa</strong>.</li>
-                                <li>❌ <strong>Errado:</strong> Jogar um dado comum e querer contar a frequência de cada um dos 6 números. <em>(Use <strong>Multinomial</strong>)</em></li>
+                    <div class="visao-card visao-frequentista">
+                        <span class="visao-icon">📊</span>
+                        <h4>2. Visão Frequentista (Empírica)</h4>
+                        <p class="visao-destaque">"A probabilidade é a frequência observada após muitas repetições"</p>
+                        <p>Esta é a visão mais poderosa e usada na prática. Aqui, a probabilidade é calculada a partir de dados reais.</p>
+                        <div class="visao-formula">
+                            <p><strong>Fórmula:</strong> P(E) = número de vezes que E ocorreu / número total de repetições</p>
+                        </div>
+                        <div class="visao-exemplo">
+                            <p><strong>Exemplo:</strong> Nos últimos 1000 partos em um hospital, 512 foram meninas.</p>
+                            <ul>
+                                <li>P(Menina) = 512/1000 = 0,512 = <strong>51,2%</strong></li>
                             </ul>
                         </div>
+                        <p class="visao-insight">
+                            💡 <strong>Por que isso é importante?</strong> Porque no mundo real, 
+                            raramente temos situações "perfeitas" como dados e moedas. Precisamos 
+                            observar o que realmente acontece.
+                        </p>
                     </div>
 
-                    <!-- Condição 3 -->
-                    <div class="condicao-item">
-                        <span class="condicao-numero">3</span>
-                        <div class="condicao-conteudo">
-                            <h4>Probabilidade constante (p)</h4>
-                            <p>A probabilidade de <strong>sucesso (p)</strong> deve ser a <strong>mesma em todas as tentativas</strong>. Ela não pode mudar de um teste para o outro.</p>
-                            <ul id="lista">
-                                <li>✅ <strong>Certo:</strong> Jogar uma moeda viciada onde a chance de cara é 40%. A cada jogada, a probabilidade continua 40%.</li>
-                                <li>❌ <strong>Errado:</strong> A probabilidade de chover no Rio de Janeiro em um dia de verão é uma, mas em um dia de inverno é outra. <em>(Probabilidade não é constante)</em></li>
+                    <div class="visao-card visao-subjetiva">
+                        <span class="visao-icon">🧠</span>
+                        <h4>3. Visão Subjetiva (Bayesiana)</h4>
+                        <p class="visao-destaque">"Probabilidade como crença pessoal ou conhecimento prévio"</p>
+                        <p>Aqui, a probabilidade reflete o grau de crença de uma pessoa, baseado em sua experiência e informação disponível.</p>
+                        <div class="visao-exemplo">
+                            <p><strong>Exemplo:</strong> Um médico experiente, ao examinar um paciente, diz:</p>
+                            <ul>
+                                <li><em>"Com base no seu histórico e nos sintomas, estimo que você tenha 80% de chance de se recuperar sem complicações."</em></li>
                             </ul>
                         </div>
-                    </div>
-
-                    <!-- Condição 4 -->
-                    <div class="condicao-item">
-                        <span class="condicao-numero">4</span>
-                        <div class="condicao-conteudo">
-                            <h4>Ensaios independentes</h4>
-                            <p>Cada experimento (cada "jogada") não pode influenciar os outros. O resultado de um <strong>não afeta</strong> a probabilidade do próximo.</p>
-                            <ul id="lista">
-                                <li>✅ <strong>Certo:</strong> Jogar uma moeda 10 vezes. O resultado de cada jogada é independente.</li>
-                                <li>❌ <strong>Errado:</strong> Retirar bolas de uma urna <strong>sem reposição</strong>. Se você tirar uma vermelha e não devolvê-la, a probabilidade da próxima muda. <em>(Use <strong>Hipergeométrica</strong>)</em></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Atenção Box (já existente, mas vou complementar com a regra de ouro) -->
-                <div class="atencao-box">
-                    <p>
-                        <strong>⚠️ Atenção:</strong> Se <strong>qualquer</strong> uma das 4 condições acima não for satisfeita, a Distribuição Binomial 
-                        <strong>não é o modelo adequado</strong>.
-                    </p>
-                    
-                    <!-- ⭐ NOVIDADE: Regra de Ouro que o professor adora cobrar -->
-                    <div id="div">
-                        <p id="paragrafo">
-                            <strong>💡 Regra de Ouro (Amostragem sem reposição):</strong> 
-                            Se o tamanho da sua amostra (<strong>n</strong>) for <strong>≤ 5%</strong> do tamanho da população total (<strong>N</strong>), você <strong>pode</strong> usar a Binomial como aproximação, mesmo sem reposição. 
-                            Caso contrário (n > 5% de N), a Binomial <strong>não serve</strong> e você deve usar a <strong>Hipergeométrica</strong>.
+                        <p class="visao-insight">
+                            💡 <strong>Importante:</strong> Isso não é um "palpite" no sentido leigo. 
+                            É uma avaliação informada, que combina conhecimento médico, dados estatísticos 
+                            e a experiência do profissional.
                         </p>
                     </div>
                 </div>
 
-                <!-- Bônus: Resumo prático para o aluno testar rapidamente -->
-                <div id="resumo">
-                    <h4 id="tit">🧪 Teste Rápido: A Binomial serve para o meu problema?</h4>
-                    <p id="paragrafos">Faça estas 4 perguntas ao seu enunciado:</p>
-                    <ol id="listas">
-                        <li>O experimento tem um número <strong>fixo</strong> de repetições?</li>
-                        <li>Cada repetição tem apenas <strong>sucesso ou fracasso</strong>?</li>
-                        <li>A chance de sucesso (<strong>p</strong>) é sempre a <strong>mesma</strong>?</li>
-                        <li>Os resultados são <strong>independentes</strong>?</li>
-                    </ol>
-                    <p id="paragra">
-                        ✅ Se todas as respostas forem <strong>"SIM"</strong> → Use Binomial.<br>
-                        ❌ Se qualquer resposta for <strong>"NÃO"</strong> → Binomial não é adequada.
+                <!-- Insight Fundamental -->
+                <div class="insight-destaque-box">
+                    <h4>🌟 A Grande Verdade sobre Probabilidade</h4>
+                    <p>
+                        Aqui está um segredo que poucos alunos percebem: quando você diz que a 
+                        probabilidade de chuva é 70%, está dizendo que, em 100 dias com condições 
+                        atmosféricas semelhantes, <strong>espera-se</strong> que chova em cerca de 
+                        70 deles.
                     </p>
+                    <p class="citacao">
+                        <em>"Probabilidade não é uma profecia. É uma expectativa baseada em padrões observados."</em>
+                    </p>
+                </div>
+
+                <!-- 5 Exemplos Práticos -->
+                <h3>🌟 5 Exemplos Práticos de Probabilidade no Dia a Dia</h3>
+
+                <div class="exemplos-diaadia-grid">
+                    <div class="exemplo-diaadia">
+                        <span class="exemplo-icon">🌤️</span>
+                        <h4>Previsão do Tempo</h4>
+                        <p>
+                            Quando o meteorologista diz "40% de chance de chuva", isso significa que, 
+                            em 100 dias com as mesmas condições atmosféricas, choveu em 40 deles. 
+                            Não é um palpite — é uma análise de padrões históricos.
+                        </p>
+                    </div>
+
+                    <div class="exemplo-diaadia">
+                        <span class="exemplo-icon">🚗</span>
+                        <h4>Seguros de Carro</h4>
+                        <p>
+                            As seguradoras usam probabilidade para calcular prêmios. Elas analisam 
+                            dados históricos: motoristas jovens têm mais acidentes? Pessoas que 
+                            moram em cidades grandes se envolvem em mais colisões? A partir dessas 
+                            frequências, calculam o risco e definem o valor do seguro.
+                        </p>
+                    </div>
+
+                    <div class="exemplo-diaadia">
+                        <span class="exemplo-icon">🏥</span>
+                        <h4>Diagnósticos Médicos</h4>
+                        <p>
+                            Um exame que tem 95% de sensibilidade detecta a doença em 95% das 
+                            pessoas que realmente têm a doença. Isso é probabilidade — a frequência 
+                            com que o exame dá positivo quando a pessoa está doente.
+                        </p>
+                    </div>
+
+                    <div class="exemplo-diaadia">
+                        <span class="exemplo-icon">🏭</span>
+                        <h4>Controle de Qualidade</h4>
+                        <p>
+                            Uma fábrica que produz 10.000 peças por dia testa uma amostra de 100 peças. 
+                            Se 2 estão defeituosas, estima-se que a probabilidade de uma peça ser 
+                            defeituosa é 2% — e a produção é ajustada com base nessa informação.
+                        </p>
+                    </div>
+
+                    <div class="exemplo-diaadia">
+                        <span class="exemplo-icon">🗳️</span>
+                        <h4>Pesquisas Eleitorais</h4>
+                        <p>
+                            Quando uma pesquisa diz que um candidato tem 45% das intenções de voto, 
+                            isso significa que, em 100 eleitores entrevistados com o mesmo perfil, 
+                            45 declararam preferência por ele — com uma margem de erro que expressa 
+                            a incerteza da estimativa.
+                        </p>
+                    </div>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 5: EXEMPLOS PRÁTICOS
+            PARTE 2 – ESPAÇO AMOSTRAL (Ω)
             ======================================== -->
-            <section id="exemplos" class="aula-section">
-                <h2>5. 📊 Exemplos Práticos</h2>
+            <section id="espaco-amostral" class="aula-section">
+                <h2>2. 🎯 Espaço Amostral (Ω)</h2>
 
-                <!-- Exemplo 1 -->
-                <h3>📌 Exemplo 1 — Moeda</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> Uma moeda honesta é lançada 5 vezes. 
-                        Qual a probabilidade de obter <strong>exatamente 3 caras</strong>?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Identificar os parâmetros</h4>
-                                <p>n = 5 (lançamentos) | k = 3 (caras desejadas) | p = 0,5</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular a combinação</h4>
-                                <p>C(5,3) = 5! / (3! · 2!) = 10</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Aplicar a fórmula</h4>
-                                <p>P(X=3) = 10 · (0,5)³ · (0,5)² = 10 · 0,125 · 0,25 = 0,3125</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>31,25%</strong>.
-                    </p>
-                </div>
-
-                <!-- Exemplo 2 -->
-                <h3>📌 Exemplo 2 — Controle de Qualidade</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> Em uma fábrica, <strong>8%</strong> das peças são defeituosas. 
-                        Em uma amostra de <strong>15</strong> peças, qual a probabilidade de encontrar 
-                        <strong>exatamente 2</strong> defeituosas?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Identificar os parâmetros</h4>
-                                <p>n = 15 | k = 2 | p = 0,08</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular a combinação</h4>
-                                <p>C(15,2) = 15! / (2! · 13!) = 105</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Aplicar a fórmula</h4>
-                                <p>P(X=2) = 105 · (0,08)² · (0,92)¹³ ≈ 0,234</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é de aproximadamente <strong>23,4%</strong>.
-                    </p>
-                </div>
-
-                <!-- Exemplo 3 -->
-                <h3>📌 Exemplo 3 — Pesquisa de Opinião</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> Em uma eleição, <strong>60%</strong> dos eleitores 
-                        preferem o candidato A. Em uma pesquisa com <strong>10</strong> eleitores, 
-                        qual a probabilidade de que <strong>exatamente 7</strong> prefiram o candidato A?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Identificar os parâmetros</h4>
-                                <p>n = 10 | k = 7 | p = 0,60</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular a combinação</h4>
-                                <p>C(10,7) = 10! / (7! · 3!) = 120</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Aplicar a fórmula</h4>
-                                <p>P(X=7) = 120 · (0,60)⁷ · (0,40)³ ≈ 0,215</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é de aproximadamente <strong>21,5%</strong>.
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 6: VANTAGENS, LIMITAÇÕES E CONEXÕES
-            ======================================== -->
-            <section id="vantagens-conexoes" class="aula-section">
-                <h2>6. ✅ Vantagens, Limitações e Conexões</h2>
-
-                <div class="vantagens-grid">
-                    <div class="vantagem-card">
-                        <span class="vantagem-icon">✅</span>
-                        <h4>Vantagens</h4>
-                        <ul>
-                            <li>Modelo <strong>intuitivo</strong> e fácil de aplicar</li>
-                            <li>Amplamente utilizado em <strong>controle de qualidade</strong></li>
-                            <li>Base para outras distribuições</li>
-                        </ul>
-                    </div>
-
-                    <div class="vantagem-card limitacao">
-                        <span class="vantagem-icon">⚠️</span>
-                        <h4>Limitações</h4>
-                        <ul>
-                            <li>Exige <strong>independência</strong> entre os ensaios</li>
-                            <li>Exige probabilidade <strong>constante</strong></li>
-                            <li>Apenas para variáveis <strong>discretas</strong></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="conexao-box">
-                    <h4>🔗 Conexão com a Probabilidade (Módulo 5)</h4>
-                    <p>
-                        A fórmula da binomial combina:
-                    </p>
-                    <ul>
-                        <li><strong>Combinação</strong> (Análise Combinatória)</li>
-                        <li><strong>Regra do Produto</strong> (Probabilidade)</li>
-                    </ul>
-                    <p>
-                        Revisão de <strong>probabilidade condicional</strong> e <strong>independência</strong>.
-                    </p>
-                </div>
-
-                <div class="conexao-box conexao-distribuicoes">
-                    <h4>📊 Conexão com outras distribuições</h4>
-                    <ul>
-                        <li><strong>Binomial → Normal:</strong> quando <strong>n</strong> é grande</li>
-                        <li><strong>Binomial → Poisson:</strong> quando <strong>p</strong> é pequeno e <strong>n</strong> é grande</li>
-                    </ul>
-                </div>
-
-                <div class="quando-usar-box">
-                    <h4>📌 Quando usar a Binomial</h4>
-                    <ul>
-                        <li>Contagem de sucessos em um número fixo de tentativas</li>
-                        <li>Processos de qualidade (defeitos)</li>
-                        <li>Pesquisas de opinião (sim/não)</li>
-                        <li>Genética (transmissão de características)</li>
-                    </ul>
-                </div>
-
-                <!-- ============================================
-                FERRAMENTAS
-                ============================================ -->
-                <h3>🛠️ Calcule probabilidade binomial nas ferramentas</h3>
                 <p>
-                    Aprenda a calcular a probabilidade binomial nas principais ferramentas:
+                    <em>"O Universo de Possibilidades"</em>
                 </p>
 
-                <div class="botoes-ferramentas">
-                    <div class="botoes-container">
-                        <a href="ferramentas/excel-binomial.html" class="btn-ferramenta excel">
-                            <span class="btn-icon">📊</span>
-                            <span class="btn-texto">Calcule binomial<br><strong>no Excel</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <p>
+                    Vamos agora construir os alicerces da teoria da probabilidade. Tudo começa com o 
+                    <strong>espaço amostral</strong>.
+                </p>
 
-                        <a href="ferramentas/sql-binomial.html" class="btn-ferramenta sql">
-                            <span class="btn-icon">🐬</span>
-                            <span class="btn-texto">Calcule binomial<br><strong>no SQL</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <div class="definicao-box">
+                    <h4>📌 Definição Formal</h4>
+                    <p>
+                        <strong>Espaço Amostral (Ω)</strong> é o conjunto de <strong>todos os resultados possíveis</strong> 
+                        de um experimento aleatório.
+                    </p>
+                    <p class="definicao-detalhe">
+                        "Experimento aleatório" é qualquer processo que, quando repetido sob as mesmas 
+                        condições, pode produzir resultados diferentes. É a "fonte" da nossa incerteza.
+                    </p>
+                </div>
 
-                        <a href="ferramentas/python-binomial.html" class="btn-ferramenta python">
-                            <span class="btn-icon">🐍</span>
-                            <span class="btn-texto">Calcule binomial<br><strong>no Python</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <div class="notacao-box">
+                    <h4>📝 Notação</h4>
+                    <p>
+                        Usamos a letra grega <strong>Ω</strong> (ômega) para representar o espaço amostral. 
+                        Para indicar o número de elementos, usamos <strong>n(Ω)</strong>.
+                    </p>
+                </div>
+
+                <!-- Exemplos de Espaços Amostrais -->
+                <h3>📊 Exemplos de Espaços Amostrais</h3>
+
+                <div class="exemplos-grid">
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">1</span>
+                        <h4>Lançamento de um Dado</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar um dado de 6 faces.</li>
+                            <li><strong>Ω</strong> = {1, 2, 3, 4, 5, 6}</li>
+                            <li><strong>n(Ω)</strong> = 6</li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">2</span>
+                        <h4>Lançamento de Duas Moedas</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar duas moedas simultaneamente.</li>
+                            <li><strong>Ω</strong> = {CC, CK, KC, KK}</li>
+                            <li><strong>n(Ω)</strong> = 4</li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">3</span>
+                        <h4>Tempo de Vida de uma Lâmpada</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Medir quantas horas uma lâmpada dura.</li>
+                            <li><strong>Ω</strong> = {t ∈ ℝ | t > 0}</li>
+                            <li><strong>n(Ω)</strong> = infinito (contínuo)</li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">4</span>
+                        <h4>Número de Chamadas num Call Center</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Contar chamadas recebidas em uma hora.</li>
+                            <li><strong>Ω</strong> = {0, 1, 2, 3, 4, ...}</li>
+                            <li><strong>n(Ω)</strong> = infinito (discreto)</li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">5</span>
+                        <h4>Sorteio de uma Carta</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Tirar uma carta de um baralho.</li>
+                            <li><strong>Ω</strong> = {Ás de Copas, 2 de Copas, ..., Rei de Espadas}</li>
+                            <li><strong>n(Ω)</strong> = 52</li>
+                        </ul>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <span class="exemplo-numero">6</span>
+                        <h4>Número de Filhos em uma Família</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Contar o número de filhos de uma família.</li>
+                            <li><strong>Ω</strong> = {0, 1, 2, 3, 4, ...}</li>
+                            <li><strong>n(Ω)</strong> = infinito (discreto)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Classificação -->
+                <h3>📋 Classificação dos Espaços Amostrais</h3>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-classificacao">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Característica</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Finito</strong></td>
+                                <td>Número limitado de resultados</td>
+                                <td>Dado (6 resultados)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Infinito Discreto</strong></td>
+                                <td>Resultados contáveis, mas infinitos</td>
+                                <td>Número de chamadas (0,1,2,...)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Infinito Contínuo</strong></td>
+                                <td>Resultados em um intervalo contínuo</td>
+                                <td>Tempo de vida de uma lâmpada</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Insight Fundamental</h4>
+                    <p>
+                        <strong>Tudo que não está em Ω é impossível de acontecer.</strong>
+                    </p>
+                    <p>
+                        Se um resultado não está no espaço amostral, ele simplesmente não pode ocorrer. 
+                        Ponto final.
+                    </p>
+                    <p class="exemplo-insight">
+                        Por exemplo, ao jogar um dado, o resultado "7" não está em Ω = {1,2,3,4,5,6}. 
+                        Portanto, é <strong>impossível</strong>.
+                    </p>
+                </div>
+
+                <!-- Exercício Rápido -->
+                <div class="exercicio-rapido-box">
+                    <h4>✏️ Exercício Rápido</h4>
+                    <p>
+                        <strong>Pergunta:</strong> Em uma urna com 3 bolas vermelhas, 2 azuis e 1 verde, 
+                        qual é o espaço amostral se retirarmos uma bola?
+                    </p>
+                    <div class="resposta-box">
+                        <p><strong>Resposta:</strong></p>
+                        <ul>
+                            <li>Ω = {Vermelha, Azul, Verde}</li>
+                            <li>n(Ω) = 3 (porque temos 3 cores possíveis)</li>
+                        </ul>
+                        <p class="observacao">
+                            <strong>Observação:</strong> Note que há mais bolas vermelhas, mas o espaço 
+                            amostral considera os <em>tipos</em> de resultados, não a quantidade de cada um. 
+                            A quantidade influencia a <em>probabilidade</em> de cada resultado, não o 
+                            espaço amostral em si.
+                        </p>
                     </div>
                 </div>
             </section>
 
             <!-- ========================================
-            REFLEXÃO FINAL + NAVEGAÇÃO
+            PARTE 3 – EVENTO (E)
             ======================================== -->
-            <section id="reflexao-final" class="aula-section">
-                <h2>💭 Reflexão final</h2>
+            <section id="evento" class="aula-section">
+                <h2>3. 🎯 Evento (E)</h2>
 
-                <div class="reflexao-box">
+                <p>
+                    <em>"O Que Nos Interessa"</em>
+                </p>
+
+                <p>
+                    Agora que temos o universo de possibilidades (Ω), vamos falar sobre o que, 
+                    especificamente, queremos observar.
+                </p>
+
+                <div class="definicao-box">
+                    <h4>📌 Definição Formal</h4>
                     <p>
-                        <strong>Perguntas para você:</strong>
-                    </p>
-                    <blockquote>
-                        "Por que a distribuição binomial é adequada para modelar o número de defeitos em uma amostra?"
-                    </blockquote>
-                    <blockquote>
-                        "O que acontece com a forma da distribuição binomial quando p se aproxima de 0,5?"
-                    </blockquote>
-                    <blockquote>
-                        "Se a probabilidade de sucesso não for constante, qual distribuição poderia ser usada?"
-                    </blockquote>
-                    <p>
-                        Reserve um momento para pensar nessas perguntas. A distribuição binomial é uma 
-                        das ferramentas mais importantes da estatística aplicada.
+                        <strong>Evento (E)</strong> é qualquer <strong>subconjunto</strong> do espaço amostral. 
+                        É o resultado ou conjunto de resultados que nos interessa em determinado momento.
                     </p>
                 </div>
 
-                <!-- ============================================
-                🚀 BOTÕES DE NAVEGAÇÃO
-                ============================================ -->
+                <div class="notacao-box">
+                    <h4>📝 Notação</h4>
+                    <p>
+                        Usamos letras maiúsculas como E, A, B, C para representar eventos.
+                    </p>
+                </div>
+
+                <!-- A Fórmula Mágica -->
+                <div class="formula-destaque-box">
+                    <h4>📐 A Fórmula Mágica</h4>
+                    <p>
+                        Para a Probabilidade Clássica (quando todos os resultados são igualmente prováveis):
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(E) = n(E) / n(Ω)</strong></p>
+                    </div>
+                    <p>Onde:</p>
+                    <ul>
+                        <li><strong>n(E)</strong> = número de elementos (resultados) que compõem o evento E</li>
+                        <li><strong>n(Ω)</strong> = número total de elementos do espaço amostral</li>
+                    </ul>
+                </div>
+
+                <!-- Exemplos de Eventos -->
+                <h3>📊 Exemplos de Eventos</h3>
+
+                <div class="exemplos-eventos-grid">
+                    <div class="evento-exemplo">
+                        <h4>🎲 Exemplo 1: Dado - Números Pares</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar um dado.</li>
+                            <li><strong>Ω</strong> = {1, 2, 3, 4, 5, 6}</li>
+                            <li><strong>Evento E</strong> = "sair um número par" = {2, 4, 6}</li>
+                            <li><strong>n(E)</strong> = 3</li>
+                            <li><strong>n(Ω)</strong> = 6</li>
+                            <li class="resultado"><strong>P(E) = 3/6 = 1/2 = 0,5 = 50%</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="evento-exemplo">
+                        <h4>🎲 Exemplo 2: Dado - Número Maior que 4</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar um dado.</li>
+                            <li><strong>Ω</strong> = {1, 2, 3, 4, 5, 6}</li>
+                            <li><strong>Evento E</strong> = "sair um número maior que 4" = {5, 6}</li>
+                            <li><strong>n(E)</strong> = 2</li>
+                            <li><strong>n(Ω)</strong> = 6</li>
+                            <li class="resultado"><strong>P(E) = 2/6 = 1/3 ≈ 0,333 = 33,3%</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="evento-exemplo">
+                        <h4>🪙 Exemplo 3: Moeda - Cara</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar uma moeda.</li>
+                            <li><strong>Ω</strong> = {C, K}</li>
+                            <li><strong>Evento E</strong> = "sair cara" = {C}</li>
+                            <li><strong>n(E)</strong> = 1</li>
+                            <li><strong>n(Ω)</strong> = 2</li>
+                            <li class="resultado"><strong>P(E) = 1/2 = 0,5 = 50%</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="evento-exemplo">
+                        <h4>🃏 Exemplo 4: Baralho - Rei</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Tirar uma carta de um baralho.</li>
+                            <li><strong>Ω</strong> = 52 cartas</li>
+                            <li><strong>Evento E</strong> = "tirar um Rei" = {Rei de Copas, Rei de Ouros, Rei de Espadas, Rei de Paus}</li>
+                            <li><strong>n(E)</strong> = 4</li>
+                            <li><strong>n(Ω)</strong> = 52</li>
+                            <li class="resultado"><strong>P(E) = 4/52 = 1/13 ≈ 0,0769 = 7,69%</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="evento-exemplo">
+                        <h4>🎲🎲 Exemplo 5: Dois Dados - Soma 7</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar dois dados.</li>
+                            <li><strong>Ω</strong> = 36 combinações possíveis (6 × 6)</li>
+                            <li><strong>Evento E</strong> = "soma das faces é 7"</li>
+                            <li>Resultados favoráveis: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1)</li>
+                            <li><strong>n(E)</strong> = 6</li>
+                            <li><strong>n(Ω)</strong> = 36</li>
+                            <li class="resultado"><strong>P(E) = 6/36 = 1/6 ≈ 0,1667 = 16,67%</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="evento-exemplo">
+                        <h4>🔴 Exemplo 6: Urna - Bola Azul</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Retirar uma bola de uma urna com 5 vermelhas, 3 azuis e 2 verdes.</li>
+                            <li><strong>Ω</strong> = {Vermelha, Azul, Verde} (tipos de resultado)</li>
+                            <li>Mas para calcular a probabilidade, usamos o número total de bolas:</li>
+                            <li><strong>n(Ω)</strong> = 5 + 3 + 2 = 10</li>
+                            <li><strong>Evento E</strong> = "sair uma bola azul"</li>
+                            <li><strong>n(E)</strong> = 3</li>
+                            <li class="resultado"><strong>P(E) = 3/10 = 0,3 = 30%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Detalhamento Passo a Passo -->
+                <div class="passo-a-passo-box">
+                    <h4>📝 Detalhamento Passo a Passo de um Cálculo</h4>
+                    <p>
+                        Vamos detalhar o Exemplo 6 (urna) para mostrar o raciocínio completo:
+                    </p>
+                    <ol>
+                        <li><strong>Identificar o experimento:</strong> retirar uma bola de uma urna</li>
+                        <li><strong>Definir o espaço amostral:</strong> todas as bolas possíveis de serem retiradas</li>
+                        <li><strong>Contar Ω:</strong> 5 + 3 + 2 = 10 bolas</li>
+                        <li><strong>Definir o evento:</strong> retirar uma bola azul</li>
+                        <li><strong>Contar E:</strong> 3 bolas azuis</li>
+                        <li><strong>Aplicar a fórmula:</strong> P(E) = n(E)/n(Ω) = 3/10 = 0,3</li>
+                        <li><strong>Interpretar:</strong> há 30% de chance de retirar uma bola azul</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 4 – DIVISÃO DO EVENTO: OS EXTREMOS
+            ======================================== -->
+            <section id="extremos" class="aula-section">
+                <h2>4. 🔄 Divisão do Evento: Os Extremos</h2>
+
+                <p>
+                    <em>"Os Limites do Possível e do Impossível"</em>
+                </p>
+
+                <p>
+                    Em todo espaço amostral, existem dois eventos que merecem atenção especial: 
+                    o evento que <strong>sempre</strong> acontece e o evento que <strong>nunca</strong> acontece.
+                </p>
+
+                <div class="evento-certo-box">
+                    <h4>✅ Evento Certo (Ω)</h4>
+                    <p>
+                        O evento certo é o próprio espaço amostral. É o evento que <strong>sempre</strong> ocorre.
+                    </p>
+                    <div class="propriedade-box">
+                        <p><strong>Propriedade:</strong> P(Ω) = 1 = 100%</p>
+                    </div>
+                    <div class="exemplos-certo">
+                        <p><strong>Exemplos:</strong></p>
+                        <ul>
+                            <li>Jogar um dado: "sair um número de 1 a 6" = Ω → probabilidade = 1</li>
+                            <li>Jogar uma moeda: "sair cara ou coroa" = Ω → probabilidade = 1</li>
+                            <li>Retirar uma carta: "sair qualquer carta do baralho" = Ω → probabilidade = 1</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="evento-impossivel-box">
+                    <h4>❌ Evento Impossível (∅)</h4>
+                    <p>
+                        O evento impossível é o conjunto vazio. É o evento que <strong>nunca</strong> ocorre.
+                    </p>
+                    <div class="propriedade-box">
+                        <p><strong>Propriedade:</strong> P(∅) = 0 = 0%</p>
+                    </div>
+                    <div class="exemplos-impossivel">
+                        <p><strong>Exemplos:</strong></p>
+                        <ul>
+                            <li>Jogar um dado: "sair o número 7" = ∅ → probabilidade = 0</li>
+                            <li>Jogar uma moeda: "sair cara e coroa ao mesmo tempo" = ∅ → probabilidade = 0</li>
+                            <li>Retirar uma carta: "sair uma carta que não existe" = ∅ → probabilidade = 0</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- A Regra de Ouro -->
+                <div class="regra-ouro-box">
+                    <h4>🌟 A Regra de Ouro</h4>
+                    <p>
+                        <strong>Todos os outros eventos têm probabilidade entre 0 e 1.</strong>
+                    </p>
+                    <p>
+                        Ou seja, para qualquer evento E:
+                    </p>
+                    <ul>
+                        <li>Se E = Ω → P(E) = 1 (evento certo)</li>
+                        <li>Se E = ∅ → P(E) = 0 (evento impossível)</li>
+                        <li>Se ∅ ⊂ E ⊂ Ω → 0 < P(E) < 1 (evento incerto)</li>
+                    </ul>
+                </div>
+
+                <!-- Visualização -->
+                <div class="visualizacao-box">
+                    <h4>📊 Visualização</h4>
+                    <div class="visualizacao-linha">
+                        <div class="linha-valor">
+                            <span class="label-zero">0</span>
+                            <div class="linha-progresso">
+                                <span class="marcador marcador-esquerda">∅</span>
+                                <span class="marcador marcador-meio">Evento Incerto</span>
+                                <span class="marcador marcador-direita">Ω</span>
+                            </div>
+                            <span class="label-um">1</span>
+                        </div>
+                        <div class="linha-porcentagem">
+                            <span>0%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 5 – EVENTO COMPLEMENTAR (Eᶜ)
+            ======================================== -->
+            <section id="complementar" class="aula-section">
+                <h2>5. 🔄 Evento Complementar (Eᶜ)</h2>
+
+                <p>
+                    <em>"O Lado Oposto da Moeda"</em>
+                </p>
+
+                <div class="definicao-box">
+                    <h4>📌 Definição Formal</h4>
+                    <p>
+                        O <strong>evento complementar de E</strong> (denotado por Eᶜ) é o conjunto 
+                        de todos os elementos do espaço amostral que <strong>não pertencem</strong> a E. 
+                        É o "contrário" ou "oposto" do evento E.
+                    </p>
+                </div>
+
+                <!-- Visualização do Complementar -->
+                <div class="visualizacao-complementar">
+                    <div class="venn-diagram">
+                        <div class="venn-container">
+                            <div class="venn-outer">
+                                <span class="venn-label">Ω</span>
+                                <div class="venn-inner">
+                                    <span class="venn-label-inner">E</span>
+                                </div>
+                                <span class="venn-label-complementar">Eᶜ</span>
+                            </div>
+                        </div>
+                        <div class="venn-legenda">
+                            <ul>
+                                <li><span class="cor-e"></span> E = evento que nos interessa</li>
+                                <li><span class="cor-ec"></span> Eᶜ = complementar (o que NÃO é E)</li>
+                                <li>Juntos, formam todo o Ω</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- As Fórmulas -->
+                <h3>📐 As Fórmulas do Complementar</h3>
+
+                <div class="formulas-complementar-grid">
+                    <div class="formula-complementar">
+                        <h4>Fórmula 1: Usando Probabilidade</h4>
+                        <div class="formula-destaque">
+                            <p><strong>P(Eᶜ) = 1 − P(E)</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="formula-complementar">
+                        <h4>Fórmula 2: Usando Contagem</h4>
+                        <div class="formula-destaque">
+                            <p><strong>P(Eᶜ) = [n(Ω) − n(E)] / n(Ω)</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exemplos Detalhados -->
+                <h3>📊 Exemplos Detalhados</h3>
+
+                <div class="exemplos-complementar-grid">
+                    <div class="complementar-exemplo">
+                        <h4>🎲 Exemplo 1: Dado - Números Pares</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Jogar um dado</li>
+                            <li><strong>E</strong> = "sair um número par" = {2, 4, 6}</li>
+                            <li><strong>P(E)</strong> = 3/6 = 0,5 = 50%</li>
+                            <li><strong>Eᶜ</strong> = "sair um número ímpar" = {1, 3, 5}</li>
+                            <li><strong>P(Eᶜ)</strong> = 3/6 = 0,5 = 50%</li>
+                            <li class="verificacao">✅ P(E) + P(Eᶜ) = 0,5 + 0,5 = 1</li>
+                        </ul>
+                    </div>
+
+                    <div class="complementar-exemplo">
+                        <h4>🛒 Exemplo 2: Cliente Compra Produto</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Observar se um cliente compra um produto</li>
+                            <li><strong>E</strong> = "cliente compra o produto"</li>
+                            <li><strong>P(E)</strong> = 0,70 = 70% (dado por dados históricos)</li>
+                            <li><strong>Eᶜ</strong> = "cliente NÃO compra o produto"</li>
+                            <li><strong>P(Eᶜ)</strong> = 1 − 0,70 = 0,30 = 30%</li>
+                            <li class="interpretacao">💡 Se 70% dos clientes compram, 30% não compram.</li>
+                        </ul>
+                    </div>
+
+                    <div class="complementar-exemplo">
+                        <h4>🏥 Exemplo 3: Teste Médico</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Realizar um teste em um paciente</li>
+                            <li><strong>E</strong> = "teste detecta a doença"</li>
+                            <li><strong>P(E)</strong> = 0,95 = 95% (sensibilidade do teste)</li>
+                            <li><strong>Eᶜ</strong> = "teste NÃO detecta a doença" (falso negativo)</li>
+                            <li><strong>P(Eᶜ)</strong> = 1 − 0,95 = 0,05 = 5%</li>
+                            <li class="interpretacao">💡 Em 100 pessoas doentes, o teste falha em 5.</li>
+                        </ul>
+                    </div>
+
+                    <div class="complementar-exemplo">
+                        <h4>🃏 Exemplo 4: Baralho - Rei</h4>
+                        <ul>
+                            <li><strong>Experimento:</strong> Tirar uma carta de um baralho</li>
+                            <li><strong>E</strong> = "tirar um Rei"</li>
+                            <li><strong>P(E)</strong> = 4/52 = 1/13 ≈ 0,0769</li>
+                            <li><strong>Eᶜ</strong> = "NÃO tirar um Rei" (qualquer outra carta)</li>
+                            <li><strong>P(Eᶜ)</strong> = 1 − 1/13 = 12/13 ≈ 0,9231</li>
+                            <li class="verificacao">✅ P(E) + P(Eᶜ) = 1/13 + 12/13 = 13/13 = 1</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- A Grande Sacada -->
+                <div class="sacada-box">
+                    <h4>💡 A Grande Sacada do Complementar</h4>
+                    <p>
+                        Aqui está um segredo que poucos alunos percebem: muitas vezes é 
+                        <strong>mais fácil</strong> calcular a probabilidade de um evento 
+                        NÃO acontecer do que calcular a probabilidade de ele acontecer.
+                    </p>
+                    <div class="sacada-exemplo">
+                        <p><strong>Exemplo:</strong> Qual a probabilidade de, ao jogar 3 dados, sair PELO MENOS um 6?</p>
+                        <ul>
+                            <li><strong>Direto:</strong> Pode sair um 6, dois 6, ou três 6. É complicado!</li>
+                            <li><strong>Complementar:</strong> "PELO MENOS um 6" → NENHUM 6.</li>
+                            <li>P(nenhum 6) = (5/6)³ = 125/216 ≈ 0,579</li>
+                            <li>P(pelo menos um 6) = 1 − 125/216 = <strong>91/216 ≈ 0,421</strong></li>
+                        </ul>
+                        <p class="sacada-destaque">✨ <strong>Essa é a magia do complementar!</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 6 – DIFERENÇA CRUCIAL: COMPLEMENTAR ≠ IMPOSSÍVEL
+            ======================================== -->
+            <section id="diferenca" class="aula-section">
+                <h2>6. ⚠️ Diferença Crucial: Complementar ≠ Impossível</h2>
+
+                <p>
+                    <em>"Um Erro que Pode Custar Caro"</em>
+                </p>
+
+                <p>
+                    Aqui está uma confusão que vejo frequentemente entre alunos e, surpreendentemente, 
+                    até mesmo entre profissionais. Vamos esclarecer de uma vez por todas.
+                </p>
+
+                <!-- Tabela Comparativa -->
+                <div class="tabela-wrapper">
+                    <table class="tabela-comparativa">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Evento Complementar (Eᶜ)</th>
+                                <th>Evento Impossível (∅)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Definição</strong></td>
+                                <td>Oposto de E dentro de Ω</td>
+                                <td>Não está em Ω</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conteúdo</strong></td>
+                                <td><span class="text-success">TEM elementos de Ω</span></td>
+                                <td><span class="text-danger">NÃO TEM elementos</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probabilidade</strong></td>
+                                <td>P(Eᶜ) = 1 − P(E)</td>
+                                <td>P(∅) = 0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variação</strong></td>
+                                <td>Pode ser qualquer valor entre 0 e 1</td>
+                                <td>É SEMPRE 0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dependência</strong></td>
+                                <td>Depende de E</td>
+                                <td>É fixo (sempre o mesmo)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exemplo (dado)</strong></td>
+                                <td>E = {3} → Eᶜ = {1,2,4,5,6}</td>
+                                <td>∅ = {7} (não existe no dado)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Exemplos que Confrontam -->
+                <h3>📊 Exemplos que Confrontam os Dois</h3>
+
+                <div class="confronto-grid">
+                    <div class="confronto-item">
+                        <h4>🎲 Jogando um Dado</h4>
+                        <ul>
+                            <li><strong>Ω</strong> = {1, 2, 3, 4, 5, 6}</li>
+                            <li><strong>E</strong> = {3} (sair o número 3)</li>
+                            <li class="complementar-destaque"><strong>Eᶜ</strong> = {1, 2, 4, 5, 6} — CONTÉM resultados reais! São 5 resultados possíveis.</li>
+                            <li class="impossivel-destaque"><strong>∅</strong> = {7} — NÃO CONTÉM resultados reais! O 7 não existe no dado.</li>
+                        </ul>
+                        <p class="conclusao">
+                            <strong>Conclusão:</strong> Eᶜ é um evento que PODE acontecer (e tem 5/6 de chance). 
+                            ∅ é um evento que NUNCA acontece (0 de chance).
+                        </p>
+                    </div>
+
+                    <div class="confronto-item">
+                        <h4>🃏 Baralho</h4>
+                        <ul>
+                            <li><strong>Ω</strong> = 52 cartas</li>
+                            <li><strong>E</strong> = "tirar um Ás" = 4 cartas</li>
+                            <li class="complementar-destaque"><strong>Eᶜ</strong> = "NÃO tirar um Ás" — CONTÉM 48 cartas! É um evento real.</li>
+                            <li class="impossivel-destaque"><strong>∅</strong> = "tirar um coringa" — NÃO CONTÉM nada! (se o baralho não tem coringa)</li>
+                        </ul>
+                    </div>
+
+                    <div class="confronto-item">
+                        <h4>🌤️ Previsão do Tempo</h4>
+                        <ul>
+                            <li><strong>E</strong> = "vai chover hoje" (P = 0,7)</li>
+                            <li class="complementar-destaque"><strong>Eᶜ</strong> = "NÃO vai chover hoje" — É uma possibilidade real (P = 0,3)</li>
+                            <li class="impossivel-destaque"><strong>∅</strong> = "vai chover e não vai chover ao mesmo tempo" — Impossível!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Resumo Visual -->
+                <div class="resumo-visual-box">
+                    <h4>📊 Resumo Visual</h4>
+                    <div class="venn-resumo">
+                        <div class="venn-resumo-container">
+                            <div class="venn-box">
+                                <div class="venn-outer-resumo">
+                                    <span class="venn-rotulo">Ω (Tudo que pode acontecer)</span>
+                                    <div class="venn-inner-resumo">
+                                        <div class="venn-e">
+                                            <span>E</span>
+                                            <span class="venn-sub">(evento que nos interessa)</span>
+                                        </div>
+                                        <div class="venn-ec">
+                                            <span>Eᶜ</span>
+                                            <span class="venn-sub">(oposto)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="venn-legenda-resumo">
+                                <p class="complementar-legenda">✅ Eᶜ TEM elementos (é real, pode acontecer)</p>
+                                <p class="impossivel-legenda">❌ ∅ = fora de Ω (é imaginário, nunca acontece)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aprendizado Fundamental -->
+                <div class="aprendizado-box">
+                    <h4>💡 Aprendizado Fundamental</h4>
+                    <div class="aprendizado-destaque">
+                        <p>
+                            <strong>O complementar é o "oposto" DENTRO do universo de possibilidades.</strong>
+                        </p>
+                        <p>
+                            <strong>O impossível está FORA do universo de possibilidades.</strong>
+                        </p>
+                    </div>
+                    <div class="erros-comuns">
+                        <p><strong>Erros comuns:</strong></p>
+                        <ul>
+                            <li>
+                                ❌ "Se a probabilidade de chover é 70%, então a probabilidade de não chover é 0%?" 
+                                → Não! É 30%.
+                            </li>
+                            <li>
+                                ❌ "Se a probabilidade de tirar um 3 no dado é 1/6, então a probabilidade de tirar 7 é 5/6?" 
+                                → Não! Tirar 7 é impossível (0%). O complementar de tirar 3 é tirar 1,2,4,5 ou 6 (5/6).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 7 – SÍNTESE VISUAL E MAPA MENTAL
+            ======================================== -->
+            <section id="sintese" class="aula-section">
+                <h2>7. 🧠 Síntese Visual e Mapa Mental</h2>
+
+                <p>
+                    <em>"Conectando Todas as Peças"</em>
+                </p>
+
+                <!-- Mapa Mental -->
+                <div class="mapa-mental">
+                    <div class="mapa-nodo principal">
+                        <h3>📊 PROBABILIDADE</h3>
+                        <p class="mapa-sub">(Medida de Frequência)</p>
+                    </div>
+
+                    <div class="mapa-conexoes">
+                        <div class="mapa-ramo">
+                            <div class="mapa-nodo secundario">
+                                <h4>📐 Clássica</h4>
+                                <p>P(E) = n(E)/n(Ω)</p>
+                                <p class="mapa-detalhe">Laplace</p>
+                            </div>
+                            <div class="mapa-nodo secundario">
+                                <h4>📊 Frequentista</h4>
+                                <p>freq. observada</p>
+                                <p class="mapa-detalhe">Empírica</p>
+                            </div>
+                            <div class="mapa-nodo secundario">
+                                <h4>🧠 Subjetiva</h4>
+                                <p>crença/conhecimento</p>
+                                <p class="mapa-detalhe">Bayesiana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mapa-divisor">↓</div>
+
+                    <div class="mapa-nodo principal">
+                        <h3>🎯 ESPAÇO AMOSTRAL (Ω)</h3>
+                        <p class="mapa-sub">Todos os resultados possíveis</p>
+                    </div>
+
+                    <div class="mapa-divisor">↓</div>
+
+                    <div class="mapa-nodo principal">
+                        <h3>📌 EVENTO (E)</h3>
+                        <p class="mapa-sub">Subconjunto de Ω / O que nos interessa</p>
+                    </div>
+
+                    <div class="mapa-conexoes">
+                        <div class="mapa-ramo">
+                            <div class="mapa-nodo secundario">
+                                <h4>✅ Evento Certo</h4>
+                                <p>P(Ω) = 1 (100%)</p>
+                            </div>
+                            <div class="mapa-nodo secundario">
+                                <h4>❓ Evento Incerto</h4>
+                                <p>0 &lt; P(E) &lt; 1</p>
+                            </div>
+                            <div class="mapa-nodo secundario">
+                                <h4>❌ Evento Impossível</h4>
+                                <p>P(∅) = 0 (0%)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mapa-divisor">↓</div>
+
+                    <div class="mapa-nodo principal">
+                        <h3>🔄 COMPLEMENTAR (Eᶜ)</h3>
+                        <p class="mapa-sub">Oposto de E em Ω</p>
+                        <p class="mapa-formula">P(Eᶜ) = 1 − P(E)</p>
+                    </div>
+                </div>
+
+                <!-- Quadro Resumo -->
+                <div class="quadro-resumo">
+                    <h4>📋 Quadro Resumo dos Conceitos</h4>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-resumo">
+                            <thead>
+                                <tr>
+                                    <th>Conceito</th>
+                                    <th>Símbolo</th>
+                                    <th>Definição</th>
+                                    <th>Probabilidade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Espaço Amostral</strong></td>
+                                    <td>Ω</td>
+                                    <td>Todos os resultados possíveis</td>
+                                    <td>P(Ω) = 1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Evento</strong></td>
+                                    <td>E</td>
+                                    <td>Subconjunto de Ω</td>
+                                    <td>0 ≤ P(E) ≤ 1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Evento Certo</strong></td>
+                                    <td>Ω</td>
+                                    <td>O próprio espaço amostral</td>
+                                    <td>P(Ω) = 1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Evento Impossível</strong></td>
+                                    <td>∅</td>
+                                    <td>Conjunto vazio</td>
+                                    <td>P(∅) = 0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Evento Complementar</strong></td>
+                                    <td>Eᶜ</td>
+                                    <td>O que NÃO é E</td>
+                                    <td>P(Eᶜ) = 1 − P(E)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARTE 8 – REFLEXÃO FINAL
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão Final</h2>
+
+                <div class="reflexao-box-final">
+                    <h4>📚 O Que Ficou Desta Aula</h4>
+                    <p>
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>1. Probabilidade não é palpite</strong> — é uma medida de frequência 
+                            esperada, baseada em dados ou simetria teórica.
+                        </li>
+                        <li>
+                            <strong>2. O espaço amostral (Ω)</strong> é o universo de todas as 
+                            possibilidades — e tudo que está fora dele é impossível.
+                        </li>
+                        <li>
+                            <strong>3. O evento (E)</strong> é o que nos interessa — um subconjunto 
+                            do espaço amostral.
+                        </li>
+                        <li>
+                            <strong>4. A probabilidade</strong> de um evento, na visão clássica, 
+                            é P(E) = n(E)/n(Ω).
+                        </li>
+                        <li>
+                            <strong>5. O evento certo (Ω)</strong> tem probabilidade 1; o 
+                            <strong>evento impossível (∅)</strong> tem probabilidade 0.
+                        </li>
+                        <li>
+                            <strong>6. O complementar (Eᶜ)</strong> é o que NÃO é E — e P(Eᶜ) = 1 − P(E).
+                        </li>
+                        <li>
+                            <strong>7. Complementar ≠ Impossível</strong> — o complementar está dentro 
+                            de Ω (é real), o impossível está fora (não existe).
+                        </li>
+                        <li>
+                            <strong>8. O complementar é uma ferramenta poderosa</strong> — muitas vezes 
+                            é mais fácil calcular a probabilidade do que NÃO acontece e depois subtrair de 1.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mensagem Final -->
+                <div class="mensagem-final">
+                    <div class="citacao-final">
+                        <p>
+                            <em>"A probabilidade não é sobre ter certeza do que vai acontecer. 
+                            É sobre entender o que TENDERIA a acontecer se pudéssemos repetir 
+                            a situação inúmeras vezes. É a ponte que liga o que observamos ao 
+                            que podemos esperar. E agora, você já tem as ferramentas para 
+                            atravessar essa ponte."</em>
+                        </p>
+                    </div>
+                    <p class="continuacao">
+                        <strong>Continue praticando!</strong> Na próxima aula exploraremos a 
+                        <strong>Regra da Adição e Multiplicação</strong>, onde veremos como 
+                        combinar eventos e calcular probabilidades em situações mais complexas.
+                    </p>
+                </div>
+
+                <!-- Referências -->
+                <div class="referencias-box">
+                    <h4>📚 Referências para Aprofundamento</h4>
+                    <ul>
+                        <li>
+                            <strong>Livro:</strong> "Probabilidade e Estatística para Ciências Exatas", 
+                            de Magalhães e Lima
+                        </li>
+                        <li>
+                            <strong>Prática:</strong> Jogue dados, moedas ou use simuladores online 
+                            para ver a Lei dos Grandes Números em ação
+                        </li>
+                        <li>
+                            <strong>Conexão:</strong> Esta aula se conecta diretamente às próximas 
+                            aulas do Módulo 6 (Distribuições de Probabilidade), onde veremos a 
+                            aplicação desses conceitos em distribuições como a Binomial e a Normal
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navegação -->
                 <div class="navegacao-aula">
                     <a href="../../modulo5/aula4.html" class="btn btn-secondary">
                         ← Aula anterior
@@ -575,12 +1168,12 @@
                         🏃‍➡️ Ir para os Exercícios
                     </a>
 
-                    <a href="aula2.html" class="btn btn-primary" id="btnIrExercicios1">
-                        📝 Ir para próxima aula →
+                    <a href="aula2.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
                     </a>
                 </div>
 
-                <!-- Barra de progresso da aula -->
+                <!-- Barra de progresso -->
                 <div class="aula-progresso">
                     <div class="progresso-texto">
                         <span>Progresso da aula</span>
@@ -622,5 +1215,6 @@
     ============================================ -->
     <script src="../../js/progresso.js"></script>
     <script src="../../js/modulo2/aula1.js"></script>
+
 </body>
 </html>

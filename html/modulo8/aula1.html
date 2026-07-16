@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Aula 1: Introdução às Distribuições de Probabilidade | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo8/aula1.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="#" class="active">Aula 01</a></li>
+                        <li><a href="#" id="navModulo1" class="locked">🔒 Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Introdução às <span class="highlight">Distribuições de Probabilidade</span></h1>
+                <p class="aula-subtitle">
+                    O mapa da incerteza — entendendo como as probabilidades se distribuem
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 8 - Distribuições de Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            REVISÃO RÁPIDA
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida: O que já sabemos</h2>
+
+                <p>
+                    Antes de mergulharmos no mundo das distribuições, vamos relembrar rapidamente 
+                    os conceitos que construímos até agora:
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔢</span>
+                        <h4>Variável Aleatória</h4>
+                        <p>
+                            <strong>X: Ω → ℝ</strong> — função que associa números a resultados.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> X = número de caras em 3 lançamentos
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📊</span>
+                        <h4>Função de Probabilidade</h4>
+                        <p>
+                            <strong>Discreta:</strong> f(x) = P(X = x) — soma = 1<br>
+                            <strong>Contínua:</strong> f(x) — área sob a curva = 1
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> f(0)=1/4, f(1)=1/2, f(2)=1/4
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Probabilidade</h4>
+                        <p>
+                            <strong>P(E) = n(E) / n(Ω)</strong> — medida de frequência esperada.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> P(cara) = 1/2
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
+                    <p>
+                        <em>"O que é uma distribuição de probabilidade e por que ela é tão importante?"</em>
+                    </p>
+                    <p>
+                        Agora que conhecemos Variáveis Aleatórias e Funções de Probabilidade, 
+                        vamos dar o <strong>próximo passo</strong>: entender como esses conceitos 
+                        se organizam em <strong>modelos</strong> chamados <strong>distribuições</strong>.
+                    </p>
+                    <p>
+                        <strong>Exemplo:</strong> Em vez de criar uma função para cada situação, 
+                        usamos <strong>distribuições</strong> — modelos prontos que descrevem 
+                        famílias inteiras de fenômenos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            O QUE É UMA DISTRIBUIÇÃO?
+            ======================================== -->
+            <section id="o-que-e" class="aula-section">
+                <h2>📌 O Que é uma Distribuição de Probabilidade?</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição Formal</h4>
+                    <p>
+                        Uma <strong>distribuição de probabilidade</strong> é um <strong>modelo matemático</strong> 
+                        que descreve como as probabilidades se distribuem entre os possíveis valores 
+                        de uma variável aleatória.
+                    </p>
+                    <p>
+                        Em outras palavras: é a <strong>"receita"</strong> que nos diz qual a 
+                        probabilidade de cada valor (ou intervalo de valores) ocorrer.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>Distribuição = {valores possíveis, probabilidades associadas}</strong></p>
+                    </div>
+                    <p>
+                        Ou, de forma mais compacta:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>X ~ Distribuição(parâmetros)</strong></p>
+                    </div>
+                    <p class="explicacao">
+                        💡 <strong>Leitura:</strong> "A variável X segue uma distribuição com tais parâmetros."
+                    </p>
+                </div>
+
+                <div class="analogia-box">
+                    <h4>🎯 Analogia</h4>
+                    <p>
+                        Imagine que você tem uma <strong>máquina de fazer gráficos</strong>.
+                    </p>
+                    <p>
+                        Cada <strong>distribuição</strong> é como um <strong>molde</strong> diferente 
+                        que a máquina pode usar para desenhar o formato dos dados.
+                    </p>
+                    <ul>
+                        <li><strong>Molde Normal:</strong> forma de sino → alturas, pesos</li>
+                        <li><strong>Molde Uniforme:</strong> retângulo → dados aleatórios</li>
+                        <li><strong>Molde Binomial:</strong> barras → contagem de sucessos</li>
+                    </ul>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>🔗 Conexão com Conceitos Anteriores</h4>
+                    <div class="conexao-grid">
+                        <div class="conexao-item">
+                            <span class="conexao-icon">🔢</span>
+                            <div>
+                                <h4>Variável Aleatória + Função de Probabilidade</h4>
+                                <p>
+                                    A distribuição é o <strong>resultado</strong> de aplicar a 
+                                    função de probabilidade a uma variável aleatória.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="conexao-item">
+                            <span class="conexao-icon">📐</span>
+                            <div>
+                                <h4>Modelo Matemático</h4>
+                                <p>
+                                    Cada distribuição tem uma <strong>fórmula</strong> que 
+                                    descreve seu comportamento com <strong>parâmetros</strong> 
+                                    específicos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            PARA QUE SERVE UMA DISTRIBUIÇÃO?
+            ======================================== -->
+            <section id="para-que-serve" class="aula-section">
+                <h2>🎯 Para Que Serve uma Distribuição?</h2>
+
+                <p>
+                    As distribuições de probabilidade são <strong>ferramentas poderosas</strong> 
+                    que nos ajudam a:
+                </p>
+
+                <div class="servicos-grid">
+                    <div class="servico-card">
+                        <span class="servico-icon">📝</span>
+                        <h4>Descrever</h4>
+                        <p>
+                            Descrever fenômenos aleatórios de forma <strong>concisa e precisa</strong>.
+                        </p>
+                        <div class="servico-exemplo">
+                            <p><strong>Exemplo:</strong> "A altura dos brasileiros segue uma distribuição Normal com média 1,70m e desvio 0,10m."</p>
+                        </div>
+                    </div>
+
+                    <div class="servico-card">
+                        <span class="servico-icon">🔮</span>
+                        <h4>Prever</h4>
+                        <p>
+                            Prever comportamentos futuros e calcular <strong>probabilidades</strong>.
+                        </p>
+                        <div class="servico-exemplo">
+                            <p><strong>Exemplo:</strong> "Qual a probabilidade de um cliente esperar mais de 5 minutos na fila?"</p>
+                        </div>
+                    </div>
+
+                    <div class="servico-card">
+                        <span class="servico-icon">📊</span>
+                        <h4>Calcular</h4>
+                        <p>
+                            Calcular probabilidades <strong>sem precisar listar</strong> todas as possibilidades.
+                        </p>
+                        <div class="servico-exemplo">
+                            <p><strong>Exemplo:</strong> "Qual a probabilidade de obter exatamente 3 caras em 10 lançamentos?"</p>
+                        </div>
+                    </div>
+
+                    <div class="servico-card">
+                        <span class="servico-icon">🎯</span>
+                        <h4>Decidir</h4>
+                        <p>
+                            Tomar decisões <strong>baseadas em dados</strong> e não em achismos.
+                        </p>
+                        <div class="servico-exemplo">
+                            <p><strong>Exemplo:</strong> "Com base na distribuição de falhas, devemos trocar as peças a cada 6 meses."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 A Grande Ideia</h4>
+                    <p>
+                        Uma distribuição de probabilidade <strong>resume</strong> todo o comportamento 
+                        de uma variável aleatória em <strong>poucos parâmetros</strong> (como média e desvio).
+                    </p>
+                    <p>
+                        Em vez de olhar para <strong>milhares de dados</strong>, você pode entender 
+                        o fenômeno com <strong>apenas alguns números</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            ONDE USAMOS DISTRIBUIÇÕES?
+            ======================================== -->
+            <section id="onde-usamos" class="aula-section">
+                <h2>🌍 Onde Usamos Distribuições?</h2>
+
+                <p>
+                    As distribuições de probabilidade estão <strong>em todos os lugares</strong> 
+                    — muitas vezes sem que percebamos.
+                </p>
+
+                <div class="aplicacoes-grid">
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🏥</span>
+                        <h4>Medicina</h4>
+                        <ul>
+                            <li>Distribuição do tempo de vida de pacientes</li>
+                            <li>Efeito de medicamentos</li>
+                            <li>Probabilidade de cura</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🏭</span>
+                        <h4>Indústria</h4>
+                        <ul>
+                            <li>Controle de qualidade</li>
+                            <li>Tempo de falha de máquinas</li>
+                            <li>Número de defeitos por lote</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">💰</span>
+                        <h4>Finanças</h4>
+                        <ul>
+                            <li>Retornos de investimentos</li>
+                            <li>Cálculo de risco</li>
+                            <li>Precificação de opções</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">📊</span>
+                        <h4>Pesquisas</h4>
+                        <ul>
+                            <li>Distribuição de respostas</li>
+                            <li>Preferências do consumidor</li>
+                            <li>Intenção de voto</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">💻</span>
+                        <h4>Tecnologia</h4>
+                        <ul>
+                            <li>Tempo de resposta de servidores</li>
+                            <li>Taxa de falhas de sistemas</li>
+                            <li>Número de usuários simultâneos</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🌤️</span>
+                        <h4>Clima e Meio Ambiente</h4>
+                        <ul>
+                            <li>Previsão de chuvas</li>
+                            <li>Temperaturas extremas</li>
+                            <li>Nível de poluentes</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">📈</span>
+                        <h4>Esportes</h4>
+                        <ul>
+                            <li>Desempenho de atletas</li>
+                            <li>Probabilidade de vitórias</li>
+                            <li>Distribuição de pontos</li>
+                        </ul>
+                    </div>
+
+                    <div class="aplicacao-card">
+                        <span class="aplicacao-icon">🚗</span>
+                        <h4>Transporte</h4>
+                        <ul>
+                            <li>Tempo de viagem</li>
+                            <li>Acidentes de trânsito</li>
+                            <li>Fluxo de veículos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            CLASSIFICAÇÃO DAS DISTRIBUIÇÕES
+            ======================================== -->
+            <section id="classificacao" class="aula-section">
+                <h2>📋 Classificação das Distribuições</h2>
+
+                <p>
+                    As distribuições se dividem em <strong>duas grandes famílias</strong>, 
+                    dependendo do tipo de variável aleatória:
+                </p>
+
+                <div class="divisao-principal-box">
+                    <div class="divisao-grid">
+                        <div class="divisao-item discreta">
+                            <h4>🔢 Distribuições <span class="destaque-discreta">Discretas</span></h4>
+                            <p>
+                                Para variáveis que <strong>contam</strong> coisas.
+                            </p>
+                            <div class="exemplo-divisao">
+                                <p><strong>Exemplos:</strong></p>
+                                <ul>
+                                    <li>Número de caras em lançamentos</li>
+                                    <li>Número de clientes por hora</li>
+                                    <li>Número de defeitos em uma peça</li>
+                                </ul>
+                            </div>
+                            <p class="caracteristica">
+                                🔢 Valores <strong>inteiros</strong> (0, 1, 2, 3, ...)
+                            </p>
+                            <div class="distribuicoes-lista">
+                                <p><strong>Principais distribuições:</strong></p>
+                                <ul>
+                                    <li><strong>Bernoulli</strong> — 1 tentativa (sucesso/falha)</li>
+                                    <li><strong>Binomial</strong> — n tentativas independentes</li>
+                                    <li><strong>Poisson</strong> — eventos raros em intervalo</li>
+                                    <li><strong>Geométrica</strong> — tempo até 1º sucesso</li>
+                                    <li><strong>Hipergeométrica</strong> — amostragem sem reposição</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="divisao-item continua">
+                            <h4>📏 Distribuições <span class="destaque-continua">Contínuas</span></h4>
+                            <p>
+                                Para variáveis que <strong>medem</strong> coisas.
+                            </p>
+                            <div class="exemplo-divisao">
+                                <p><strong>Exemplos:</strong></p>
+                                <ul>
+                                    <li>Altura de uma pessoa</li>
+                                    <li>Tempo de espera</li>
+                                    <li>Peso de um produto</li>
+                                </ul>
+                            </div>
+                            <p class="caracteristica">
+                                📏 Valores em um <strong>intervalo contínuo</strong>
+                            </p>
+                            <div class="distribuicoes-lista">
+                                <p><strong>Principais distribuições:</strong></p>
+                                <ul>
+                                    <li><strong>⭐ Normal (Gaussiana)</strong> — a mais importante!</li>
+                                    <li><strong>Uniforme</strong> — todos os valores igualmente prováveis</li>
+                                    <li><strong>Exponencial</strong> — tempo até evento</li>
+                                    <li><strong>t-Student</strong> — amostras pequenas</li>
+                                    <li><strong>Qui-Quadrado</strong> — variância e testes</li>
+                                    <li><strong>F</strong> — comparação de variâncias</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            MAPA MENTAL DAS DISTRIBUIÇÕES
+            ======================================== -->
+            <section id="mapa-mental" class="aula-section">
+                <h2>🧠 Mapa Mental das Distribuições</h2>
+
+                <p>
+                    Para ajudar a visualizar como as distribuições se relacionam, aqui está um 
+                    <strong>mapa conceitual</strong>:
+                </p>
+
+                <div class="mapa-mental-box">
+                    <div class="mapa-nodo principal">
+                        <h3>📊 Distribuições de Probabilidade</h3>
+                        <p class="mapa-sub">Modelos que descrevem o comportamento de variáveis aleatórias</p>
+                    </div>
+
+                    <div class="mapa-ramificacao">
+                        <div class="mapa-ramo">
+                            <div class="mapa-nodo secundario discreta">
+                                <h4>🔢 Discretas</h4>
+                                <p>"Contar"</p>
+                            </div>
+                            <div class="mapa-filhos">
+                                <div class="mapa-nodo terciario">
+                                    <h5>Bernoulli</h5>
+                                    <p>1 tentativa</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Binomial</h5>
+                                    <p>n tentativas</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Poisson</h5>
+                                    <p>Eventos raros</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Geométrica</h5>
+                                    <p>1º sucesso</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Hipergeométrica</h5>
+                                    <p>Sem reposição</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mapa-ramo">
+                            <div class="mapa-nodo secundario continua">
+                                <h4>📏 Contínuas</h4>
+                                <p>"Medir"</p>
+                            </div>
+                            <div class="mapa-filhos">
+                                <div class="mapa-nodo terciario destaque-normal">
+                                    <h5>⭐ Normal</h5>
+                                    <p>A mais importante</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Uniforme</h5>
+                                    <p>Igualmente provável</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Exponencial</h5>
+                                    <p>Tempo até evento</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>t-Student</h5>
+                                    <p>Amostras pequenas</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>Qui-Quadrado</h5>
+                                    <p>Variância</p>
+                                </div>
+                                <div class="mapa-nodo terciario">
+                                    <h5>F</h5>
+                                    <p>Comparar variâncias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fluxograma-box">
+                    <h4>📋 Quando Usar Cada Distribuição?</h4>
+                    <div class="fluxo-item">
+                        <span class="fluxo-pergunta">🔍 O que você está contando/medindo?</span>
+                        <div class="fluxo-ramificacao">
+                            <div class="fluxo-opcao">
+                                <span class="fluxo-rotulo">🔢 Contando</span>
+                                <div class="fluxo-detalhes">
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Apenas 2 resultados?</span>
+                                        <div class="fluxo-sub-opcoes">
+                                            <span>✅ 1 tentativa → <strong>Bernoulli</strong></span>
+                                            <span>✅ n tentativas → <strong>Binomial</strong></span>
+                                        </div>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Eventos raros em intervalo?</span>
+                                        <span>✅ → <strong>Poisson</strong></span>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Até o 1º sucesso?</span>
+                                        <span>✅ → <strong>Geométrica</strong></span>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Sem reposição?</span>
+                                        <span>✅ → <strong>Hipergeométrica</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fluxo-opcao">
+                                <span class="fluxo-rotulo">📏 Medindo</span>
+                                <div class="fluxo-detalhes">
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Dados simétricos, em forma de sino?</span>
+                                        <span>✅ → <strong>Normal</strong></span>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Todos os valores igualmente prováveis?</span>
+                                        <span>✅ → <strong>Uniforme</strong></span>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Tempo até evento ocorrer?</span>
+                                        <span>✅ → <strong>Exponencial</strong></span>
+                                    </div>
+                                    <div class="fluxo-sub">
+                                        <span>⚠️ Amostra pequena, σ desconhecido?</span>
+                                        <span>✅ → <strong>t-Student</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a introdução às Distribuições de Probabilidade. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>O que é uma Distribuição</h4>
+                                <p>
+                                    É um <strong>modelo matemático</strong> que descreve como as 
+                                    probabilidades se distribuem entre os valores de uma variável.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🎯</span>
+                            <div>
+                                <h4>Para que Serve</h4>
+                                <p>
+                                    <strong>Descrever, prever, calcular</strong> probabilidades e 
+                                    <strong>tomar decisões</strong> baseadas em dados.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📊</span>
+                            <div>
+                                <h4>Discretas vs Contínuas</h4>
+                                <p>
+                                    <strong>Discretas:</strong> contam (ex: número de sucessos)<br>
+                                    <strong>Contínuas:</strong> medem (ex: altura, tempo)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📋</span>
+                            <div>
+                                <h4>Principais Distribuições</h4>
+                                <p>
+                                    <strong>Discretas:</strong> Bernoulli, Binomial, Poisson, Geométrica<br>
+                                    <strong>Contínuas:</strong> Normal, Uniforme, Exponencial, t-Student
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-resumo-box">
+                        <h4>📊 Resumo das Principais Distribuições</h4>
+                        <div class="tabela-wrapper">
+                            <table class="tabela-resumo-dist">
+                                <thead>
+                                    <tr>
+                                        <th>Distribuição</th>
+                                        <th>Tipo</th>
+                                        <th>Quando Usar</th>
+                                        <th>Exemplo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Bernoulli</strong></td>
+                                        <td>Discreta</td>
+                                        <td>1 tentativa, 2 resultados</td>
+                                        <td>Lançar uma moeda</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Binomial</strong></td>
+                                        <td>Discreta</td>
+                                        <td>n tentativas independentes</td>
+                                        <td>Lançar moeda 10 vezes</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Poisson</strong></td>
+                                        <td>Discreta</td>
+                                        <td>Eventos raros em intervalo</td>
+                                        <td>Chamadas por hora</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>⭐ Normal</strong></td>
+                                        <td>Contínua</td>
+                                        <td>Dados simétricos, formato de sino</td>
+                                        <td>Altura, peso, QI</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Uniforme</strong></td>
+                                        <td>Contínua</td>
+                                        <td>Todos os valores igualmente prováveis</td>
+                                        <td>Número aleatório entre 0 e 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Exponencial</strong></td>
+                                        <td>Contínua</td>
+                                        <td>Tempo até evento ocorrer</td>
+                                        <td>Tempo de espera</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"Uma distribuição de probabilidade é como um mapa — 
+                            mostra onde os dados costumam cair, como se comportam 
+                            e o que podemos esperar."</em>
+                        </p>
+                    </div>
+
+                    <div class="proximo-previa">
+                        <h4>🚀 Na Próxima Aula</h4>
+                        <p>
+                            Vamos estudar a <strong>Distribuição Bernoulli</strong> — o alicerce 
+                            de todas as distribuições discretas. Aprenderemos o modelo mais simples 
+                            e fundamental: o experimento de <strong>sucesso ou falha</strong>.
+                        </p>
+                        <p>
+                            <strong>Pergunta que vamos responder:</strong> 
+                            "Como modelar um único experimento com dois resultados possíveis?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="navegacao-aula">
+                    <a href="../../modulo7/aula3.html" class="btn btn-secondary">
+                        ← Módulo anterior
+                    </a>
+
+                    <a href="../exercicios/modulo8-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula2.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

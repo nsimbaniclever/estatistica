@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 6 - Aula 2: Distribuição Normal (Parte 1) | EstatísticaLab</title>
+    <title>Módulo 6 - Aula 2: Operações com Eventos e Independência | EstatísticaLab</title>
     
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/modulo6/aula2.css">
@@ -37,7 +37,6 @@
                         <li><a href="#" class="active">Aula 02</a></li>
                         <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
                         <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
-                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
                         <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
                     </ul>
                 </nav>
@@ -53,396 +52,592 @@
 
             <!-- ===== TÍTULO DA AULA ===== -->
             <header class="aula-header">
-                <h1 class="aula-title">Distribuição Normal: O <span class="highlight">Sino da Estatística</span></h1>
+                <h1 class="aula-title">Operações com Eventos e <span class="highlight">Independência</span></h1>
                 <p class="aula-subtitle">
-                    Conceitos, propriedades e a Regra Empírica (68-95-99,7)
+                    União, Interseção, Diferença — entenda quando somar, multiplicar ou subtrair probabilidades
                 </p>
                 <div class="aula-meta">
                     <span>⏱️ Tempo estimado: 50 min</span>
-                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                    <span>📊 Módulo 6 - Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
                 </div>
             </header>
 
             <!-- ========================================
-            TÓPICO 1: INTRODUÇÃO — POR QUE A NORMAL É TÃO IMPORTANTE?
+            REVISÃO RÁPIDA – ESPAÇO AMOSTRAL, EVENTO E COMPLEMENTAR
             ======================================== -->
-            <section id="introducao" class="aula-section">
-                <h2>1. 🎯 Por que a Normal é tão importante?</h2>
-
-                <div class="definicao-box">
-                    <p>
-                        A <strong>distribuição normal</strong> é um modelo probabilístico contínuo que 
-                        descreve muitos fenômenos naturais e sociais. Sua curva em forma de sino 
-                        (gaussiana) é o alicerce da <strong>inferência estatística</strong>.
-                    </p>
-                </div>
-
-                <div class="importancia-box">
-                    <h4>📌 Importância</h4>
-                    <ul>
-                        <li>Descreve fenômenos como <strong>altura, peso, QI</strong> e erros de medição</li>
-                        <li>
-                            <strong>Teorema do Limite Central:</strong> a soma de muitas variáveis 
-                            aleatórias tende à normal
-                        </li>
-                        <li>É a base para <strong>intervalos de confiança</strong> e 
-                            <strong>testes de hipótese</strong></li>
-                    </ul>
-                </div>
-
-                <div class="exemplo-card">
-                    <span class="exemplo-icon">📊</span>
-                    <div>
-                        <h4>Exemplos de dados normais</h4>
-                        <ul>
-                            <li>Altura de pessoas</li>
-                            <li>Peso de recém-nascidos</li>
-                            <li>QI (Quociente de Inteligência)</li>
-                            <li>Erros de medição em experimentos</li>
-                            <li>Notas em provas padronizadas (ENEM, SAT)</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 2: FUNÇÃO DENSIDADE DE PROBABILIDADE
-            ======================================== -->
-            <section id="funcao-densidade" class="aula-section">
-                <h2>2. 📐 Função Densidade de Probabilidade (f.d.p.)</h2>
-
-                <div class="formula-box">
-                    <p class="formula-titulo">📐 Função Densidade de Probabilidade</p>
-                    <p class="formula-principal">
-                        f(x) = (1 / (σ · √(2π))) · e<sup>-(1/2)·((x-μ)/σ)²</sup>
-                    </p>
-                    <p class="formula-desc">
-                        Onde: <strong>μ</strong> = média | <strong>σ</strong> = desvio padrão | 
-                        <strong>π</strong> ≈ 3,14159 | <strong>e</strong> ≈ 2,71828
-                    </p>
-                </div>
-
-                <div class="caracteristicas-box">
-                    <h4>📌 Características</h4>
-                    <ul>
-                        <li>A <strong>área total</strong> sob a curva = <strong>1</strong> (100% de probabilidade)</li>
-                        <li>A área sob a curva entre dois pontos = <strong>probabilidade</strong></li>
-                        <li>A curva é definida por <strong>dois parâmetros</strong>: μ e σ</li>
-                    </ul>
-                </div>
-
-                <div class="visualizacao-box">
-                    <h4>📊 Visualização</h4>
-                    <p>
-                        A curva normal tem forma de <strong>sino</strong>, com o pico no centro (μ) 
-                        e caudas que se estendem ao infinito.
-                    </p>
-                    <div class="curva-simples">
-                        <div class="curva-linha"></div>
-                        <div class="curva-rotulos">
-                            <span>μ - 3σ</span>
-                            <span>μ - 2σ</span>
-                            <span>μ - σ</span>
-                            <span>μ</span>
-                            <span>μ + σ</span>
-                            <span>μ + 2σ</span>
-                            <span>μ + 3σ</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 3: PROPRIEDADES DA CURVA NORMAL
-            ======================================== -->
-            <section id="propriedades" class="aula-section">
-                <h2>3. 📋 Propriedades da Curva Normal</h2>
-
-                <div class="propriedades-grid">
-                    <div class="propriedade-item">
-                        <span class="propriedade-icon">🔄</span>
-                        <h4>Simetria</h4>
-                        <p>A curva é simétrica em torno da média (μ)</p>
-                    </div>
-
-                    <div class="propriedade-item">
-                        <span class="propriedade-icon">⚖️</span>
-                        <h4>Coincidência</h4>
-                        <p>Média = Mediana = Moda</p>
-                    </div>
-
-                    <div class="propriedade-item">
-                        <span class="propriedade-icon">♾️</span>
-                        <h4>Assintótica</h4>
-                        <p>A curva nunca toca o eixo X (vai ao infinito)</p>
-                    </div>
-
-                    <div class="propriedade-item">
-                        <span class="propriedade-icon">🔔</span>
-                        <h4>Forma de sino</h4>
-                        <p>Concentra a maior parte dos dados no centro</p>
-                    </div>
-
-                    <div class="propriedade-item">
-                        <span class="propriedade-icon">📊</span>
-                        <h4>Parâmetros</h4>
-                        <p>μ (posição) e σ (dispersão) definem a curva</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 4: REGRA EMPÍRICA (68-95-99,7)
-            ======================================== -->
-            <section id="regra-empirica" class="aula-section">
-                <h2>4. 📊 A Regra Empírica (68-95-99,7)</h2>
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida: Conceitos Fundamentais</h2>
 
                 <p>
-                    Em uma distribuição normal, a Regra Empírica descreve a porcentagem de dados 
-                    em torno da média:
+                    Antes de avançarmos para as operações com eventos, vamos relembrar rapidamente 
+                    os conceitos básicos que você já conhece da aula anterior.
                 </p>
 
-                <div class="regra-empirica">
-                    <div class="regra-item">
-                        <span class="regra-icone">📌</span>
-                        <div class="regra-conteudo">
-                            <h4>68% dos dados</h4>
-                            <p>Estão a <strong>1 desvio padrão</strong> da média</p>
-                            <p class="regra-formula">μ ± 1σ</p>
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🎯</span>
+                        <h4>Espaço Amostral (Ω)</h4>
+                        <p>
+                            Conjunto de <strong>todos os resultados possíveis</strong> de um experimento.
+                        </p>
+                        <div class="revisao-exemplo">
+                            <p><strong>Exemplo:</strong> Dado → Ω = {1, 2, 3, 4, 5, 6}</p>
+                            <p><strong>n(Ω)</strong> = 6</p>
                         </div>
                     </div>
 
-                    <div class="regra-item">
-                        <span class="regra-icone">📌</span>
-                        <div class="regra-conteudo">
-                            <h4>95% dos dados</h4>
-                            <p>Estão a <strong>2 desvios padrão</strong> da média</p>
-                            <p class="regra-formula">μ ± 2σ</p>
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📌</span>
+                        <h4>Evento (E)</h4>
+                        <p>
+                            <strong>Subconjunto</strong> do espaço amostral. É o resultado que nos interessa.
+                        </p>
+                        <div class="revisao-exemplo">
+                            <p><strong>Exemplo:</strong> E = "sair número par" = {2, 4, 6}</p>
+                            <p><strong>P(E)</strong> = n(E)/n(Ω) = 3/6 = 0,5</p>
                         </div>
                     </div>
 
-                    <div class="regra-item">
-                        <span class="regra-icone">📌</span>
-                        <div class="regra-conteudo">
-                            <h4>99,7% dos dados</h4>
-                            <p>Estão a <strong>3 desvios padrão</strong> da média</p>
-                            <p class="regra-formula">μ ± 3σ</p>
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔄</span>
+                        <h4>Evento Complementar (Eᶜ)</h4>
+                        <p>
+                            O que <strong>NÃO</strong> pertence a E. É o "contrário" do evento.
+                        </p>
+                        <div class="revisao-exemplo">
+                            <p><strong>Exemplo:</strong> Eᶜ = "sair número ímpar" = {1, 3, 5}</p>
+                            <p><strong>P(Eᶜ)</strong> = 1 − P(E) = 1 − 0,5 = 0,5</p>
+                        </div>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">⚖️</span>
+                        <h4>Evento Certo e Impossível</h4>
+                        <p>
+                            <strong>Evento Certo (Ω):</strong> P(Ω) = 1 (sempre acontece)<br>
+                            <strong>Evento Impossível (∅):</strong> P(∅) = 0 (nunca acontece)
+                        </p>
+                        <div class="revisao-exemplo">
+                            <p><strong>Regra:</strong> 0 ≤ P(E) ≤ 1 para todo evento E</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="exemplo-box">
-                    <h4>📌 Exemplo</h4>
+                <div class="regra-ouro-revisao">
+                    <h4>🌟 A Regra de Ouro da Probabilidade</h4>
                     <p>
-                        <strong>Altura média = 170 cm</strong> | <strong>Desvio Padrão = 10 cm</strong>
+                        <strong>Antes de qualquer cálculo, identifique o Espaço Amostral (Ω).</strong>
+                        Toda probabilidade é uma comparação entre o que queremos (E) e o universo 
+                        de possibilidades (Ω).
                     </p>
-                    <ul>
-                        <li>
-                            <strong>68%</strong> das pessoas têm altura entre 
-                            <strong>160 cm e 180 cm</strong>
-                        </li>
-                        <li>
-                            <strong>95%</strong> das pessoas têm altura entre 
-                            <strong>150 cm e 190 cm</strong>
-                        </li>
-                        <li>
-                            <strong>99,7%</strong> das pessoas têm altura entre 
-                            <strong>140 cm e 200 cm</strong>
-                        </li>
-                    </ul>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 5: A NORMAL PADRÃO (Z)
+            SEÇÃO 2 – OPERAÇÕES COM EVENTOS
             ======================================== -->
-            <section id="normal-padrao" class="aula-section">
-                <h2>5. 📐 A Normal Padrão (Z)</h2>
+            <section id="operacoes" class="aula-section">
+                <h2>🔗 Operações com Eventos</h2>
+
+                <p>
+                    Agora que revisamos os conceitos básicos, vamos aprender as <strong>operações</strong> 
+                    que nos permitem combinar eventos e calcular probabilidades em situações mais complexas.
+                </p>
+
+                <!-- 2.1. UNIÃO -->
+                <h3>2.1. UNIÃO (A ∪ B) — Palavra-chave: <span class="palavra-chave">"OU"</span></h3>
 
                 <div class="definicao-box">
+                    <h4>📌 Definição</h4>
                     <p>
-                        A <strong>normal padrão</strong> é a distribuição normal com 
-                        <strong>μ = 0</strong> e <strong>σ = 1</strong>. Ela permite usar uma 
-                        <strong>única tabela</strong> para todos os cálculos.
+                        A <strong>União (A ∪ B)</strong> acontece quando <strong>pelo menos um</strong> dos eventos ocorre.
                     </p>
                 </div>
 
-                <div class="formula-box">
-                    <p class="formula-titulo">📐 Padronização</p>
-                    <p class="formula-principal">
-                        Z = (X - μ) / σ
-                    </p>
-                    <p class="formula-desc">
-                        Onde <strong>Z</strong> tem distribuição normal padrão: <strong>Z ~ N(0, 1)</strong>
-                    </p>
+                <div class="formula-destaque-box">
+                    <h4>📐 Fórmula Geral (sempre válida)</h4>
+                    <div class="formula-principal">
+                        <p><strong>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</strong></p>
+                    </div>
                 </div>
 
-                <div class="vantagem-box">
-                    <h4>💡 Vantagem</h4>
+                <div class="caso-especial-box">
+                    <h4>⚡ Caso Especial — Mutuamente Exclusivos (sem interseção)</h4>
                     <p>
-                        Qualquer variável normal pode ser transformada em Z, permitindo o uso 
-                        de uma <strong>única tabela</strong> de probabilidades para todos os problemas.
+                        Se <strong>A ∩ B = ∅</strong>, então:
                     </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A ∪ B) = P(A) + P(B)</strong></p>
+                    </div>
                 </div>
 
-                <div class="exemplo-box">
-                    <h4>📌 Exemplo de Padronização</h4>
+                <div class="pergunta-chave-box">
+                    <h4>🔑 Como saber se há interseção?</h4>
                     <p>
-                        <strong>Dados:</strong> X ~ N(170, 10) | Queremos calcular Z para X = 185
+                        <strong>Pergunte-se:</strong> <em>"É fisicamente possível acontecer os DOIS ao mesmo tempo?"</em>
                     </p>
-                    <div class="passo-exemplo">
-                        <p><strong>Passo 1:</strong> Identificar μ = 170, σ = 10, X = 185</p>
-                        <p><strong>Passo 2:</strong> Aplicar a fórmula: Z = (185 - 170) / 10</p>
-                        <p><strong>Passo 3:</strong> Z = 15 / 10 = <strong>1,5</strong></p>
-                    </div>
-                    <p class="resultado-destaque">
-                        ✅ X = 185 corresponde a Z = <strong>1,5</strong>
-                    </p>
-                    <p class="texto-legenda">
-                        Isso significa que 185 está a <strong>1,5 desvios padrão</strong> acima da média.
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 6: CONEXÃO COM MÓDULOS ANTERIORES
-            ======================================== -->
-            <section id="conexoes" class="aula-section">
-                <h2>6. 🔗 Conexão com Módulos Anteriores</h2>
-
-                <div class="conexao-grid">
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📊</span>
-                        <div>
-                            <h4>Módulo 5 — Medidas de Dispersão</h4>
-                            <p>
-                                <strong>σ</strong> (desvio padrão) é o parâmetro de dispersão da normal. 
-                                A variância (σ²) é o parâmetro quadrático.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📈</span>
-                        <div>
-                            <h4>Módulo 4 — Medidas de Tendência Central</h4>
-                            <p>
-                                Na distribuição normal: <strong>média = mediana = moda</strong>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">🎲</span>
-                        <div>
-                            <h4>Módulo 6 — Aula 1 (Binomial)</h4>
-                            <p>
-                                Quando <strong>n</strong> é grande, a binomial <strong>aproxima-se da normal</strong> 
-                                (Teorema do Limite Central).
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 7: VANTAGENS, LIMITAÇÕES E FERRAMENTAS
-            ======================================== -->
-            <section id="vantagens-ferramentas" class="aula-section">
-                <h2>7. ✅ Vantagens e Limitações</h2>
-
-                <div class="vantagens-grid">
-                    <div class="vantagem-card">
-                        <span class="vantagem-icon">✅</span>
-                        <h4>Vantagens</h4>
-                        <ul>
-                            <li>Modelo <strong>simples e poderoso</strong></li>
-                            <li>Base para <strong>inferência</strong> (IC e testes)</li>
-                            <li><strong>Bem compreendida</strong> (muita teoria disponível)</li>
-                            <li><strong>Aplicável</strong> a muitos problemas</li>
-                        </ul>
-                    </div>
-
-                    <div class="vantagem-card limitacao">
-                        <span class="vantagem-icon">⚠️</span>
-                        <h4>Limitações</h4>
-                        <ul>
-                            <li>Nem todos os fenômenos são normais</li>
-                            <li><strong>Sensível</strong> a outliers</li>
-                            <li>Requer dados <strong>contínuos e simétricos</strong></li>
-                            <li>Não funciona para dados <strong>assimétricos</strong></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="quando-nao-box">
-                    <h4>📌 Quando a Normal NÃO deve ser usada</h4>
                     <ul>
-                        <li>Dados <strong>assimétricos</strong> (ex: renda, tempo de espera)</li>
-                        <li>Dados com muitos <strong>outliers</strong></li>
-                        <li>Dados <strong>limitados</strong> (ex: proporções próximas de 0 ou 1)</li>
+                        <li><strong>Se NÃO</strong> → sem interseção (use a soma simples)</li>
+                        <li><strong>Se SIM</strong> → com interseção (use a fórmula completa)</li>
                     </ul>
                 </div>
 
-                <!-- ============================================
-                FERRAMENTAS
-                ============================================ -->
-                <h3>🛠️ Calcule probabilidades normais nas ferramentas</h3>
-                <p>
-                    Aprenda a calcular probabilidades da distribuição normal nas principais ferramentas:
-                </p>
+                <h4>📊 Exemplo 1 (com interseção): Baralho</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Qual a chance de tirar um Rei OU de Copas?</strong>
+                    </p>
+                    <ul>
+                        <li>P(Rei) = 4/52</li>
+                        <li>P(Copas) = 13/52</li>
+                        <li>P(Rei ∩ Copas) = 1/52</li>
+                        <li class="resultado">P(Rei ∪ Copas) = 4/52 + 13/52 − 1/52 = <strong>16/52 = 4/13 ≈ 30,8%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que tem interseção?</strong> Porque o Rei de Copas é <strong>ao mesmo tempo</strong> 
+                        um Rei E uma carta de Copas.
+                    </p>
+                </div>
 
-                <div class="botoes-ferramentas">
-                    <div class="botoes-container">
-                        <a href="ferramentas/excel-normal.html" class="btn-ferramenta excel">
-                            <span class="btn-icon">📊</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no Excel</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <h4>📊 Exemplo 2 (sem interseção): Dado</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Qual a chance de sair 1 OU 6?</strong>
+                    </p>
+                    <ul>
+                        <li>P(1) = 1/6</li>
+                        <li>P(6) = 1/6</li>
+                        <li>P(1 ∩ 6) = 0</li>
+                        <li class="resultado">P(1 ∪ 6) = 1/6 + 1/6 = <strong>2/6 = 1/3 ≈ 33,3%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que não tem interseção?</strong> Porque é impossível sair 1 e 6 ao mesmo tempo 
+                        no lançamento de um único dado.
+                    </p>
+                </div>
 
-                        <a href="ferramentas/sql-normal.html" class="btn-ferramenta sql">
-                            <span class="btn-icon">🐬</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no SQL</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <!-- 2.2. INTERSEÇÃO -->
+                <h3>2.2. INTERSEÇÃO (A ∩ B) — Palavra-chave: <span class="palavra-chave">"E"</span></h3>
 
-                        <a href="ferramentas/python-normal.html" class="btn-ferramenta python">
-                            <span class="btn-icon">🐍</span>
-                            <span class="btn-texto">Calcule normal<br><strong>no Python</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <div class="definicao-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>Interseção (A ∩ B)</strong> acontece quando <strong>ambos</strong> os eventos ocorrem 
+                        simultaneamente.
+                    </p>
+                </div>
+
+                <div class="formulas-box">
+                    <h4>📐 Fórmulas (dependem da independência)</h4>
+                    <div class="formulas-grid">
+                        <div class="formula-item independencia">
+                            <h5>✅ Independentes</h5>
+                            <p class="formula-principal"><strong>P(A ∩ B) = P(A) × P(B)</strong></p>
+                            <p class="exemplo-pequeno">A ocorrência de A NÃO altera B</p>
+                        </div>
+                        <div class="formula-item dependencia">
+                            <h5>🔗 Dependentes</h5>
+                            <p class="formula-principal"><strong>P(A ∩ B) = P(A) × P(B|A)</strong></p>
+                            <p class="exemplo-pequeno">A ocorrência de A ALTERA B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pergunta-chave-box">
+                    <h4>🔑 Como saber se são independentes?</h4>
+                    <p>
+                        <strong>Pergunte-se:</strong> <em>"A ocorrência de A altera a probabilidade de B?"</em>
+                    </p>
+                    <ul>
+                        <li><strong>Se NÃO</strong> → independentes</li>
+                        <li><strong>Se SIM</strong> → dependentes</li>
+                    </ul>
+                </div>
+
+                <!-- Exemplos COM Reposição (Independentes) -->
+                <h4>📊 Exemplo 1 (com reposição — independentes): Moeda e Dado</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Qual a chance de sair Cara E número 6?</strong>
+                    </p>
+                    <ul>
+                        <li>P(Cara) = 1/2</li>
+                        <li>P(6) = 1/6</li>
+                        <li class="resultado">P(Cara ∩ 6) = 1/2 × 1/6 = <strong>1/12 ≈ 8,3%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que são independentes?</strong> O resultado da moeda NÃO altera o resultado do dado.
+                    </p>
+                </div>
+
+                <h4>📊 Exemplo 2 (com reposição — independentes): Urna com reposição</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Urna com 5 bolas vermelhas e 3 azuis. Qual a chance de tirar vermelha E azul (nesta ordem), COM reposição?</strong>
+                    </p>
+                    <ul>
+                        <li>P(1ª V) = 5/8</li>
+                        <li>P(2ª A | 1ª V) = 3/8 (porque a bola é recolocada)</li>
+                        <li class="resultado">P(V ∩ A) = 5/8 × 3/8 = <strong>15/64 ≈ 23,4%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que são independentes?</strong> Como a bola é recolocada, a composição da urna 
+                        NÃO muda — a probabilidade da segunda permanece a mesma.
+                    </p>
+                </div>
+
+                <!-- Exemplos SEM Reposição (Dependentes) -->
+                <h4>📊 Exemplo 3 (sem reposição — dependentes): Urna com 2 bolas</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Urna com 5 bolas vermelhas e 3 azuis. Qual a chance de tirar vermelha E azul (nesta ordem), SEM reposição?</strong>
+                    </p>
+                    <ul>
+                        <li>P(1ª V) = 5/8</li>
+                        <li>P(2ª A | 1ª V) = 3/7 (porque uma bola já foi retirada)</li>
+                        <li class="resultado">P(V ∩ A) = 5/8 × 3/7 = <strong>15/56 ≈ 26,8%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que são dependentes?</strong> Após tirar a primeira bola (sem reposição), 
+                        o número total de bolas muda de 8 para 7, alterando a probabilidade da segunda.
+                    </p>
+                </div>
+
+                <h4>📊 Exemplo 4 (sem reposição — dependentes): Baralho</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Qual a chance de tirar um Ás e depois um Rei, SEM reposição, de um baralho de 52 cartas?</strong>
+                    </p>
+                    <ul>
+                        <li>P(1ª Ás) = 4/52</li>
+                        <li>P(2ª Rei | 1ª Ás) = 4/51 (uma carta já foi retirada)</li>
+                        <li class="resultado">P(Ás ∩ Rei) = 4/52 × 4/51 = <strong>16/2652 ≈ 0,6%</strong></li>
+                    </ul>
+                    <p class="explicacao">
+                        💡 <strong>Por que são dependentes?</strong> A retirada da primeira carta (sem reposição) 
+                        reduz o total de cartas de 52 para 51, alterando a probabilidade da segunda.
+                    </p>
+                </div>
+
+                <!-- 2.3. DIFERENÇA -->
+                <h3>2.3. DIFERENÇA (A − B) — Palavras-chave: <span class="palavra-chave">"A, mas não B"</span>, <span class="palavra-chave">"somente A"</span>, <span class="palavra-chave">"apenas A"</span></h3>
+
+                <div class="definicao-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>Diferença (A − B)</strong> acontece quando <strong>A ocorre, mas B NÃO ocorre</strong>.
+                    </p>
+                </div>
+
+                <div class="formula-destaque-box">
+                    <h4>📐 Fórmula</h4>
+                    <div class="formula-principal">
+                        <p><strong>P(A − B) = P(A) − P(A ∩ B)</strong></p>
+                    </div>
+                </div>
+
+                <h4>📊 Exemplo: Turma de Estudantes</h4>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Em uma turma, 60% gostam de Matemática, 50% gostam de Português e 30% gostam de ambos. Qual a chance de sortear alguém que goste SOMENTE de Matemática?</strong>
+                    </p>
+                    <ul>
+                        <li>P(M) = 0,6</li>
+                        <li>P(M ∩ P) = 0,3</li>
+                        <li class="resultado">P(M − P) = 0,6 − 0,3 = <strong>0,3 = 30%</strong></li>
+                    </ul>
+                </div>
+
+                <div class="diferenca-complementar-box">
+                    <h4>⚠️ Diferença vs Complementar</h4>
+                    <div class="comparacao-grid">
+                        <div class="comparacao-item diferenca">
+                            <h5>Diferença (A − B)</h5>
+                            <ul>
+                                <li>A acontece, mas B não</li>
+                                <li>Depende de B</li>
+                                <li>Exemplo: "Gosta de Matemática, mas não de Português"</li>
+                            </ul>
+                        </div>
+                        <div class="comparacao-item complementar">
+                            <h5>Complementar (Aᶜ)</h5>
+                            <ul>
+                                <li>Tudo que não é A</li>
+                                <li>Depende apenas de A</li>
+                                <li>Exemplo: "Não gosta de Matemática"</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- ========================================
-            REFLEXÃO FINAL + NAVEGAÇÃO
+            SEÇÃO 3 – RESUMO RÁPIDO DAS OPERAÇÕES
             ======================================== -->
-            <section id="reflexao-final" class="aula-section">
-                <h2>💭 Reflexão final</h2>
+            <section id="resumo-operacoes" class="aula-section">
+                <h2>📋 Resumo Rápido das Operações</h2>
 
-                <div class="reflexao-box">
+                <div class="tabela-wrapper">
+                    <table class="tabela-operacoes">
+                        <thead>
+                            <tr>
+                                <th>Operação</th>
+                                <th>Símbolo</th>
+                                <th>Palavra-chave</th>
+                                <th>Fórmula</th>
+                                <th>Quando usar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>União</strong></td>
+                                <td>A ∪ B</td>
+                                <td>"OU" (pelo menos um)</td>
+                                <td>P(A)+P(B)−P(A∩B)</td>
+                                <td>Pelo menos um acontece</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Interseção</strong></td>
+                                <td>A ∩ B</td>
+                                <td>"E" (ambos)</td>
+                                <td>P(A)×P(B) (indep.)<br>P(A)×P(B|A) (dep.)</td>
+                                <td>Ambos acontecem juntos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diferença</strong></td>
+                                <td>A − B</td>
+                                <td>"A, mas não B"</td>
+                                <td>P(A)−P(A∩B)</td>
+                                <td>Só A, sem B</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complementar</strong></td>
+                                <td>Eᶜ</td>
+                                <td>"Não E"</td>
+                                <td>1 − P(E)</td>
+                                <td>Tudo que não é E</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Diagrama de Venn Interativo -->
+                <div class="venn-diagramas-box">
+                    <h4>📊 Diagramas de Venn</h4>
+                    <div class="venn-grid">
+                        <div class="venn-item">
+                            <div class="venn-container uniao">
+                                <div class="venn-venn">
+                                    <div class="venn-a"></div>
+                                    <div class="venn-b"></div>
+                                    <div class="venn-label">A ∪ B</div>
+                                </div>
+                                <p class="venn-titulo">União</p>
+                                <p class="venn-desc">"OU" — pelo menos um</p>
+                            </div>
+                        </div>
+
+                        <div class="venn-item">
+                            <div class="venn-container intersecao">
+                                <div class="venn-venn">
+                                    <div class="venn-a"></div>
+                                    <div class="venn-b"></div>
+                                    <div class="venn-intersecao"></div>
+                                    <div class="venn-label">A ∩ B</div>
+                                </div>
+                                <p class="venn-titulo">Interseção</p>
+                                <p class="venn-desc">"E" — ambos</p>
+                            </div>
+                        </div>
+
+                        <div class="venn-item">
+                            <div class="venn-container diferenca">
+                                <div class="venn-venn">
+                                    <div class="venn-a"></div>
+                                    <div class="venn-b"></div>
+                                    <div class="venn-diferenca-a"></div>
+                                    <div class="venn-label">A − B</div>
+                                </div>
+                                <p class="venn-titulo">Diferença</p>
+                                <p class="venn-desc">"A, mas não B"</p>
+                            </div>
+                        </div>
+
+                        <div class="venn-item">
+                            <div class="venn-container complementar">
+                                <div class="venn-venn">
+                                    <div class="venn-a"></div>
+                                    <div class="venn-complementar"></div>
+                                    <div class="venn-label">Eᶜ</div>
+                                </div>
+                                <p class="venn-titulo">Complementar</p>
+                                <p class="venn-desc">"Não E"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            SEÇÃO 4 – PERGUNTA FINAL
+            ======================================== -->
+            <section id="pergunta-final" class="aula-section">
+                <h2>💭 Pergunta Final</h2>
+
+                <div class="pergunta-box">
                     <p>
-                        <strong>Perguntas para você:</strong>
-                    </p>
-                    <blockquote>
-                        "Por que a distribuição normal é tão importante na estatística?"
-                    </blockquote>
-                    <blockquote>
-                        "O que significa dizer que a curva normal é 'assintótica'?"
-                    </blockquote>
-                    <blockquote>
-                        "Como a Regra Empírica pode ser usada para identificar valores atípicos (outliers)?"
-                    </blockquote>
-                    <p>
-                        Reserve um momento para pensar nessas perguntas. A distribuição normal é 
-                        o <strong>alicerce</strong> da inferência estatística moderna.
+                        <strong>No lançamento de um dado, qual a diferença entre o evento "sair número par" e o evento "sair número ímpar"? Eles são complementares, mutuamente exclusivos, ou ambos? Explique.</strong>
                     </p>
                 </div>
 
-                <!-- ============================================
-                🚀 BOTÕES DE NAVEGAÇÃO
-                ============================================ -->
+                <div class="resposta-box-destaque">
+                    <h4>✅ Resposta Esperada</h4>
+                    <p>
+                        São <strong>ambos</strong>: complementares e mutuamente exclusivos.
+                    </p>
+                    <ul>
+                        <li><strong>Complementares</strong> porque juntos formam Ω</li>
+                        <li><strong>Mutuamente exclusivos</strong> porque não podem ocorrer juntos</li>
+                    </ul>
+                    <div class="demonstracao">
+                        <p>E = {2, 4, 6} → P(E) = 0,5</p>
+                        <p>Eᶜ = {1, 3, 5} → P(Eᶜ) = 0,5</p>
+                        <p>E ∩ Eᶜ = ∅ → P = 0</p>
+                        <p>E ∪ Eᶜ = Ω → P = 1</p>
+                    </div>
+                </div>
+
+                <div class="conceitos-chave-box">
+                    <h4>📌 Conceitos-Chave para Lembrar</h4>
+                    <ul>
+                        <li><strong>Complementares:</strong> P(E) + P(Eᶜ) = 1</li>
+                        <li><strong>Mutuamente Exclusivos:</strong> P(A ∩ B) = 0</li>
+                        <li><strong>Independentes:</strong> P(A ∩ B) = P(A) × P(B)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            SEÇÃO 5 – RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu mais uma aula. Vamos recapitular os 
+                        principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>Revisão dos Conceitos Básicos</h4>
+                                <p>
+                                    <strong>Espaço Amostral (Ω):</strong> todos os resultados possíveis.<br>
+                                    <strong>Evento (E):</strong> subconjunto de Ω.<br>
+                                    <strong>Complementar (Eᶜ):</strong> o que NÃO é E — P(Eᶜ) = 1 − P(E).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔗</span>
+                            <div>
+                                <h4>União (A ∪ B) — "OU"</h4>
+                                <p>
+                                    <strong>Fórmula geral:</strong> P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<br>
+                                    <strong>Caso especial (mutuamente exclusivos):</strong> P(A ∪ B) = P(A) + P(B)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔗</span>
+                            <div>
+                                <h4>Interseção (A ∩ B) — "E"</h4>
+                                <p>
+                                    <strong>Independentes:</strong> P(A ∩ B) = P(A) × P(B)<br>
+                                    <strong>Dependentes:</strong> P(A ∩ B) = P(A) × P(B|A)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔗</span>
+                            <div>
+                                <h4>Diferença (A − B) — "A, mas não B"</h4>
+                                <p>
+                                    <strong>Fórmula:</strong> P(A − B) = P(A) − P(A ∩ B)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">⚡</span>
+                            <div>
+                                <h4>Independência vs Dependência</h4>
+                                <p>
+                                    <strong>Independentes:</strong> A ocorrência de A NÃO altera a probabilidade de B.<br>
+                                    <strong>Dependentes:</strong> A ocorrência de A ALTERA a probabilidade de B.<br>
+                                    <strong>Dica:</strong> Com reposição → independente. Sem reposição → dependente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🎯</span>
+                            <div>
+                                <h4>Regra de Ouro</h4>
+                                <p>
+                                    <strong>Sempre pergunte-se:</strong> "É fisicamente possível que os dois 
+                                    eventos aconteçam ao mesmo tempo?"<br>
+                                    Se SIM → tem interseção (use a fórmula completa).<br>
+                                    Se NÃO → são mutuamente exclusivos (use a soma simples).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A probabilidade não é sobre adivinhar o futuro — é sobre entender 
+                            as regras do jogo. Agora você conhece as operações fundamentais para 
+                            navegar no mundo da incerteza."</em>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            SEÇÃO 6 – PRÓXIMO PASSO
+            ======================================== -->
+            <section id="proximo-passo" class="aula-section">
+                <h2>🚀 Próximo Passo</h2>
+
+                <div class="proximo-box">
+                    <div class="proximo-conteudo">
+                        <span class="proximo-icon">📚</span>
+                        <div>
+                            <h4>Probabilidade Condicional e Teorema de Bayes</h4>
+                            <p>
+                                Na próxima aula, aprenderemos como <strong>atualizar a probabilidade</strong> 
+                                de um evento quando temos <strong>nova informação</strong>. 
+                                Você vai descobrir como probabilidades mudam à medida que novos dados 
+                                são revelados — um conceito fundamental para a tomada de decisão em 
+                                cenários incertos.
+                            </p>
+                            <p class="proximo-destaque">
+                                🔑 <strong>Pergunta que vamos responder:</strong> "Como a probabilidade de 
+                                uma doença muda quando um exame dá positivo?"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
                 <div class="navegacao-aula">
                     <a href="aula1.html" class="btn btn-secondary">
                         ← Aula anterior
@@ -452,12 +647,12 @@
                         🏃‍➡️ Ir para os Exercícios
                     </a>
 
-                    <a href="aula3.html" class="btn btn-primary" id="btnIrExercicios1">
-                        📝 Ir para próxima aula →
+                    <a href="aula3.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
                     </a>
                 </div>
 
-                <!-- Barra de progresso da aula -->
+                <!-- Barra de progresso -->
                 <div class="aula-progresso">
                     <div class="progresso-texto">
                         <span>Progresso da aula</span>
@@ -498,6 +693,7 @@
     SCRIPTS
     ============================================ -->
     <script src="../../js/progresso.js"></script>
-    <script src="../../js/modulo2/aula1.js"></script>
+    <script src="../../js/modulo1/aula1.js"></script>
+
 </body>
 </html>

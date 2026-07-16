@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Aula 3: Intervalos de Confiança para Proporção | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo8/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 8</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Intervalos de Confiança para <span class="highlight">Proporção</span></h1>
+                <p class="aula-subtitle">
+                    Estimando a fração da população com uma característica
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 8 - Intervalos de Confiança</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO — O QUE É PROPORÇÃO?
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 O que é Proporção?</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        A <strong>proporção populacional (p)</strong> é a fração (ou percentual) de 
+                        elementos da população que possuem uma <strong>determinada característica</strong> 
+                        de interesse.
+                    </p>
+                </div>
+
+                <div class="exemplos-box">
+                    <h4>📌 Exemplos</h4>
+                    <ul>
+                        <li>Proporção de eleitores que votam no candidato A</li>
+                        <li>Proporção de peças defeituosas em uma fábrica</li>
+                        <li>Proporção de pessoas que preferem o produto X</li>
+                        <li>Proporção de alunos aprovados em uma disciplina</li>
+                    </ul>
+                </div>
+
+                <div class="estimador-box">
+                    <h4>📐 Estimador</h4>
+                    <p class="formula-destaque">
+                        p̂ = x / n
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>x</strong> = número de "sucessos" na amostra | 
+                        <strong>n</strong> = tamanho da amostra
+                    </p>
+                    <div class="exemplo">
+                        <p><strong>Exemplo:</strong> 280 de 500 eleitores preferem o candidato A</p>
+                        <p>p̂ = 280/500 = <strong>0,56</strong> (56%)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: DISTRIBUIÇÃO AMOSTRAL DA PROPORÇÃO
+            ======================================== -->
+            <section id="distribuicao" class="aula-section">
+                <h2>2. 📊 Distribuição Amostral da Proporção</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Teorema (TLC para proporção)</p>
+                    <p class="formula-principal">
+                        p̂ ≈ N(p, √(p(1-p)/n))
+                    </p>
+                    <p class="formula-desc">
+                        Para amostras suficientemente grandes (n·p ≥ 5 e n·(1-p) ≥ 5)
+                    </p>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-parametros">
+                        <thead>
+                            <tr>
+                                <th>Parâmetro</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td>μ<sub>p̂</sub> = p</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância</strong></td>
+                                <td>σ²<sub>p̂</sub> = p(1-p)/n</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Desvio Padrão</strong></td>
+                                <td>σ<sub>p̂</sub> = √(p(1-p)/n)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Na prática</h4>
+                    <p>
+                        Como <strong>p</strong> é desconhecido, usamos <strong>p̂</strong> para 
+                        estimar o erro padrão:
+                    </p>
+                    <p class="formula-destaque">
+                        EP = √(p̂(1-p̂)/n)
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: FÓRMULA DO IC PARA PROPORÇÃO
+            ======================================== -->
+            <section id="formula" class="aula-section">
+                <h2>3. 📐 Fórmula do IC para Proporção</h2>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 IC para Proporção</p>
+                    <p class="formula-principal">
+                        IC = p̂ ± Z<sub>α/2</sub> · √(p̂(1-p̂)/n)
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>p̂</strong> = proporção amostral | 
+                        <strong>Z<sub>α/2</sub></strong> = valor crítico da normal | 
+                        <strong>n</strong> = tamanho da amostra
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Margem de Erro</p>
+                    <p class="formula-principal">
+                        E = Z<sub>α/2</sub> · √(p̂(1-p̂)/n)
+                    </p>
+                </div>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-z">
+                        <thead>
+                            <tr>
+                                <th>Nível de Confiança</th>
+                                <th>Z<sub>α/2</sub></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>90%</strong></td>
+                                <td>1,645</td>
+                            </tr>
+                            <tr>
+                                <td><strong>95%</strong></td>
+                                <td>1,960</td>
+                            </tr>
+                            <tr>
+                                <td><strong>99%</strong></td>
+                                <td>2,575</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: CONDIÇÕES PARA APLICAÇÃO
+            ======================================== -->
+            <section id="condicoes" class="aula-section">
+                <h2>4. 📋 Condições para Aplicação do IC</h2>
+
+                <div class="condicoes-box">
+                    <div class="condicao-item">
+                        <span class="condicao-numero">1</span>
+                        <div class="condicao-conteudo">
+                            <h4>Amostra aleatória</h4>
+                            <p>A amostra deve ser selecionada aleatoriamente da população</p>
+                        </div>
+                    </div>
+
+                    <div class="condicao-item">
+                        <span class="condicao-numero">2</span>
+                        <div class="condicao-conteudo">
+                            <h4>Independência</h4>
+                            <p>Os elementos da amostra devem ser independentes. n ≤ 10% da população.</p>
+                        </div>
+                    </div>
+
+                    <div class="condicao-item">
+                        <span class="condicao-numero">3</span>
+                        <div class="condicao-conteudo">
+                            <h4>Normalidade</h4>
+                            <p>n·p̂ ≥ 5 e n·(1-p̂) ≥ 5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="observacao-box">
+                    <p>
+                        <strong>📌 Observação:</strong> Essas condições garantem que a distribuição 
+                        amostral é <strong>aproximadamente normal</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>5. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1 -->
+                <h3>📌 Exemplo 1 — IC 95% para Proporção</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Em uma pesquisa com <strong>500 eleitores</strong>, 
+                        <strong>280</strong> declararam votar no candidato A. Construa um 
+                        <strong>IC de 95%</strong> para a proporção populacional.
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Dados</h4>
+                                <p>n = 500 | x = 280 | p̂ = 0,56 | 95% → Z = 1,96</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Verificar condições</h4>
+                                <p>n·p̂ = 500·0,56 = 280 ≥ 5 ✅</p>
+                                <p>n·(1-p̂) = 500·0,44 = 220 ≥ 5 ✅</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Erro padrão</h4>
+                                <p>EP = √(0,56·0,44/500) = √(0,000493) = 0,0222</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">4</span>
+                            <div class="passo-conteudo">
+                                <h4>Margem de erro</h4>
+                                <p>E = 1,96 · 0,0222 = 0,0435</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">5</span>
+                            <div class="passo-conteudo">
+                                <h4>Intervalo</h4>
+                                <p>0,56 − 0,0435 < p < 0,56 + 0,0435</p>
+                                <p><strong>0,5165 < p < 0,6035</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ IC 95%: <strong>0,5165 < p < 0,6035</strong> (51,65% a 60,35%)
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Temos 95% de confiança de que a proporção de 
+                        votos do candidato A está entre 51,65% e 60,35%.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2 -->
+                <h3>📌 Exemplo 2 — IC 99% para Proporção</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Uma amostra de <strong>200 peças</strong> revelou 
+                        <strong>16 defeituosas</strong>. Construa um <strong>IC de 99%</strong> para 
+                        a proporção de peças defeituosas.
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Dados</h4>
+                                <p>n = 200 | x = 16 | p̂ = 0,08 | 99% → Z = 2,575</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Verificar condições</h4>
+                                <p>n·p̂ = 200·0,08 = 16 ≥ 5 ✅</p>
+                                <p>n·(1-p̂) = 200·0,92 = 184 ≥ 5 ✅</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Erro padrão</h4>
+                                <p>EP = √(0,08·0,92/200) = √(0,000368) = 0,0192</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">4</span>
+                            <div class="passo-conteudo">
+                                <h4>Margem de erro</h4>
+                                <p>E = 2,575 · 0,0192 = 0,0494</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">5</span>
+                            <div class="passo-conteudo">
+                                <h4>Intervalo</h4>
+                                <p>0,08 − 0,0494 < p < 0,08 + 0,0494</p>
+                                <p><strong>0,0306 < p < 0,1294</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ IC 99%: <strong>0,0306 < p < 0,1294</strong> (3,06% a 12,94%)
+                    </p>
+                </div>
+
+                <!-- Exemplo 3 -->
+                <h3>📌 Exemplo 3 — Determinando o Tamanho da Amostra (p desconhecido)</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um pesquisador quer estimar a proporção de pessoas 
+                        a favor de uma lei com <strong>margem de erro de 3%</strong> e 
+                        <strong>95% de confiança</strong>. Não há estimativa prévia de p. 
+                        Qual deve ser o tamanho da amostra?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Fórmula</h4>
+                                <p>n = Z² · p(1-p) / E²</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Substituir</h4>
+                                <p>p desconhecido → p = 0,5 (máxima variância)</p>
+                                <p>n = 1,96² · 0,5·0,5 / 0,03²</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>n = 3,8416 · 0,25 / 0,0009 = 1067,1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ São necessárias <strong>1.068 pessoas</strong> (arredondar para cima).
+                    </p>
+                </div>
+
+                <!-- Exemplo 4 -->
+                <h3>📌 Exemplo 4 — Tamanho da Amostra com Estimativa Prévia</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um pesquisador tem uma estimativa anterior de 
+                        <strong>p = 0,30</strong> (30%). Com <strong>margem de erro de 2%</strong> 
+                        e <strong>95% de confiança</strong>, qual deve ser o tamanho da amostra?
+                    </p>
+
+                    <div class="passos-wrapper">
+                        <div class="passo-item">
+                            <span class="passo-numero">1</span>
+                            <div class="passo-conteudo">
+                                <h4>Fórmula</h4>
+                                <p>n = Z² · p(1-p) / E²</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">2</span>
+                            <div class="passo-conteudo">
+                                <h4>Substituir</h4>
+                                <p>n = 1,96² · 0,30·0,70 / 0,02²</p>
+                            </div>
+                        </div>
+
+                        <div class="passo-item">
+                            <span class="passo-numero">3</span>
+                            <div class="passo-conteudo">
+                                <h4>Calcular</h4>
+                                <p>n = 3,8416 · 0,21 / 0,0004 = 2016,8</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ São necessárias <strong>2.017 pessoas</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: COMPARAÇÃO
+            ======================================== -->
+            <section id="comparacao" class="aula-section">
+                <h2>6. 📊 Comparação: IC para Média vs IC para Proporção</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-comparacao">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>IC para Média</th>
+                                <th>IC para Proporção</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Parâmetro</strong></td>
+                                <td>μ (média)</td>
+                                <td>p (proporção)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estimador</strong></td>
+                                <td>x̄</td>
+                                <td>p̂</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Distribuição</strong></td>
+                                <td>Normal ou t-Student</td>
+                                <td>Normal (TLC)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Erro padrão</strong></td>
+                                <td>σ/√n ou s/√n</td>
+                                <td>√(p(1-p)/n)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Condição</strong></td>
+                                <td>n ≥ 30 ou normalidade</td>
+                                <td>n·p ≥ 5 e n·(1-p) ≥ 5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: CONEXÕES
+            ======================================== -->
+            <section id="conexoes" class="aula-section">
+                <h2>7. 🔗 Conexões com Módulos Anteriores e Futuros</h2>
+
+                <div class="conexao-grid">
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📊</span>
+                        <div>
+                            <h4>Módulo 7 — Aula 4 (Distribuição Amostral da Proporção)</h4>
+                            <p>
+                                O IC usa a <strong>distribuição amostral</strong> da proporção.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">📐</span>
+                        <div>
+                            <h4>Módulo 8 — Aula 1 (IC para Média)</h4>
+                            <p>
+                                A estrutura é a mesma: <strong>estimativa ± margem de erro</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="conexao-item">
+                        <span class="conexao-icon">🧪</span>
+                        <div>
+                            <h4>Módulo 9 — Testes de Hipótese</h4>
+                            <p>
+                                O IC para proporção é a base para o <strong>teste de hipótese</strong> 
+                                para proporção.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 8: RESUMO E FERRAMENTAS
+            ======================================== -->
+            <section id="resumo-ferramentas" class="aula-section">
+                <h2>8. 📝 Resumo e Ferramentas</h2>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            <strong>IC para proporção:</strong> p̂ ± Z<sub>α/2</sub> · √(p̂(1-p̂)/n)
+                        </li>
+                        <li>
+                            <strong>Condições:</strong> n·p̂ ≥ 5 e n·(1-p̂) ≥ 5
+                        </li>
+                        <li>
+                            Para determinar <strong>n</strong> com p desconhecido: use <strong>p = 0,5</strong> 
+                            (máxima variância)
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS
+                ============================================ -->
+                <h3>🛠️ Calcule IC para proporção nas ferramentas</h3>
+                <p>
+                    Aprenda a calcular intervalos de confiança para proporção nas principais ferramentas:
+                </p>
+
+                <div class="botoes-ferramentas">
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-ic-proporcao.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule IC<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-ic-proporcao.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule IC<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-ic-proporcao.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule IC<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            REFLEXÃO FINAL + NAVEGAÇÃO
+            ======================================== -->
+            <section id="reflexao-final" class="aula-section">
+                <h2>💭 Reflexão final</h2>
+
+                <div class="reflexao-box">
+                    <p>
+                        <strong>Perguntas para você:</strong>
+                    </p>
+                    <blockquote>
+                        "Por que usamos a normal para construir IC para proporção e não a t-Student?"
+                    </blockquote>
+                    <blockquote>
+                        "O que acontece com a margem de erro quando o tamanho da amostra aumenta?"
+                    </blockquote>
+                    <blockquote>
+                        "Por que usar p = 0,5 quando não temos estimativa prévia da proporção?"
+                    </blockquote>
+                    <p>
+                        Reserve um momento para pensar nessas perguntas. Os intervalos de confiança 
+                        para proporção são <strong>fundamentais</strong> em pesquisas de opinião, 
+                        controle de qualidade e muitas outras áreas.
+                    </p>
+                </div>
+
+                <!-- ============================================
+                🚀 BOTÕES DE NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo8-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula4.html" class="btn btn-primary" id="btnIrExercicios1">
+                        📝 Ir para próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+</body>
+</html>

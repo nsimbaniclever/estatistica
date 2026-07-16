@@ -1,0 +1,1611 @@
+/* ============================================
+   MÓDULO 7 - AULA 2: VARIÁVEL ALEATÓRIA
+   Estilos específicos para a aula
+   ============================================ */
+
+.aula-container {
+    padding: 120px 0 60px;
+    min-height: 100vh;
+    background: var(--gray-50);
+}
+
+.aula-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.aula-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.aula-title .highlight {
+    color: var(--primary);
+}
+
+.aula-subtitle {
+    font-size: 1.15rem;
+    color: var(--gray-500);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+}
+
+.aula-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    flex-wrap: wrap;
+}
+
+.aula-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.aula-section {
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.aula-section:last-of-type {
+    border-bottom: none;
+}
+
+.aula-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.aula-section h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 30px 0 16px;
+}
+
+.aula-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 24px 0 12px;
+}
+
+.aula-section p {
+    color: var(--gray-600);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.aula-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.aula-section ul li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    color: var(--gray-600);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.aula-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.aula-section ul li strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   REVISÃO GRID
+   ============================================ */
+.revisao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.revisao-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.revisao-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.revisao-card .revisao-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.revisao-card h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.revisao-card p {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.revisao-card p strong {
+    color: var(--gray-800);
+}
+
+.revisao-card .revisao-exemplo {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.revisao-card .revisao-exemplo strong {
+    color: var(--gray-700);
+}
+
+/* ============================================
+   PERGUNTA MOTIVADORA
+   ============================================ */
+.pergunta-motivadora {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+}
+
+.pergunta-motivadora h4 {
+    color: var(--primary-light);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.pergunta-motivadora p {
+    color: var(--gray-300);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+.pergunta-motivadora p strong {
+    color: white;
+}
+
+.pergunta-motivadora p em {
+    color: var(--primary-light);
+}
+
+/* ============================================
+   DEFINIÇÃO FORMAL BOX
+   ============================================ */
+.definicao-formal-box {
+    background: #f0f4ff;
+    border: 2px solid #667eea;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+}
+
+.definicao-formal-box h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+.definicao-formal-box p {
+    font-size: 1rem;
+    color: var(--gray-700);
+    margin: 4px 0;
+}
+
+.definicao-formal-box p strong {
+    color: var(--gray-800);
+}
+
+.definicao-formal-box .formula-principal {
+    text-align: center;
+    padding: 12px;
+    background: white;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    margin: 8px 0;
+}
+
+.definicao-formal-box .formula-principal p {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+.definicao-formal-box .analogia {
+    background: #fef3c7;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-left: 3px solid #f59e0b;
+}
+
+.definicao-formal-box .analogia p {
+    font-size: 0.95rem;
+    color: var(--gray-700);
+    margin: 0;
+}
+
+.definicao-formal-box .analogia p strong {
+    color: #92400e;
+}
+
+/* ============================================
+   PORQUE GRID
+   ============================================ */
+.porque-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.porque-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.porque-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.porque-card .porque-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.porque-card h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.porque-card p {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.porque-card p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   NOTAÇÃO BOX
+   ============================================ */
+.notacao-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.notacao-item {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.notacao-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.notacao-item h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.notacao-item h4 strong {
+    color: var(--primary);
+}
+
+.notacao-item p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.notacao-item .notacao-exemplo {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-top: 6px;
+    border-left: 3px solid var(--primary);
+}
+
+.notacao-item .notacao-exemplo p {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.notacao-item .notacao-exemplo p strong {
+    color: var(--gray-700);
+}
+
+/* ============================================
+   LEITURA BOX
+   ============================================ */
+.leitura-box {
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    padding: 12px 18px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.leitura-box h4 {
+    margin-top: 0;
+    font-size: 0.85rem;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.leitura-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+.leitura-box ul li {
+    padding: 4px 0 4px 24px;
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.leitura-box ul li::before {
+    content: '📖';
+    position: absolute;
+    left: 0;
+}
+
+.leitura-box ul li strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   TIPOS GRID
+   ============================================ */
+.tipos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+}
+
+.tipo-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.tipo-card:hover {
+    box-shadow: var(--shadow);
+}
+
+.tipo-card .tipo-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.tipo-card h4 {
+    font-size: 1.05rem;
+    color: var(--gray-800);
+    margin: 0 0 6px 0;
+}
+
+.tipo-card h4 .destaque-discreta {
+    color: #3b82f6;
+}
+
+.tipo-card h4 .destaque-continua {
+    color: #22c55e;
+}
+
+.tipo-card p {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.tipo-card .tipo-caracteristicas {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin: 8px 0;
+}
+
+.tipo-card .tipo-caracteristicas p {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 0 0 4px 0;
+}
+
+.tipo-card .tipo-caracteristicas ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tipo-card .tipo-caracteristicas ul li {
+    padding: 3px 0 3px 20px;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.tipo-card .tipo-caracteristicas ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--gray-400);
+}
+
+.tipo-card .tipo-exemplos {
+    margin-top: 8px;
+}
+
+.tipo-card .tipo-exemplos p {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 0 0 4px 0;
+}
+
+.tipo-card .tipo-exemplos ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tipo-card .tipo-exemplos ul li {
+    padding: 3px 0 3px 20px;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.tipo-card .tipo-exemplos ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+}
+
+.tipo-card.discreta {
+    border-top: 4px solid #3b82f6;
+}
+
+.tipo-card.continua {
+    border-top: 4px solid #22c55e;
+}
+
+/* ============================================
+   EXEMPLOS GRID
+   ============================================ */
+.exemplos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.exemplo-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+    position: relative;
+    padding-left: 48px;
+}
+
+.exemplo-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.exemplo-card .exemplo-numero {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+    background: var(--gray-200);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: var(--gray-600);
+}
+
+.exemplo-card h4 {
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.exemplo-card p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+    margin: 2px 0;
+}
+
+.exemplo-card p strong {
+    color: var(--gray-800);
+}
+
+.exemplo-card .valores-possiveis {
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--gray-100);
+    font-family: 'Courier New', monospace;
+}
+
+.exemplo-card.discreto {
+    border-left: 3px solid #3b82f6;
+}
+
+.exemplo-card.discreto .exemplo-numero {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.exemplo-card.continuo {
+    border-left: 3px solid #22c55e;
+}
+
+.exemplo-card.continuo .exemplo-numero {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* ============================================
+   PASSOS WRAPPER
+   ============================================ */
+.passos-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.passo-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: white;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.passo-item .passo-numero {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.passo-item .passo-conteudo h4 {
+    margin: 0 0 2px 0;
+    font-size: 0.92rem;
+    color: var(--gray-800);
+}
+
+.passo-item .passo-conteudo p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+}
+
+.passo-item .passo-conteudo p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   EXEMPLO CONSTRUÇÃO
+   ============================================ */
+.exemplo-construcao {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 1px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.passo-construcao {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.passo-construcao:last-child {
+    border-bottom: none;
+}
+
+.passo-construcao .passo-construcao-numero {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--primary);
+    background: #dbeafe;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.passo-construcao .passo-construcao-conteudo h4 {
+    margin: 0 0 2px 0;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+}
+
+.passo-construcao .passo-construcao-conteudo p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+}
+
+.passo-construcao .passo-construcao-conteudo p strong {
+    color: var(--gray-800);
+}
+
+.passo-construcao .passo-construcao-conteudo .detalhe {
+    font-size: 0.82rem;
+    color: var(--gray-400);
+}
+
+.passo-construcao .passo-construcao-conteudo ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+.passo-construcao .passo-construcao-conteudo ul li {
+    padding: 2px 0 2px 20px;
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    position: relative;
+}
+
+.passo-construcao .passo-construcao-conteudo ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+}
+
+.passo-construcao .passo-construcao-conteudo .valores {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.passo-construcao .passo-construcao-conteudo .probabilidades {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+}
+
+/* ============================================
+   CONSTRUÇÃO GRID
+   ============================================ */
+.construcao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.construcao-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+.construcao-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.construcao-card h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 6px 0;
+}
+
+.construcao-card p {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 3px 0;
+}
+
+.construcao-card p strong {
+    color: var(--gray-800);
+}
+
+.construcao-card p:last-child {
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--gray-100);
+}
+
+/* ============================================
+   RESUMO FINAL
+   ============================================ */
+.resumo-final-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    border: 2px solid var(--gray-200);
+    margin: 16px 0;
+}
+
+.resumo-final-box p {
+    font-size: 1.02rem;
+    color: var(--gray-600);
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+.resumo-final-box p strong {
+    color: var(--gray-800);
+}
+
+.resumo-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.resumo-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--gray-50);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+}
+
+.resumo-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.resumo-item .resumo-item-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.resumo-item h4 {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin: 0 0 4px 0;
+}
+
+.resumo-item p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.resumo-item p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   TABELA RESUMO BOX
+   ============================================ */
+.tabela-resumo-box {
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border: 1px solid var(--gray-200);
+}
+
+.tabela-resumo-box h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+}
+
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.tabela-comparacao {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.tabela-comparacao thead {
+    background: var(--gray-900);
+    color: white;
+}
+
+.tabela-comparacao th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabela-comparacao td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+}
+
+.tabela-comparacao tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tabela-comparacao tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-comparacao td:first-child {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.tabela-comparacao td:nth-child(2) {
+    color: #3b82f6;
+}
+
+.tabela-comparacao td:nth-child(3) {
+    color: #22c55e;
+}
+
+/* ============================================
+   MENSAGEM FINAL E PRÓXIMO
+   ============================================ */
+.mensagem-final {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.mensagem-final p {
+    font-size: 1.05rem;
+    color: var(--gray-300);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.mensagem-final p em {
+    color: var(--primary-light);
+}
+
+.proximo-previa {
+    background: #f0f7ff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 16px;
+    border: 2px solid #3b82f6;
+}
+
+.proximo-previa h4 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: #1d4ed8;
+}
+
+.proximo-previa p {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    margin: 4px 0;
+}
+
+.proximo-previa p strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   NAVEGAÇÃO
+   ============================================ */
+.navegacao-aula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.navegacao-aula .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    min-width: 180px;
+    justify-content: center;
+    flex: 1;
+}
+
+.navegacao-aula .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    order: 1;
+}
+
+.navegacao-aula .btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+.navegacao-aula .btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    order: 2;
+}
+
+.navegacao-aula .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+#btnProximaAula {
+    background: var(--success);
+}
+
+#btnProximaAula:hover {
+    background: #16a34a;
+}
+
+/* ============================================
+   PROGRESSO
+   ============================================ */
+.aula-progresso {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.progresso-texto span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progresso-track {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progresso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 1024px) {
+    .aula-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .aula-container {
+        padding: 100px 0 40px;
+    }
+
+    .aula-title {
+        font-size: 1.8rem;
+    }
+
+    .aula-subtitle {
+        font-size: 1rem;
+    }
+
+    .aula-meta {
+        gap: 16px;
+        font-size: 0.8rem;
+    }
+
+    .aula-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .aula-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .revisao-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .porque-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .notacao-box {
+        grid-template-columns: 1fr;
+    }
+
+    .tipos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exemplos-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .construcao-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .resumo-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .navegacao-aula {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navegacao-aula .btn {
+        width: 100%;
+        min-width: unset;
+        flex: none;
+    }
+
+    .navegacao-aula .btn-secondary {
+        order: 2;
+    }
+
+    .navegacao-aula .btn-primary {
+        order: 1;
+    }
+
+    .definicao-formal-box {
+        padding: 16px 18px;
+    }
+
+    .definicao-formal-box .formula-principal p {
+        font-size: 1.1rem;
+    }
+
+    .resumo-final-box {
+        padding: 18px 20px;
+    }
+
+    .resumo-final-box p {
+        font-size: 0.95rem;
+    }
+
+    .resumo-item {
+        padding: 12px 14px;
+    }
+
+    .resumo-item h4 {
+        font-size: 0.88rem;
+    }
+
+    .resumo-item p {
+        font-size: 0.85rem;
+    }
+
+    .mensagem-final p {
+        font-size: 0.95rem;
+    }
+
+    .pergunta-motivadora {
+        padding: 16px 18px;
+    }
+
+    .pergunta-motivadora p {
+        font-size: 0.95rem;
+    }
+
+    .exemplo-construcao {
+        padding: 16px 18px;
+    }
+
+    .passo-construcao {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .passo-construcao .passo-construcao-numero {
+        font-size: 0.7rem;
+    }
+
+    .exemplo-card {
+        padding: 12px 14px 12px 42px;
+    }
+
+    .exemplo-card .exemplo-numero {
+        width: 20px;
+        height: 20px;
+        font-size: 0.6rem;
+        left: 10px;
+        top: 10px;
+    }
+
+    .exemplo-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .exemplo-card p {
+        font-size: 0.8rem;
+    }
+
+    .exemplo-card .valores-possiveis {
+        font-size: 0.7rem;
+    }
+
+    .tipo-card {
+        padding: 16px 18px;
+    }
+
+    .tipo-card h4 {
+        font-size: 0.95rem;
+    }
+
+    .tipo-card p {
+        font-size: 0.88rem;
+    }
+
+    .tipo-card .tipo-caracteristicas ul li {
+        font-size: 0.8rem;
+    }
+
+    .tipo-card .tipo-exemplos ul li {
+        font-size: 0.8rem;
+    }
+
+    .construcao-card {
+        padding: 14px 16px;
+    }
+
+    .construcao-card h4 {
+        font-size: 0.88rem;
+    }
+
+    .construcao-card p {
+        font-size: 0.82rem;
+    }
+
+    .porque-card {
+        padding: 14px 16px;
+    }
+
+    .porque-card h4 {
+        font-size: 0.88rem;
+    }
+
+    .porque-card p {
+        font-size: 0.82rem;
+    }
+
+    .tabela-comparacao {
+        font-size: 0.8rem;
+    }
+
+    .tabela-comparacao th,
+    .tabela-comparacao td {
+        padding: 6px 10px;
+    }
+
+    .leitura-box ul li {
+        font-size: 0.85rem;
+    }
+
+    .proximo-previa {
+        padding: 12px 16px;
+    }
+
+    .proximo-previa h4 {
+        font-size: 0.88rem;
+    }
+
+    .proximo-previa p {
+        font-size: 0.88rem;
+    }
+
+    .passo-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .passo-item .passo-numero {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        font-size: 0.7rem;
+    }
+
+    .passo-item .passo-conteudo h4 {
+        font-size: 0.85rem;
+    }
+
+    .passo-item .passo-conteudo p {
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aula-title {
+        font-size: 1.5rem;
+    }
+
+    .aula-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+    }
+
+    .revisao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .porque-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exemplos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .construcao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .definicao-formal-box {
+        padding: 12px 14px;
+    }
+
+    .definicao-formal-box .formula-principal p {
+        font-size: 0.95rem;
+    }
+
+    .definicao-formal-box .analogia {
+        padding: 8px 12px;
+    }
+
+    .definicao-formal-box .analogia p {
+        font-size: 0.85rem;
+    }
+
+    .resumo-final-box {
+        padding: 14px 16px;
+    }
+
+    .resumo-final-box p {
+        font-size: 0.9rem;
+    }
+
+    .resumo-item {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .resumo-item .resumo-item-icon {
+        font-size: 1.2rem;
+    }
+
+    .resumo-item h4 {
+        font-size: 0.85rem;
+    }
+
+    .resumo-item p {
+        font-size: 0.82rem;
+    }
+
+    .mensagem-final {
+        padding: 14px 16px;
+    }
+
+    .mensagem-final p {
+        font-size: 0.88rem;
+    }
+
+    .navegacao-aula .btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .progresso-texto {
+        font-size: 0.75rem;
+    }
+
+    .pergunta-motivadora {
+        padding: 12px 14px;
+    }
+
+    .pergunta-motivadora h4 {
+        font-size: 0.8rem;
+    }
+
+    .pergunta-motivadora p {
+        font-size: 0.88rem;
+    }
+
+    .notacao-item {
+        padding: 12px 14px;
+    }
+
+    .notacao-item h4 {
+        font-size: 0.88rem;
+    }
+
+    .notacao-item p {
+        font-size: 0.85rem;
+    }
+
+    .notacao-item .notacao-exemplo p {
+        font-size: 0.8rem;
+    }
+
+    .tipo-card {
+        padding: 14px 16px;
+    }
+
+    .tipo-card h4 {
+        font-size: 0.9rem;
+    }
+
+    .tipo-card p {
+        font-size: 0.85rem;
+    }
+
+    .tipo-card .tipo-caracteristicas ul li {
+        font-size: 0.78rem;
+    }
+
+    .tipo-card .tipo-exemplos ul li {
+        font-size: 0.78rem;
+    }
+
+    .exemplo-card {
+        padding: 10px 12px 10px 38px;
+    }
+
+    .exemplo-card .exemplo-numero {
+        width: 18px;
+        height: 18px;
+        font-size: 0.5rem;
+        left: 8px;
+        top: 8px;
+    }
+
+    .exemplo-card h4 {
+        font-size: 0.8rem;
+    }
+
+    .exemplo-card p {
+        font-size: 0.78rem;
+    }
+
+    .exemplo-card .valores-possiveis {
+        font-size: 0.65rem;
+    }
+
+    .construcao-card {
+        padding: 12px 14px;
+    }
+
+    .construcao-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .construcao-card p {
+        font-size: 0.78rem;
+    }
+
+    .exemplo-construcao {
+        padding: 14px 16px;
+    }
+
+    .passo-construcao .passo-construcao-conteudo h4 {
+        font-size: 0.85rem;
+    }
+
+    .passo-construcao .passo-construcao-conteudo p {
+        font-size: 0.82rem;
+    }
+
+    .passo-construcao .passo-construcao-conteudo ul li {
+        font-size: 0.8rem;
+    }
+
+    .passo-construcao .passo-construcao-conteudo .valores {
+        font-size: 0.8rem;
+    }
+
+    .passo-construcao .passo-construcao-conteudo .probabilidades {
+        font-size: 0.8rem;
+    }
+
+    .passo-item {
+        padding: 8px 12px;
+    }
+
+    .passo-item .passo-numero {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        font-size: 0.6rem;
+    }
+
+    .passo-item .passo-conteudo h4 {
+        font-size: 0.8rem;
+    }
+
+    .passo-item .passo-conteudo p {
+        font-size: 0.78rem;
+    }
+
+    .tabela-comparacao {
+        font-size: 0.7rem;
+    }
+
+    .tabela-comparacao th,
+    .tabela-comparacao td {
+        padding: 4px 6px;
+    }
+
+    .leitura-box ul li {
+        font-size: 0.8rem;
+    }
+
+    .proximo-previa {
+        padding: 10px 12px;
+    }
+
+    .proximo-previa h4 {
+        font-size: 0.85rem;
+    }
+
+    .proximo-previa p {
+        font-size: 0.85rem;
+    }
+
+    .porque-card {
+        padding: 12px 14px;
+    }
+
+    .porque-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .porque-card p {
+        font-size: 0.8rem;
+    }
+
+    .tabela-resumo-box {
+        padding: 12px 14px;
+    }
+
+    .tabela-resumo-box h4 {
+        font-size: 0.85rem;
+    }
+
+    .leitura-box {
+        padding: 8px 12px;
+    }
+}

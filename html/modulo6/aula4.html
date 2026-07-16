@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 6 - Aula 4: Distribuição de Poisson | EstatísticaLab</title>
+    <title>Módulo 6 - Aula 4: Teorema de Bayes | EstatísticaLab</title>
     
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/modulo6/aula4.css">
@@ -16,6 +16,9 @@
         #progressoFill {
             width: 0%;
         }
+        #cor2{background: #3b82f6;}
+        #cor1{background: #f59e0b;}
+        #cor{background: #22c55e;}
     </style>
 </head>
 <body>
@@ -37,8 +40,7 @@
                         <li><a href="aula2.html">Aula 02</a></li>
                         <li><a href="aula3.html">Aula 03</a></li>
                         <li><a href="#" class="active">Aula 04</a></li>
-                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 05</a></li>
-                        <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 7</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 7</a></li>
                     </ul>
                 </nav>
             </div>
@@ -53,535 +55,566 @@
 
             <!-- ===== TÍTULO DA AULA ===== -->
             <header class="aula-header">
-                <h1 class="aula-title">Distribuição de Poisson: <span class="highlight">Modelando Eventos Raros</span></h1>
+                <h1 class="aula-title">Teorema de <span class="highlight">Bayes</span></h1>
                 <p class="aula-subtitle">
-                    Contando ocorrências em intervalos fixos de tempo, espaço ou volume
+                    Como atualizar probabilidades com nova informação — a fórmula que revolucionou a estatística
                 </p>
                 <div class="aula-meta">
-                    <span>⏱️ Tempo estimado: 50 min</span>
-                    <span>📊 Módulo 6 - Distribuições de Probabilidade</span>
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 6 - Probabilidade</span>
+                    <span>🎯 Nível: Intermediário/Avançado</span>
                 </div>
             </header>
 
             <!-- ========================================
-            TÓPICO 1: INTRODUÇÃO
+            REVISÃO RÁPIDA – PROBABILIDADE CONDICIONAL
             ======================================== -->
-            <section id="introducao" class="aula-section">
-                <h2>1. 🎯 O que é a Distribuição de Poisson?</h2>
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida: Probabilidade Condicional</h2>
 
-                <div class="definicao-box">
+                <p>
+                    Antes de mergulharmos no Teorema de Bayes, vamos relembrar o conceito de 
+                    <strong>Probabilidade Condicional</strong> que vimos na aula anterior.
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Probabilidade Condicional</h4>
+                        <p>
+                            <strong>P(A|B) = P(A ∩ B) / P(B)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Probabilidade de A <strong>dado que</strong> B ocorreu.
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔄</span>
+                        <h4>Independência</h4>
+                        <p>
+                            A e B são independentes se:
+                        </p>
+                        <p>
+                            <strong>P(A|B) = P(A)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Saber de B <strong>NÃO</strong> altera a probabilidade de A.
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Teorema da Probabilidade Total</h4>
+                        <p>
+                            <strong>P(A) = Σ P(A|Bᵢ) × P(Bᵢ)</strong>
+                        </p>
+                        <p class="revisao-detalhe">
+                            Probabilidade de A como média ponderada das probabilidades condicionais.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
                     <p>
-                        A <strong>distribuição de Poisson</strong> é um modelo probabilístico discreto 
-                        que descreve o <strong>número de ocorrências de um evento raro</strong> 
-                        em um intervalo fixo de tempo, espaço, área ou volume.
+                        Na aula anterior, aprendemos a calcular <strong>P(A|B)</strong>.
                     </p>
-                </div>
-
-                <div class="perguntas-box">
-                    <h4>📌 Para que serve?</h4>
-                    <ul>
-                        <li>"Quantas chamadas chegam a um call center por minuto?"</li>
-                        <li>"Quantos acidentes ocorrem em uma rodovia por mês?"</li>
-                        <li>"Quantos defeitos há em um tecido de 100 metros?"</li>
-                        <li>"Quantos clientes chegam a uma loja por hora?"</li>
-                    </ul>
-                </div>
-
-                <div class="origem-box">
-                    <h4>📜 Origem</h4>
                     <p>
-                        Criada por <strong>Siméon-Denis Poisson</strong> (1781-1840), que derivou a 
-                        distribuição como um <strong>limite da distribuição Binomial</strong> 
-                        quando <em>n</em> é grande e <em>p</em> é pequeno.
+                        Mas e se quisermos calcular <strong>P(B|A)</strong>?
+                    </p>
+                    <p class="destaque">
+                        <em>"Como inverter a probabilidade condicional?"</em>
+                    </p>
+                    <p>
+                        <strong>Exemplo:</strong> Sabemos que P(Teste + | Doente) = 95%. 
+                        Mas queremos saber <strong>P(Doente | Teste +)</strong> — a probabilidade 
+                        de uma pessoa realmente estar doente dado que o teste deu positivo.
+                    </p>
+                    <p>
+                        <strong>É exatamente isso que o Teorema de Bayes nos permite fazer!</strong>
                     </p>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 2: CONDIÇÕES PARA APLICAR
+            PARTE 1 – O TEOREMA DE BAYES
             ======================================== -->
-            <section id="condicoes" class="aula-section">
-                <h2>2. 📋 Condições para Aplicar a Poisson</h2>
+            <section id="teorema" class="aula-section">
+                <h2>1. 📐 O Teorema de Bayes</h2>
 
-                <div class="condicoes-box">
-                    <div class="condicao-item">
-                        <span class="condicao-numero">1</span>
-                        <div class="condicao-conteudo">
-                            <h4>Aleatoriedade</h4>
-                            <p>Eventos ocorrem <strong>aleatoriamente</strong> no intervalo</p>
-                        </div>
+                <div class="definicao-formal-box">
+                    <h4>📌 O Teorema</h4>
+                    <p>
+                        Para dois eventos A e B, com P(B) > 0:
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A|B) = [P(B|A) × P(A)] / P(B)</strong></p>
                     </div>
-
-                    <div class="condicao-item">
-                        <span class="condicao-numero">2</span>
-                        <div class="condicao-conteudo">
-                            <h4>Independência</h4>
-                            <p>Eventos são <strong>independentes</strong> entre si</p>
-                        </div>
+                    <p>
+                        Ou, usando o Teorema da Probabilidade Total para P(B):
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>P(A|B) = [P(B|A) × P(A)] / [P(B|A) × P(A) + P(B|Aᶜ) × P(Aᶜ)]</strong></p>
                     </div>
+                    <p>Onde:</p>
+                    <ul>
+                        <li><strong>P(A|B)</strong> = probabilidade <strong>a posteriori</strong> (o que queremos)</li>
+                        <li><strong>P(A)</strong> = probabilidade <strong>a priori</strong> (antes da informação)</li>
+                        <li><strong>P(B|A)</strong> = <strong>verossimilhança</strong> (probabilidade de B dado A)</li>
+                        <li><strong>P(B)</strong> = probabilidade <strong>total</strong> de B</li>
+                    </ul>
+                </div>
 
-                    <div class="condicao-item">
-                        <span class="condicao-numero">3</span>
-                        <div class="condicao-conteudo">
-                            <h4>Taxa constante</h4>
-                            <p>A <strong>taxa média</strong> (λ) é constante no intervalo</p>
+                <div class="terminologia-box">
+                    <h4>📋 Terminologia do Teorema de Bayes</h4>
+                    <div class="terminologia-grid">
+                        <div class="termo-item">
+                            <h5>📌 Probabilidade <em>A Priori</em></h5>
+                            <p>
+                                <strong>P(A)</strong> — é a probabilidade <strong>antes</strong> de observar 
+                                a nova informação. É a sua "crença inicial".
+                            </p>
+                            <div class="termo-exemplo">
+                                <p><strong>Exemplo:</strong> P(Doente) = 2% (antes do teste)</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="condicao-item">
-                        <span class="condicao-numero">4</span>
-                        <div class="condicao-conteudo">
-                            <h4>Não simultaneidade</h4>
-                            <p>Dois eventos <strong>não podem ocorrer simultaneamente</strong></p>
+                        <div class="termo-item">
+                            <h5>📌 Verossimilhança</h5>
+                            <p>
+                                <strong>P(B|A)</strong> — é a probabilidade de observar a evidência B, 
+                                <strong>dado que</strong> A é verdadeiro.
+                            </p>
+                            <div class="termo-exemplo">
+                                <p><strong>Exemplo:</strong> P(Teste + | Doente) = 95%</p>
+                            </div>
+                        </div>
+
+                        <div class="termo-item">
+                            <h5>📌 Probabilidade <em>A Posteriori</em></h5>
+                            <p>
+                                <strong>P(A|B)</strong> — é a probabilidade <strong>depois</strong> de observar 
+                                a nova informação. É a sua "crença atualizada".
+                            </p>
+                            <div class="termo-exemplo">
+                                <p><strong>Exemplo:</strong> P(Doente | Teste +) = 16,2%</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="insight-box">
-                    <h4>💡 Consequência</h4>
+                    <h4>💡 A Grande Ideia de Bayes</h4>
                     <p>
-                        A probabilidade de um evento ocorrer é <strong>proporcional</strong> ao 
-                        tamanho do intervalo.
+                        O Teorema de Bayes nos diz como <strong>atualizar</strong> nossas crenças 
+                        (probabilidades) à medida que <strong>nova informação</strong> chega.
+                    </p>
+                    <div class="formula-visual">
+                        <p>
+                            <strong>Crença Inicial</strong> (P(A)) + <strong>Nova Evidência</strong> (P(B|A)) 
+                            → <strong>Crença Atualizada</strong> (P(A|B))
+                        </p>
+                    </div>
+                    <p>
+                        É como se a probabilidade fosse "aprendendo" com os dados.
                     </p>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 3: FÓRMULA E PARÂMETROS
-            ======================================== -->
-            <section id="formula" class="aula-section">
-                <h2>3. 📐 Fórmula da Distribuição de Poisson</h2>
-
-                <div class="formula-box">
-                    <p class="formula-titulo">📐 Fórmula Geral</p>
-                    <p class="formula-principal">
-                        P(X = k) = (e<sup>-λ</sup> · λ<sup>k</sup>) / k!
-                    </p>
-                    <p class="formula-desc">
-                        Onde: <strong>X</strong> = número de ocorrências | 
-                        <strong>k</strong> = ocorrências desejadas | 
-                        <strong>λ</strong> = taxa média | <strong>e</strong> ≈ 2,71828
-                    </p>
-                </div>
-
-                <h3>📊 Parâmetros da Distribuição</h3>
-                <div class="tabela-wrapper">
-                    <table class="tabela-parametros">
-                        <thead>
-                            <tr>
-                                <th>Parâmetro</th>
-                                <th>Fórmula</th>
-                                <th>Valor para λ = 3</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Média (μ)</strong></td>
-                                <td>μ = λ</td>
-                                <td>3</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Variância (σ²)</strong></td>
-                                <td>σ² = λ</td>
-                                <td>3</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Desvio Padrão (σ)</strong></td>
-                                <td>σ = √λ</td>
-                                <td>1,73</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="destaque-box">
-                    <p>
-                        <strong>⭐ Característica especial:</strong> Na Poisson, a <strong>média</strong> e a 
-                        <strong>variância</strong> são <strong>iguais</strong>!
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 4: RELAÇÃO BINOMIAL → POISSON
-            ======================================== -->
-            <section id="relacao-binomial" class="aula-section">
-                <h2>4. 🔗 Relação entre Binomial e Poisson</h2>
-
-                <div class="relacao-box">
-                    <p>
-                        A distribuição de Poisson pode ser vista como o <strong>limite</strong> da 
-                        Binomial quando:
-                    </p>
-                    <ul>
-                        <li><strong>n → ∞</strong> (muitos ensaios)</li>
-                        <li><strong>p → 0</strong> (probabilidade muito pequena)</li>
-                        <li><strong>n · p = λ</strong> (constante)</li>
-                    </ul>
-                </div>
-
-                <div class="regra-box">
-                    <h4>📌 Regra prática</h4>
-                    <p>
-                        Use Poisson <strong>em vez da Binomial</strong> quando:
-                    </p>
-                    <ul>
-                        <li><strong>n ≥ 50</strong></li>
-                        <li><strong>n · p ≤ 7</strong> (ou p ≤ 0,10)</li>
-                    </ul>
-                </div>
-
-                <div class="exemplo-box">
-                    <h4>Exemplo</h4>
-                    <p>
-                        <strong>Binomial:</strong> n = 100, p = 0,03 → λ = 3<br>
-                        <strong>Poisson:</strong> λ = 3 (aproximação)
-                    </p>
-                    <p>
-                        A diferença entre os resultados é <strong>muito pequena</strong>, 
-                        justificando o uso da Poisson para simplificar o cálculo.
-                    </p>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 5: EXEMPLOS PRÁTICOS
+            PARTE 2 – EXEMPLOS PRÁTICOS
             ======================================== -->
             <section id="exemplos" class="aula-section">
-                <h2>5. 📊 Exemplos Práticos</h2>
+                <h2>2. 📊 Exemplos Práticos</h2>
 
-                <!-- Exemplo 1 -->
-                <h3>📌 Exemplo 1 — Call Center</h3>
+                <!-- Exemplo 1: Diagnóstico Médico -->
+                <h3>📌 Exemplo 1: Diagnóstico Médico — O Clássico de Bayes</h3>
                 <div class="exemplo-box">
                     <p>
-                        <strong>Problema:</strong> Um call center recebe em média 
-                        <strong>3 chamadas por minuto</strong> (λ = 3). 
-                        Qual a probabilidade de receber <strong>exatamente 2 chamadas</strong> 
-                        em um minuto?
+                        <strong>Problema:</strong> Em uma população, 2% das pessoas têm uma doença. 
+                        Um teste para detectar a doença tem:
+                    </p>
+                    <ul>
+                        <li><strong>Sensibilidade:</strong> P(Teste + | Doente) = 95%</li>
+                        <li><strong>Especificidade:</strong> P(Teste − | Saudável) = 90%</li>
+                    </ul>
+                    <p>
+                        <strong>Pergunta:</strong> Qual a probabilidade de uma pessoa estar doente, 
+                        <strong>dado que</strong> o teste deu positivo?
                     </p>
 
                     <div class="passos-wrapper">
                         <div class="passo-item">
                             <span class="passo-numero">1</span>
                             <div class="passo-conteudo">
-                                <h4>Identificar parâmetros</h4>
-                                <p>λ = 3 | k = 2</p>
+                                <h4>Identificar as probabilidades</h4>
+                                <p>P(Doente) = 0,02 → P(Saudável) = 0,98</p>
+                                <p>P(Positivo | Doente) = 0,95</p>
+                                <p>P(Positivo | Saudável) = 0,10 (pois 90% de especificidade)</p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">2</span>
                             <div class="passo-conteudo">
-                                <h4>Aplicar fórmula</h4>
-                                <p>P(X=2) = (e⁻³ · 3²) / 2!</p>
+                                <h4>Calcular P(Positivo) — Probabilidade Total</h4>
+                                <p>P(Positivo) = P(Positivo|Doente) × P(Doente) + P(Positivo|Saudável) × P(Saudável)</p>
+                                <p>P(Positivo) = 0,95 × 0,02 + 0,10 × 0,98 = 0,019 + 0,098 = <strong>0,117</strong></p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">3</span>
                             <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>e⁻³ = 0,0498 | 3² = 9 | 2! = 2</p>
-                                <p>P(X=2) = (0,0498 · 9) / 2 = 0,2241</p>
+                                <h4>Aplicar o Teorema de Bayes</h4>
+                                <p>P(Doente|Positivo) = [P(Positivo|Doente) × P(Doente)] / P(Positivo)</p>
+                                <p>P(Doente|Positivo) = (0,95 × 0,02) / 0,117 = 0,019 / 0,117 = <strong>0,1624 ≈ 16,2%</strong></p>
                             </div>
                         </div>
                     </div>
 
                     <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>22,41%</strong>.
+                        ✅ P(Doente | Positivo) = <strong>16,2%</strong>
                     </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Mesmo com um teste positivo, a chance de a pessoa 
+                        realmente estar doente é de apenas <strong>16,2%</strong>! Isso ocorre porque a 
+                        doença é rara (2%) e o teste tem falsos positivos (10%).
+                    </p>
+                    
+                    <div class="alerta-box">
+                        <span class="alerta-icon">⚠️</span>
+                        <div class="alerta-conteudo">
+                            <h4>Lição Importante</h4>
+                            <p>
+                                Este é o exemplo clássico que mostra por que <strong>P(Doente|Positivo)</strong> 
+                                é muito diferente de <strong>P(Positivo|Doente)</strong>!
+                            </p>
+                            <p>
+                                <strong>Não confunda</strong> a probabilidade condicional nos dois sentidos.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Exemplo 2 -->
-                <h3>📌 Exemplo 2 — Acidentes de Trânsito</h3>
+                <!-- Exemplo 2: Fábrica de Peças -->
+                <h3>📌 Exemplo 2: Fábrica de Peças — Aplicação Industrial</h3>
                 <div class="exemplo-box">
                     <p>
-                        <strong>Problema:</strong> Em uma rodovia, ocorrem em média 
-                        <strong>2 acidentes por mês</strong> (λ = 2). 
-                        Qual a probabilidade de ocorrerem <strong>4 acidentes</strong> em um mês?
+                        <strong>Problema:</strong> Uma fábrica tem 3 máquinas que produzem peças.
+                    </p>
+                    <ul>
+                        <li>Máquina 1: produz 40% das peças, com 2% de defeito</li>
+                        <li>Máquina 2: produz 35% das peças, com 3% de defeito</li>
+                        <li>Máquina 3: produz 25% das peças, com 4% de defeito</li>
+                    </ul>
+                    <p>
+                        <strong>Pergunta:</strong> Uma peça foi escolhida ao acaso e é <strong>defeituosa</strong>. 
+                        Qual a probabilidade de ter sido produzida pela <strong>Máquina 1</strong>?
                     </p>
 
                     <div class="passos-wrapper">
                         <div class="passo-item">
                             <span class="passo-numero">1</span>
                             <div class="passo-conteudo">
-                                <h4>Identificar parâmetros</h4>
-                                <p>λ = 2 | k = 4</p>
+                                <h4>Identificar os dados</h4>
+                                <p>P(M₁) = 0,40 | P(M₂) = 0,35 | P(M₃) = 0,25</p>
+                                <p>P(D|M₁) = 0,02 | P(D|M₂) = 0,03 | P(D|M₃) = 0,04</p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">2</span>
                             <div class="passo-conteudo">
-                                <h4>Aplicar fórmula</h4>
-                                <p>P(X=4) = (e⁻² · 2⁴) / 4!</p>
+                                <h4>Calcular P(D) — Probabilidade Total</h4>
+                                <p>P(D) = 0,02×0,40 + 0,03×0,35 + 0,04×0,25</p>
+                                <p>P(D) = 0,008 + 0,0105 + 0,010 = <strong>0,0285</strong></p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">3</span>
                             <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>e⁻² = 0,1353 | 2⁴ = 16 | 4! = 24</p>
-                                <p>P(X=4) = (0,1353 · 16) / 24 = 0,0902</p>
+                                <h4>Aplicar o Teorema de Bayes</h4>
+                                <p>P(M₁|D) = [P(D|M₁) × P(M₁)] / P(D)</p>
+                                <p>P(M₁|D) = (0,02 × 0,40) / 0,0285 = 0,008 / 0,0285 = <strong>0,2807 ≈ 28,1%</strong></p>
                             </div>
                         </div>
                     </div>
 
                     <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>9,02%</strong>.
+                        ✅ P(Máquina 1 | Defeituosa) = <strong>28,1%</strong>
                     </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Embora a Máquina 1 produza 40% das peças, 
+                        ela é responsável por apenas <strong>28,1%</strong> das peças defeituosas, 
+                        porque tem a menor taxa de defeito (2%).
+                    </p>
+
+                    <div class="comparacao-resultados-box">
+                        <h4>📊 Comparação das Probabilidades</h4>
+                        <div class="comparacao-grid">
+                            <div class="comp-item">
+                                <span class="comp-rotulo">Máquina</span>
+                                <span class="comp-rotulo">P(Máquina)</span>
+                                <span class="comp-rotulo">P(Máquina | Defeito)</span>
+                            </div>
+                            <div class="comp-item">
+                                <span class="comp-valor">M₁</span>
+                                <span class="comp-valor">40%</span>
+                                <span class="comp-valor">28,1% ⬇</span>
+                            </div>
+                            <div class="comp-item">
+                                <span class="comp-valor">M₂</span>
+                                <span class="comp-valor">35%</span>
+                                <span class="comp-valor">36,8% ⬆</span>
+                            </div>
+                            <div class="comp-item">
+                                <span class="comp-valor">M₃</span>
+                                <span class="comp-valor">25%</span>
+                                <span class="comp-valor">35,1% ⬆</span>
+                            </div>
+                        </div>
+                        <p class="comp-legenda">
+                            💡 A probabilidade <strong>aumenta</strong> para máquinas com maior taxa de defeito 
+                            e <strong>diminui</strong> para máquinas com menor taxa de defeito.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Exemplo 3 -->
-                <h3>📌 Exemplo 3 — Defeitos em Tecido</h3>
+                <!-- Exemplo 3: Spam Filter -->
+                <h3>📌 Exemplo 3: Filtro de Spam — Aplicação em Tecnologia</h3>
                 <div class="exemplo-box">
                     <p>
-                        <strong>Problema:</strong> Em um tecido de 100 metros, há em média 
-                        <strong>1,5 defeitos</strong> (λ = 1,5). 
-                        Qual a probabilidade de encontrar <strong>nenhum defeito</strong>?
+                        <strong>Problema:</strong> Um filtro de spam analisa e-mails. Sabe-se que:
+                    </p>
+                    <ul>
+                        <li>10% dos e-mails são spam</li>
+                        <li>90% dos spams contêm a palavra "oferta"</li>
+                        <li>5% dos e-mails normais contêm a palavra "oferta"</li>
+                    </ul>
+                    <p>
+                        <strong>Pergunta:</strong> Um e-mail contém a palavra "oferta". 
+                        Qual a probabilidade de ser <strong>spam</strong>?
                     </p>
 
                     <div class="passos-wrapper">
                         <div class="passo-item">
                             <span class="passo-numero">1</span>
                             <div class="passo-conteudo">
-                                <h4>Identificar parâmetros</h4>
-                                <p>λ = 1,5 | k = 0</p>
+                                <h4>Identificar os dados</h4>
+                                <p>P(Spam) = 0,10 → P(Normal) = 0,90</p>
+                                <p>P(Oferta | Spam) = 0,90</p>
+                                <p>P(Oferta | Normal) = 0,05</p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">2</span>
                             <div class="passo-conteudo">
-                                <h4>Aplicar fórmula</h4>
-                                <p>P(X=0) = (e⁻¹'⁵ · 1,5⁰) / 0!</p>
+                                <h4>Calcular P(Oferta) — Probabilidade Total</h4>
+                                <p>P(Oferta) = 0,90×0,10 + 0,05×0,90 = 0,09 + 0,045 = <strong>0,135</strong></p>
                             </div>
                         </div>
 
                         <div class="passo-item">
                             <span class="passo-numero">3</span>
                             <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>e⁻¹'⁵ = 0,2231 | 1,5⁰ = 1 | 0! = 1</p>
-                                <p>P(X=0) = 0,2231</p>
+                                <h4>Aplicar o Teorema de Bayes</h4>
+                                <p>P(Spam|Oferta) = [P(Oferta|Spam) × P(Spam)] / P(Oferta)</p>
+                                <p>P(Spam|Oferta) = (0,90 × 0,10) / 0,135 = 0,09 / 0,135 = <strong>0,6667 ≈ 66,7%</strong></p>
                             </div>
                         </div>
                     </div>
 
                     <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>22,31%</strong>.
+                        ✅ P(Spam | Oferta) = <strong>66,7%</strong>
                     </p>
-                </div>
-
-                <!-- Exemplo 4 -->
-                <h3>📌 Exemplo 4 — Taxa em Intervalo Diferente</h3>
-                <div class="exemplo-box">
-                    <p>
-                        <strong>Problema:</strong> Um posto de saúde atende em média 
-                        <strong>15 pacientes por hora</strong>. Qual a probabilidade de atender 
-                        <strong>exatamente 3 pacientes</strong> em <strong>10 minutos</strong>?
-                    </p>
-
-                    <div class="passos-wrapper">
-                        <div class="passo-item">
-                            <span class="passo-numero">1</span>
-                            <div class="passo-conteudo">
-                                <h4>Ajustar λ para 10 min</h4>
-                                <p>λ = 15 · (10/60) = 2,5</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">2</span>
-                            <div class="passo-conteudo">
-                                <h4>Aplicar fórmula</h4>
-                                <p>P(X=3) = (e⁻²'⁵ · 2,5³) / 3!</p>
-                            </div>
-                        </div>
-
-                        <div class="passo-item">
-                            <span class="passo-numero">3</span>
-                            <div class="passo-conteudo">
-                                <h4>Calcular</h4>
-                                <p>e⁻²'⁵ = 0,0821 | 2,5³ = 15,625 | 3! = 6</p>
-                                <p>P(X=3) = (0,0821 · 15,625) / 6 = 0,2138</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="resultado-destaque">
-                        ✅ A probabilidade é <strong>21,38%</strong>.
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Se um e-mail contém a palavra "oferta", 
+                        há <strong>66,7%</strong> de chance de ser spam. O filtro pode usar essa 
+                        informação para classificar o e-mail.
                     </p>
                 </div>
             </section>
 
             <!-- ========================================
-            TÓPICO 6: VANTAGENS E APLICAÇÕES
+            PARTE 3 – DIAGRAMA DE ÁRVORE
             ======================================== -->
-            <section id="vantagens-aplicacoes" class="aula-section">
-                <h2>6. ✅ Vantagens, Limitações e Aplicações</h2>
+            <section id="arvore" class="aula-section">
+                <h2>3. 🌳 Diagrama de Árvore com Bayes</h2>
 
-                <div class="vantagens-grid">
-                    <div class="vantagem-card">
-                        <span class="vantagem-icon">✅</span>
-                        <h4>Vantagens</h4>
-                        <ul>
-                            <li>Modelo <strong>simples</strong> e fácil de aplicar</li>
-                            <li>Único parâmetro (<strong>λ</strong>)</li>
-                            <li>Útil para <strong>eventos raros</strong> e contagens em intervalos</li>
-                        </ul>
-                    </div>
-
-                    <div class="vantagem-card limitacao">
-                        <span class="vantagem-icon">⚠️</span>
-                        <h4>Limitações</h4>
-                        <ul>
-                            <li>Exige eventos <strong>independentes</strong></li>
-                            <li>Exige taxa <strong>constante</strong> no intervalo</li>
-                            <li>Não modela eventos com <strong>"memória"</strong></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <h3>📊 Aplicações por Área</h3>
-                <div class="tabela-wrapper">
-                    <table class="tabela-aplicacoes">
-                        <thead>
-                            <tr>
-                                <th>Área</th>
-                                <th>Exemplo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Telecomunicações</strong></td>
-                                <td>Chamadas em um call center, pacotes em uma rede</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Trânsito</strong></td>
-                                <td>Acidentes em uma rodovia, carros em um pedágio</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Controle de qualidade</strong></td>
-                                <td>Defeitos por lote, falhas em componentes</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Saúde</strong></td>
-                                <td>Casos de doença, chegadas em um pronto-socorro</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Comércio</strong></td>
-                                <td>Clientes em uma loja, pedidos em um e-commerce</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Seguros</strong></td>
-                                <td>Sinistros em um período, acionamentos</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- ========================================
-            TÓPICO 7: CONEXÕES E FERRAMENTAS
-            ======================================== -->
-            <section id="conexoes-ferramentas" class="aula-section">
-                <h2>7. 🔗 Conexões e Ferramentas</h2>
-
-                <div class="conexao-grid">
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📚</span>
-                        <div>
-                            <h4>Módulo 5 — Probabilidade</h4>
-                            <p>Poisson utiliza conceitos de probabilidade (eventos, independência, fatorial)</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">🎲</span>
-                        <div>
-                            <h4>Módulo 6 — Aula 1 (Binomial)</h4>
-                            <p>Poisson é o <strong>limite</strong> da Binomial quando n → ∞ e p → 0</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📈</span>
-                        <div>
-                            <h4>Módulo 6 — Aula 3 (Normal)</h4>
-                            <p>Quando λ é <strong>grande</strong> (λ ≥ 20), Poisson aproxima-se da Normal</p>
-                        </div>
-                    </div>
-
-                    <div class="conexao-item">
-                        <span class="conexao-icon">📊</span>
-                        <div>
-                            <h4>Módulo 8 — Inferência</h4>
-                            <p>Poisson será usada para modelar dados de contagem em regressão</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ============================================
-                FERRAMENTAS
-                ============================================ -->
-                <h3>🛠️ Calcule probabilidades de Poisson nas ferramentas</h3>
                 <p>
-                    Aprenda a calcular probabilidades da distribuição de Poisson nas principais ferramentas:
+                    O <strong>diagrama de árvore</strong> é uma ferramenta visual poderosa para 
+                    entender e aplicar o Teorema de Bayes.
                 </p>
 
-                <div class="botoes-ferramentas">
-                    <div class="botoes-container">
-                        <a href="ferramentas/excel-poisson.html" class="btn-ferramenta excel">
-                            <span class="btn-icon">📊</span>
-                            <span class="btn-texto">Calcule Poisson<br><strong>no Excel</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                <div class="arvore-box">
+                    <h4>Exemplo: Doença e Teste</h4>
+                    <div class="arvore-container">
+                        <div class="arvore-nivel">
+                            <div class="arvore-item raiz">
+                                <span class="arvore-rotulo">População</span>
+                                <span class="arvore-prob">100%</span>
+                            </div>
+                        </div>
 
-                        <a href="ferramentas/sql-poisson.html" class="btn-ferramenta sql">
-                            <span class="btn-icon">🐬</span>
-                            <span class="btn-texto">Calcule Poisson<br><strong>no SQL</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                        <div class="arvore-nivel">
+                            <div class="arvore-item">
+                                <span class="arvore-rotulo">Doente</span>
+                                <span class="arvore-prob">2%</span>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Teste +</span>
+                                    <span class="arvore-prob">95%</span>
+                                    <span class="arvore-resultado">= 1,9%</span>
+                                </div>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Teste −</span>
+                                    <span class="arvore-prob">5%</span>
+                                    <span class="arvore-resultado">= 0,1%</span>
+                                </div>
+                            </div>
 
-                        <a href="ferramentas/python-poisson.html" class="btn-ferramenta python">
-                            <span class="btn-icon">🐍</span>
-                            <span class="btn-texto">Calcule Poisson<br><strong>no Python</strong></span>
-                            <span class="btn-seta">→</span>
-                        </a>
+                            <div class="arvore-item">
+                                <span class="arvore-rotulo">Saudável</span>
+                                <span class="arvore-prob">98%</span>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Teste +</span>
+                                    <span class="arvore-prob">10%</span>
+                                    <span class="arvore-resultado">= 9,8%</span>
+                                </div>
+                                <div class="arvore-filhos">
+                                    <span class="arvore-rotulo">Teste −</span>
+                                    <span class="arvore-prob">90%</span>
+                                    <span class="arvore-resultado">= 88,2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arvore-legenda">
+                        <div class="legenda-item">
+                            <span class="legenda-cor" id="cor2"></span>
+                            <span>Caminho para P(Doente | Teste +)</span>
+                        </div>
+                        <div class="legenda-item">
+                            <span class="legenda-cor" id="cor"></span>
+                            <span>P(Teste +) = 1,9% + 9,8% = 11,7%</span>
+                        </div>
+                        <div class="legenda-item">
+                            <span class="legenda-cor" id="cor1"></span>
+                            <span>P(Doente | Teste +) = 1,9% / 11,7% = 16,2%</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- ========================================
-            REFLEXÃO FINAL + NAVEGAÇÃO
+            PARTE 4 – RESUMO FINAL
             ======================================== -->
-            <section id="reflexao-final" class="aula-section">
-                <h2>💭 Reflexão final</h2>
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
 
-                <div class="reflexao-box">
+                <div class="resumo-final-box">
                     <p>
-                        <strong>Perguntas para você:</strong>
+                        <strong>Parabéns!</strong> Você concluiu a aula do Teorema de Bayes. 
+                        Vamos recapitular os principais aprendizados:
                     </p>
-                    <blockquote>
-                        "Por que a distribuição de Poisson é adequada para modelar eventos raros?"
-                    </blockquote>
-                    <blockquote>
-                        "Qual é a relação entre a média e a variância na distribuição de Poisson?"
-                    </blockquote>
-                    <blockquote>
-                        "Em que situação você usaria Poisson em vez de Binomial?"
-                    </blockquote>
-                    <p>
-                        Reserve um momento para pensar nessas perguntas. A distribuição de Poisson é 
-                        uma ferramenta poderosa para modelar contagens e eventos raros.
-                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📐</span>
+                            <div>
+                                <h4>Teorema de Bayes</h4>
+                                <p>
+                                    <strong>P(A|B) = [P(B|A) × P(A)] / P(B)</strong><br>
+                                    Permite <strong>inverter</strong> a probabilidade condicional, 
+                                    atualizando crenças com nova informação.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📋</span>
+                            <div>
+                                <h4>Terminologia</h4>
+                                <p>
+                                    <strong>A Priori:</strong> P(A) — crença inicial<br>
+                                    <strong>Verossimilhança:</strong> P(B|A) — evidência<br>
+                                    <strong>A Posteriori:</strong> P(A|B) — crença atualizada
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">⚠️</span>
+                            <div>
+                                <h4>Erro Comum</h4>
+                                <p>
+                                    <strong>Não confunda P(A|B) com P(B|A)!</strong><br>
+                                    O Teorema de Bayes é a ferramenta correta para fazer essa 
+                                    inversão corretamente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">💡</span>
+                            <div>
+                                <h4>Aplicações</h4>
+                                <p>
+                                    <strong>Medicina:</strong> diagnósticos, testes<br>
+                                    <strong>Tecnologia:</strong> filtros de spam, IA<br>
+                                    <strong>Negócios:</strong> análise de risco, marketing<br>
+                                    <strong>Ciência:</strong> atualização de hipóteses
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"O Teorema de Bayes é a matemática do aprendizado. 
+                            A cada nova informação, atualizamos nossas crenças 
+                            e nos tornamos um pouco mais sábios."</em>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            SEÇÃO 5 – PRÓXIMO PASSO
+            ======================================== -->
+            <section id="proximo-passo" class="aula-section">
+                <h2>🚀 Próximo Passo</h2>
+
+                <div class="proximo-box">
+                    <div class="proximo-conteudo">
+                        <span class="proximo-icon">📚</span>
+                        <div>
+                            <h4>Análise Combinatória</h4>
+                            <p>
+                                Na próxima aula, aprenderemos os fundamentos da 
+                                <strong>Análise Combinatória</strong> — a arte de contar 
+                                possibilidades sem precisar listar todas uma a uma.
+                            </p>
+                            <p>
+                                Você vai descobrir como calcular o número de formas de 
+                                organizar, combinar e escolher elementos, ferramentas 
+                                essenciais para calcular probabilidades em situações 
+                                mais complexas.
+                            </p>
+                            <p class="proximo-destaque">
+                                🔑 <strong>Pergunta que vamos responder:</strong> 
+                                "De quantas formas diferentes podemos organizar um 
+                                conjunto de elementos?"
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- ============================================
-                🚀 BOTÕES DE NAVEGAÇÃO
-                ============================================ -->
+                <!-- Navegação -->
                 <div class="navegacao-aula">
                     <a href="aula3.html" class="btn btn-secondary">
                         ← Aula anterior
@@ -590,13 +623,9 @@
                     <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
                         🏃‍➡️ Ir para os Exercícios
                     </a>
-
-                    <a href="aula5.html" class="btn btn-primary" id="btnIrExercicios1">
-                        📝 Ir para próxima aula →
-                    </a>
                 </div>
 
-                <!-- Barra de progresso da aula -->
+                <!-- Barra de progresso -->
                 <div class="aula-progresso">
                     <div class="progresso-texto">
                         <span>Progresso da aula</span>
@@ -638,5 +667,6 @@
     ============================================ -->
     <script src="../../js/progresso.js"></script>
     <script src="../../js/modulo2/aula1.js"></script>
+
 </body>
 </html>

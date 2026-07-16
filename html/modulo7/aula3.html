@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7 - Aula 3: Função de Probabilidade | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo7/aula3.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="#" class="active">Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo6" class="locked">🔒 Módulo 8</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Função de <span class="highlight">Probabilidade</span></h1>
+                <p class="aula-subtitle">
+                    A ferramenta que associa probabilidades a cada valor de uma variável aleatória
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 50 min</span>
+                    <span>📊 Módulo 7 - Ferramentas da Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            REVISÃO RÁPIDA
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida</h2>
+
+                <p>
+                    Antes de iniciarmos, vamos lembrar rapidamente o que já sabemos:
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🔢</span>
+                        <h4>Variável Aleatória</h4>
+                        <p>
+                            <strong>X: Ω → ℝ</strong> — função que associa números a resultados.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> X = número de caras em 3 lançamentos
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📊</span>
+                        <h4>Tipos de Variáveis</h4>
+                        <p>
+                            <strong>Discreta:</strong> valores contáveis (0, 1, 2, ...)<br>
+                            <strong>Contínua:</strong> valores em intervalo contínuo
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> Nº de clientes (discreta) vs Altura (contínua)
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Probabilidade</h4>
+                        <p>
+                            <strong>P(E) = n(E) / n(Ω)</strong> — medida de frequência esperada.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> P(cara) = 1/2
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
+                    <p>
+                        <em>"Como associamos probabilidades a cada valor de uma variável aleatória?"</em>
+                    </p>
+                    <p>
+                        Na aula passada, aprendemos que uma variável aleatória transforma resultados 
+                        em números. Agora, precisamos de uma <strong>função</strong> que nos diga 
+                        <strong>qual é a probabilidade</strong> de cada valor.
+                    </p>
+                    <p>
+                        <strong>Exemplo:</strong> Se X = número de caras em 2 lançamentos, 
+                        qual é P(X = 0)? E P(X = 1)? E P(X = 2)?
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            O QUE É UMA FUNÇÃO DE PROBABILIDADE?
+            ======================================== -->
+            <section id="o-que-e" class="aula-section">
+                <h2>📌 O Que é uma Função de Probabilidade?</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        Uma <strong>Função de Probabilidade</strong> é uma <strong>função</strong> 
+                        que associa a cada valor possível de uma variável aleatória a sua 
+                        <strong>probabilidade</strong> de ocorrência.
+                    </p>
+                    <p>
+                        Em palavras simples: é a <strong>"receita"</strong> que nos diz qual a 
+                        probabilidade de cada valor da variável.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>f(x) = P(X = x)</strong></p>
+                    </div>
+                    <p>
+                        Onde:
+                    </p>
+                    <ul>
+                        <li><strong>f(x)</strong> = função de probabilidade</li>
+                        <li><strong>X</strong> = variável aleatória</li>
+                        <li><strong>x</strong> = valor específico da variável</li>
+                        <li><strong>P(X = x)</strong> = probabilidade de X assumir o valor x</li>
+                    </ul>
+                </div>
+
+                <div class="analogia-box">
+                    <h4>🎯 Analogia</h4>
+                    <p>
+                        Imagine que você tem uma <strong>máquina de sorvetes</strong> com vários 
+                        sabores (valores da variável). Cada sabor tem uma <strong>quantidade</strong> 
+                        de sorvete disponível (probabilidade).
+                    </p>
+                    <p>
+                        A <strong>função de probabilidade</strong> é como a <strong>tabela</strong> 
+                        que mostra qual sabor tem qual quantidade.
+                    </p>
+                    <ul>
+                        <li>Chocolate → 40% (probabilidade 0,4)</li>
+                        <li>Baunilha → 30% (probabilidade 0,3)</li>
+                        <li>Morango → 30% (probabilidade 0,3)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            FUNÇÃO DE PROBABILIDADE PARA DISCRETAS
+            ======================================== -->
+            <section id="discreta" class="aula-section">
+                <h2>📊 Função de Probabilidade para Variáveis Discretas</h2>
+
+                <p>
+                    Para variáveis aleatórias <strong>discretas</strong>, a função de probabilidade 
+                    é chamada de <strong>Função de Probabilidade (f.p.)</strong> ou 
+                    <strong>Função de Massa de Probabilidade</strong>.
+                </p>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>Função de Probabilidade</strong> de uma variável discreta X é 
+                        uma função <strong>f(x) = P(X = x)</strong> que satisfaz:
+                    </p>
+                    <div class="condicoes">
+                        <div class="condicao-item">
+                            <span class="condicao-numero">1</span>
+                            <div class="condicao-conteudo">
+                                <h4>Não Negatividade</h4>
+                                <p><strong>f(x) = P(X = x) ≥ 0</strong> para todo x</p>
+                                <p class="explicacao">A probabilidade nunca é negativa.</p>
+                            </div>
+                        </div>
+
+                        <div class="condicao-item">
+                            <span class="condicao-numero">2</span>
+                            <div class="condicao-conteudo">
+                                <h4>Soma Total = 1</h4>
+                                <p><strong>Σ f(x) = Σ P(X = x) = 1</strong> para todos os valores de x</p>
+                                <p class="explicacao">A soma de todas as probabilidades é 100%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📊 Exemplo 1: Lançamento de Uma Moeda</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Lançar uma moeda uma vez.
+                    </p>
+                    <p>
+                        <strong>X</strong> = número de caras obtidas.
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>Resultado</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>0</strong></td>
+                                    <td>Coroa</td>
+                                    <td>1/2 = 0,5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>Cara</td>
+                                    <td>1/2 = 0,5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> P(X=0) + P(X=1) = 0,5 + 0,5 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>Função formal:</strong> f(x) = 1/2 para x = 0, 1
+                    </p>
+                </div>
+
+                <h3>📊 Exemplo 2: Lançamento de Duas Moedas</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Lançar duas moedas.
+                    </p>
+                    <p>
+                        <strong>X</strong> = número de caras obtidas.
+                    </p>
+                    <p>
+                        <strong>Espaço Amostral:</strong> Ω = {CC, CK, KC, KK}
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>Resultados Favoráveis</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>0</strong></td>
+                                    <td>KK</td>
+                                    <td>1/4 = 0,25</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>CK, KC</td>
+                                    <td>2/4 = 0,5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td>CC</td>
+                                    <td>1/4 = 0,25</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> 1/4 + 2/4 + 1/4 = 4/4 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>Função formal:</strong> f(0) = 1/4, f(1) = 1/2, f(2) = 1/4
+                    </p>
+                </div>
+
+                <h3>📊 Exemplo 3: Lançamento de um Dado</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Lançar um dado de 6 faces.
+                    </p>
+                    <p>
+                        <strong>X</strong> = número que aparece na face superior.
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>5</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>6</strong></td>
+                                    <td>1/6 ≈ 0,1667</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> 6 × 1/6 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>Função formal:</strong> f(x) = 1/6 para x = 1, 2, 3, 4, 5, 6
+                    </p>
+                </div>
+
+                <h3>📊 Exemplo 4: Urna com Bolas</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Experimento:</strong> Retirar uma bola de uma urna com 5 vermelhas, 
+                        3 azuis e 2 verdes.
+                    </p>
+                    <p>
+                        <strong>X</strong> = cor da bola retirada (codificada: 1 = vermelha, 
+                        2 = azul, 3 = verde).
+                    </p>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-funcao">
+                            <thead>
+                                <tr>
+                                    <th>Valor (x)</th>
+                                    <th>Cor</th>
+                                    <th>P(X = x)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td>Vermelha</td>
+                                    <td>5/10 = 0,5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td>Azul</td>
+                                    <td>3/10 = 0,3</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td>Verde</td>
+                                    <td>2/10 = 0,2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="verificacao">
+                        ✅ <strong>Verificação:</strong> 0,5 + 0,3 + 0,2 = 1
+                    </p>
+                    <p class="funcao-formal">
+                        <strong>Função formal:</strong> f(1) = 0,5, f(2) = 0,3, f(3) = 0,2
+                    </p>
+                </div>
+
+                <h3>📊 Mais Exemplos de Funções de Probabilidade Discretas</h3>
+
+                <div class="exemplos-grid">
+                    <div class="exemplo-card">
+                        <h4>🎯 Número de Sucessos</h4>
+                        <p>
+                            <strong>X</strong> = número de caras em 5 lançamentos de moeda.
+                        </p>
+                        <p class="valores">X ∈ {0, 1, 2, 3, 4, 5}</p>
+                        <p class="prob">P(X = 0) = 1/32, P(X = 1) = 5/32, ...</p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <h4>📞 Chamadas por Hora</h4>
+                        <p>
+                            <strong>X</strong> = número de chamadas em um call center por hora.
+                        </p>
+                        <p class="valores">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                        <p class="prob">P(X = 0) = 0,05, P(X = 1) = 0,12, ...</p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <h4>🏭 Peças Defeituosas</h4>
+                        <p>
+                            <strong>X</strong> = número de peças defeituosas em um lote de 10.
+                        </p>
+                        <p class="valores">X ∈ {0, 1, 2, 3, ..., 10}</p>
+                        <p class="prob">P(X = 0) = 0,8, P(X = 1) = 0,15, ...</p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <h4>👨‍👩‍👧‍👦 Número de Filhos</h4>
+                        <p>
+                            <strong>X</strong> = número de filhos em uma família.
+                        </p>
+                        <p class="valores">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                        <p class="prob">P(X = 0) = 0,15, P(X = 1) = 0,25, ...</p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <h4>🎲 Soma de Dois Dados</h4>
+                        <p>
+                            <strong>X</strong> = soma dos valores de dois dados.
+                        </p>
+                        <p class="valores">X ∈ {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}</p>
+                        <p class="prob">P(X = 7) = 6/36, P(X = 2) = 1/36, ...</p>
+                    </div>
+
+                    <div class="exemplo-card">
+                        <h4>🃏 Cartas de Baralho</h4>
+                        <p>
+                            <strong>X</strong> = número de Ases em uma mão de 5 cartas.
+                        </p>
+                        <p class="valores">X ∈ {0, 1, 2, 3, 4}</p>
+                        <p class="prob">P(X = 0) = C(48,5)/C(52,5), ...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            FUNÇÃO DENSIDADE DE PROBABILIDADE
+            ======================================== -->
+            <section id="continua" class="aula-section">
+                <h2>📏 Função Densidade de Probabilidade para Variáveis Contínuas</h2>
+
+                <p>
+                    Para variáveis aleatórias <strong>contínuas</strong>, a função de probabilidade 
+                    é chamada de <strong>Função Densidade de Probabilidade (f.d.p.)</strong>.
+                </p>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição</h4>
+                    <p>
+                        A <strong>Função Densidade de Probabilidade</strong> de uma variável 
+                        contínua X é uma função <strong>f(x)</strong> que satisfaz:
+                    </p>
+                    <div class="condicoes">
+                        <div class="condicao-item">
+                            <span class="condicao-numero">1</span>
+                            <div class="condicao-conteudo">
+                                <h4>Não Negatividade</h4>
+                                <p><strong>f(x) ≥ 0</strong> para todo x</p>
+                                <p class="explicacao">A densidade nunca é negativa.</p>
+                            </div>
+                        </div>
+
+                        <div class="condicao-item">
+                            <span class="condicao-numero">2</span>
+                            <div class="condicao-conteudo">
+                                <h4>Área Total = 1</h4>
+                                <p><strong>∫ f(x) dx = 1</strong> em todo o domínio</p>
+                                <p class="explicacao">A área sob a curva é 100%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diferenca-importante-box">
+                    <h4>⚠️ Diferença Crucial</h4>
+                    <p>
+                        Para variáveis <strong>contínuas</strong>, a probabilidade de um 
+                        <strong>valor exato</strong> é <strong>zero</strong>:
+                    </p>
+                    <div class="formula-destaque">
+                        <p><strong>P(X = a) = 0</strong> para qualquer valor a</p>
+                    </div>
+                    <p>
+                        Em vez disso, calculamos a probabilidade de um <strong>intervalo</strong>:
+                    </p>
+                    <div class="formula-destaque">
+                        <p><strong>P(a ≤ X ≤ b) = ∫ f(x) dx</strong> (área sob a curva entre a e b)</p>
+                    </div>
+                    <div class="analogia-continua">
+                        <p>
+                            🎯 <strong>Analogia:</strong> É como medir a altura de uma pessoa. 
+                            A probabilidade de alguém ter <strong>exatamente</strong> 1,75m 
+                            é praticamente zero. Mas a probabilidade de ter entre 1,70m e 1,80m 
+                            é bem maior.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>📊 Exemplo 1: Distribuição Uniforme Contínua</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>X</strong> = número aleatório entre 0 e 1.
+                    </p>
+                    <p>
+                        <strong>f(x) = 1</strong> para 0 ≤ x ≤ 1
+                    </p>
+                    <div class="visualizacao-uniforme">
+                        <div class="grafico-simples">
+                            <div class="eixo-y">
+                                <span>f(x)</span>
+                            </div>
+                            <div class="grafico-barras">
+                                <div class="barra-uniforme"></div>
+                            </div>
+                            <div class="eixo-x">
+                                <span>0</span>
+                                <span>1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul>
+                        <li><strong>P(0 ≤ X ≤ 1)</strong> = ∫₀¹ 1 dx = 1</li>
+                        <li><strong>P(0 ≤ X ≤ 0,5)</strong> = ∫₀⁰·⁵ 1 dx = 0,5</li>
+                        <li><strong>P(0,25 ≤ X ≤ 0,75)</strong> = ∫₀·²⁵⁰·⁷⁵ 1 dx = 0,5</li>
+                    </ul>
+                </div>
+
+                <h3>📊 Exemplo 2: Distribuição Exponencial</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>X</strong> = tempo de espera em minutos (λ = 0,5).
+                    </p>
+                    <p>
+                        <strong>f(x) = 0,5 × e⁻⁰·⁵ˣ</strong> para x ≥ 0
+                    </p>
+                    <ul>
+                        <li><strong>P(X ≥ 0)</strong> = ∫₀∞ 0,5×e⁻⁰·⁵ˣ dx = 1</li>
+                        <li><strong>P(X ≤ 2)</strong> = ∫₀² 0,5×e⁻⁰·⁵ˣ dx = 1 − e⁻¹ ≈ 0,632</li>
+                        <li><strong>P(X > 3)</strong> = ∫₃∞ 0,5×e⁻⁰·⁵ˣ dx = e⁻¹·⁵ ≈ 0,223</li>
+                    </ul>
+                    <p class="interpretacao">
+                        💡 <strong>Interpretação:</strong> A probabilidade de esperar menos de 2 minutos 
+                        é de 63,2%. A probabilidade de esperar mais de 3 minutos é de 22,3%.
+                    </p>
+                </div>
+
+                <h3>📊 Exemplo 3: Distribuição Normal</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>X</strong> = altura de uma pessoa (em metros), com média μ = 1,70 
+                        e desvio σ = 0,10.
+                    </p>
+                    <p>
+                        <strong>f(x) = (1/(0,10 × √(2π))) × e^[−(x−1,70)²/(2×0,10²)]</strong>
+                    </p>
+                    <ul>
+                        <li><strong>P(1,60 ≤ X ≤ 1,80)</strong> ≈ 0,68 (68% das pessoas)</li>
+                        <li><strong>P(1,50 ≤ X ≤ 1,90)</strong> ≈ 0,95 (95% das pessoas)</li>
+                        <li><strong>P(X ≥ 1,90)</strong> ≈ 0,025 (2,5% das pessoas)</li>
+                    </ul>
+                    <p class="interpretacao">
+                        💡 <strong>Interpretação:</strong> A altura segue uma distribuição 
+                        Normal com formato de sino. A maioria das pessoas está entre 1,60m e 1,80m.
+                    </p>
+                </div>
+
+                <h3>📊 Mais Exemplos de Funções Densidade</h3>
+
+                <div class="exemplos-grid-continuo">
+                    <div class="exemplo-card-continuo">
+                        <h4>📏 Altura</h4>
+                        <p>
+                            <strong>X</strong> = altura de uma pessoa.
+                        </p>
+                        <p class="dominio">X ∈ [0, 3] metros</p>
+                        <p class="exemplo-fdp">f(x) = curva Normal com μ = 1,70, σ = 0,10</p>
+                    </div>
+
+                    <div class="exemplo-card-continuo">
+                        <h4>⏱️ Tempo de Vida</h4>
+                        <p>
+                            <strong>X</strong> = tempo de vida de uma lâmpada.
+                        </p>
+                        <p class="dominio">X ∈ [0, ∞) horas</p>
+                        <p class="exemplo-fdp">f(x) = λ × e⁻λˣ (Exponencial)</p>
+                    </div>
+
+                    <div class="exemplo-card-continuo">
+                        <h4>🌡️ Temperatura</h4>
+                        <p>
+                            <strong>X</strong> = temperatura máxima do dia.
+                        </p>
+                        <p class="dominio">X ∈ ℝ (qualquer valor real)</p>
+                        <p class="exemplo-fdp">f(x) = curva Normal com μ = 25°C, σ = 5°C</p>
+                    </div>
+
+                    <div class="exemplo-card-continuo">
+                        <h4>⚖️ Peso</h4>
+                        <p>
+                            <strong>X</strong> = peso de um produto.
+                        </p>
+                        <p class="dominio">X ∈ [0, ∞) kg</p>
+                        <p class="exemplo-fdp">f(x) = curva Normal com μ = 2,0kg, σ = 0,2kg</p>
+                    </div>
+
+                    <div class="exemplo-card-continuo">
+                        <h4>📊 Pressão Arterial</h4>
+                        <p>
+                            <strong>X</strong> = pressão arterial sistólica.
+                        </p>
+                        <p class="dominio">X ∈ [0, ∞) mmHg</p>
+                        <p class="exemplo-fdp">f(x) = curva Normal com μ = 120, σ = 15</p>
+                    </div>
+
+                    <div class="exemplo-card-continuo">
+                        <h4>🚗 Velocidade</h4>
+                        <p>
+                            <strong>X</strong> = velocidade de um carro em uma estrada.
+                        </p>
+                        <p class="dominio">X ∈ [0, ∞) km/h</p>
+                        <p class="exemplo-fdp">f(x) = curva Normal com μ = 80, σ = 10</p>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                COMPARAÇÃO
+                ======================================== -->
+                <h3>📊 Comparação: Discreta vs Contínua</h3>
+
+                <div class="comparacao-box">
+                    <div class="comparacao-grid">
+                        <div class="comparacao-item discreta-comp">
+                            <h4>🔢 Discreta</h4>
+                            <ul>
+                                <li><strong>Valores:</strong> Contáveis (0, 1, 2, ...)</li>
+                                <li><strong>Função:</strong> f(x) = P(X = x)</li>
+                                <li><strong>Condição:</strong> Σ f(x) = 1</li>
+                                <li><strong>Probabilidade:</strong> P(X = x) ≥ 0</li>
+                                <li><strong>Exemplo:</strong> Nº de caras em moedas</li>
+                                <li><strong>Gráfico:</strong> Barras isoladas</li>
+                            </ul>
+                        </div>
+
+                        <div class="comparacao-item continua-comp">
+                            <h4>📏 Contínua</h4>
+                            <ul>
+                                <li><strong>Valores:</strong> Intervalo contínuo</li>
+                                <li><strong>Função:</strong> f(x) (densidade)</li>
+                                <li><strong>Condição:</strong> ∫ f(x) dx = 1</li>
+                                <li><strong>Probabilidade:</strong> P(a ≤ X ≤ b) = ∫ f(x) dx</li>
+                                <li><strong>Exemplo:</strong> Altura, peso, tempo</li>
+                                <li><strong>Gráfico:</strong> Curva suave</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a aula sobre Função de Probabilidade. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>O que é uma Função de Probabilidade</h4>
+                                <p>
+                                    É uma <strong>função</strong> que associa a cada valor de uma 
+                                    variável aleatória a sua <strong>probabilidade</strong> de ocorrência.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔢</span>
+                            <div>
+                                <h4>Variáveis Discretas</h4>
+                                <p>
+                                    <strong>f(x) = P(X = x)</strong><br>
+                                    Condições: f(x) ≥ 0 e <strong>Σ f(x) = 1</strong>
+                                </p>
+                                <p class="exemplos-resumo">
+                                    <strong>Exemplos:</strong> f(0)=1/4, f(1)=1/2, f(2)=1/4
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📏</span>
+                            <div>
+                                <h4>Variáveis Contínuas</h4>
+                                <p>
+                                    <strong>f(x)</strong> — função densidade de probabilidade<br>
+                                    Condições: f(x) ≥ 0 e <strong>∫ f(x) dx = 1</strong>
+                                </p>
+                                <p class="exemplos-resumo">
+                                    <strong>Exemplos:</strong> f(x) = 1 (uniforme), f(x) = λ×e⁻λˣ (exponencial)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">⚠️</span>
+                            <div>
+                                <h4>Diferença Crucial</h4>
+                                <p>
+                                    <strong>Discreta:</strong> P(X = x) ≥ 0 (probabilidade de um valor)<br>
+                                    <strong>Contínua:</strong> P(X = a) = 0 (probabilidade de um intervalo)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-resumo-box">
+                        <h4>📊 Resumo Comparativo</h4>
+                        <div class="tabela-wrapper">
+                            <table class="tabela-comparacao">
+                                <thead>
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Discreta</th>
+                                        <th>Contínua</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Função</strong></td>
+                                        <td>f(x) = P(X = x)</td>
+                                        <td>f(x) (densidade)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Condição</strong></td>
+                                        <td>Σ f(x) = 1</td>
+                                        <td>∫ f(x) dx = 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Probabilidade</strong></td>
+                                        <td>P(X = x) ≥ 0</td>
+                                        <td>P(a ≤ X ≤ b) = ∫ f(x) dx</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Exemplos</strong></td>
+                                        <td>Moedas, dados, contagens</td>
+                                        <td>Altura, peso, tempo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A função de probabilidade é a alma da variável aleatória. 
+                            É ela que nos diz, com precisão matemática, o que podemos esperar 
+                            de cada valor."</em>
+                        </p>
+                    </div>
+
+                    <div class="proximo-previa">
+                        <h4>🚀 Próximo Passo</h4>
+                        <p>
+                            No <strong>Módulo 8</strong>, vamos aplicar todo esse conhecimento 
+                            para estudar as <strong>Distribuições de Probabilidade</strong> — 
+                            os modelos que descrevem o comportamento de variáveis aleatórias 
+                            em situações reais.
+                        </p>
+                        <p>
+                            <strong>Pergunta que vamos responder:</strong> 
+                            "Como a função de probabilidade se manifesta nas distribuições 
+                            mais importantes?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="navegacao-aula">
+                    <a href="aula2.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo7-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="../modulo8/aula1.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próximo Módulo →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7 - Aula 2: Variável Aleatória | EstatísticaLab</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo7/aula2.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="#" class="active">Aula 02</a></li>
+                        <li><a href="#" id="navModulo2" class="locked">🔒 Aula 03</a></li>
+                        <li><a href="#" id="navModulo3" class="locked">🔒 Aula 04</a></li>
+                        <li><a href="#" id="navModulo6" class="locked">🔒 Módulo 8</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                <h1 class="aula-title">Variável <span class="highlight">Aleatória</span></h1>
+                <p class="aula-subtitle">
+                    Transformando resultados em números — a ponte entre a probabilidade e a estatística
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 45 min</span>
+                    <span>📊 Módulo 7 - Ferramentas da Probabilidade</span>
+                    <span>🎯 Nível: Intermediário</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            REVISÃO RÁPIDA
+            ======================================== -->
+            <section id="revisao" class="aula-section">
+                <h2>📌 Revisão Rápida</h2>
+
+                <p>
+                    Antes de iniciarmos, vamos lembrar rapidamente o que já sabemos:
+                </p>
+
+                <div class="revisao-grid">
+                    <div class="revisao-card">
+                        <span class="revisao-icon">🎲</span>
+                        <h4>Espaço Amostral (Ω)</h4>
+                        <p>
+                            Conjunto de <strong>todos os resultados possíveis</strong> de um experimento.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> Dado → Ω = {1, 2, 3, 4, 5, 6}
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📊</span>
+                        <h4>Evento (E)</h4>
+                        <p>
+                            <strong>Subconjunto</strong> do espaço amostral que nos interessa.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> E = {2, 4, 6} → "sair número par"
+                        </p>
+                    </div>
+
+                    <div class="revisao-card">
+                        <span class="revisao-icon">📐</span>
+                        <h4>Probabilidade</h4>
+                        <p>
+                            <strong>P(E) = n(E) / n(Ω)</strong> — medida de frequência esperada.
+                        </p>
+                        <p class="revisao-exemplo">
+                            <strong>Exemplo:</strong> P(par) = 3/6 = 0,5 = 50%
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pergunta-motivadora">
+                    <h4>🤔 A Pergunta que Vamos Responder Hoje</h4>
+                    <p>
+                        <em>"Como transformamos resultados de experimentos em números que podemos 
+                        analisar matematicamente?"</em>
+                    </p>
+                    <p>
+                        Até agora, trabalhamos com eventos e probabilidades. Mas na Estatística, 
+                        precisamos <strong>quantificar</strong> os resultados. É aí que entra a 
+                        <strong>Variável Aleatória</strong>.
+                    </p>
+                    <p>
+                        <strong>Exemplo:</strong> Em vez de dizer "sair cara", dizemos 
+                        <strong>X = 1</strong>. Em vez de "sair coroa", dizemos <strong>X = 0</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            O QUE É UMA VARIÁVEL ALEATÓRIA?
+            ======================================== -->
+            <section id="o-que-e" class="aula-section">
+                <h2>📌 O Que é uma Variável Aleatória?</h2>
+
+                <div class="definicao-formal-box">
+                    <h4>📌 Definição Formal</h4>
+                    <p>
+                        Uma <strong>Variável Aleatória (V.A.)</strong> é uma <strong>função</strong> 
+                        que associa um <strong>número real</strong> a cada resultado do 
+                        <strong>espaço amostral</strong> de um experimento aleatório.
+                    </p>
+                    <div class="formula-principal">
+                        <p><strong>X: Ω → ℝ</strong></p>
+                    </div>
+                    <p>
+                        Em palavras simples: é uma <strong>"regra"</strong> que transforma cada 
+                        resultado possível em um <strong>número</strong>.
+                    </p>
+                    <div class="analogia">
+                        <p>
+                            🎯 <strong>Analogia:</strong> Imagine que você tem uma caixa com 
+                            frutas (espaço amostral). A variável aleatória é como uma <strong>balança</strong> 
+                            que atribui um <strong>peso (número)</strong> a cada fruta.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>📊 Por Que Precisamos de Variáveis Aleatórias?</h3>
+
+                <div class="porque-grid">
+                    <div class="porque-card">
+                        <span class="porque-icon">🔢</span>
+                        <h4>Quantificar</h4>
+                        <p>
+                            Transformar resultados <strong>qualitativos</strong> (cara/coroa) em 
+                            <strong>quantitativos</strong> (1/0).
+                        </p>
+                    </div>
+
+                    <div class="porque-card">
+                        <span class="porque-icon">📊</span>
+                        <h4>Analisar</h4>
+                        <p>
+                            Permitir o uso de <strong>ferramentas matemáticas</strong> e 
+                            estatísticas (média, variância, etc.).
+                        </p>
+                    </div>
+
+                    <div class="porque-card">
+                        <span class="porque-icon">📐</span>
+                        <h4>Modelar</h4>
+                        <p>
+                            Criar <strong>modelos probabilísticos</strong> que descrevem 
+                            fenômenos do mundo real.
+                        </p>
+                    </div>
+
+                    <div class="porque-card">
+                        <span class="porque-icon">🎯</span>
+                        <h4>Prever</h4>
+                        <p>
+                            <strong>Calcular probabilidades</strong> e fazer previsões 
+                            sobre eventos futuros.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            NOTAÇÃO
+            ======================================== -->
+            <section id="notacao" class="aula-section">
+                <h2>📝 Notação</h2>
+
+                <div class="notacao-box">
+                    <div class="notacao-item">
+                        <h4><strong>X</strong> — Variável Aleatória</h4>
+                        <p>
+                            Representa a <strong>variável</strong> em si, antes de observarmos 
+                            o resultado.
+                        </p>
+                        <div class="notacao-exemplo">
+                            <p><strong>Exemplo:</strong> X = número de caras em 3 lançamentos</p>
+                        </div>
+                    </div>
+
+                    <div class="notacao-item">
+                        <h4><strong>x</strong> — Valor Específico</h4>
+                        <p>
+                            Representa um <strong>valor particular</strong> que a variável 
+                            pode assumir.
+                        </p>
+                        <div class="notacao-exemplo">
+                            <p><strong>Exemplo:</strong> x = 2 (duas caras)</p>
+                        </div>
+                    </div>
+
+                    <div class="notacao-item">
+                        <h4><strong>P(X = x)</strong> — Probabilidade</h4>
+                        <p>
+                            Probabilidade de a variável <strong>X</strong> assumir o 
+                            <strong>valor específico x</strong>.
+                        </p>
+                        <div class="notacao-exemplo">
+                            <p><strong>Exemplo:</strong> P(X = 2) = 3/8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leitura-box">
+                    <h4>📖 Como Ler a Notação</h4>
+                    <ul>
+                        <li><strong>X = 2</strong> → "A variável X é igual a 2"</li>
+                        <li><strong>P(X = 2)</strong> → "Probabilidade de X ser igual a 2"</li>
+                        <li><strong>P(X > 3)</strong> → "Probabilidade de X ser maior que 3"</li>
+                        <li><strong>P(X ≤ 5)</strong> → "Probabilidade de X ser menor ou igual a 5"</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TIPOS DE VARIÁVEIS ALEATÓRIAS
+            ======================================== -->
+            <section id="tipos" class="aula-section">
+                <h2>📊 Tipos de Variáveis Aleatórias</h2>
+
+                <p>
+                    As variáveis aleatórias se dividem em <strong>duas grandes famílias</strong>:
+                </p>
+
+                <div class="tipos-grid">
+                    <div class="tipo-card discreta">
+                        <span class="tipo-icon">🔢</span>
+                        <h4>Variável Aleatória <span class="destaque-discreta">Discreta</span></h4>
+                        <p>
+                            Assume <strong>valores contáveis</strong>, geralmente números 
+                            inteiros (0, 1, 2, 3, ...).
+                        </p>
+                        <div class="tipo-caracteristicas">
+                            <p><strong>Características:</strong></p>
+                            <ul>
+                                <li>Valores são <strong>isolados</strong></li>
+                                <li>É possível <strong>listar</strong> todos os valores</li>
+                                <li>Normalmente <strong>contam</strong> algo</li>
+                            </ul>
+                        </div>
+                        <div class="tipo-exemplos">
+                            <p><strong>Exemplos:</strong></p>
+                            <ul>
+                                <li>Número de caras em 5 lançamentos de moeda</li>
+                                <li>Número de clientes em uma loja por hora</li>
+                                <li>Número de defeitos em uma peça</li>
+                                <li>Número de filhos em uma família</li>
+                                <li>Número de chamadas em um call center</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tipo-card continua">
+                        <span class="tipo-icon">📏</span>
+                        <h4>Variável Aleatória <span class="destaque-continua">Contínua</span></h4>
+                        <p>
+                            Assume <strong>valores em um intervalo</strong> contínuo, 
+                            podendo ser qualquer número real.
+                        </p>
+                        <div class="tipo-caracteristicas">
+                            <p><strong>Características:</strong></p>
+                            <ul>
+                                <li>Valores são <strong>infinitos</strong> em um intervalo</li>
+                                <li><strong>Não</strong> é possível listar todos os valores</li>
+                                <li>Normalmente <strong>medem</strong> algo</li>
+                            </ul>
+                        </div>
+                        <div class="tipo-exemplos">
+                            <p><strong>Exemplos:</strong></p>
+                            <ul>
+                                <li>Altura de uma pessoa (1,70m; 1,71m; 1,72m...)</li>
+                                <li>Peso de um produto (2,5kg; 2,51kg; 2,52kg...)</li>
+                                <li>Tempo de espera (5min; 5,1min; 5,2min...)</li>
+                                <li>Temperatura de uma cidade (25°C; 25,1°C...)</li>
+                                <li>Velocidade de um carro (80km/h; 80,1km/h...)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                MUITOS EXEMPLOS
+                ======================================== -->
+                <h3>📊 MUITOS Exemplos de Variáveis Aleatórias</h3>
+
+                <p>
+                    Vamos agora ver <strong>dezenas de exemplos</strong> para fixar bem a diferença 
+                    entre variáveis discretas e contínuas.
+                </p>
+
+                <h4>🔢 Exemplos de Variáveis Discretas</h4>
+
+                <div class="exemplos-grid">
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">1</span>
+                        <h4>Lançamento de Dados</h4>
+                        <p>
+                            <strong>X</strong> = número de vezes que sai o número 6 em 10 lançamentos.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">2</span>
+                        <h4>Controle de Qualidade</h4>
+                        <p>
+                            <strong>X</strong> = número de peças defeituosas em um lote de 100.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, ..., 100}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">3</span>
+                        <h4>Call Center</h4>
+                        <p>
+                            <strong>X</strong> = número de chamadas recebidas em uma hora.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">4</span>
+                        <h4>Famílias</h4>
+                        <p>
+                            <strong>X</strong> = número de filhos em uma família.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">5</span>
+                        <h4>Acidentes</h4>
+                        <p>
+                            <strong>X</strong> = número de acidentes em um cruzamento por mês.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">6</span>
+                        <h4>Lanchonete</h4>
+                        <p>
+                            <strong>X</strong> = número de clientes em uma fila no horário de almoço.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">7</span>
+                        <h4>Votação</h4>
+                        <p>
+                            <strong>X</strong> = número de votos que um candidato recebe em uma seção eleitoral.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, ..., N}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">8</span>
+                        <h4>Hospital</h4>
+                        <p>
+                            <strong>X</strong> = número de nascimentos em um hospital por dia.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">9</span>
+                        <h4>Loja Virtual</h4>
+                        <p>
+                            <strong>X</strong> = número de produtos comprados por um cliente.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4, ...}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">10</span>
+                        <h4>Transporte Público</h4>
+                        <p>
+                            <strong>X</strong> = número de passageiros em um ônibus.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, ..., 50}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">11</span>
+                        <h4>Jogo de Cartas</h4>
+                        <p>
+                            <strong>X</strong> = número de Ases em uma mão de 5 cartas.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, 4}</p>
+                    </div>
+
+                    <div class="exemplo-card discreto">
+                        <span class="exemplo-numero">12</span>
+                        <h4>Pesquisa</h4>
+                        <p>
+                            <strong>X</strong> = número de pessoas que disseram "Sim" em uma pesquisa com 50 entrevistados.
+                        </p>
+                        <p class="valores-possiveis">X ∈ {0, 1, 2, 3, ..., 50}</p>
+                    </div>
+                </div>
+
+                <h4>📏 Exemplos de Variáveis Contínuas</h4>
+
+                <div class="exemplos-grid">
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">1</span>
+                        <h4>Altura</h4>
+                        <p>
+                            <strong>X</strong> = altura de uma pessoa em metros.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, 3] (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">2</span>
+                        <h4>Peso</h4>
+                        <p>
+                            <strong>X</strong> = peso de um produto em quilogramas.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">3</span>
+                        <h4>Tempo de Espera</h4>
+                        <p>
+                            <strong>X</strong> = tempo de espera em uma fila (em minutos).
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">4</span>
+                        <h4>Temperatura</h4>
+                        <p>
+                            <strong>X</strong> = temperatura máxima de uma cidade em um dia.
+                        </p>
+                        <p class="valores-possiveis">X ∈ (-∞, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">5</span>
+                        <h4>Velocidade</h4>
+                        <p>
+                            <strong>X</strong> = velocidade de um carro em km/h.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">6</span>
+                        <h4>Pressão Arterial</h4>
+                        <p>
+                            <strong>X</strong> = pressão arterial sistólica de um paciente.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">7</span>
+                        <h4>Distância</h4>
+                        <p>
+                            <strong>X</strong> = distância percorrida por um atleta em uma corrida.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">8</span>
+                        <h4>Volume</h4>
+                        <p>
+                            <strong>X</strong> = volume de água em um reservatório.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">9</span>
+                        <h4>Glicemia</h4>
+                        <p>
+                            <strong>X</strong> = nível de glicose no sangue de um paciente.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">10</span>
+                        <h4>Salário</h4>
+                        <p>
+                            <strong>X</strong> = salário de um funcionário em reais.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">11</span>
+                        <h4>Área</h4>
+                        <p>
+                            <strong>X</strong> = área de um terreno em metros quadrados.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+
+                    <div class="exemplo-card continuo">
+                        <span class="exemplo-numero">12</span>
+                        <h4>Duração</h4>
+                        <p>
+                            <strong>X</strong> = duração de uma bateria em horas.
+                        </p>
+                        <p class="valores-possiveis">X ∈ [0, ∞) (qualquer valor real)</p>
+                    </div>
+                </div>
+
+                <!-- ========================================
+                COMO CONSTRUIR UMA VARIÁVEL ALEATÓRIA
+                ======================================== -->
+                <h3>🔨 Como Construir uma Variável Aleatória</h3>
+
+                <p>
+                    Para construir uma variável aleatória, seguimos <strong>3 passos</strong>:
+                </p>
+
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>Identificar o Espaço Amostral</h4>
+                            <p>
+                                Listar <strong>todos os resultados possíveis</strong> do experimento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Definir a Regra de Associação</h4>
+                            <p>
+                                Determinar <strong>que número</strong> será atribuído a cada resultado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">3</span>
+                        <div class="passo-conteudo">
+                            <h4>Escrever a Variável Aleatória</h4>
+                            <p>
+                                Expressar a variável <strong>X</strong> e seus <strong>valores possíveis</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>📊 Exemplo Passo a Passo: Lançamento de Duas Moedas</h4>
+
+                <div class="exemplo-construcao">
+                    <div class="passo-construcao">
+                        <span class="passo-construcao-numero">Passo 1</span>
+                        <div class="passo-construcao-conteudo">
+                            <h4>Espaço Amostral</h4>
+                            <p>
+                                Ω = {CC, CK, KC, KK}
+                            </p>
+                            <p class="detalhe">(C = Cara, K = Coroa)</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-construcao">
+                        <span class="passo-construcao-numero">Passo 2</span>
+                        <div class="passo-construcao-conteudo">
+                            <h4>Regra de Associação</h4>
+                            <p>
+                                <strong>X</strong> = número de caras obtidas.
+                            </p>
+                            <ul>
+                                <li>CC → X = 2</li>
+                                <li>CK → X = 1</li>
+                                <li>KC → X = 1</li>
+                                <li>KK → X = 0</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="passo-construcao">
+                        <span class="passo-construcao-numero">Passo 3</span>
+                        <div class="passo-construcao-conteudo">
+                            <h4>Variável Aleatória</h4>
+                            <p>
+                                <strong>X</strong> = número de caras em 2 lançamentos.
+                            </p>
+                            <p class="valores">
+                                <strong>Valores possíveis:</strong> X ∈ {0, 1, 2}
+                            </p>
+                            <p class="probabilidades">
+                                <strong>Probabilidades:</strong><br>
+                                P(X = 0) = 1/4<br>
+                                P(X = 1) = 2/4 = 1/2<br>
+                                P(X = 2) = 1/4
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>📊 Mais Exemplos de Construção</h4>
+
+                <div class="construcao-grid">
+                    <div class="construcao-card">
+                        <h4>🎲 Dado</h4>
+                        <p><strong>Experimento:</strong> Lançar um dado.</p>
+                        <p><strong>Ω</strong> = {1, 2, 3, 4, 5, 6}</p>
+                        <p><strong>X</strong> = número que aparece na face superior.</p>
+                        <p><strong>Valores:</strong> X ∈ {1, 2, 3, 4, 5, 6}</p>
+                        <p><strong>Tipo:</strong> Discreta</p>
+                    </div>
+
+                    <div class="construcao-card">
+                        <h4>🃏 Baralho</h4>
+                        <p><strong>Experimento:</strong> Tirar uma carta.</p>
+                        <p><strong>Ω</strong> = 52 cartas</p>
+                        <p><strong>X</strong> = 1 se for Rei, 0 caso contrário.</p>
+                        <p><strong>Valores:</strong> X ∈ {0, 1}</p>
+                        <p><strong>Tipo:</strong> Discreta</p>
+                    </div>
+
+                    <div class="construcao-card">
+                        <h4>⏱️ Tempo de Espera</h4>
+                        <p><strong>Experimento:</strong> Medir o tempo de espera em uma fila.</p>
+                        <p><strong>Ω</strong> = {t ∈ ℝ | t ≥ 0}</p>
+                        <p><strong>X</strong> = tempo de espera em minutos.</p>
+                        <p><strong>Valores:</strong> X ∈ [0, ∞)</p>
+                        <p><strong>Tipo:</strong> Contínua</p>
+                    </div>
+
+                    <div class="construcao-card">
+                        <h4>🏭 Controle de Qualidade</h4>
+                        <p><strong>Experimento:</strong> Inspecionar 10 peças.</p>
+                        <p><strong>Ω</strong> = todas as combinações de peças boas/defeituosas</p>
+                        <p><strong>X</strong> = número de peças defeituosas.</p>
+                        <p><strong>Valores:</strong> X ∈ {0, 1, 2, ..., 10}</p>
+                        <p><strong>Tipo:</strong> Discreta</p>
+                    </div>
+
+                    <div class="construcao-card">
+                        <h4>🌡️ Temperatura</h4>
+                        <p><strong>Experimento:</strong> Medir a temperatura de uma cidade.</p>
+                        <p><strong>Ω</strong> = {t ∈ ℝ}</p>
+                        <p><strong>X</strong> = temperatura em graus Celsius.</p>
+                        <p><strong>Valores:</strong> X ∈ ℝ</p>
+                        <p><strong>Tipo:</strong> Contínua</p>
+                    </div>
+
+                    <div class="construcao-card">
+                        <h4>📞 Call Center</h4>
+                        <p><strong>Experimento:</strong> Contar chamadas em 1 hora.</p>
+                        <p><strong>Ω</strong> = {0, 1, 2, 3, ...}</p>
+                        <p><strong>X</strong> = número de chamadas recebidas.</p>
+                        <p><strong>Valores:</strong> X ∈ {0, 1, 2, 3, ...}</p>
+                        <p><strong>Tipo:</strong> Discreta</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            RESUMO FINAL
+            ======================================== -->
+            <section id="resumo-final" class="aula-section">
+                <h2>📝 Resumo Final da Aula</h2>
+
+                <div class="resumo-final-box">
+                    <p>
+                        <strong>Parabéns!</strong> Você concluiu a aula sobre Variável Aleatória. 
+                        Vamos recapitular os principais aprendizados:
+                    </p>
+
+                    <div class="resumo-itens">
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📌</span>
+                            <div>
+                                <h4>O que é uma Variável Aleatória</h4>
+                                <p>
+                                    É uma <strong>função</strong> que associa um <strong>número</strong> 
+                                    a cada resultado do espaço amostral. <strong>X: Ω → ℝ</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">🔢</span>
+                            <div>
+                                <h4>Variável Aleatória Discreta</h4>
+                                <p>
+                                    Assume <strong>valores contáveis</strong> (ex: 0, 1, 2, 3...).<br>
+                                    <strong>Exemplos:</strong> número de caras, número de clientes, 
+                                    número de defeitos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📏</span>
+                            <div>
+                                <h4>Variável Aleatória Contínua</h4>
+                                <p>
+                                    Assume <strong>valores em um intervalo</strong> contínuo.<br>
+                                    <strong>Exemplos:</strong> altura, peso, tempo, temperatura, 
+                                    pressão arterial.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-icon">📝</span>
+                            <div>
+                                <h4>Notação</h4>
+                                <p>
+                                    <strong>X</strong> = variável | <strong>x</strong> = valor específico<br>
+                                    <strong>P(X = x)</strong> = probabilidade de X assumir o valor x
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-resumo-box">
+                        <h4>📊 Comparação Rápida</h4>
+                        <div class="tabela-wrapper">
+                            <table class="tabela-comparacao">
+                                <thead>
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Discreta</th>
+                                        <th>Contínua</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Valores</strong></td>
+                                        <td>Contáveis (0, 1, 2, ...)</td>
+                                        <td>Intervalo contínuo</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Exemplos</strong></td>
+                                        <td>Nº de caras, clientes, defeitos</td>
+                                        <td>Altura, peso, tempo</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Operação</strong></td>
+                                        <td>Contar</td>
+                                        <td>Medir</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Probabilidade</strong></td>
+                                        <td>P(X = x)</td>
+                                        <td>P(a ≤ X ≤ b)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mensagem-final">
+                        <p>
+                            <em>"A variável aleatória é a ponte que transforma o mundo das 
+                            possibilidades em números que podemos analisar. É o primeiro passo 
+                            para modelar a incerteza."</em>
+                        </p>
+                    </div>
+
+                    <div class="proximo-previa">
+                        <h4>🚀 Na Próxima Aula</h4>
+                        <p>
+                            Vamos aprender sobre a <strong>Função de Probabilidade</strong> — 
+                            a ferramenta que nos permite <strong>calcular</strong> as probabilidades 
+                            associadas a cada valor de uma variável aleatória.
+                        </p>
+                        <p>
+                            <strong>Pergunta que vamos responder:</strong> 
+                            "Como associamos probabilidades a cada valor de X?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="navegacao-aula">
+                    <a href="aula1.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo6-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    <a href="aula3.html" class="btn btn-primary" id="btnProximaAula">
+                        📝 Próxima aula →
+                    </a>
+                </div>
+
+                <!-- Barra de progresso -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>

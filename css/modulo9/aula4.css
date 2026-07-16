@@ -1,5 +1,5 @@
 /* ============================================
-   MÓDULO 6 - AULA 5: DISTRIBUIÇÃO t-STUDENT
+   MÓDULO 9 - AULA 4: TESTE PARA PROPORÇÃO (UMA AMOSTRA)
    Estilos específicos para a aula
    ============================================ */
 
@@ -129,86 +129,9 @@
     color: var(--gray-800);
 }
 
-.problema-box {
-    background: #fef2f2;
-    border-left: 4px solid #dc2626;
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.problema-box h4 {
-    margin-top: 0;
-    font-size: 0.9rem;
-    color: #991b1b;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.problema-box ul {
-    margin: 8px 0 4px;
-}
-
-.problema-box ul li {
-    font-size: 0.92rem;
-    padding: 4px 0 4px 24px;
-}
-
-.problema-box ul li::before {
-    color: #991b1b;
-}
-
-.solucao-box {
-    background: #ecfdf5;
-    border-left: 4px solid #10b981;
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.solucao-box h4 {
-    margin-top: 0;
-    font-size: 0.9rem;
-    color: #065f46;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.solucao-box p {
-    font-size: 0.98rem;
-    color: var(--gray-700);
-    margin: 0;
-}
-
-.solucao-box p strong {
-    color: #065f46;
-}
-
-.curiosidade-box {
-    background: #fffbeb;
-    border-left: 4px solid #f59e0b;
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.curiosidade-box h4 {
-    margin-top: 0;
-    font-size: 0.9rem;
-    color: #92400e;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.curiosidade-box p {
-    font-size: 0.98rem;
-    color: var(--gray-700);
-    margin: 0;
-}
-
-.curiosidade-box p strong {
-    color: #92400e;
-}
+/* ============================================
+   CAIXAS DE DESTAQUE
+   ============================================ */
 
 .definicao-box {
     background: #f0f7ff;
@@ -219,43 +142,24 @@
 }
 
 .definicao-box p {
-    font-size: 0.98rem;
-    color: var(--gray-700);
-    margin: 4px 0;
+    font-size: 1.05rem;
+    color: var(--gray-800);
+    margin: 0;
 }
 
-.definicao-box .formula-destaque {
-    font-family: 'Courier New', monospace;
-    font-size: 1.2rem;
-    font-weight: 700;
+.definicao-box p strong {
     color: var(--primary);
-    text-align: center;
-    padding: 12px;
-    background: white;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--gray-200);
 }
 
-.definicao-box .formula-desc {
-    font-size: 0.9rem;
-    color: var(--gray-500);
-    margin-top: 8px;
-    text-align: center;
-}
-
-.definicao-box .formula-desc strong {
-    color: var(--gray-700);
-}
-
-.caracteristicas-box {
-    background: #f0fdf4;
+.exemplos-box {
+    background: #ecfdf5;
     border-left: 4px solid #10b981;
     padding: 16px 20px;
     margin: 16px 0;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
-.caracteristicas-box h4 {
+.exemplos-box h4 {
     margin-top: 0;
     font-size: 0.9rem;
     color: #065f46;
@@ -263,60 +167,46 @@
     letter-spacing: 0.5px;
 }
 
-.caracteristicas-box ul {
+.exemplos-box ul {
     margin: 8px 0 4px;
 }
 
-.caracteristicas-box ul li {
+.exemplos-box ul li {
     font-size: 0.92rem;
     padding: 4px 0 4px 24px;
 }
 
-.caracteristicas-box ul li::before {
+.exemplos-box ul li::before {
     color: #065f46;
 }
 
-.tabela-graus {
-    width: 100%;
-    border-collapse: collapse;
+.conexao-box {
+    background: #fefce8;
+    border-left: 4px solid #eab308;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.conexao-box h4 {
+    margin-top: 0;
     font-size: 0.9rem;
-    background: white;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-}
-
-.tabela-graus thead {
-    background: var(--gray-900);
-    color: white;
-}
-
-.tabela-graus th {
-    padding: 12px 16px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.8rem;
+    color: #854d0e;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-.tabela-graus td {
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--gray-200);
-    color: var(--gray-700);
+.conexao-box ul {
+    margin: 8px 0 4px;
 }
 
-.tabela-graus tbody tr:hover {
-    background: var(--gray-50);
+.conexao-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
 }
 
-.tabela-graus tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.tabela-graus td:first-child {
-    font-weight: 600;
-    color: var(--gray-800);
+.conexao-box ul li::before {
+    color: #854d0e;
 }
 
 .insight-box {
@@ -348,7 +238,142 @@
     color: #92400e;
 }
 
-.tabela-comparacao {
+.regra-box {
+    background: #ecfdf5;
+    border: 2px solid #10b981;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+.regra-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.regra-box ul {
+    margin: 8px 0 4px;
+}
+
+.regra-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
+}
+
+.regra-box ul li::before {
+    color: #065f46;
+}
+
+.condicoes-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.condicoes-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.condicoes-box ul {
+    margin: 8px 0 4px;
+}
+
+.condicoes-box ul li {
+    font-size: 0.92rem;
+    padding: 4px 0 4px 24px;
+}
+
+.condicoes-box ul li::before {
+    color: #1d4ed8;
+}
+
+.condicoes-box p {
+    font-size: 0.95rem;
+    color: var(--gray-700);
+    margin-top: 8px;
+}
+
+.condicoes-box p strong {
+    color: #1d4ed8;
+}
+
+/* ============================================
+   FÓRMULAS
+   ============================================ */
+
+.formula-box {
+    background-color: #f0f4ff;
+    border-left: 4px solid #667eea;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 6px;
+    color: var(--gray-800);
+}
+
+.formula-box .formula-titulo {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.formula-box .formula-principal {
+    font-family: 'Courier New', monospace;
+    font-size: 1.15rem;
+    color: #2c3e50;
+}
+
+.formula-box .formula-desc {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+}
+
+.formula-box .formula-lista {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.formula-box .formula-lista li {
+    padding: 6px 0 6px 24px;
+    font-size: 0.95rem;
+    color: var(--gray-700);
+}
+
+.formula-box .formula-lista li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.formula-box .formula-lista li strong {
+    color: var(--gray-800);
+}
+
+/* ============================================
+   TABELAS
+   ============================================ */
+
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.tabela-decisao {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9rem;
@@ -358,12 +383,12 @@
     box-shadow: var(--shadow);
 }
 
-.tabela-comparacao thead {
+.tabela-decisao thead {
     background: var(--gray-900);
     color: white;
 }
 
-.tabela-comparacao th {
+.tabela-decisao th {
     padding: 12px 16px;
     text-align: left;
     font-weight: 600;
@@ -372,196 +397,83 @@
     letter-spacing: 0.5px;
 }
 
-.tabela-comparacao td {
+.tabela-decisao td {
     padding: 10px 16px;
     border-bottom: 1px solid var(--gray-200);
     color: var(--gray-700);
 }
 
-.tabela-comparacao tbody tr:hover {
+.tabela-decisao tbody tr:hover {
     background: var(--gray-50);
 }
 
-.tabela-comparacao tbody tr:last-child td {
+.tabela-decisao tbody tr:last-child td {
     border-bottom: none;
 }
 
-.tabela-comparacao td:first-child {
+.tabela-decisao td:first-child {
     font-weight: 600;
     color: var(--gray-800);
 }
 
-.quando-usar-box {
-    margin: 16px 0;
-}
-
-.quando-usar-box h4 {
-    font-size: 1rem;
-    color: var(--gray-800);
-    margin-bottom: 12px;
-}
-
-.grid-2col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.grid-2col .card {
-    background: white;
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    border: 2px solid var(--gray-200);
-}
-
-.grid-2col .card h4 {
-    font-size: 1rem;
-    margin: 0 0 8px 0;
-}
-
-.grid-2col .card ul {
-    margin: 0;
-}
-
-.grid-2col .card ul li {
-    font-size: 0.9rem;
-    padding: 4px 0 4px 20px;
-}
-
-.grid-2col .card ul li::before {
-    content: '▸';
+.tabela-decisao td:last-child {
+    font-weight: 700;
     color: var(--primary);
 }
 
-.grid-2col .card:first-child {
-    border-color: #3b82f6;
-    background: #eff6ff;
-}
-
-.grid-2col .card:first-child h4 {
-    color: #1d4ed8;
-}
-
-.grid-2col .card:last-child {
-    border-color: #8b5cf6;
-    background: #f5f3ff;
-}
-
-.grid-2col .card:last-child h4 {
-    color: #6d28d9;
-}
-
-.tabela-t {
+.tabela-z-critico {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     background: white;
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
 }
 
-.tabela-t thead {
+.tabela-z-critico thead {
     background: var(--gray-900);
     color: white;
 }
 
-.tabela-t th {
-    padding: 10px 12px;
+.tabela-z-critico th {
+    padding: 12px 16px;
     text-align: center;
     font-weight: 600;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
 }
 
-.tabela-t td {
-    padding: 8px 12px;
+.tabela-z-critico td {
+    padding: 10px 16px;
     text-align: center;
     border-bottom: 1px solid var(--gray-200);
     color: var(--gray-700);
 }
 
-.tabela-t tbody tr:hover {
+.tabela-z-critico tbody tr:hover {
     background: var(--gray-50);
 }
 
-.tabela-t tbody tr:last-child td {
+.tabela-z-critico tbody tr:last-child td {
     border-bottom: none;
 }
 
-.tabela-t td:first-child {
+.tabela-z-critico td:first-child {
     font-weight: 600;
     color: var(--gray-800);
 }
 
-.como-ler-box {
-    background: #f0f7ff;
-    border-left: 4px solid #3b82f6;
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.como-ler-box h4 {
-    margin-top: 0;
-    font-size: 0.9rem;
-    color: #1d4ed8;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.como-ler-box ul {
-    margin: 8px 0 4px;
-}
-
-.como-ler-box ul li {
-    font-size: 0.92rem;
-    padding: 4px 0 4px 24px;
-}
-
-.como-ler-box ul li::before {
-    color: #1d4ed8;
-}
-
-.como-ler-box .exemplo-leitura {
-    background: white;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--gray-200);
-    margin-top: 8px;
-}
-
-.como-ler-box .exemplo-leitura p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--gray-700);
-}
-
-.como-ler-box .exemplo-leitura strong {
+.tabela-z-critico td:last-child,
+.tabela-z-critico td:nth-last-child(2) {
+    font-weight: 700;
     color: var(--primary);
 }
 
-.exemplo-box {
-    background: var(--gray-50);
-    border-left: 4px solid var(--primary);
-    padding: 16px 20px;
-    margin: 16px 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.exemplo-box h4 {
-    margin-top: 0;
-    font-size: 0.9rem;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.exemplo-box p {
-    margin-bottom: 4px;
-    font-size: 0.95rem;
-}
+/* ============================================
+   PASSOS E EXEMPLOS
+   ============================================ */
 
 .passos-wrapper {
     display: flex;
@@ -611,6 +523,86 @@
     color: var(--gray-800);
 }
 
+.exemplo-box {
+    background: var(--gray-50);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.exemplo-box h4 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.exemplo-box p {
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.exemplo-box strong {
+    color: var(--gray-800);
+}
+
+.dados-exemplo {
+    background: white;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    margin: 8px 0;
+}
+
+.dados-exemplo p {
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+}
+
+.dados-exemplo ul {
+    margin: 4px 0;
+}
+
+.dados-exemplo ul li {
+    font-size: 0.92rem;
+    padding: 2px 0 2px 20px;
+}
+
+.dados-exemplo ul li::before {
+    content: '•';
+    left: 4px;
+}
+
+.passo-exemplo {
+    background: white;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    margin: 8px 0;
+}
+
+.passo-exemplo p {
+    font-size: 0.92rem;
+    margin: 2px 0;
+}
+
+.passo-exemplo ul {
+    margin: 4px 0;
+}
+
+.passo-exemplo ul li {
+    font-size: 0.92rem;
+    padding: 2px 0 2px 20px;
+}
+
+.passo-exemplo ul li::before {
+    content: '•';
+    left: 4px;
+}
+
 .resultado-destaque {
     margin-top: 8px;
     font-weight: 600;
@@ -618,91 +610,60 @@
     font-size: 1.05rem;
 }
 
-.tabela-propriedades {
-    width: 100%;
-    border-collapse: collapse;
+.texto-legenda {
     font-size: 0.9rem;
-    background: white;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
+    color: var(--gray-500);
+    margin-top: 4px;
 }
 
-.tabela-propriedades thead {
-    background: var(--gray-900);
-    color: white;
-}
-
-.tabela-propriedades th {
-    padding: 12px 16px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.tabela-propriedades td {
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--gray-200);
+.texto-legenda strong {
     color: var(--gray-700);
 }
 
-.tabela-propriedades tbody tr:hover {
-    background: var(--gray-50);
+.text-success {
+    color: var(--success);
+    font-weight: 700;
 }
 
-.tabela-propriedades tbody tr:last-child td {
-    border-bottom: none;
+.text-danger {
+    color: var(--danger);
+    font-weight: 700;
 }
 
-.tabela-propriedades td:first-child {
-    font-weight: 600;
-    color: var(--gray-800);
-}
+/* ============================================
+   RESUMO
+   ============================================ */
 
-.conexao-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+.resumo-box {
+    background: #ecfdf5;
+    border: 2px solid #10b981;
+    border-radius: var(--radius);
+    padding: 20px 24px;
     margin: 16px 0;
 }
 
-.conexao-item {
-    display: flex;
-    gap: 16px;
-    background: white;
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    border: 1px solid var(--gray-200);
-    align-items: flex-start;
-    transition: var(--transition);
-}
-
-.conexao-item:hover {
-    box-shadow: var(--shadow);
-}
-
-.conexao-item .conexao-icon {
-    font-size: 2rem;
-    flex-shrink: 0;
-}
-
-.conexao-item h4 {
+.resumo-box h4 {
+    margin-top: 0;
     font-size: 1rem;
-    color: var(--gray-800);
-    margin: 0 0 4px 0;
+    color: #065f46;
 }
 
-.conexao-item p {
+.resumo-box ul {
+    margin: 8px 0 4px;
+}
+
+.resumo-box ul li {
     font-size: 0.92rem;
-    color: var(--gray-600);
-    margin: 0;
+    padding: 6px 0 6px 24px;
 }
 
-.conexao-item p strong {
-    color: var(--primary);
+.resumo-box ul li strong {
+    color: var(--gray-900);
 }
+
+/* ============================================
+   FERRAMENTAS
+   ============================================ */
 
 .botoes-ferramentas {
     background: white;
@@ -810,6 +771,10 @@
     color: white;
 }
 
+/* ============================================
+   REFLEXÃO
+   ============================================ */
+
 .reflexao-box {
     background: white;
     border-radius: var(--radius);
@@ -837,6 +802,10 @@
     color: var(--gray-700);
 }
 
+/* ============================================
+   NAVEGAÇÃO
+   ============================================ */
+
 .navegacao-aula {
     display: flex;
     justify-content: space-between;
@@ -854,6 +823,17 @@
     min-width: 180px;
     justify-content: center;
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
 }
 
 .navegacao-aula .btn-secondary {
@@ -870,8 +850,21 @@
 }
 
 .navegacao-aula .btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
     order: 2;
 }
+
+.navegacao-aula .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+/* ============================================
+   PROGRESSO
+   ============================================ */
 
 .aula-progresso {
     margin-top: 30px;
@@ -912,6 +905,10 @@
     width: 0%;
 }
 
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+
 @media (max-width: 1024px) {
     .aula-title {
         font-size: 2.2rem;
@@ -934,6 +931,8 @@
     .aula-meta {
         gap: 16px;
         font-size: 0.8rem;
+        flex-direction: column;
+        align-items: center;
     }
 
     .aula-section h2 {
@@ -942,14 +941,6 @@
 
     .aula-section h3 {
         font-size: 1.2rem;
-    }
-
-    .grid-2col {
-        grid-template-columns: 1fr;
-    }
-
-    .conexao-grid {
-        grid-template-columns: 1fr;
     }
 
     .botoes-container {
@@ -989,21 +980,15 @@
         padding: 20px;
     }
 
-    .tabela-t,
-    .tabela-comparacao,
-    .tabela-graus,
-    .tabela-propriedades {
-        font-size: 0.75rem;
+    .tabela-decisao,
+    .tabela-z-critico {
+        font-size: 0.8rem;
     }
 
-    .tabela-t th,
-    .tabela-t td,
-    .tabela-comparacao th,
-    .tabela-comparacao td,
-    .tabela-graus th,
-    .tabela-graus td,
-    .tabela-propriedades th,
-    .tabela-propriedades td {
+    .tabela-decisao th,
+    .tabela-decisao td,
+    .tabela-z-critico th,
+    .tabela-z-critico td {
         padding: 6px 8px;
     }
 
@@ -1033,37 +1018,45 @@
         padding: 12px 16px;
     }
 
-    .conexao-item {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 12px 14px;
+    .exemplo-box .dados-exemplo,
+    .exemplo-box .passo-exemplo {
+        padding: 8px 12px;
     }
 
-    .conexao-item .conexao-icon {
-        font-size: 1.6rem;
-    }
-
-    .conexao-item h4 {
-        font-size: 0.9rem;
-    }
-
-    .conexao-item p {
+    .exemplo-box .dados-exemplo ul li,
+    .exemplo-box .passo-exemplo p,
+    .exemplo-box .passo-exemplo ul li {
         font-size: 0.85rem;
     }
 
-    .grid-2col .card {
-        padding: 12px 14px;
+    .formula-box {
+        padding: 12px 16px;
     }
 
-    .problema-box,
-    .solucao-box,
-    .curiosidade-box,
+    .formula-box .formula-principal {
+        font-size: 1rem;
+    }
+
+    .formula-box .formula-lista li {
+        font-size: 0.88rem;
+    }
+
     .definicao-box,
-    .caracteristicas-box,
+    .exemplos-box,
+    .conexao-box,
     .insight-box,
-    .como-ler-box {
+    .regra-box,
+    .condicoes-box,
+    .resumo-box {
         padding: 12px 16px;
+    }
+
+    .resultado-destaque {
+        font-size: 0.95rem;
+    }
+
+    .texto-legenda {
+        font-size: 0.82rem;
     }
 }
 
@@ -1077,27 +1070,15 @@
         padding-bottom: 20px;
     }
 
-    .tabela-t {
-        font-size: 0.6rem;
-    }
-
-    .tabela-t th,
-    .tabela-t td {
-        padding: 4px 6px;
-    }
-
-    .tabela-comparacao,
-    .tabela-graus,
-    .tabela-propriedades {
+    .tabela-decisao,
+    .tabela-z-critico {
         font-size: 0.7rem;
     }
 
-    .tabela-comparacao th,
-    .tabela-comparacao td,
-    .tabela-graus th,
-    .tabela-graus td,
-    .tabela-propriedades th,
-    .tabela-propriedades td {
+    .tabela-decisao th,
+    .tabela-decisao td,
+    .tabela-z-critico th,
+    .tabela-z-critico td {
         padding: 4px 6px;
     }
 
@@ -1132,54 +1113,84 @@
         font-size: 0.88rem;
     }
 
+    .exemplo-box .dados-exemplo,
+    .exemplo-box .passo-exemplo {
+        padding: 6px 10px;
+    }
+
+    .exemplo-box .dados-exemplo ul li,
+    .exemplo-box .passo-exemplo p,
+    .exemplo-box .passo-exemplo ul li {
+        font-size: 0.82rem;
+    }
+
     .resultado-destaque {
-        font-size: 0.95rem;
+        font-size: 0.88rem;
     }
 
-    .definicao-box .formula-destaque {
-        font-size: 1rem;
-        padding: 8px;
+    .formula-box {
+        padding: 10px 14px;
     }
 
-    .definicao-box .formula-desc {
-        font-size: 0.8rem;
-    }
-
-    .grid-2col .card {
-        padding: 10px 12px;
-    }
-
-    .grid-2col .card h4 {
+    .formula-box .formula-principal {
         font-size: 0.9rem;
     }
 
-    .grid-2col .card ul li {
+    .formula-box .formula-desc {
         font-size: 0.82rem;
     }
 
-    .conexao-item {
-        padding: 10px 12px;
-    }
-
-    .conexao-item h4 {
-        font-size: 0.85rem;
-    }
-
-    .conexao-item p {
+    .formula-box .formula-lista li {
         font-size: 0.82rem;
     }
 
-    .como-ler-box .exemplo-leitura p {
-        font-size: 0.85rem;
+    .definicao-box p {
+        font-size: 0.95rem;
     }
 
-    .problema-box ul li,
-    .solucao-box p,
-    .curiosidade-box p,
-    .definicao-box p,
-    .caracteristicas-box ul li,
+    .exemplos-box ul li,
+    .conexao-box ul li,
     .insight-box ul li,
-    .como-ler-box ul li {
+    .regra-box ul li,
+    .condicoes-box ul li,
+    .resumo-box ul li {
         font-size: 0.85rem;
+    }
+
+    .condicoes-box p {
+        font-size: 0.88rem;
+    }
+
+    .passo-item {
+        padding: 6px 10px;
+    }
+
+    .passo-numero {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        font-size: 0.6rem;
+    }
+
+    .passo-conteudo h4 {
+        font-size: 0.8rem;
+    }
+
+    .passo-conteudo p {
+        font-size: 0.78rem;
+    }
+
+    .texto-legenda {
+        font-size: 0.78rem;
+    }
+
+    .navegacao-aula .btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .aula-meta {
+        gap: 10px;
+        font-size: 0.7rem;
     }
 }

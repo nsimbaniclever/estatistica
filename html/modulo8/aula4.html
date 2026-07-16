@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Aula 4: IC para Diferença entre Duas Médias | EstatísticaLab</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/modulo8/aula4.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+    <style>
+        #progressoFill {
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../../index.html">Início</a></li>
+                        <li><a href="aula1.html">Aula 01</a></li>
+                        <li><a href="aula2.html">Aula 02</a></li>
+                        <li><a href="aula3.html">Aula 03</a></li>
+                        <li><a href="#" class="active">Aula 04</a></li>
+                        <li><a href="#" id="navModulo4" class="locked">🔒 Aula 05</a></li>
+                        <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 9</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    MAIN - CONTEÚDO DA AULA
+    ============================================ -->
+    <main class="aula-container">
+        <div class="container">
+
+            <!-- ===== TÍTULO DA AULA ===== -->
+            <header class="aula-header">
+                
+                <h1 class="aula-title">Intervalos de Confiança para <span class="highlight">Diferença entre Duas Médias</span></h1>
+                <p class="aula-subtitle">
+                    Comparando duas populações com estimativas intervalares — σ conhecido, σ desconhecido e amostras pareadas
+                </p>
+                <div class="aula-meta">
+                    <span>⏱️ Tempo estimado: 55 min</span>
+                    <span>📊 Módulo 8 - Intervalos de Confiança</span>
+                    <span>🔗 Pré-requisito: Distribuição Amostral da Diferença</span>
+                </div>
+            </header>
+
+            <!-- ========================================
+            TÓPICO 1: INTRODUÇÃO
+            ======================================== -->
+            <section id="introducao" class="aula-section">
+                <h2>1. 📌 Por que comparar duas médias?</h2>
+
+                <p>
+                    Em muitas situações práticas, o objetivo não é estimar uma única média populacional,
+                    mas sim <strong>comparar duas médias</strong> para saber se elas são diferentes ou
+                    qual é a magnitude da diferença.
+                </p>
+
+                <h3>📋 Situações comuns</h3>
+                <ul>
+                    <li>Comparar o desempenho de <strong>dois métodos de ensino</strong></li>
+                    <li>Comparar a eficácia de <strong>dois medicamentos</strong></li>
+                    <li>Comparar o salário médio entre <strong>duas regiões</strong></li>
+                    <li>Comparar o tempo médio de entrega de <strong>duas transportadoras</strong></li>
+                    <li>Comparar a pressão arterial <strong>antes e depois</strong> de um tratamento</li>
+                </ul>
+
+                <div class="definicao-box">
+                    <p>
+                        <strong>Objetivo:</strong> Estimar a <strong>diferença</strong> entre as médias populacionais:
+                        <strong>μ₁ − μ₂</strong>
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Estimador da Diferença</p>
+                    <p class="formula-principal">
+                        <strong>X̄₁ − X̄₂</strong>
+                    </p>
+                    <p class="formula-desc">
+                        A diferença entre as médias amostrais é o estimador natural para a diferença
+                        entre as médias populacionais.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 2: DISTRIBUIÇÃO AMOSTRAL DA DIFERENÇA
+            ======================================== -->
+            <section id="distribuicao" class="aula-section">
+                <h2>2. 📊 Distribuição Amostral da Diferença</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        Para amostras <strong>independentes</strong> com <strong>n₁</strong> e
+                        <strong>n₂</strong> suficientemente grandes, o Teorema do Limite Central
+                        garante que:
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 TLC para Diferença de Médias</p>
+                    <p class="formula-principal">
+                        X̄₁ − X̄₂ ≈ N( μ₁ − μ₂ , √(σ₁²/n₁ + σ₂²/n₂) )
+                    </p>
+                    <p class="formula-desc">
+                        Para amostras independentes com n₁, n₂ ≥ 30 (ou populações normais).
+                    </p>
+                </div>
+
+                <h3>📊 Parâmetros da Distribuição</h3>
+                <div class="tabela-wrapper">
+                    <table class="tabela-comparacao">
+                        <thead>
+                            <tr>
+                                <th>Parâmetro</th>
+                                <th>Valor</th>
+                                <th>Observação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Média</strong></td>
+                                <td>μ<sub>X̄₁ − X̄₂</sub> = μ₁ − μ₂</td>
+                                <td>Igual à diferença populacional</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variância</strong></td>
+                                <td>σ²<sub>X̄₁ − X̄₂</sub> = σ₁²/n₁ + σ₂²/n₂</td>
+                                <td>Soma das variâncias amostrais</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Erro Padrão</strong></td>
+                                <td>σ<sub>X̄₁ − X̄₂</sub> = √(σ₁²/n₁ + σ₂²/n₂)</td>
+                                <td>Raiz quadrada da variância</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="insight-box">
+                    <h4>💡 Lembre-se</h4>
+                    <ul>
+                        <li>
+                            A <strong>variância</strong> da diferença é a <strong>soma</strong> das
+                            variâncias amostrais (<strong>não</strong> a diferença!)
+                        </li>
+                        <li>
+                            O <strong>erro padrão</strong> da diferença é a raiz quadrada dessa soma
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 3: IC COM σ CONHECIDOS (Z)
+            ======================================== -->
+            <section id="ic-z" class="aula-section">
+                <h2>3. 📐 IC para Diferença — σ Conhecidos (Z)</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        Quando conhecemos os <strong>desvios padrão populacionais</strong>
+                        (σ₁ e σ₂), usamos a <strong>distribuição normal</strong> (Z).
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 IC para μ₁ − μ₂ — σ Conhecidos</p>
+                    <p class="formula-principal">
+                        (x̄₁ − x̄₂) ± Z<sub>α/2</sub> · √(σ₁²/n₁ + σ₂²/n₂)
+                    </p>
+                    <p class="formula-desc">
+                        Onde <strong>Z<sub>α/2</sub></strong> é o valor crítico da normal padrão.
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Margem de Erro (E)</p>
+                    <p class="formula-principal">
+                        E = Z<sub>α/2</sub> · √(σ₁²/n₁ + σ₂²/n₂)
+                    </p>
+                    <p class="formula-desc">
+                        A margem de erro é o produto do valor crítico pelo erro padrão da diferença.
+                    </p>
+                </div>
+
+                <h3>📋 Condições de Aplicação</h3>
+                <ul>
+                    <li>✅ <strong>Amostras independentes</strong></li>
+                    <li>✅ <strong>σ₁ e σ₂ conhecidos</strong></li>
+                    <li>✅ <strong>n₁ ≥ 30</strong> e <strong>n₂ ≥ 30</strong> (ou populações normais)</li>
+                </ul>
+
+                <div class="insight-box">
+                    <h4>🔗 Conexão com Módulo 8 — Aula 1</h4>
+                    <ul>
+                        <li>
+                            A estrutura é a mesma do IC para uma média: <strong>estimativa ± margem de erro</strong>
+                        </li>
+                        <li>
+                            A diferença é que o <strong>erro padrão</strong> agora combina a variabilidade
+                            de <strong>duas</strong> amostras
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 4: IC COM σ DESCONHECIDOS (t)
+            ======================================== -->
+            <section id="ic-t" class="aula-section">
+                <h2>4. 📐 IC para Diferença — σ Desconhecidos (t-Student)</h2>
+
+                <div class="definicao-box">
+                    <p>
+                        Quando os desvios padrão populacionais <strong>não são conhecidos</strong>,
+                        substituímos σ₁ e σ₂ por <strong>s₁</strong> e <strong>s₂</strong> e usamos
+                        a distribuição <strong>t-Student</strong>.
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 IC para μ₁ − μ₂ — σ Desconhecidos</p>
+                    <p class="formula-principal">
+                        (x̄₁ − x̄₂) ± t<sub>α/2, ν</sub> · √(s₁²/n₁ + s₂²/n₂)
+                    </p>
+                    <p class="formula-desc">
+                        Onde <strong>t<sub>α/2, ν</sub></strong> é o valor crítico da t-Student
+                        com <strong>ν</strong> graus de liberdade.
+                    </p>
+                </div>
+
+                <h3>📊 Graus de Liberdade — Aproximação de Satterthwaite</h3>
+
+                <div class="formula-box warning">
+                    <p class="formula-titulo">📐 Fórmula de Satterthwaite</p>
+                    <p class="formula-principal" class="formula-menor">
+                        ν ≈ ( (s₁²/n₁ + s₂²/n₂)² ) / ( (s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1) )
+                    </p>
+                    <p class="formula-desc">
+                        Esta fórmula aproxima os graus de liberdade para o caso de variâncias
+                        <strong>desiguais</strong> (é o método mais seguro).
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 Simplificação — Variâncias Iguais</p>
+                    <p class="formula-principal">
+                        ν = n₁ + n₂ − 2
+                    </p>
+                    <p class="formula-desc">
+                        Se as variâncias são aproximadamente iguais (<strong>s₁² ≈ s₂²</strong>),
+                        usamos este grau de liberdade.
+                    </p>
+                </div>
+
+                <h3>📋 Condições de Aplicação</h3>
+                <ul>
+                    <li>✅ <strong>Amostras independentes</strong></li>
+                    <li>✅ <strong>σ₁ e σ₂ desconhecidos</strong></li>
+                    <li>✅ <strong>n₁ e n₂</strong> pequenos ou moderados</li>
+                    <li>✅ Dados <strong>aproximadamente normais</strong> ou n grande</li>
+                </ul>
+
+                <div class="insight-box">
+                    <h4>🔗 Conexão com Módulo 8 — Aula 2</h4>
+                    <ul>
+                        <li>
+                            Assim como no IC para uma média, quando σ é desconhecido,
+                            substituímos Z por <strong>t</strong>
+                        </li>
+                        <li>
+                            O <strong>grau de liberdade</strong> é a principal novidade
+                            no caso de duas amostras
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 5: AMOSTRAS PAREADAS (DEPENDENTES)
+            ======================================== -->
+            <section id="ic-pareado" class="aula-section">
+                <h2>5. 📐 IC para Diferença — Amostras Pareadas</h2>
+
+                <h3>O que são amostras pareadas?</h3>
+                <p>
+                    São amostras em que cada elemento de uma está <strong>relacionado</strong>
+                    com um elemento da outra. Os dados vêm em <strong>pares</strong>.
+                </p>
+
+                <h3>📌 Exemplos</h3>
+                <ul>
+                    <li>Medir a pressão arterial <strong>antes e depois</strong> de um tratamento</li>
+                    <li>Notas de um aluno em <strong>duas disciplinas diferentes</strong></li>
+                    <li>Desempenho <strong>com e sem</strong> um determinado treinamento</li>
+                    <li>Peso de uma pessoa <strong>antes e depois</strong> de uma dieta</li>
+                </ul>
+
+                <div class="definicao-box">
+                    <p>
+                        Em vez de comparar as duas médias separadamente, calculamos as
+                        <strong>diferenças</strong> (d) entre os pares e aplicamos o IC para uma média.
+                    </p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula-titulo">📐 Diferença entre Pares</p>
+                    <p class="formula-principal">
+                        d<sub>i</sub> = x<sub>1i</sub> − x<sub>2i</sub>
+                    </p>
+                    <p class="formula-desc">
+                        Para cada par, calculamos a diferença entre as duas observações.
+                    </p>
+                </div>
+
+                <div class="formula-box success">
+                    <p class="formula-titulo">📐 IC para μ<sub>d</sub> (Diferença Média)</p>
+                    <p class="formula-principal">
+                        d̄ ± t<sub>α/2, ν</sub> · (s<sub>d</sub> / √n)
+                    </p>
+                    <p class="formula-desc">
+                        Onde: <strong>d̄</strong> = média das diferenças | <strong>s<sub>d</sub></strong> = desvio padrão das diferenças | <strong>n</strong> = número de pares | <strong>ν = n − 1</strong>
+                    </p>
+                </div>
+
+                <h3>📋 Condições de Aplicação</h3>
+                <ul>
+                    <li>✅ <strong>Amostras dependentes</strong> (pareadas)</li>
+                    <li>✅ A <strong>diferença</strong> entre os pares é a variável de interesse</li>
+                    <li>✅ As diferenças devem ser <strong>aproximadamente normais</strong></li>
+                </ul>
+
+                <div class="insight-box">
+                    <h4>💡 Vantagem do Pareado</h4>
+                    <ul>
+                        <li>
+                            Ao usar o pareamento, <strong>eliminamos a variabilidade entre indivíduos</strong>
+                        </li>
+                        <li>
+                            O erro padrão do pareado é <strong>menor</strong> que o da comparação independente
+                            quando há forte correlação entre os pares
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 6: COMPARAÇÃO ENTRE OS MÉTODOS
+            ======================================== -->
+            <section id="comparacao" class="aula-section">
+                <h2>6. 📊 Comparação entre os Métodos</h2>
+
+                <div class="tabela-wrapper">
+                    <table class="tabela-comparacao">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Quando usar</th>
+                                <th>Distribuição</th>
+                                <th>Graus de liberdade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Z — σ conhecidos</strong></td>
+                                <td>σ₁ e σ₂ conhecidos</td>
+                                <td>Normal</td>
+                                <td>Não se aplica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>t — σ desconhecidos</strong></td>
+                                <td>σ₁ e σ₂ desconhecidos</td>
+                                <td>t-Student</td>
+                                <td>Aprox. de Satterthwaite</td>
+                            </tr>
+                            <tr>
+                                <td><strong>t — Amostras pareadas</strong></td>
+                                <td>Dados dependentes</td>
+                                <td>t-Student</td>
+                                <td>ν = n − 1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📋 Fluxo de Decisão</h3>
+                <div class="passos-wrapper">
+                    <div class="passo-item">
+                        <span class="passo-numero">1</span>
+                        <div class="passo-conteudo">
+                            <h4>As amostras são dependentes (pareadas)?</h4>
+                            <p><strong>SIM</strong> → Use <strong>IC para diferenças pareadas</strong></p>
+                            <p><strong>NÃO</strong> → Vá para o passo 2</p>
+                        </div>
+                    </div>
+
+                    <div class="passo-item">
+                        <span class="passo-numero">2</span>
+                        <div class="passo-conteudo">
+                            <h4>Os desvios padrão populacionais são conhecidos?</h4>
+                            <p><strong>SIM</strong> → Use <strong>IC com Z</strong></p>
+                            <p><strong>NÃO</strong> → Use <strong>IC com t-Student</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 7: EXEMPLOS PRÁTICOS
+            ======================================== -->
+            <section id="exemplos" class="aula-section">
+                <h2>7. 📊 Exemplos Práticos</h2>
+
+                <!-- Exemplo 1: Z -->
+                <h3>📌 Exemplo 1 — IC 95% com σ Conhecidos (Z)</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Duas máquinas produzem peças. Sabe-se que
+                        σ₁ = 2,5 e σ₂ = 3,0. Amostras de n₁ = 40 peças (média = 52,1) e
+                        n₂ = 35 (média = 50,8). Construa um IC de 95% para a diferença entre as médias.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>x̄₁ = 52,1 | x̄₂ = 50,8 | n₁ = 40 | n₂ = 35</li>
+                            <li>σ₁ = 2,5 | σ₂ = 3,0</li>
+                            <li>Z<sub>0,025</sub> = 1,96</li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Diferença):</strong> x̄₁ − x̄₂ = 52,1 − 50,8 = <strong>1,3</strong></p>
+                        <p><strong>Passo 2 (Erro Padrão):</strong> √(2,5²/40 + 3,0²/35) = √(0,156 + 0,257) = √0,413 = <strong>0,643</strong></p>
+                        <p><strong>Passo 3 (Margem de erro):</strong> E = 1,96 · 0,643 = <strong>1,26</strong></p>
+                        <p><strong>Passo 4 (Intervalo):</strong> 1,3 − 1,26 < μ₁ − μ₂ < 1,3 + 1,26</p>
+                        <p><strong>IC 95%:</strong> <strong>0,04 < μ₁ − μ₂ < 2,56</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ IC 95%: <strong>0,04 < μ₁ − μ₂ < 2,56</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Temos 95% de confiança de que a máquina 1
+                        produz peças com média entre <strong>0,04</strong> e <strong>2,56</strong>
+                        unidades a mais que a máquina 2.
+                    </p>
+                </div>
+
+                <!-- Exemplo 2: t -->
+                <h3>📌 Exemplo 2 — IC 95% com σ Desconhecidos (t)</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Duas escolas tiveram notas médias:
+                        x̄₁ = 75, s₁ = 8, n₁ = 20; x̄₂ = 72, s₂ = 9, n₂ = 25.
+                        Construa um IC de 95% para a diferença.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>x̄₁ = 75 | x̄₂ = 72 | n₁ = 20 | n₂ = 25</li>
+                            <li>s₁ = 8 | s₂ = 9</li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Diferença):</strong> 75 − 72 = <strong>3</strong></p>
+                        <p><strong>Passo 2 (Erro Padrão):</strong> √(8²/20 + 9²/25) = √(3,2 + 3,24) = √6,44 = <strong>2,54</strong></p>
+                        <p><strong>Passo 3 (Graus de Liberdade — Satterthwaite):</strong></p>
+                        <p class="texto-ajustado">
+                            ν ≈ ( (3,2 + 3,24)² ) / ( 3,2²/19 + 3,24²/24 ) = 41,47 / 0,976 ≈ <strong>43</strong>
+                        </p>
+                        <p><strong>Passo 4 (Valor t):</strong> t<sub>0,025; 43</sub> ≈ <strong>2,017</strong></p>
+                        <p><strong>Passo 5 (Margem de erro):</strong> E = 2,017 · 2,54 = <strong>5,12</strong></p>
+                        <p><strong>Passo 6 (Intervalo):</strong> 3 − 5,12 < μ₁ − μ₂ < 3 + 5,12</p>
+                        <p><strong>IC 95%:</strong> <strong>−2,12 < μ₁ − μ₂ < 8,12</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ IC 95%: <strong>−2,12 < μ₁ − μ₂ < 8,12</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Como o intervalo contém <strong>0</strong>,
+                        não há evidência significativa de diferença entre as escolas.
+                    </p>
+                </div>
+
+                <!-- Exemplo 3: Pareado -->
+                <h3>📌 Exemplo 3 — Amostras Pareadas (antes e depois)</h3>
+                <div class="exemplo-box">
+                    <p>
+                        <strong>Problema:</strong> Um programa de treinamento avaliou o desempenho
+                        de 8 funcionários (pré e pós-treino). Dados das diferenças:
+                        d̄ = 5,2, s<sub>d</sub> = 3,8, n = 8. Construa um IC de 95%.
+                    </p>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Dados:</strong></p>
+                        <ul>
+                            <li>d̄ = 5,2 | s<sub>d</sub> = 3,8 | n = 8</li>
+                            <li>ν = 8 − 1 = 7</li>
+                            <li>t<sub>0,025; 7</sub> = <strong>2,365</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="passo-exemplo">
+                        <p><strong>Passo 1 (Erro Padrão):</strong> s<sub>d</sub> / √n = 3,8 / √8 = 3,8 / 2,828 = <strong>1,344</strong></p>
+                        <p><strong>Passo 2 (Margem de erro):</strong> E = 2,365 · 1,344 = <strong>3,18</strong></p>
+                        <p><strong>Passo 3 (Intervalo):</strong> 5,2 − 3,18 < μ<sub>d</sub> < 5,2 + 3,18</p>
+                        <p><strong>IC 95%:</strong> <strong>2,02 < μ<sub>d</sub> < 8,38</strong></p>
+                    </div>
+
+                    <p class="resultado-destaque">
+                        ✅ IC 95%: <strong>2,02 < μ<sub>d</sub> < 8,38</strong>
+                    </p>
+                    <p class="texto-legenda">
+                        <strong>Interpretação:</strong> Temos 95% de confiança de que o treinamento
+                        aumentou o desempenho em média entre <strong>2,02</strong> e
+                        <strong>8,38</strong> pontos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================
+            TÓPICO 8: CONEXÕES E FERRAMENTAS
+            ======================================== -->
+            <section id="conexoes-ferramentas" class="aula-section">
+                <h2>8. 🔗 Conexões e Ferramentas</h2>
+
+                <div class="conexao-box">
+                    <h4>📚 Conexão com Módulo 8 — Aulas 1 e 2 (IC para uma média)</h4>
+                    <ul>
+                        <li>
+                            A estrutura é a mesma: <strong>estimativa ± margem de erro</strong>
+                        </li>
+                        <li>
+                            A diferença é que o <strong>erro padrão</strong> agora combina
+                            duas amostras
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>📊 Conexão com Módulo 7 — Aula 4 (Distribuição Amostral da Diferença)</h4>
+                    <ul>
+                        <li>
+                            O IC para diferença é a <strong>aplicação direta</strong> da
+                            distribuição amostral da diferença
+                        </li>
+                        <li>
+                            A <strong>variância da diferença</strong> é a soma das variâncias
+                            amostrais
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="conexao-box">
+                    <h4>🧪 Conexão com Módulo 9 (Testes de Hipótese)</h4>
+                    <ul>
+                        <li>
+                            O IC para diferença é a base para o <strong>teste t para duas amostras</strong>
+                        </li>
+                        <li>
+                            Se o IC <strong>contém 0</strong>, a diferença <strong>não é significativa</strong>
+                        </li>
+                        <li>
+                            Se o IC <strong>não contém 0</strong>, a diferença <strong>é significativa</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resumo-box">
+                    <h4>📌 Resumo da Aula</h4>
+                    <ul>
+                        <li>
+                            O <strong>IC para diferença entre duas médias</strong> estima
+                            <strong>μ₁ − μ₂</strong>
+                        </li>
+                        <li>
+                            <strong>σ conhecidos:</strong> IC com <strong>Z</strong>
+                            — (x̄₁ − x̄₂) ± Z · √(σ₁²/n₁ + σ₂²/n₂)
+                        </li>
+                        <li>
+                            <strong>σ desconhecidos:</strong> IC com <strong>t-Student</strong>
+                            — (x̄₁ − x̄₂) ± t · √(s₁²/n₁ + s₂²/n₂)
+                        </li>
+                        <li>
+                            <strong>Amostras pareadas:</strong> IC para <strong>diferença média</strong>
+                            — d̄ ± t · (s<sub>d</sub> / √n)
+                        </li>
+                        <li>
+                            O IC para diferença é a base para <strong>testes de hipótese</strong>
+                            com duas amostras (Módulo 9)
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ============================================
+                FERRAMENTAS — BOTÕES
+                ============================================ -->
+                <div class="botoes-ferramentas">
+                    <h4>🛠️ Calcule IC para Diferença nas Ferramentas</h4>
+                    <p class="botoes-subtitulo">
+                        Clique nos botões abaixo para ver como implementar o IC para diferença
+                        em cada ferramenta:
+                    </p>
+
+                    <div class="botoes-container">
+                        <a href="ferramentas/excel-ic-diferenca.html" class="btn-ferramenta excel">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-texto">Calcule IC para diferença<br><strong>no Excel</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/sql-ic-diferenca.html" class="btn-ferramenta sql">
+                            <span class="btn-icon">🐬</span>
+                            <span class="btn-texto">Calcule IC para diferença<br><strong>no SQL</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+
+                        <a href="ferramentas/python-ic-diferenca.html" class="btn-ferramenta python">
+                            <span class="btn-icon">🐍</span>
+                            <span class="btn-texto">Calcule IC para diferença<br><strong>no Python</strong></span>
+                            <span class="btn-seta">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                NAVEGAÇÃO
+                ============================================ -->
+                <div class="navegacao-aula">
+                    <a href="aula3.html" class="btn btn-secondary">
+                        ← Aula anterior
+                    </a>
+
+                    <a href="../exercicios/modulo8-exercicios.html" class="btn btn-primary" id="btnIrExercicios">
+                        🏃‍➡️ Ir para os Exercícios
+                    </a>
+
+                    
+                </div>
+
+                <!-- Barra de progresso da aula -->
+                <div class="aula-progresso">
+                    <div class="progresso-texto">
+                        <span>Progresso da aula</span>
+                        <span id="progressoPercentual">0%</span>
+                    </div>
+                    <div class="progresso-track">
+                        <div class="progresso-fill" id="progressoFill"></div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="../../js/progresso.js"></script>
+    <script src="../../js/modulo2/aula1.js"></script>
+
+</body>
+</html>
