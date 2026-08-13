@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.6 — Otimização | Módulo 1</title>
+  <meta name="description" content="Mínimos e máximos, pontos críticos e gradiente descendente — a base do aprendizado de máquina.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula6.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula6.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link ativa" href="aula6.html" aria-current="page">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Otimização</h1>
+    <p class="licao-resumo">
+      Onde uma função atinge mínimo e máximo, o que são pontos críticos — e o
+      <strong>gradiente descendente</strong>, o motor que treina modelos.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.6 de 8</li>
+      <li>🧰 papel / quadro</li>
+      <li>⏱ ±55 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Entender <strong>mínimos e máximos</strong> (locais e globais) via pontos
+        críticos e teste da segunda derivada; e dominar a lógica do
+        <strong>gradiente descendente</strong> — passo, taxa de aprendizado e
+        convergência — o algoritmo por trás de todo treinamento em ML.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE IMPORTA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que isso importa para a sua tese?</h2>
+      <p>
+        "Treinar um modelo" é só um apelido para
+        <strong>minimizar a função de perda</strong>. Em FL, cada cliente roda
+        gradiente descendente (ou SGD) localmente no seu próprio vale de perda — e
+        vales diferentes (dados não-IID) são exatamente o problema que a sua tese
+        ataca com agregação adaptativa.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> heterogeneidade faz cada cliente convergir
+        para um mínimo local diferente. Entender o paisaje de perda é entender por que
+        a média simples (FedAvg) às vezes falha — e o que adaptar.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · MÍNIMOS E MÁXIMOS ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> Pontos críticos: onde a tangente deita</h2>
+      <p>
+        No topo de uma colina ou no fundo de um vale, a inclinação é zero. Por isso,
+        candidatos a mínimo/máximo de uma função suave são os
+        <strong>pontos críticos</strong>, onde <span class="mono">f′(x) = 0</span>
+        (ou <span class="mono">∇f = 0</span> em várias variáveis):
+      </p>
+
+      <div class="conta mono">
+        f(x) = x² − 4x + 5<br>
+        f′(x) = 2x − 4 = 0 → <strong>x = 2</strong> (ponto crítico)<br>
+        f″(x) = 2 &gt; 0 → curva "sorri" → <strong>mínimo</strong>, com f(2) = 1
+      </div>
+
+      <ul class="chave-ideias">
+        <li><strong>f″ &gt; 0</strong> no crítico → mínimo (vale).</li>
+        <li><strong>f″ &lt; 0</strong> no crítico → máximo (colina).</li>
+        <li><strong>f″ = 0</strong> → pode ser sela: nem vale, nem colina — rampa plana.</li>
+        <li><strong>Local × global:</strong> o mínimo local é o fundo do vale vizinho; o global é o ponto mais baixo de todos.</li>
+        <li><strong>Função convexa:</strong> todo mínimo local é global — o caso feliz da regressão linear.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ Em redes neurais:</strong> o paisaje de perda NÃO é convexo — mas em
+        alta dimensão, o vilão costumeiro não é mínimo local, e sim
+        <strong>ponto de sela</strong> (∇f = 0 sem ser mínimo).
+      </aside>
+    </section>
+
+    <!-- ══════════ 4 · GRADIENTE DESCENDENTE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> O algoritmo: descer o vale passo a passo</h2>
+      <p>
+        A aula 1.5 mostrou que <span class="mono">∇f</span> aponta a subida mais
+        íngreme. Logo, para <strong>minimizar</strong>, ande no sentido contrário —
+        repetidamente:
+      </p>
+
+      <div class="formula">
+        <p class="formula-titulo mono">gradiente descendente</p>
+        <p class="formula-eq mono">x<sub>k+1</sub> = x<sub>k</sub> − η · ∇f(x<sub>k</sub>)</p>
+      </div>
+
+      <p>
+        O número <span class="mono">η &gt; 0</span> é a <strong>taxa de aprendizado</strong>
+        (learning rate): o tamanho do passo. Exemplo à mão com
+        <span class="mono">f(x) = x²</span> (∇f = 2x), <span class="mono">η = 0.3</span>,
+        começando em <span class="mono">x₀ = 3</span>:
+      </p>
+
+      <div class="conta mono">
+        x₁ = 3 − 0.3 · 6 = <strong>1.2</strong><br>
+        x₂ = 1.2 − 0.3 · 2.4 = <strong>0.48</strong><br>
+        x₃ = 0.48 − 0.3 · 0.96 = <strong>0.192</strong><br>
+        … deslizando para o mínimo x* = 0 ✓
+      </div>
+    </section>
+
+    <!-- ══════════ 5 · A TAXA DE APRENDIZADO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> η: o parâmetro que separa glória e desastre</h2>
+
+      <div class="eta-grid">
+        <article class="eta-card eta-lenta">
+          <h3>η pequena demais</h3>
+          <p>
+            Passos de formiga: converge, mas devagar demais. Treino "trava" e em FL
+            desperdiça rodadas de comunicação.
+          </p>
+          <span class="eta-selo mono">lento</span>
+        </article>
+
+        <article class="eta-card eta-boa">
+          <h3>η na medida</h3>
+          <p>
+            Desce firme e estabiliza no mínimo. É o ponto doce que todo praticante
+            de ML caça (com schedules e adaptativos tipo Adam).
+          </p>
+          <span class="eta-selo mono">converge</span>
+        </article>
+
+        <article class="eta-card eta-alta">
+          <h3>η grande demais</h3>
+          <p>
+            Passa do vale, sobe o outro lado ainda mais alto, oscila e
+            <strong>diverge</strong> — a famosa loss que vira NaN.
+          </p>
+          <span class="eta-selo mono">explode</span>
+        </article>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ Para f(x) = x²:</strong> o passo é x<sub>k+1</sub> = x<sub>k</sub>(1 − 2η).
+        Se |1 − 2η| &lt; 1 converge; se &gt; 1 explode. Ou seja: η &lt; 1 é a fronteira.
+        (E η = 0.5 chega em UM passo — confira no laboratório!)
+      </aside>
+    </section>
+
+    <!-- ══════════ 6 · LABORATÓRIO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Laboratório: rode o gradiente descendente</h2>
+      <p>
+        Minimize <span class="mono">f(x) = x²</span> ao vivo. Ajuste
+        <span class="mono">η</span> e o ponto inicial, e observe a trajetória:
+      </p>
+
+      <div class="lab-calc" id="lab-gd">
+        <div class="gd-inputs">
+          <div class="calc-grupo">
+            <span class="mono rotulo">η =</span>
+            <input class="num-input mono" id="val-eta" type="number" value="0.3" step="0.05" aria-label="taxa de aprendizado">
+          </div>
+          <div class="calc-grupo">
+            <span class="mono rotulo">x₀ =</span>
+            <input class="num-input mono" id="val-x0" type="number" value="3" aria-label="ponto inicial">
+          </div>
+        </div>
+
+        <div class="gd-controles">
+          <button class="btn-texto" id="btn-passo">passo ×1 ↓</button>
+          <button class="btn-texto" id="btn-passos10">×10 ↓↓</button>
+          <button class="btn-texto" id="btn-gd-reset">↺ reset</button>
+        </div>
+
+        <div class="gd-painel mono">
+          <p>k = <strong id="gd-k">0</strong></p>
+          <p>x = <strong id="gd-x">3.000</strong></p>
+          <p>f(x) = <strong id="gd-f">9.000</strong></p>
+        </div>
+
+        <div class="gd-traj">
+          <p class="mono traj-titulo">trajetória</p>
+          <div class="traj" id="trajetoria"></div>
+        </div>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>🧪 Roteiro de experimentos:</strong> η = 0.3 (converge suave) →
+        η = 0.9 (oscila e converge) → η = 1.1 (<strong>explode</strong>, olha a
+        trajetória ziguezagueando pra cima) → η = 0.5 (chega em 1 passo).
+      </aside>
+    </section>
+
+    <!-- ══════════ 7 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">1. Se f é suave e tem mínimo em x*, então necessariamente…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) f′(x*) = 0.</button>
+            <button class="quiz-alt" data-letra="b">b) f′(x*) &gt; 0.</button>
+            <button class="quiz-alt" data-letra="c">c) f(x*) = 0.</button>
+          </div>
+          <p class="quiz-feedback">No fundo do vale a tangente é horizontal. (O valor de f não precisa ser 0!)</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">2. A atualização do gradiente descendente é:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x ← x + η·∇f(x)</button>
+            <button class="quiz-alt" data-letra="b">b) x ← x − η·∇f(x)</button>
+            <button class="quiz-alt" data-letra="c">c) x ← −η·∇f(x)</button>
+          </div>
+          <p class="quiz-feedback">O gradiente aponta a subida; minimizar é andar contra ele.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">3. f(x) = x², η = 0.5, qualquer x₀. Após 1 passo…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x₁ = 0: chega exato no mínimo.</button>
+            <button class="quiz-alt" data-letra="b">b) diverge.</button>
+            <button class="quiz-alt" data-letra="c">c) oscila para sempre.</button>
+          </div>
+          <p class="quiz-feedback">x₁ = x₀(1 − 2·0.5) = x₀·0 = 0. Para uma parábola, η = 0.5 é o passo perfeito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>Ponto crítico: ∇f = 0 — candidato a mínimo, máximo ou sela.</li>
+        <li>Teste da 2ª derivada: f″ &gt; 0 mínimo, f″ &lt; 0 máximo.</li>
+        <li>Convexa → mínimo local é global; rede neural → paisaje cheio de selas.</li>
+        <li>GD: x ← x − η∇f; η controla velocidade e estabilidade.</li>
+        <li>Em FL, cada cliente roda GD no próprio vale — e os vales diferem.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 Mão no papel antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Ache e classifique o ponto crítico de f(x) = x² − 4x + 5.</li>
+          <li>Rode 3 passos de GD à mão: f(x) = x², η = 0.25, x₀ = 4.</li>
+          <li>Explique por que η = 0.5 resolve f(x) = x² em um passo único.</li>
+        </ol>
+        As respostas comentadas estão no exercício 6. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula5.html">← Aula anterior</a>
+      <a class="btn btn-fantasma" href="aula7.html">Próxima aula →</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.6 — Otimização</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

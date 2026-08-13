@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.1 — Matrizes e Vetores | Módulo 1</title>
+  <meta name="description" content="Matrizes e vetores: definição, tipos (linha, coluna, quadrada) e operações básicas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula1.css">
+  <script src="../js/aula1.js" defer></script>
+  <script src="../../js/base.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA: início + menu de aulas ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link ativa" href="aula1.html" aria-current="page">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Matrizes e Vetores</h1>
+    <p class="licao-resumo">
+      Definição, tipos (linha, coluna, quadrada) e operações básicas:
+      soma, subtração e multiplicação por escalar.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.1 de 8</li>
+      <li>🧰 papel / quadro</li>
+      <li>⏱ ±45 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Dominar a definição de <strong>matriz</strong> e de <strong>vetor</strong>,
+        reconhecer os principais tipos e executar, à mão, as três operações
+        fundamentais: <strong>soma</strong>, <strong>subtração</strong> e
+        <strong>multiplicação por escalar</strong>.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE ISSO IMPORTA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que isso importa para a sua tese?</h2>
+      <p>
+        No Aprendizado Federado, cada cliente treina um modelo local — e um modelo
+        nada mais é do que um <strong>vetor gigante de pesos</strong>. Quando o servidor
+        agrega os modelos (o famoso <em>FedAvg</em>), ele está literalmente
+        <strong>somando vetores e multiplicando por escalares</strong>. Ou seja:
+        a agregação federada começa exatamente aqui, nesta folha de papel.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> tudo o que você fizer nesta aula —
+        somar vetores, escalar vetores — é a operação central de um algoritmo
+        de agregação. Guarde isso.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · O QUE É UMA MATRIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> O que é uma matriz?</h2>
+      <p>
+        Uma <strong>matriz</strong> é um arranjo retangular de números organizados em
+        <strong>m linhas</strong> e <strong>n colunas</strong>. Dizemos que ela tem
+        <strong>ordem m × n</strong> (lê-se "eme por ene").
+      </p>
+      <p>
+        Usamos a notação <span class="mono">A = [a<sub>ij</sub>]</span>, onde
+        <span class="mono">a<sub>ij</sub></span> é o elemento que está na
+        <strong>linha i</strong> e na <strong>coluna j</strong>:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A<sub>2×3</sub> =</span>
+        <table class="matriz">
+          <tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr>
+          <tr><td>a<sub>21</sub></td><td>a<sub>22</sub></td><td>a<sub>23</sub></td></tr>
+        </table>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ No papel:</strong> desenhe uma matriz 2 × 3 e pergunte a si mesmo:
+        "quem é o a<sub>21</sub>? E o a<sub>13</sub>?" — linha primeiro, coluna depois.
+        Esse hábito evita 90% dos erros em provas e implementações.
+      </aside>
+    </section>
+
+    <!-- ══════════ 4 · VETORES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> Vetores: matrizes de uma dimensão só</h2>
+      <p>
+        Um <strong>vetor</strong> é simplesmente uma matriz com uma única linha ou
+        uma única coluna:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">vetor linha (1 × n):</span>
+        <table class="matriz">
+          <tr><td>3</td><td>-1</td><td>7</td></tr>
+        </table>
+      </div>
+
+      <div class="operacao">
+        <span class="mono rotulo">vetor coluna (m × 1):</span>
+        <table class="matriz">
+          <tr><td>5</td></tr>
+          <tr><td>0</td></tr>
+          <tr><td>-2</td></tr>
+        </table>
+      </div>
+
+      <p>
+        Em textos de Machine Learning, vetores costumam aparecer em
+        <strong>negrito</strong> (<span class="mono"><strong>w</strong></span>,
+        <span class="mono"><strong>x</strong></span>) e, quase sempre, na forma de
+        <strong>vetor coluna</strong>.
+      </p>
+    </section>
+
+    <!-- ══════════ 5 · TIPOS DE MATRIZES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> Tipos que você precisa reconhecer de cara</h2>
+
+      <div class="tipos-grid">
+        <article class="tipo-card">
+          <h3>Matriz linha</h3>
+          <p>Uma única linha, ordem 1 × n.</p>
+          <table class="matriz">
+            <tr><td>3</td><td>-1</td><td>7</td></tr>
+          </table>
+        </article>
+
+        <article class="tipo-card">
+          <h3>Matriz coluna</h3>
+          <p>Uma única coluna, ordem m × 1.</p>
+          <table class="matriz">
+            <tr><td>5</td></tr>
+            <tr><td>0</td></tr>
+          </table>
+        </article>
+
+        <article class="tipo-card">
+          <h3>Matriz quadrada</h3>
+          <p>n linhas e n colunas (n × n). Tem <strong>diagonal principal</strong>.</p>
+          <table class="matriz">
+            <tr><td class="diag">1</td><td>2</td></tr>
+            <tr><td>3</td><td class="diag">4</td></tr>
+          </table>
+        </article>
+
+        <article class="tipo-card">
+          <h3>Matriz nula</h3>
+          <p>Todos os elementos são zero.</p>
+          <table class="matriz">
+            <tr><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td></tr>
+          </table>
+        </article>
+
+        <article class="tipo-card">
+          <h3>Matriz diagonal</h3>
+          <p>Quadrada, com zeros fora da diagonal principal.</p>
+          <table class="matriz">
+            <tr><td class="diag">2</td><td>0</td></tr>
+            <tr><td>0</td><td class="diag">5</td></tr>
+          </table>
+        </article>
+
+        <article class="tipo-card">
+          <h3>Matriz identidade (I<sub>n</sub>)</h3>
+          <p>Diagonal principal toda com 1. É o "número 1" das matrizes.</p>
+          <table class="matriz">
+            <tr><td class="diag">1</td><td>0</td></tr>
+            <tr><td>0</td><td class="diag">1</td></tr>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ 6 · OPERAÇÕES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Operações básicas</h2>
+
+      <h3>6.1 · Soma e subtração (elemento por elemento)</h3>
+      <p>
+        Duas matrizes só podem ser somadas ou subtraídas se tiverem a
+        <strong>mesma ordem</strong>. A operação acontece
+        <strong>elemento por elemento</strong>:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A</span>
+        <table class="matriz">
+          <tr><td>2</td><td>0</td></tr>
+          <tr><td>1</td><td>-3</td></tr>
+        </table>
+        <span class="op-sinal">+</span>
+        <span class="mono rotulo">B</span>
+        <table class="matriz">
+          <tr><td>4</td><td>-1</td></tr>
+          <tr><td>0</td><td>5</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>6</td><td>-1</td></tr>
+          <tr><td>1</td><td>2</td></tr>
+        </table>
+      </div>
+
+      <div class="operacao">
+        <span class="mono rotulo">A</span>
+        <table class="matriz">
+          <tr><td>2</td><td>0</td></tr>
+          <tr><td>1</td><td>-3</td></tr>
+        </table>
+        <span class="op-sinal">−</span>
+        <span class="mono rotulo">B</span>
+        <table class="matriz">
+          <tr><td>4</td><td>-1</td></tr>
+          <tr><td>0</td><td>5</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>-2</td><td>1</td></tr>
+          <tr><td>1</td><td>-8</td></tr>
+        </table>
+      </div>
+
+      <p>
+        <strong>Propriedades da soma:</strong> comutativa (A + B = B + A),
+        associativa ((A + B) + C = A + (B + C)) e elemento neutro — a matriz nula
+        (A + 0 = A).
+      </p>
+
+      <h3>6.2 · Multiplicação por escalar</h3>
+      <p>
+        Um <strong>escalar</strong> é um número "comum". Multiplicar uma matriz por
+        um escalar <span class="mono">k</span> significa multiplicar
+        <strong>todos</strong> os elementos por <span class="mono">k</span>:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">3 · A =</span>
+        <table class="matriz">
+          <tr><td>3</td><td>6</td></tr>
+          <tr><td>-9</td><td>12</td></tr>
+        </table>
+        <span class="op-sinal">←</span>
+        <span class="mono rotulo">A =</span>
+        <table class="matriz">
+          <tr><td>1</td><td>2</td></tr>
+          <tr><td>-3</td><td>4</td></tr>
+        </table>
+      </div>
+
+      <!-- demonstração interativa (js/aula1.js) -->
+      <div class="demo" id="demo-escalar">
+        <p class="demo-titulo mono">🧪 laboratório: experimente o escalar k</p>
+        <div class="demo-controles">
+          <button class="btn-mini" id="btn-diminuir" aria-label="Diminuir k">−</button>
+          <span class="demo-k mono">k = <strong id="valor-k">2</strong></span>
+          <button class="btn-mini" id="btn-aumentar" aria-label="Aumentar k">+</button>
+        </div>
+        <div class="operacao">
+          <span class="mono rotulo" id="k-rotulo">2 · A =</span>
+          <table class="matriz" id="matriz-resultado">
+            <tr><td data-base="1">2</td><td data-base="2">4</td></tr>
+            <tr><td data-base="-3">-6</td><td data-base="4">8</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 7 · CONEXÃO COM FL ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Fechando o círculo: agregação federada</h2>
+      <p>
+        Dois clientes treinaram modelos minúsculos de 2 pesos cada. O servidor agrega
+        fazendo a <strong>média</strong> — ou seja, uma soma de vetores seguida de uma
+        multiplicação pelo escalar ½:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">w<sub>global</sub> = ½ · (w<sub>A</sub> + w<sub>B</sub>) = ½ ·</span>
+        <table class="matriz">
+          <tr><td>2</td><td>4</td></tr>
+        </table>
+        <span class="op-sinal">+ ½ ·</span>
+        <table class="matriz">
+          <tr><td>6</td><td>2</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>4</td><td>3</td></tr>
+        </table>
+      </div>
+
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Olha só:</strong> você acabou de executar um FedAvg à mão,
+        usando apenas as operações desta aula. Na aula 1.2 vem o ingrediente que
+        falta: multiplicação de matrizes.
+      </aside>
+    </section>
+
+    <!-- ══════════ 8 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">1. Posso somar uma matriz 2 × 3 com uma matriz 3 × 2?</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) Sim, o resultado é uma matriz 3 × 3.</button>
+            <button class="quiz-alt" data-letra="b">b) Não — soma exige matrizes de mesma ordem.</button>
+            <button class="quiz-alt" data-letra="c">c) Sim, mas apenas se forem quadradas.</button>
+          </div>
+          <p class="quiz-feedback">A soma é elemento por elemento; sem a mesma ordem, os elementos não "casam".</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="c">
+          <p class="quiz-enunciado">2. Um vetor coluna com 5 elementos tem ordem…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) 5 × 5</button>
+            <button class="quiz-alt" data-letra="b">b) 1 × 5</button>
+            <button class="quiz-alt" data-letra="c">c) 5 × 1</button>
+          </div>
+          <p class="quiz-feedback">Coluna = 1 coluna e 5 linhas → 5 × 1. (1 × 5 seria um vetor linha.)</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">3. Multiplicar a matriz A pelo escalar 4 significa…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) Multiplicar cada elemento de A por 4.</button>
+            <button class="quiz-alt" data-letra="b">b) Multiplicar apenas a diagonal principal por 4.</button>
+            <button class="quiz-alt" data-letra="c">c) Somar 4 a cada elemento de A.</button>
+          </div>
+          <p class="quiz-feedback">O escalar "espalha" pelo arranjo inteiro: k · A multiplica todos os elementos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 9 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">9</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>Matriz = arranjo retangular de ordem m × n; o elemento a<sub>ij</sub> vive na linha i, coluna j.</li>
+        <li>Vetor é matriz de uma dimensão só: linha (1 × n) ou coluna (m × 1).</li>
+        <li>Soma/subtração exigem mesma ordem e acontecem elemento por elemento.</li>
+        <li>Escalar multiplica todos os elementos — é o "volume" do vetor.</li>
+        <li>Agregação federada (FedAvg) = soma de vetores de pesos + escalar. Você já fez uma à mão.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 Mão no papel antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Crie duas matrizes 2 × 2 e calcule A + B e A − B.</li>
+          <li>Calcule 2A − B para as mesmas matrizes.</li>
+          <li>Escreva a matriz identidade I₃ sem consultar o material.</li>
+        </ol>
+        As respostas comentadas estão no exercício 1. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="../../index.html">← Início</a>
+      <a class="btn btn-fantasma" href="aula2.html">Próxima aula →</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ MODERNO ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.1 — Matrizes e Vetores</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* ══════════════════════════════════════════════
+   AULA 1.7 — Álgebra Linear com Python
+   (código, terminal e quiz estão no base.css)
+   ══════════════════════════════════════════════ */
+
+/* realce sutil nos códigos da lição: borda lateral azul Python */
+.bloco .code-block {
+  border-left: 4px solid var(--mod);
+}
+
+/* botão executar já rodado fica "apagado" */
+.term-ex.rodou .btn-run {
+  border-color: #2a3650;
+  color: #a9b4cc;
+  background: transparent;
+  cursor: default;
+}

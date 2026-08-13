@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════
+   AULA 1.4 — Autovalores e Autovetores
+   ══════════════════════════════════════════════ */
+
+/* ── cartão da definição (A·v = λ·v) ── */
+.formula {
+  margin: 20px 0;
+  padding: 20px 24px;
+  background: var(--tinta);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(24, 35, 56, .18);
+}
+.formula-titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--marca-texto);
+  margin-bottom: 10px;
+}
+.formula-eq {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #e8ecf6;
+}
+
+/* ── cards de aplicações ── */
+.aplic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.aplic-card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-top: 4px solid var(--mod);
+  border-radius: 6px;
+  padding: 20px;
+  transition: transform .25s, box-shadow .25s;
+}
+.aplic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(24, 35, 56, .09);
+}
+.aplic-icone { font-size: 1.6rem; }
+.aplic-card h3 { font-size: 1.05rem; margin: 10px 0 6px; }
+.aplic-card p { font-size: .87rem; color: var(--tinta-suave); }
+
+/* ── laboratório da iteração ── */
+.iter-info { display: grid; gap: 8px; }
+.razao {
+  background: #e7edfb;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.iter-alvo { font-size: 12px; color: var(--tinta-suave); }
+
+.iter-controles { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-texto {
+  font: 600 13px 'IBM Plex Mono', monospace;
+  padding: 10px 18px;
+  border: 2px solid var(--mod);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mod);
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-texto:hover { background: var(--mod); color: #fff; }
+.btn-texto:active { transform: scale(.95); }

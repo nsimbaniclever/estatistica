@@ -1,0 +1,503 @@
+/* ══════════════════════════════════════════════
+   BASE — identidade visual de todas as aulas
+   (cada aula carrega este arquivo + seu aulaX.css)
+   ══════════════════════════════════════════════ */
+
+:root {
+  --papel: #f7f6f1;
+  --grade: rgba(37, 87, 208, .06);
+  --tinta: #182338;
+  --tinta-suave: #4b5872;
+  --linha: #d9d5c8;
+  --marca-texto: #ffd43b;
+  --ok: #2f9e63;
+  --erro: #c8394d;
+  --m1: #2557d0;
+  --m2: #0d8a6a;
+  --m3: #d9700f;
+  --m4: #c8394d;
+  --m5: #6d47c9;
+}
+
+body[data-modulo="1"] { --mod: var(--m1); }
+body[data-modulo="2"] { --mod: var(--m2); }
+body[data-modulo="3"] { --mod: var(--m3); }
+body[data-modulo="4"] { --mod: var(--m4); }
+body[data-modulo="5"] { --mod: var(--m5); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--tinta);
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 28px 28px;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* ══════════════════════════════════════════════
+   BARRA FIXA AMARELA: início + menu de aulas
+   ══════════════════════════════════════════════ */
+.barra-lugar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6vw;
+  background: var(--tinta);
+  border-bottom: 2px solid var(--marca-texto);
+  box-shadow: 0 4px 14px rgba(24, 35, 56, .14);
+}
+
+.volta {
+  color: var(--marca-texto);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .25s, color .25s, transform .25s;
+}
+.volta:hover {
+  background: var(--marca-texto);
+  color: var(--tinta);
+  transform: translateX(-3px);
+}
+
+/* menu de aulas à direita */
+.menu-aulas {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.menu-aulas::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge, Opera */
+  width: 0;
+  height: 0;
+}
+.menu-aulas::-webkit-scrollbar { display: none; }
+
+.aula-link {
+  font: 600 12px 'IBM Plex Mono', monospace;
+  color: var(--marca-texto);
+  text-decoration: none;
+  padding: 6px 13px;
+  border: 1px solid rgba(24, 35, 56, .3);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .25s, color .25s, transform .25s;
+}
+.aula-link:hover {
+  background: var(--marca-texto);
+  color: var(--tinta);
+  transform: translateY(-2px);
+}
+.aula-link.ativa {
+  background: var(--marca-texto);
+  color: var(--tinta);
+  border-color: var(--marca-texto);
+}
+
+/* ── cabeçalho da lição ── */
+.licao-cabeca { padding: 54px 6vw 30px; max-width: 900px; }
+.tab {
+  display: inline-block;
+  background: var(--mod);
+  color: #fff;
+  font: 600 11px 'IBM Plex Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  transform: skewX(-8deg);
+  margin-bottom: 16px;
+}
+.licao-cabeca h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -.02em; }
+.licao-resumo { margin-top: 12px; max-width: 62ch; color: var(--tinta-suave); font-size: 1.05rem; }
+.licao-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; list-style: none; }
+.licao-meta li {
+  font-size: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* ── conteúdo ── */
+.conteudo { max-width: 900px; margin: 0 auto; padding: 20px 6vw 70px; }
+
+.bloco { margin-bottom: 58px; }
+.bloco h2 { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; margin-bottom: 16px; }
+.bloco h3 { margin: 26px 0 10px; font-size: 1.12rem; }
+.bloco p { margin-bottom: 12px; }
+.bloco-num {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--mod);
+  color: #fff;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* ── caixas ── */
+.caixa {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-size: .95rem;
+}
+.caixa-dica { background: #fff6cf; border-left: 4px solid #f2c511; }
+.caixa-fl   { background: #e7edfb; border-left: 4px solid var(--m1); }
+
+/* ── botões ── */
+.btn {
+  display: inline-block;
+  font: 600 14px 'IBM Plex Sans', sans-serif;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 8px;
+  transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primario { background: var(--mod); color: #fff; }
+.btn-primario:hover { box-shadow: 0 10px 22px rgba(24, 35, 56, .18); }
+.btn-fantasma { background: #fff; color: var(--tinta); border: 1px solid var(--linha); }
+.btn-fantasma:hover { border-color: var(--mod); color: var(--mod); }
+
+/* ── navegação da lição ── */
+.licao-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 60px;
+  padding-top: 28px;
+  border-top: 2px solid var(--mod);
+}
+
+/* ══════════════════════════════════════════════
+   RODAPÉ MODERNO (dark)
+   ══════════════════════════════════════════════ */
+.rodape {
+  margin-top: 40px;
+  background: var(--tinta);
+  color: #e8ecf6;
+}
+.rodape-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 36px 6vw;
+}
+.rodape-marca { display: flex; align-items: center; gap: 14px; }
+.rodape-logo {
+  display: grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  font-size: 18px;
+  border-radius: 10px;
+  transform: rotate(-6deg);
+  transition: transform .3s;
+}
+.rodape-marca:hover .rodape-logo { transform: rotate(6deg) scale(1.08); }
+.rodape-titulo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+.rodape-sub { font-size: .82rem; color: #a9b4cc; }
+
+.rodape-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.rodape-nav a {
+  font: 600 12px 'IBM Plex Mono', monospace;
+  color: #e8ecf6;
+  text-decoration: none;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  transition: background .25s, color .25s, transform .25s, border-color .25s;
+}
+.rodape-nav a:hover {
+  background: var(--marca-texto);
+  border-color: var(--marca-texto);
+  color: var(--tinta);
+  transform: translateY(-3px);
+}
+
+.rodape-base {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 6vw;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12px;
+  color: #a9b4cc;
+}
+
+/* ── revelar ao rolar ── */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  .barra-lugar { flex-wrap: nowrap; }
+  .licao-nav { flex-direction: column; }
+  .licao-nav .btn { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ══════════════════════════════════════════════
+   COMPONENTES COMPARTILHADOS DAS AULAS
+   ══════════════════════════════════════════════ */
+
+/* ── matrizes com colchetes ── */
+.matriz {
+  position: relative;
+  border-collapse: collapse;
+  margin: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .95rem;
+}
+.matriz::before,
+.matriz::after {
+  content: "";
+  position: absolute;
+  top: -2px; bottom: -2px;
+  width: 7px;
+  border: 2px solid var(--tinta);
+}
+.matriz::before { left: -4px; border-right: none; }
+.matriz::after  { right: -4px; border-left: none; }
+.matriz td { padding: 5px 12px; text-align: center; }
+.matriz td.diag { color: var(--mod); font-weight: 600; }
+
+/* ── linha de operação (A + B = C) ── */
+.operacao { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.rotulo { font-weight: 600; }
+.op-sinal {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--mod);
+  padding: 0 4px;
+}
+
+/* ── quiz ── */
+.quiz-pergunta {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+  transition: border-color .3s;
+}
+.quiz-pergunta.acertou { border-color: var(--ok); }
+.quiz-pergunta.errou   { border-color: var(--erro); }
+.quiz-enunciado { font-weight: 600; margin-bottom: 12px; }
+.quiz-alternativas { display: grid; gap: 8px; }
+.quiz-alt {
+  text-align: left;
+  font: 400 .92rem 'IBM Plex Sans', sans-serif;
+  padding: 11px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--papel);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.quiz-alt:hover { border-color: var(--mod); transform: translateX(4px); }
+.quiz-pergunta.respondida .quiz-alt { cursor: default; }
+.quiz-pergunta.respondida .quiz-alt:hover { transform: none; border-color: var(--linha); }
+.quiz-alt.certa  { background: #e3f4ea; border-color: var(--ok); color: #14603c; font-weight: 600; }
+.quiz-alt.errada { background: #fbe7ea; border-color: var(--erro); color: #8f2434; }
+.quiz-feedback { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: .9rem; }
+.quiz-pergunta.respondida .quiz-feedback { display: block; }
+.quiz-pergunta.acertou .quiz-feedback { background: #e3f4ea; }
+.quiz-pergunta.errou   .quiz-feedback { background: #fbe7ea; }
+
+/* ── ideias-chave e mão no papel ── */
+.chave-ideias { margin: 14px 0 0 4px; list-style: none; }
+.chave-ideias li {
+  position: relative;
+  padding: 8px 0 8px 34px;
+  border-bottom: 1px dashed var(--linha);
+}
+.chave-ideias li::before {
+  content: "✓";
+  position: absolute;
+  left: 0; top: 8px;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--mod);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lista-mao { margin: 10px 0 0 20px; }
+.lista-mao li { margin: 4px 0; }
+
+/* ── conta passo a passo (compartilhada) ── */
+.conta {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--mod);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-size: .92rem;
+  line-height: 2;
+  overflow-x: auto;
+}
+.conta strong { color: var(--mod); }
+
+/* ── laboratório com inputs (compartilhado) ── */
+.lab-calc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 26px;
+  background: #fff;
+  border: 2px dashed var(--mod);
+  border-radius: 8px;
+}
+.calc-grupo { display: flex; align-items: center; gap: 10px; }
+.colchetes { position: relative; margin: 0 8px; }
+.colchetes::before,
+.colchetes::after {
+  content: "";
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 7px;
+  border: 2px solid var(--tinta);
+}
+.colchetes::before { left: -6px; border-right: none; }
+.colchetes::after  { right: -6px; border-left: none; }
+.matriz-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: 8px;
+  padding: 4px 6px;
+}
+.num-input {
+  width: 62px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: .95rem;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  transition: border-color .2s, box-shadow .2s;
+}
+.num-input:focus {
+  outline: none;
+  border-color: var(--mod);
+  box-shadow: 0 0 0 3px rgba(37, 87, 208, .15);
+}
+/* ── botão redondo de laboratório (compartilhado) ── */
+.btn-mini {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--mod);
+  background: #fff;
+  color: var(--mod);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-mini:hover { background: var(--mod); color: #fff; }
+.btn-mini:active { transform: scale(.92); }
+
+/* ══════════════════════════════════════════════
+   CÓDIGO E TERMINAL (compartilhado)
+   ══════════════════════════════════════════════ */
+.code-block {
+  background: #101828;
+  color: #e8ecf6;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  font: 400 .88rem/1.75 'IBM Plex Mono', monospace;
+  overflow-x: auto;
+}
+.code-com { color: #7ee2a8; }
+.code-kw  { color: #82aaff; }
+.code-num { color: #f7c873; }
+
+.terminal {
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #2a3650;
+  box-shadow: 0 14px 30px rgba(16, 24, 40, .25);
+}
+.terminal-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1b2436;
+  padding: 10px 14px;
+}
+.t-dot { width: 11px; height: 11px; border-radius: 50%; }
+.d1 { background: #ff5f57; }
+.d2 { background: #febc2e; }
+.d3 { background: #28c840; }
+.t-nome { margin-left: 8px; font-size: 12px; color: #a9b4cc; }
+
+.terminal-corpo { background: #101828; padding: 18px; display: grid; gap: 18px; }
+.term-ex { display: grid; gap: 8px; }
+.term-ex .code-block { margin: 0; }
+
+.btn-run {
+  justify-self: start;
+  font: 600 12px 'IBM Plex Mono', monospace;
+  padding: 7px 16px;
+  border: 1px solid #28c840;
+  border-radius: 999px;
+  background: transparent;
+  color: #28c840;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-run:hover { background: #28c840; color: #101828; }
+.btn-run:active { transform: scale(.95); }
+
+.code-out {
+  display: none;
+  background: #0b1220;
+  border-left: 3px solid #28c840;
+  color: #7ee2a8;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font: 400 .88rem/1.6 'IBM Plex Mono', monospace;
+  overflow-x: auto;
+}
+.term-ex.rodou .code-out { display: block; animation: aparecer .35s ease; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+/* realce lateral nos códigos dentro de seções */
+.bloco .code-block { border-left: 4px solid var(--mod); }

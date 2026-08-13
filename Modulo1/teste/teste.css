@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════════
+   TESTE FINAL DO MÓDULO 1
+   ══════════════════════════════════════════════ */
+
+.hidden { display: none; }
+
+/* ── cartão de introdução ── */
+.intro {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-top: 5px solid var(--mod);
+  border-radius: 10px;
+  padding: 32px;
+  box-shadow: 0 12px 28px rgba(24, 35, 56, .08);
+}
+.intro h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.intro-regras { margin: 0 0 18px 20px; display: grid; gap: 8px; }
+.intro-regras li { font-size: .95rem; }
+.intro-recorde {
+  margin-bottom: 20px;
+  font-size: .85rem;
+  color: var(--tinta-suave);
+}
+#btn-iniciar { font-size: 16px; padding: 15px 32px; }
+
+/* ── topo do teste: progresso ── */
+.teste-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  position: sticky;
+  top: 64px;
+  z-index: 15;
+}
+#prog-teste { display: inline-flex; gap: 3px; }
+#prog-teste .seg {
+  width: 10px; height: 15px;
+  border-radius: 2px;
+  background: #e6e3d6;
+  transition: background .3s;
+}
+#prog-teste .seg.on { background: var(--mod); }
+#contagem { font-size: 12px; color: var(--tinta-suave); }
+
+/* ── chip de aula em cada pergunta ── */
+.quiz-tag {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  background: var(--tinta);
+  color: var(--marca-texto);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+/* ── alternativa selecionada (antes de entregar) ── */
+.quiz-alt.selecionada {
+  border-color: var(--mod);
+  background: #e7edfb;
+  font-weight: 600;
+  transform: translateX(6px);
+}
+
+/* ── aviso de perguntas sem resposta ── */
+.aviso {
+  display: none;
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: #fbe7ea;
+  border-left: 4px solid var(--erro);
+  border-radius: 4px;
+  color: #8f2434;
+  font-weight: 600;
+}
+.aviso.visivel { display: block; animation: piscar .4s ease; }
+@keyframes piscar {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.btn-entregar { margin-top: 22px; font-size: 15px; padding: 15px 30px; }
+
+/* ── resultado ── */
+.resultado {
+  margin-top: 30px;
+  padding: 36px;
+  border-radius: 12px;
+  border: 2px solid var(--linha);
+  background: #fff;
+  text-align: center;
+}
+.resultado.aprovado { border-color: var(--ok); background: #f2faf6; }
+.resultado.reprovado { border-color: var(--erro); background: #fdf4f6; }
+
+.resultado h2 { font-size: 1.7rem; margin-bottom: 8px; }
+.res-nota { font-size: 3rem; font-weight: 600; margin: 10px 0; }
+.resultado.aprovado .res-nota { color: var(--ok); }
+.resultado.reprovado .res-nota { color: var(--erro); }
+.res-texto { color: var(--tinta-suave); max-width: 56ch; margin: 0 auto 24px; }
+
+.res-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-verde {
+  background: var(--ok);
+  color: #fff;
+  font-weight: 700;
+}
+.btn-verde:hover { box-shadow: 0 10px 22px rgba(47, 158, 99, .35); }

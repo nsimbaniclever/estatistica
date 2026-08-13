@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.4 — Autovalores e Autovetores | Módulo 1</title>
+  <meta name="description" content="Autovalores e autovetores: conceito, cálculo e aplicações (PCA, estabilidade de sistemas).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula4.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula4.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link ativa" href="aula4.html" aria-current="page">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Autovalores e Autovetores</h1>
+    <p class="licao-resumo">
+      As direções que uma transformação não gira, os fatores que ela estica —
+      e por que PCA e estabilidade de sistemas vivem disso.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.4 de 8</li>
+      <li>🧰 papel / quadro</li>
+      <li>⏱ ±55 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Entender o que faz um vetor ser <strong>autovetor</strong> (a transformação
+        não o gira, só estica) e o que o <strong>autovalor</strong> mede; calcular os
+        dois em matrizes 2 × 2 pelo polinômio característico; e reconhecer as duas
+        aplicações que mais aparecem na tese: <strong>PCA</strong> e
+        <strong>estabilidade de sistemas iterativos</strong>.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE IMPORTA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que isso importa para a sua tese?</h2>
+      <p>
+        O <strong>PCA</strong> (que você usará na análise exploratória do Módulo 2) é
+        literalmente "autovetores da matriz de covariância": as direções de maior
+        variância dos dados. E a pergunta "esse treinamento converge?" é respondida
+        olhando autovalores: se eles passam de 1 em módulo, o sistema
+        <strong>explode</strong>; se ficam abaixo, <strong>converge</strong>.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> a velocidade de convergência do FedAvg e
+        de variantes adaptativas é analisada pelo <em>raio espectral</em> — o maior
+        |autovalor| da matriz que governa a iteração. Esta aula é o vocabulário disso.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · A IDEIA CENTRAL ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> A ideia: direções que não giram</h2>
+      <p>
+        Aplique uma matriz num vetor qualquer e ela normalmente o
+        <strong>gira e estica</strong>. Mas existem direções especiais em que ela só
+        estica (ou encolhe, ou inverte). Essas são os <strong>autovetores</strong>, e o
+        fator de estica é o <strong>autovalor</strong>:
+      </p>
+
+      <div class="formula">
+        <p class="formula-titulo mono">definição</p>
+        <p class="formula-eq mono">A·v = λ·v&nbsp;&nbsp;&nbsp;(v ≠ 0)</p>
+      </div>
+
+      <p>Veja acontecer com A = [[2, 1], [1, 2]]:</p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A·</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>1</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>3</td></tr>
+          <tr><td>3</td></tr>
+        </table>
+        <span class="op-sinal">= 3 ·</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>1</td></tr>
+        </table>
+      </div>
+
+      <div class="operacao">
+        <span class="mono rotulo">A·</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>-1</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>-1</td></tr>
+        </table>
+        <span class="op-sinal">= 1 ·</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>-1</td></tr>
+        </table>
+      </div>
+
+      <p>
+        [1, 1] é autovetor com autovalor <strong>3</strong>; [1, −1] é autovetor com
+        autovalor <strong>1</strong>. Já o vetor [1, 0] vira [2, 1] — girou. Não é autovetor.
+      </p>
+    </section>
+
+    <!-- ══════════ 4 · COMO CALCULAR ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> Como calcular: o polinômio característico</h2>
+      <p>
+        Reescreva <span class="mono">A·v = λ·v</span> como
+        <span class="mono">(A − λI)·v = 0</span>. Para ter solução não nula, a matriz
+        <span class="mono">A − λI</span> precisa ser <strong>singular</strong>
+        (aula 1.3!): <span class="mono">det(A − λI) = 0</span>. Em 2 × 2 isso vira uma
+        equação do 2º grau:
+      </p>
+
+      <div class="conta mono">
+        λ² − (traço de A)·λ + det(A) = 0<br>
+        para A = [[2, 1], [1, 2]]: traço = 4, det = 3<br>
+        λ² − 4λ + 3 = 0 → <strong>λ = 3</strong> e <strong>λ = 1</strong>
+      </div>
+
+      <p>
+        Cada autovalor volta em <span class="mono">(A − λI)·v = 0</span> para revelar
+        seu autovetor:
+      </p>
+
+      <div class="conta mono">
+        λ = 3: (A − 3I) = [[−1, 1], [1, −1]] → −x + y = 0 → v = [1, 1]<br>
+        λ = 1: (A − I)&nbsp;&nbsp; = [[1, 1], [1, 1]]&nbsp;&nbsp; → x + y = 0&nbsp;&nbsp; → v = [1, −1]
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ No papel:</strong> autovetor nunca é único — qualquer múltiplo
+        (2·v, −5·v…) também é. O que importa é a <strong>direção</strong>, não o tamanho.
+      </aside>
+    </section>
+
+    <!-- ══════════ 5 · APLICAÇÕES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> Três aplicações que você vai usar</h2>
+
+      <div class="aplic-grid">
+        <article class="aplic-card">
+          <span class="aplic-icone" aria-hidden="true">📉</span>
+          <h3>PCA</h3>
+          <p>
+            Autovetores da covariância = direções principais dos dados; autovalores =
+            quanta variância cada direção carrega. Reduzir dimensão = ficar com os
+            maiores autovalores.
+          </p>
+        </article>
+
+        <article class="aplic-card">
+          <span class="aplic-icone" aria-hidden="true">🎚️</span>
+          <h3>Estabilidade</h3>
+          <p>
+            Em iterações x<sub>k+1</sub> = A·x<sub>k</sub>: todo |λ| &lt; 1 → converge
+            (estável); algum |λ| &gt; 1 → explode. É assim que se analisa gradiente
+            descendente e FedAvg.
+          </p>
+        </article>
+
+        <article class="aplic-card">
+          <span class="aplic-icone" aria-hidden="true">🌐</span>
+          <h3>PageRank</h3>
+          <p>
+            O ranking do Google é um autovetor (λ = 1) da matriz de links da web.
+            Curiosidade que também ensina: a direção importa mais que o tamanho.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ 6 · LABORATÓRIO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Laboratório: a iteração acha o autovetor</h2>
+      <p>
+        A matriz abaixo tem <span class="mono">λ₁ = 1</span> (autovetor [3, 2]) e
+        <span class="mono">λ₂ = 0.5</span>. Clique em <strong>iterar</strong> e veja a
+        direção do vetor ser "puxada" para o autovetor dominante:
+      </p>
+
+      <div class="lab-calc" id="lab-iter">
+        <div class="iter-info">
+          <div class="operacao">
+            <span class="mono rotulo">x<sub id="iter-k">0</sub> =</span>
+            <table class="matriz">
+              <tr><td id="vx">1.000</td></tr>
+              <tr><td id="vy">0.000</td></tr>
+            </table>
+            <span class="mono razao" id="razao">x/y = ∞</span>
+          </div>
+          <p class="iter-alvo mono">alvo: x/y = 3/2 = 1.500 (direção do autovetor [3, 2])</p>
+        </div>
+
+        <div class="iter-controles">
+          <button class="btn-texto" id="btn-iterar">iterar ×1 →</button>
+          <button class="btn-texto" id="btn-reset">↺ reset</button>
+        </div>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>🧪 Repare:</strong> a cada iteração a razão x/y se aproxima de 1.5 —
+        a componente na direção λ = 1 sobrevive; a de λ = 0.5 encolhe pela metade a
+        cada passo. Esse é o <em>power method</em>, algoritmo real de autovalores.
+      </aside>
+    </section>
+
+    <!-- ══════════ 7 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">1. Se A·v = 5·v com v ≠ 0, então…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) v é autovalor e 5 é autovetor.</button>
+            <button class="quiz-alt" data-letra="b">b) v é autovetor com autovalor 5.</button>
+            <button class="quiz-alt" data-letra="c">c) A é singular.</button>
+          </div>
+          <p class="quiz-feedback">O vetor é a direção (autovetor); o número que estica é o autovalor.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">2. Qual destes é autovetor de A = [[2, 1], [1, 2]]?</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) [1, 0]</button>
+            <button class="quiz-alt" data-letra="b">b) [1, 1]</button>
+            <button class="quiz-alt" data-letra="c">c) [1, 2]</button>
+          </div>
+          <p class="quiz-feedback">A·[1, 1] = [3, 3] = 3·[1, 1] → mesma direção. [1, 0] vira [2, 1]: girou.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">3. Numa iteração x<sub>k+1</sub> = A·x<sub>k</sub>, se todo |λ| &lt; 1…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x<sub>k</sub> → 0: sistema estável.</button>
+            <button class="quiz-alt" data-letra="b">b) x<sub>k</sub> explode: sistema instável.</button>
+            <button class="quiz-alt" data-letra="c">c) x<sub>k</sub> gira para sempre.</button>
+          </div>
+          <p class="quiz-feedback">Todas as direções encolhem a cada passo → tudo decai para zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>A·v = λ·v: autovetor não gira, só estica; λ mede o quanto.</li>
+        <li>det(A − λI) = 0 → polinômio característico; em 2 × 2: λ² − traço·λ + det = 0.</li>
+        <li>Autovetor é direção: qualquer múltiplo dele também serve.</li>
+        <li>PCA = autovetores da covariância; estabilidade = tamanho dos |λ|.</li>
+        <li>Power method: iterar A·x revela o autovetor do maior |λ|.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 Mão no papel antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Ache autovalores e autovetores de [[3, 1], [1, 3]].</li>
+          <li>Verifique à mão que [1, −1] tem λ = 1 em A = [[2, 1], [1, 2]].</li>
+          <li>Para A = [[2, 0], [0, 0.5]], descreva o que a iteração faz com [1, 1].</li>
+        </ol>
+        As respostas comentadas estão no exercício 4. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula3.html">← AAula anterior</a>
+      <a class="btn btn-fantasma" href="aula5.html">Próxima aula →</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.4 — Autovalores e Autovetores</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

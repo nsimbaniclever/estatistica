@@ -1,0 +1,88 @@
+/* ══════════════════════════════════════════════
+   AULA 1.2 — Multiplicação de Matrizes
+   (matrizes, quiz e ideias-chave estão no base.css)
+   ══════════════════════════════════════════════ */
+
+/* ── conta passo a passo ── */
+.conta {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--mod);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-size: .92rem;
+  line-height: 2;
+  overflow-x: auto;
+}
+.conta strong { color: var(--mod); }
+
+/* ── chip de dimensões ── */
+.dim {
+  display: inline-block;
+  background: var(--tinta);
+  color: var(--marca-texto);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: .9rem;
+  margin: 8px 0;
+}
+
+.nota-origem { font-size: 12px; color: var(--tinta-suave); margin-top: 6px; }
+
+/* ── laboratório: calculadora 2×2 ── */
+.lab-calc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 26px;
+  background: #fff;
+  border: 2px dashed var(--mod);
+  border-radius: 8px;
+}
+.calc-grupo { display: flex; align-items: center; gap: 10px; }
+
+.colchetes { position: relative; margin: 0 8px; }
+.colchetes::before,
+.colchetes::after {
+  content: "";
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 7px;
+  border: 2px solid var(--tinta);
+}
+.colchetes::before { left: -6px; border-right: none; }
+.colchetes::after  { right: -6px; border-left: none; }
+
+.matriz-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: 8px;
+  padding: 4px 6px;
+}
+
+.num-input {
+  width: 62px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: .95rem;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  transition: border-color .2s, box-shadow .2s;
+}
+.num-input:focus {
+  outline: none;
+  border-color: var(--mod);
+  box-shadow: 0 0 0 3px rgba(37, 87, 208, .15);
+}
+
+#matriz-produto td {
+  background: #e7edfb;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background .3s;
+}

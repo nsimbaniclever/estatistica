@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.3 — Sistemas Lineares e Inversão de Matrizes | Módulo 1</title>
+  <meta name="description" content="Resolução de sistemas lineares, matriz inversa e quando ela existe.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula3.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula3.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link ativa" href="aula3.html" aria-current="page">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Sistemas Lineares e Inversão de Matrizes</h1>
+    <p class="licao-resumo">
+      Como escrever um sistema na forma <span class="mono">Ax = b</span>, resolvê-lo
+      por eliminação, e calcular a inversa de uma matriz — quando ela existe.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.3 de 8</li>
+      <li>🧰 papel / quadro</li>
+      <li>⏱ ±50 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Traduzir sistemas lineares para a linguagem de matrizes
+        (<span class="mono">Ax = b</span>), resolver sistemas por
+        <strong>eliminação</strong>, entender a <strong>matriz inversa</strong>,
+        saber <strong>quando ela existe</strong> e calculá-la em matrizes 2 × 2.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE IMPORTA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que isso importa para a sua tese?</h2>
+      <p>
+        O <strong>Projeto 1</strong> (recomendação por mínimos quadrados) termina
+        exatamente aqui: minimizar o erro quadrático leva às
+        <strong>equações normais</strong> <span class="mono">AA·x = Ab</span>,
+        cuja solução é <span class="mono">x = (AᵀA)¹·Aᵀb</span>. Se a inversa não
+        existir, o NumPy reclama — e você vai saber exatamente o porquê.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> "a inversa existe?" é a pergunta que
+        separa um problema bem posto de um problema mal posto. Em dados esparsos
+        (clientes com poucos exemplos), matrizes singulares aparecem o tempo todo.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · DO SISTEMA À MATRIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> Todo sistema linear cabe em Ax = b</h2>
+      <p>Veja o sistema:</p>
+
+      <div class="sistema mono">
+        <p class="eq">2x + y = 5</p>
+        <p class="eq">x − 3y = −1</p>
+      </div>
+
+      <p>
+        Coeficientes viram a matriz <strong>A</strong>, incógnitas viram o vetor
+        <strong>x</strong>, resultados viram o vetor <strong>b</strong>:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A =</span>
+        <table class="matriz">
+          <tr><td>2</td><td>1</td></tr>
+          <tr><td>1</td><td>-3</td></tr>
+        </table>
+        <span class="mono rotulo">x =</span>
+        <table class="matriz">
+          <tr><td>x</td></tr>
+          <tr><td>y</td></tr>
+        </table>
+        <span class="mono rotulo">b =</span>
+        <table class="matriz">
+          <tr><td>5</td></tr>
+          <tr><td>-1</td></tr>
+        </table>
+      </div>
+
+      <p>
+        Multiplicando <span class="mono">A·x</span> pela regra da aula 1.2, você
+        recupera as duas equações originais. O sistema inteiro virou
+        <strong>uma equação só</strong>.
+      </p>
+    </section>
+
+    <!-- ══════════ 4 · RESOLVENDO POR ELIMINAÇÃO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> Resolvendo por eliminação</h2>
+      <p>
+        A ideia: combinar as equações para <strong>eliminar uma incógnita</strong>.
+        Multiplique a 1ª por 3 e some à 2ª — o <span class="mono">y</span> desaparece:
+      </p>
+
+      <div class="conta mono">
+        (1ª) × 3 → 6x + 3y = 15<br>
+        (2ª)&nbsp;&nbsp;&nbsp;&nbsp; → x − 3y = −1<br>
+        somando → 7x = 14 → <strong>x = 2</strong><br>
+        voltando na 1ª → 2(2) + y = 5 → <strong>y = 1</strong>
+      </div>
+
+      <p>
+        Prova real: 2(2) + 1 = 5 ✓ e 2 − 3(1) = −1 ✓. Geometricamente, a solução é o
+        <strong>ponto onde as duas retas se cruzam</strong>: (2, 1).
+      </p>
+    </section>
+
+    <!-- ══════════ 5 · A MATRIZ INVERSA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> A matriz inversa</h2>
+      <p>
+        A inversa de <span class="mono">A</span>, escrita
+        <span class="mono">A⁻¹</span>, é a matriz que "desfaz" o que A faz:
+        <span class="mono">A·A⁻¹ = A⁻¹·A = I</span>. Para 2 × 2 existe uma fórmula
+        direta — e ela depende do <strong>determinante</strong>
+        <span class="mono">det(A) = ad − bc</span>:
+      </p>
+
+      <div class="formula">
+        <p class="formula-titulo mono">fórmula da inversa 2 × 2</p>
+        <div class="operacao">
+          <span class="mono rotulo">A⁻¹ = 1/(ad − bc) ·</span>
+          <table class="matriz">
+            <tr><td>d</td><td>−b</td></tr>
+            <tr><td>−c</td><td>a</td></tr>
+          </table>
+          <span class="mono rotulo">para A =</span>
+          <table class="matriz">
+            <tr><td>a</td><td>b</td></tr>
+            <tr><td>c</td><td>d</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <p>Exemplo com números bonitos:</p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A =</span>
+        <table class="matriz">
+          <tr><td>2</td><td>1</td></tr>
+          <tr><td>5</td><td>3</td></tr>
+        </table>
+        <span class="op-sinal">→</span>
+        <span class="mono rotulo">det = 2·3 − 1·5 = 1 → A⁻¹ =</span>
+        <table class="matriz">
+          <tr><td>3</td><td>-1</td></tr>
+          <tr><td>-5</td><td>2</td></tr>
+        </table>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ Confira:</strong> multiplique A·A⁻¹ pela regra da aula 1.2 e veja a
+        identidade I aparecer. Fazer essa verificação à mão uma vez na vida cura
+        qualquer decoreba.
+      </aside>
+    </section>
+
+    <!-- ══════════ 6 · RESOLVER COM A INVERSA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Resolver o sistema = aplicar a inversa</h2>
+      <p>
+        Se <span class="mono">Ax = b</span> e a inversa existe, basta aplicar
+        <span class="mono">A⁻¹</span> dos dois lados:
+        <span class="mono">x = A⁻¹·b</span>. Com o A acima e b = [4, 7]:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">x = A⁻¹·b =</span>
+        <table class="matriz">
+          <tr><td>3</td><td>-1</td></tr>
+          <tr><td>-5</td><td>2</td></tr>
+        </table>
+        <span class="op-sinal">×</span>
+        <table class="matriz">
+          <tr><td>4</td></tr>
+          <tr><td>7</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>5</td></tr>
+          <tr><td>-6</td></tr>
+        </table>
+      </div>
+
+      <p>
+        É assim que o NumPy resolve <span class="mono">np.linalg.solve(A, b)</span>
+        por baixo dos panos (com métodos numericamente mais espertos, mas a ideia é essa).
+      </p>
+    </section>
+
+    <!-- ══════════ 7 · QUANDO NÃO EXISTE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Quando a inversa NÃO existe</h2>
+      <p>
+        Se <span class="mono">det(A) = 0</span>, a matriz é <strong>singular</strong>:
+        não tem inversa. Geometricamente, as equações viram retas
+        <strong>paralelas</strong> (nenhuma solução) ou <strong>coincidentes</strong>
+        (infinitas soluções):
+      </p>
+
+      <div class="sistema mono">
+        <p class="eq">x + y = 2</p>
+        <p class="eq">2x + 2y = 5</p>
+      </div>
+
+      <p>
+        Aqui A = [[1, 1], [2, 2]] e det = 1·2 − 1·2 = <strong>0</strong>. A 2ª equação
+        é a 1ª multiplicada por 2 no lado esquerdo, mas com resultado diferente no
+        direito — contradição pura. Nenhuma reta se cruza.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Leve para o Projeto 1:</strong> se a matriz de utilidade tiver
+        padrão demais (usuários que avaliam sempre igual), AᵀA fica quase singular
+        e os pesos "explodem". Reconhecer det ≈ 0 salva diagnósticos.
+      </aside>
+    </section>
+
+    <!-- ══════════ 8 · LABORATÓRIO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Laboratório: determinante e inversa ao vivo</h2>
+      <p>Edite A e veja o determinante e a inversa se recalcularem:</p>
+
+      <div class="lab-calc" id="lab-inversa">
+        <div class="calc-grupo">
+          <span class="mono rotulo">A</span>
+          <div class="colchetes matriz-inputs">
+            <input class="num-input mono" id="val-a" type="number" value="2" aria-label="elemento a">
+            <input class="num-input mono" id="val-b" type="number" value="1" aria-label="elemento b">
+            <input class="num-input mono" id="val-c" type="number" value="5" aria-label="elemento c">
+            <input class="num-input mono" id="val-d" type="number" value="3" aria-label="elemento d">
+          </div>
+        </div>
+
+        <div class="lab-info">
+          <p class="lab-det mono">det(A) = <strong id="valor-det">1</strong></p>
+
+          <div class="operacao">
+            <span class="mono rotulo">A⁻¹ =</span>
+            <table class="matriz" id="matriz-inversa">
+              <tr><td id="i11">3</td><td id="i12">-1</td></tr>
+              <tr><td id="i21">-5</td><td id="i22">2</td></tr>
+            </table>
+          </div>
+
+          <p class="aviso-singular">⚠️ det = 0 → matriz singular: a inversa NÃO existe.</p>
+        </div>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>🧪 Experimente:</strong> digite A = [[1, 1], [2, 2]] e veja o aviso de
+        matriz singular aparecer. Depois tente [[3, 1], [2, 1]].
+      </aside>
+    </section>
+
+    <!-- ══════════ 9 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">9</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">1. A = [[1, 2], [3, 6]]. Sobre A⁻¹:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) Existe, pois A é quadrada.</button>
+            <button class="quiz-alt" data-letra="b">b) Não existe, pois det(A) = 0.</button>
+            <button class="quiz-alt" data-letra="c">c) Existe e vale [[6, 2], [3, 1]].</button>
+          </div>
+          <p class="quiz-feedback">det = 1·6 − 2·3 = 0 → singular. Ser quadrada é necessário, mas não suficiente.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">2. Se A é invertível, a solução de Ax = b é:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x = A⁻¹·b</button>
+            <button class="quiz-alt" data-letra="b">b) x = b·A</button>
+            <button class="quiz-alt" data-letra="c">c) x = b − A</button>
+          </div>
+          <p class="quiz-feedback">Aplicando A⁻¹ dos dois lados: A⁻¹·A·x = A⁻¹·b → I·x = A⁻¹·b → x = A⁻¹·b.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="c">
+          <p class="quiz-enunciado">3. det de [[2, 1], [5, 3]] = ?</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) −1</button>
+            <button class="quiz-alt" data-letra="b">b) 0</button>
+            <button class="quiz-alt" data-letra="c">c) 1</button>
+          </div>
+          <p class="quiz-feedback">ad − bc = 2·3 − 1·5 = 6 − 5 = 1. Por isso a inversa saiu inteirinha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 10 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">10</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>Sistema linear = uma equação matricial: Ax = b.</li>
+        <li>Eliminação combina equações até sobrar uma incógnita por vez.</li>
+        <li>A⁻¹ "desfaz" A: A·A⁻¹ = I; em 2 × 2, a fórmula usa det = ad − bc.</li>
+        <li>det = 0 → singular → sem inversa → retas paralelas ou coincidentes.</li>
+        <li>Mínimos quadrados (Projeto 1) termina em x = (AᵀA)⁻¹·Aᵀb.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 Mão no papel antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Resolva por eliminação: 3x + 2y = 7 e x − y = 4.</li>
+          <li>Calcule a inversa de [[3, 1], [2, 1]] e verifique A·A⁻¹ = I.</li>
+          <li>Explique com retas por que x + y = 2 e 2x + 2y = 5 não tem solução.</li>
+        </ol>
+        As respostas comentadas estão no exercício 3. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula2.html">← Aula anterior</a>
+      <a class="btn btn-fantasma" href="aula4.html">Próxima aula →</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.3 — Sistemas Lineares e Inversão de Matrizes</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.7 — Álgebra Linear com Python | Módulo 1</title>
+  <meta name="description" content="Criando e operando matrizes e vetores com NumPy.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula7.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula7.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link ativa" href="aula7.html" aria-current="page">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Álgebra Linear com Python</h1>
+    <p class="licao-resumo">
+      Tudo o que você fez no quadro nas aulas 1.1–1.6, agora no computador:
+      matrizes, vetores e operações com <strong>NumPy</strong>.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.7 de 8</li>
+      <li>🐍 Python + NumPy</li>
+      <li>⏱ ±60 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Criar vetores e matrizes com <span class="mono">np.array</span>, inspecionar
+        <span class="mono">.shape</span>, executar soma, escalar e produto matricial
+        (<span class="mono">@</span>) e conhecer o kit de funções que o
+        <strong>Projeto 1</strong> vai exigir.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE NUMPY ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que NumPy?</h2>
+      <p>
+        O <span class="mono">ndarray</span> do NumPy é a implementação computacional
+        dos objetos das aulas anteriores: vetor = array 1-D, matriz = array 2-D.
+        Pandas, Matplotlib, Scikit-learn e o próprio PyTorch falam NumPy fluentemente.
+        E o melhor: as operações são <strong>vetorizadas</strong> — o loop acontece em
+        C, não em Python, por isso é ordens de grandeza mais rápido.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> a matriz de utilidade do Projeto 1
+        (usuários × filmes) e o sistema <span class="mono">Ax = b</span> vivem em
+        NumPy. Esta aula é o treino de ferramenta para o projeto.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · PRIMEIROS ARRAYS ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> Criando vetores e matrizes</h2>
+
+      <pre class="code-block"><code><span class="code-kw">import</span> numpy <span class="code-kw">as</span> np
+
+v = np.array([<span class="code-num">1</span>, <span class="code-num">2</span>, <span class="code-num">3</span>])            <span class="code-com"># vetor</span>
+<span class="code-kw">print</span>(v.shape)               <span class="code-com"># (3,)</span>
+
+A = np.array([[<span class="code-num">1</span>, <span class="code-num">2</span>, <span class="code-num">3</span>],
+              [<span class="code-num">4</span>, <span class="code-num">5</span>, <span class="code-num">6</span>]])         <span class="code-com"># matriz 2x3</span>
+<span class="code-kw">print</span>(A.shape)               <span class="code-com"># (2, 3)</span></code></pre>
+
+      <p>
+        <span class="mono">.shape</span> é o primeiro hábito a criar: antes de qualquer
+        operação, pergunte à matriz quem ela é. Erros de forma
+        (<em>shape mismatch</em>) são 80% dos bugs em código científico.
+      </p>
+    </section>
+
+    <!-- ══════════ 4 · OPERAÇÕES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> Operações — e a pegadinha do *</h2>
+      <p>
+        Soma e escalar funcionam como no quadro. Mas atenção: em NumPy,
+        <span class="mono">*</span> é <strong>elemento a elemento</strong>; o produto
+        matricial de verdade é o <span class="mono">@</span>:
+      </p>
+
+      <pre class="code-block"><code>M = np.array([[<span class="code-num">2</span>, <span class="code-num">1</span>],
+              [<span class="code-num">5</span>, <span class="code-num">3</span>]])
+
+<span class="code-kw">print</span>(M + M)    <span class="code-com"># [[ 4  2] [10  6]]   soma</span>
+<span class="code-kw">print</span>(<span class="code-num">3</span> * M)    <span class="code-com"># [[ 6  3] [15  9]]   escalar</span>
+<span class="code-kw">print</span>(M @ M)    <span class="code-com"># [[ 9  5] [25 14]]   PRODUTO MATRICIAL</span>
+<span class="code-kw">print</span>(M * M)    <span class="code-com"># [[ 4  1] [25  9]]   elemento a elemento!</span></code></pre>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ Grave:</strong> <span class="mono">@</span> = aula 1.2;
+        <span class="mono">*</span> = outra coisa. Confundir os dois produz resultados
+        "plausíveis" e silenciosamente errados.
+      </aside>
+    </section>
+
+    <!-- ══════════ 5 · KIT DE FUNÇÕES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> Kit de sobrevivência NumPy</h2>
+
+      <pre class="code-block"><code>np.zeros((<span class="code-num">2</span>, <span class="code-num">2</span>))      <span class="code-com"># matriz nula</span>
+np.ones((<span class="code-num">3</span>, <span class="code-num">1</span>))       <span class="code-com"># vetor coluna de 1s</span>
+np.eye(<span class="code-num">2</span>)             <span class="code-com"># identidade I2</span>
+M.T                   <span class="code-com"># transposta</span>
+v.reshape(<span class="code-num">3</span>, <span class="code-num">1</span>)      <span class="code-com"># vetor linha -> coluna</span>
+np.random.rand(<span class="code-num">2</span>, <span class="code-num">2</span>)  <span class="code-com"># aleatórios em [0, 1)</span></code></pre>
+
+      <p>
+        <span class="mono">reshape</span> merece carinho: em ML, transformar vetor
+        linha em coluna (e vice-versa) é rotina para casar dimensões no produto
+        <span class="mono">@</span>.
+      </p>
+    </section>
+
+    <!-- ══════════ 6 · RESOLVENDO Ax = b ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> O quadro 1.3, em três linhas</h2>
+      <p>
+        Lembra do sistema da aula 1.3? O NumPy resolve, dá o determinante e a
+        inversa — tudo no módulo <span class="mono">linalg</span>:
+      </p>
+
+      <pre class="code-block"><code>A = np.array([[<span class="code-num">2.</span>, <span class="code-num">1.</span>],
+              [<span class="code-num">5.</span>, <span class="code-num">3.</span>]])
+b = np.array([<span class="code-num">4.</span>, <span class="code-num">7.</span>])
+
+<span class="code-kw">print</span>(np.linalg.solve(A, b))   <span class="code-com"># [ 5. -6.]</span>
+<span class="code-kw">print</span>(np.linalg.det(A))        <span class="code-com"># 1.0</span>
+<span class="code-kw">print</span>(np.linalg.inv(A))        <span class="code-com"># [[ 3. -1.] [-5.  2.]]</span></code></pre>
+
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Deu tudo igual ao quadro:</strong> x = [5, −6], det = 1 e a inversa
+        inteiriça. A diferença? Aqui você faz em milissegundos com matrizes 1000 × 1000.
+      </aside>
+    </section>
+
+    <!-- ══════════ 7 · TERMINAL ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Terminal: preveja antes de rodar</h2>
+      <p>
+        Antes de clicar em <strong>▶ executar</strong>, escreva no papel o que você
+        espera. Depois confira:
+      </p>
+
+      <div class="terminal">
+        <div class="terminal-barra">
+          <span class="t-dot d1"></span>
+          <span class="t-dot d2"></span>
+          <span class="t-dot d3"></span>
+          <span class="mono t-nome">numpy_lab.py</span>
+        </div>
+
+        <div class="terminal-corpo">
+          <div class="term-ex">
+            <pre class="code-block"><code>v = np.array([<span class="code-num">1</span>, <span class="code-num">2</span>, <span class="code-num">3</span>])
+<span class="code-kw">print</span>(v * <span class="code-num">2</span>)</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">[2 4 6]</pre>
+          </div>
+
+          <div class="term-ex">
+            <pre class="code-block"><code>A = np.array([[<span class="code-num">1</span>, <span class="code-num">2</span>],
+              [<span class="code-num">3</span>, <span class="code-num">4</span>]])
+<span class="code-kw">print</span>(A @ A)</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">[[ 7 10]
+ [15 22]]</pre>
+          </div>
+
+          <div class="term-ex">
+            <pre class="code-block"><code>A = np.array([[<span class="code-num">2.</span>, <span class="code-num">1.</span>], [<span class="code-num">5.</span>, <span class="code-num">3.</span>]])
+b = np.array([<span class="code-num">4.</span>, <span class="code-num">7.</span>])
+<span class="code-kw">print</span>(np.linalg.solve(A, b))</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">[ 5. -6.]</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">1. A = np.array([[1, 2, 3], [4, 5, 6]]). A.shape é:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) (2, 3)</button>
+            <button class="quiz-alt" data-letra="b">b) (3, 2)</button>
+            <button class="quiz-alt" data-letra="c">c) 6</button>
+          </div>
+          <p class="quiz-feedback">Shape lê (linhas, colunas): 2 linhas, 3 colunas.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">2. O operador que faz o PRODUTO MATRICIAL em NumPy é:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) *</button>
+            <button class="quiz-alt" data-letra="b">b) @</button>
+            <button class="quiz-alt" data-letra="c">c) ^</button>
+          </div>
+          <p class="quiz-feedback">* é elemento a elemento; @ é a multiplicação da aula 1.2.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">3. v = np.array([1, 2, 3]). print(v * 2) mostra:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) [2 4 6]</button>
+            <button class="quiz-alt" data-letra="b">b) [1 2 3 1 2 3]</button>
+            <button class="quiz-alt" data-letra="c">c) um erro de tipo</button>
+          </div>
+          <p class="quiz-feedback">Em NumPy o escalar se espalha (broadcasting). Repetir a lista é comportamento do Python puro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 9 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">9</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>np.array cria; .shape confere — sempre, antes de operar.</li>
+        <li>@ é produto matricial; * é elemento a elemento.</li>
+        <li>zeros/ones/eye/T/reshape formam o kit do dia a dia.</li>
+        <li>np.linalg: solve, det, inv — o quadro 1.3 em milissegundos.</li>
+        <li>Vetorização = velocidade: loops em C, não em Python.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 No seu Python antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Crie A (2×3) e B (3×2); compute A@B e B@A e compare os .shape.</li>
+          <li>Resolva com np.linalg.solve: 2x + y = 5; x − 3y = −1.</li>
+          <li>Verifique com np.allclose que (A@B).T == B.T @ A.T.</li>
+        </ol>
+        As respostas comentadas estão no exercício 7. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula6.html">← Aula anterior</a>
+      <a class="btn btn-fantasma" href="aula8.html">Próxima aula →</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.7 — Álgebra Linear com Python</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.2 — Multiplicação de Matrizes | Módulo 1</title>
+  <meta name="description" content="Produto interno, multiplicação de matrizes, propriedades e transformações lineares.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula2.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula2.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link ativa" href="aula2.html" aria-current="page">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link" href="aula8.html">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Multiplicação de Matrizes</h1>
+    <p class="licao-resumo">
+      Produto interno, a regra "linha × coluna", propriedades do produto
+      e por que matrizes são o coração das transformações lineares.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.2 de 8</li>
+      <li>🧰 papel / quadro</li>
+      <li>⏱ ±50 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Entender o <strong>produto interno</strong> como tijolo básico, dominar a
+        regra <strong>"linha × coluna"</strong> da multiplicação de matrizes,
+        saber <strong>quando o produto existe</strong>, conhecer suas propriedades
+        e enxergar a matriz como uma <strong>transformação linear</strong>.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · POR QUE IMPORTA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Por que isso importa para a sua tese?</h2>
+      <p>
+        Uma rede neural é, em cada camada, uma multiplicação de matrizes:
+        <span class="mono">y = W·x + b</span>. O <em>forward pass</em> inteiro é uma
+        cadeia de produtos matriciais — e o <em>backpropagation</em> é a mesma cadeia
+        de trás pra frente. Sem esta aula, PyTorch é caixa-preta; com ela, é só
+        álgebra que você conhece.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> na aula 1.1 você somou vetores de pesos
+        (FedAvg). Agora você entende o que cada cliente está treinando por dentro:
+        produtos de matrizes, o tempo todo.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · PRODUTO INTERNO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> O tijolo básico: produto interno</h2>
+      <p>
+        O <strong>produto interno</strong> (ou escalar) de dois vetores de mesmo
+        tamanho é a soma dos produtos elemento a elemento. O resultado é
+        <strong>um único número</strong>:
+      </p>
+
+      <div class="conta mono">
+        u · v = [2, 1, −3] · [4, 0, 5] = (2)(4) + (1)(0) + (−3)(5) = 8 + 0 − 15 = <strong>−7</strong>
+      </div>
+
+      <p>
+        Pense nele como "linha × coluna": um vetor linha "encontra" um vetor coluna.
+        Toda a multiplicação de matrizes é só isso, repetido em grade.
+      </p>
+    </section>
+
+    <!-- ══════════ 4 · A REGRA LINHA × COLUNA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> Multiplicação de matrizes: linha × coluna</h2>
+      <p>
+        O produto <span class="mono">A·B</span> só existe quando o
+        <strong>número de colunas de A</strong> é igual ao
+        <strong>número de linhas de B</strong>. A matriz resultado herda as
+        <strong>linhas de A</strong> e as <strong>colunas de B</strong>:
+      </p>
+
+      <p class="dim mono">(2 × 3) · (3 × 2) → resultado 2 × 2</p>
+
+      <p>Cada elemento <span class="mono">c<sub>ij</sub></span> é o produto interno da <strong>linha i de A</strong> pela <strong>coluna j de B</strong>:</p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A</span>
+        <table class="matriz">
+          <tr><td>1</td><td>2</td><td>0</td></tr>
+          <tr><td>0</td><td>-1</td><td>3</td></tr>
+        </table>
+        <span class="op-sinal">×</span>
+        <span class="mono rotulo">B</span>
+        <table class="matriz">
+          <tr><td>2</td><td>0</td></tr>
+          <tr><td>1</td><td>4</td></tr>
+          <tr><td>-1</td><td>2</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>4</td><td>8</td></tr>
+          <tr><td>-4</td><td>2</td></tr>
+        </table>
+      </div>
+
+      <div class="conta mono">
+        c<sub>11</sub> = (1)(2) + (2)(1) + (0)(−1) = 2 + 2 + 0 = 4<br>
+        c<sub>12</sub> = (1)(0) + (2)(4) + (0)(2) = 0 + 8 + 0 = 8<br>
+        c<sub>21</sub> = (0)(2) + (−1)(1) + (3)(−1) = 0 − 1 − 3 = −4<br>
+        c<sub>22</sub> = (0)(0) + (−1)(4) + (3)(2) = 0 − 4 + 6 = 2
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ No papel:</strong> com o dedo, percorra a linha de A e desça a
+        coluna de B multiplicando os pares. Esse gesto físico fixa a regra pra sempre.
+      </aside>
+    </section>
+
+    <!-- ══════════ 5 · PROPRIEDADES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> Propriedades (e a pegadinha da comutativa)</h2>
+      <p>
+        Diferente da soma, o produto de matrizes <strong>NÃO é comutativo</strong>:
+        em geral, <span class="mono">A·B ≠ B·A</span>. Veja com matrizes minúsculas:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">A·B =</span>
+        <table class="matriz">
+          <tr><td>2</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td></tr>
+        </table>
+        <span class="op-sinal">≠</span>
+        <span class="mono rotulo">B·A =</span>
+        <table class="matriz">
+          <tr><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>2</td></tr>
+        </table>
+      </div>
+      <p class="nota-origem mono">com A = [[1, 2], [0, 1]] e B = [[0, 1], [1, 0]] — confira à mão!</p>
+
+      <ul class="chave-ideias">
+        <li><strong>Associativa:</strong> (A·B)·C = A·(B·C) — por isso camadas de redes podem ser agrupadas.</li>
+        <li><strong>Distributiva:</strong> A·(B + C) = A·B + A·C.</li>
+        <li><strong>Elemento neutro:</strong> A·I = I·A = A, onde I é a identidade da aula 1.1.</li>
+        <li><strong>Comutativa:</strong> NÃO vale em geral. Ordem importa!</li>
+      </ul>
+    </section>
+
+    <!-- ══════════ 6 · TRANSFORMAÇÕES LINEARES ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Matriz = máquina de transformar vetores</h2>
+      <p>
+        Toda matriz quadrada pode ser vista como uma <strong>transformação linear</strong>:
+        ela pega um vetor e devolve outro — rotacionado, esticado, projetado.
+        Exemplo: a matriz abaixo rotaciona vetores em 90° anti-horário:
+      </p>
+
+      <div class="operacao">
+        <span class="mono rotulo">R =</span>
+        <table class="matriz">
+          <tr><td>0</td><td>-1</td></tr>
+          <tr><td>1</td><td>0</td></tr>
+        </table>
+        <span class="op-sinal">×</span>
+        <table class="matriz">
+          <tr><td>1</td></tr>
+          <tr><td>0</td></tr>
+        </table>
+        <span class="op-sinal">=</span>
+        <table class="matriz">
+          <tr><td>0</td></tr>
+          <tr><td>1</td></tr>
+        </table>
+      </div>
+
+      <p>
+        O vetor que apontava pra direita agora aponta pra cima. Em ML, é exatamente
+        isso que as camadas fazem: <strong>transformam o espaço dos dados</strong>
+        até que as classes fiquem separáveis.
+      </p>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Guarde a imagem:</strong> matriz = máquina; vetor entra de um lado,
+        vetor transformado sai do outro. PCA (aula 1.4) e redes neurais vivem disso.
+      </aside>
+    </section>
+
+    <!-- ══════════ 7 · LABORATÓRIO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Laboratório: multiplique ao vivo</h2>
+      <p>Edite os valores de A e B e veja o produto <span class="mono">A·B</span> se recalcular:</p>
+
+      <div class="lab-calc">
+        <div class="calc-grupo">
+          <span class="mono rotulo">A</span>
+          <div class="colchetes matriz-inputs">
+            <input class="num-input mono" id="a11" type="number" value="1" aria-label="elemento a11">
+            <input class="num-input mono" id="a12" type="number" value="2" aria-label="elemento a12">
+            <input class="num-input mono" id="a21" type="number" value="0" aria-label="elemento a21">
+            <input class="num-input mono" id="a22" type="number" value="1" aria-label="elemento a22">
+          </div>
+        </div>
+
+        <span class="op-sinal">×</span>
+
+        <div class="calc-grupo">
+          <span class="mono rotulo">B</span>
+          <div class="colchetes matriz-inputs">
+            <input class="num-input mono" id="b11" type="number" value="0" aria-label="elemento b11">
+            <input class="num-input mono" id="b12" type="number" value="1" aria-label="elemento b12">
+            <input class="num-input mono" id="b21" type="number" value="1" aria-label="elemento b21">
+            <input class="num-input mono" id="b22" type="number" value="0" aria-label="elemento b22">
+          </div>
+        </div>
+
+        <span class="op-sinal">=</span>
+
+        <table class="matriz" id="matriz-produto">
+          <tr><td id="c11">2</td><td id="c12">1</td></tr>
+          <tr><td id="c21">1</td><td id="c22">0</td></tr>
+        </table>
+      </div>
+
+      <aside class="caixa caixa-dica">
+        <strong>🧪 Experimente:</strong> troque A e B de lugar nos inputs e compare os
+        resultados — sinta na pele que <span class="mono">A·B ≠ B·A</span>.
+      </aside>
+    </section>
+
+    <!-- ══════════ 8 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">1. A é 2 × 3 e B é 3 × 4. O produto A·B…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) Existe e resulta numa matriz 2 × 4.</button>
+            <button class="quiz-alt" data-letra="b">b) Existe e resulta numa matriz 3 × 3.</button>
+            <button class="quiz-alt" data-letra="c">c) Não existe, pois as ordens são diferentes.</button>
+          </div>
+          <p class="quiz-feedback">Colunas de A (3) = linhas de B (3) ✓ → resultado herda 2 linhas de A e 4 colunas de B.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">2. Em geral, para matrizes vale…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) A·B = B·A (comutativa).</button>
+            <button class="quiz-alt" data-letra="b">b) A·B ≠ B·A (não comutativa).</button>
+            <button class="quiz-alt" data-letra="c">c) A·B nunca existe se forem quadradas.</button>
+          </div>
+          <p class="quiz-feedback">A ordem das transformações importa: vestir meia e depois o sapato ≠ sapato e depois a meia.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="c">
+          <p class="quiz-enunciado">3. [1, 2, 3] · [4, 5, 6] = ?</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) 21</button>
+            <button class="quiz-alt" data-letra="b">b) 27</button>
+            <button class="quiz-alt" data-letra="c">c) 32</button>
+          </div>
+          <p class="quiz-feedback">4 + 10 + 18 = 32. Produto interno vira um número só.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 9 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">9</span> Ideias-chave para levar adiante</h2>
+      <ul class="chave-ideias">
+        <li>Produto interno: soma dos produtos elemento a elemento → um número.</li>
+        <li>A·B existe só se colunas de A = linhas de B; resultado = linhas de A × colunas de B.</li>
+        <li>c<sub>ij</sub> = linha i de A · coluna j de B.</li>
+        <li>O produto não comuta; associa e distribui, e I é o neutro.</li>
+        <li>Matriz = transformação linear: a camada de uma rede é isso com um + b no final.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 Mão no papel antes de avançar:</strong>
+        <ol class="lista-mao">
+          <li>Com A (2×3) e B (3×2) da seção 4, calcule B·A? (Dica: existe? qual a ordem?)</li>
+          <li>Verifique à mão o exemplo A·B ≠ B·A da seção 5.</li>
+          <li>Aplique R (rotação 90°) no vetor [0, 1] e interprete o resultado.</li>
+        </ol>
+        As respostas comentadas estão no exercício 2. 👇
+      </aside>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula1.html">← Aula anterior</a>
+      <a class="btn btn-fantasma" href="aula3.html">Próxima aula→</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.2 — Multiplicação de Matrizes</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

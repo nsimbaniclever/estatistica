@@ -1,0 +1,118 @@
+/* ══════════════════════════════════════════════
+   AULA 1.6 — Otimização
+   ══════════════════════════════════════════════ */
+
+/* ── fórmula dark ── */
+.formula {
+  margin: 20px 0;
+  padding: 20px 24px;
+  background: var(--tinta);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(24, 35, 56, .18);
+}
+.formula-titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--marca-texto);
+  margin-bottom: 10px;
+}
+.formula-eq {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #e8ecf6;
+}
+
+/* ── cards da taxa de aprendizado ── */
+.eta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.eta-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 20px;
+  transition: transform .25s, box-shadow .25s;
+}
+.eta-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(24, 35, 56, .09);
+}
+.eta-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+.eta-card p { font-size: .87rem; color: var(--tinta-suave); }
+.eta-selo {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.eta-lenta { border-top: 4px solid var(--m3); }
+.eta-lenta .eta-selo { background: #fbeeda; color: #9a5b06; }
+.eta-boa { border-top: 4px solid var(--ok); }
+.eta-boa .eta-selo { background: #e3f4ea; color: #14603c; }
+.eta-alta { border-top: 4px solid var(--erro); }
+.eta-alta .eta-selo { background: #fbe7ea; color: #8f2434; }
+
+/* ── laboratório do GD ── */
+#lab-gd { display: grid; gap: 18px; }
+.gd-inputs { display: flex; gap: 18px; flex-wrap: wrap; }
+.gd-controles { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn-texto {
+  font: 600 13px 'IBM Plex Mono', monospace;
+  padding: 10px 18px;
+  border: 2px solid var(--mod);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mod);
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-texto:hover { background: var(--mod); color: #fff; }
+.btn-texto:active { transform: scale(.95); }
+
+.gd-painel {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  background: var(--tinta);
+  border-radius: 8px;
+  padding: 16px 22px;
+  color: #a9b4cc;
+  font-size: .9rem;
+}
+.gd-painel strong {
+  color: var(--marca-texto);
+  font-size: 1.25rem;
+  margin-left: 6px;
+}
+
+.traj-titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--tinta-suave);
+  margin-bottom: 8px;
+}
+.traj { display: flex; gap: 6px; flex-wrap: wrap; }
+.traj-chip {
+  font: 600 12px 'IBM Plex Mono', monospace;
+  background: #e7edfb;
+  color: var(--m1);
+  padding: 5px 10px;
+  border-radius: 999px;
+  animation: surgir .3s ease;
+}
+.traj-chip.estourou { background: #fbe7ea; color: #8f2434; }
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(6px) scale(.8); }
+  to   { opacity: 1; transform: none; }
+}

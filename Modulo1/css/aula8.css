@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════════════
+   AULA 1.8 — Cálculo com Python
+   (código, terminal e quiz estão no base)
+   ══════════════════════════════════════════════ */
+
+/* ── cartão de conclusão do módulo ── */
+.fim-modulo {
+  position: relative;
+  margin-top: 40px;
+  padding: 40px 36px;
+  background: var(--tinta);
+  border-radius: 12px;
+  color: #e8ecf6;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(24, 35, 56, .25);
+}
+.fim-modulo::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--marca-texto);
+}
+.fim-emoji {
+  display: inline-grid;
+  place-items: center;
+  width: 64px; height: 64px;
+  font-size: 2rem;
+  background: var(--marca-texto);
+  border-radius: 14px;
+  transform: rotate(-6deg);
+  margin-bottom: 16px;
+  transition: transform .3s;
+}
+.fim-modulo:hover .fim-emoji { transform: rotate(6deg) scale(1.1); }
+.fim-modulo h2 { font-size: 1.7rem; margin-bottom: 10px; }
+.fim-modulo p { max-width: 60ch; color: #a9b4cc; margin-bottom: 22px; }
+
+.btn-amarelo {
+  display: inline-block;
+  font: 700 15px 'IBM Plex Sans', sans-serif;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  padding: 15px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+.btn-amarelo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(255, 212, 59, .35);
+}

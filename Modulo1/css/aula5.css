@@ -1,0 +1,75 @@
+/* ══════════════════════════════════════════════
+   AULA 1.5 — Cálculo Diferencial
+   ══════════════════════════════════════════════ */
+
+/* ── cartões dark de definição/fórmula ── */
+.formula {
+  margin: 20px 0;
+  padding: 20px 24px;
+  background: var(--tinta);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(24, 35, 56, .18);
+}
+.formula-titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--marca-texto);
+  margin-bottom: 10px;
+}
+.formula-eq {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #e8ecf6;
+  line-height: 1.6;
+}
+
+/* ── kit de regras ── */
+.lista-regras {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.lista-regras li {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-size: .92rem;
+  transition: border-color .2s, transform .2s;
+}
+.lista-regras li:hover {
+  border-color: var(--mod);
+  transform: translateX(5px);
+}
+.lista-regras strong { color: var(--mod); }
+
+/* ── laboratório do limite ── */
+.h-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.h-chip {
+  font: 600 12px 'IBM Plex Mono', monospace;
+  padding: 8px 14px;
+  border: 1px solid rgba(24, 35, 56, .3);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.h-chip:hover { transform: translateY(-2px); border-color: var(--mod); }
+.h-chip.ativa {
+  background: var(--mod);
+  border-color: var(--mod);
+  color: #fff;
+}
+
+.deriv-display { display: grid; gap: 4px; }
+.deriv-num { font-size: 1.05rem; }
+.deriv-num strong {
+  color: var(--mod);
+  font-size: 1.5rem;
+  display: inline-block;
+  min-width: 90px;
+}
+.deriv-alvo { font-size: .85rem; color: var(--tinta-suave); }

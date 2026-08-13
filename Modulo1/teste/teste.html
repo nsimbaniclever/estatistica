@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Final — Módulo 1 | Plano de Fundamentação</title>
+  <meta name="description" content="Teste do Módulo 1: 20 perguntas sorteadas de um banco de 105. Aprovação com 70%.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="teste.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="teste.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+    <span class="mono barra-trilha">módulo 1 · teste final</span>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Teste Final do Módulo</h1>
+    <p class="licao-resumo">
+      20 perguntas sorteadas de um banco de 105, cobrindo as aulas 1.1 a 1.8.
+      Acertou <strong>70% ou mais</strong>? Porta aberta para o Módulo 2.
+    </p>
+    <ul class="licao-meta mono">
+      <li>20 perguntas por tentativa</li>
+      <li>✅ aprovação: ≥ 70% (14/20)</li>
+      <li>🔁 tentativas ilimitadas</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ INTRO ══════════ -->
+    <section class="intro" id="intro">
+      <h2>📋 Regras do teste</h2>
+      <ul class="intro-regras">
+        <li><strong>20 perguntas</strong> sorteadas aleatoriamente do banco de <span id="banco-total" class="mono">105</span>.</li>
+        <li>Cada pergunta tem <strong>3 alternativas</strong> — clique para marcar.</li>
+        <li>Responda todas e clique em <strong>Entregar teste</strong>.</li>
+        <li><strong>≥ 70% de acertos</strong> (14/20) → você avança para o Módulo 2.</li>
+        <li>Abaixo disso → revise as aulas ou tente de novo (o sorteio muda!).li>
+      </ul>
+      <p class="intro-recorde mono" id="intro-recorde"></p>
+      <button class="btn btn-primario" id="btn-iniciar">▶ Começar o teste</button>
+    </section>
+
+    <!-- ══════════ TESTE ══════════ -->
+    <section class="teste-area hidden" id="teste-area">
+      <div class="teste-topo">
+        <span class="prog" id="prog-teste" aria-hidden="true"></span>
+        <span class="mono" id="contagem">0/20 respondidas</span>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <p class="aviso" id="aviso">⚠️ Responda todas as perguntas antes de entregar.</p>
+
+      <button class="btn btn-primario btn-entregar" id="btn-entregar">Entregar teste ✓</button>
+    </section>
+
+    <!-- ══════════ RESULTADO ══════════ -->
+    <section class="resultado hidden" id="resultado">
+      <h2 id="res-titulo"></h2>
+      <p class="res-nota mono" id="res-nota"></p>
+      <p class="res-texto" id="res-texto"></p>
+      <div class="res-acoes" id="res-acoes"></div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Teste Final</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

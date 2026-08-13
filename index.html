@@ -1,318 +1,549 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EstatísticaLab - Aprenda Estatística de forma interativa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Estilos inline temporários para demonstração */
-        #barra1 { height: 60%; }
-        #barra2 { height: 80%; }
-        #barra3 { height: 55%; }
-        #barra4 { height: 70%; }
-        #barra5 { height: 90%; }
-        #barra6 { height: 45%; }
-        #progressModulo1 { width: 0%; }
-        .progress-fill-mini { width: 0%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos Pessoais · Plano de Fundamentação — Doutorado</title>
+  <meta name="description" content="Plano de Fundamentação para o Projeto de Doutorado em Aprendizado Federado Adaptativo.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
 </head>
 <body>
 
-    <!-- ============================================
-    HEADER - NAVBAR REFORMULADA
-    ============================================ -->
-    <header class="header">
-        <div class="header-content">
-            <!-- LOGO -->
-            <a href="index.html" class="logo">
-                <span class="logo-icon">📊</span>
-                <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
-            </a>
+  <header class="topbar">
+    <span class="marca">◆ Projetos Pessoais</span>
+    <span class="mono topbar-info">doutorado · atualizado em 14.ago.2026</span>
+  </header>
 
-            <!-- NAVEGAÇÃO -->
-            <nav class="nav">
-                <ul class="nav-list">
-                    <li><a href="index.html" class="active">Início</a></li>
-                    <li><a href="html/modulo1/aula1.html">Módulo 1</a></li>
-                    <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
-                    <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 3</a></li>
-                    <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 4</a></li>
-                    <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 5</a></li>
-                    <li><a href="#" id="navModulo6" class="locked">🔒 Módulo 6</a></li>
-                </ul>
-            </nav>
+  <!-- ══════════ ABERTURA ══════════ -->
+  <section class="abertura">
+    <span class="sym s1" aria-hidden="true">∑</span>
+    <span class="sym s2" aria-hidden="true">∇</span>
+    <span class="sym s3" aria-hidden="true">λ</span>
+    <span class="sym s4" aria-hidden="true">σ²</span>
+    <span class="sym s5" aria-hidden="true">μ</span>
 
-            <!-- BOTÃO MOBILE (será inserido via JS) -->
+    <div class="abertura-texto">
+      <p class="selo mono">Projeto de Doutorado — Aprendizado Federado Adaptativo</p>
+      <h1>Plano de <mark class="destaque">Fundamentação</mark></h1>
+      <p class="lema">
+        A base matemática, estatística e computacional da tese — das matrizes
+        e vetores até a defesa da proposta, módulo por módulo, aula por aula.
+      </p>
+
+      <ul class="meta">
+        <li><strong>5</strong> módulos definidos</li>
+        <li><strong>32</strong> aulas</li>
+        <li><strong>5</strong> projetos práticos</li>
+        <li class="meta-progress">
+          <span class="prog" id="prog-total" data-max="32" aria-hidden="true"></span>
+          <span class="mono" id="total-label">0/32 aulas</span>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="rede" aria-hidden="true">
+      <svg viewBox="0 0 340 300">
+        <line class="link" x1="170" y1="150" x2="58"  y2="54"/>
+        <line class="link" x1="170" y1="150" x2="286" y2="60"/>
+        <line class="link" x1="170" y1="150" x2="44"  y2="238"/>
+        <line class="link" x1="170" y1="150" x2="292" y2="232"/>
+        <circle class="pulse" cx="170" cy="150" r="30"/>
+        <circle class="node core"  cx="170" cy="150" r="30"/>
+        <circle class="node c1" cx="58"  cy="54"  r="16"/>
+        <circle class="node c2" cx="286" cy="60"  r="16"/>
+        <circle class="node c3" cx="44"  cy="238" r="16"/>
+        <circle class="node c4" cx="292" cy="232" r="16"/>
+        <text class="lbl lbl-core" x="170" y="154">global</text>
+        <text class="lbl" x="58"  y="88">cliente 1</text>
+        <text class="lbl" x="286" y="94">cliente 2</text>
+        <text class="lbl" x="44"  y="272">cliente 3</text>
+        <text class="lbl" x="292" y="266">cliente 4</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ══════════ TRILHA DE NAVEGAÇÃO ══════════ -->
+  <nav class="trilha" aria-label="Módulos do plano">
+    <a class="chip" data-mod="1" href="#modulo1">M1 · Álgebra Linear e Cálculo</a>
+    <a class="chip" data-mod="2" href="#modulo2">M2 · Probabilidade e Estatística</a>
+    <a class="chip" data-mod="3" href="#modulo3">M3 · Python e Dados</a>
+    <a class="chip" data-mod="4" href="#modulo4">M4 · Machine Learning</a>
+    <a class="chip" data-mod="5" href="#modulo5">M5 · Metodologia Científica</a>
+  </nav>
+
+  <main>
+
+    <!-- ══════════ MÓDULO 1 ══════════ -->
+    <section class="modulo reveal" id="modulo1" data-mod="1">
+      <header class="modulo-head">
+        <span class="mod-num" aria-hidden="true">01</span>
+        <div class="modulo-head-info">
+          <span class="tab">Módulo 1</span>
+          <h2>Álgebra Linear e Cálculo <span class="mod-sub">— A Base Matemática</span></h2>
+          <p class="objetivo"><strong>Objetivo:</strong> dominar os conceitos matemáticos essenciais para entender e criar algoritmos de agregação.</p>
+          <div class="modulo-progress">
+            <span class="prog" data-max="8" aria-hidden="true"></span>
+            <span class="mono prog-label">0/8</span>
+          </div>
         </div>
-    </header>
+      </header>
 
-    <!-- ============================================
-    HERO SECTION
-    ============================================ -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <span class="hero-badge">🎓 Curso Interativo</span>
-                    <h1>Domine a <span class="highlight">Estatística</span> do Zero</h1>
-                    <p>Aprenda os fundamentos da Estatística com aulas interativas, exercícios práticos e acompanhamento de progresso. Ideal para iniciantes e quem quer revisar conceitos.</p>
-                    <div class="hero-buttons">
-                        <a href="html/modulo1/aula1.html" class="btn btn-primary btn-hero">▶ Começar Agora</a>
-                        <a href="#sobre" class="btn btn-secondary btn-hero">Saiba Mais</a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="hero-stat">
-                            <span class="hero-stat-number">6</span>
-                            <span class="hero-stat-label">Módulos</span>
-                        </div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-number">50+</span>
-                            <span class="hero-stat-label">Exercícios</span>
-                        </div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-number">100%</span>
-                            <span class="hero-stat-label">Gratuito</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="hero-illustration">
-                        <div class="floating-icon icon1">📈</div>
-                        <div class="floating-icon icon2">📊</div>
-                        <div class="floating-icon icon3">📉</div>
-                        <div class="floating-icon icon4">🧮</div>
-                        <div class="floating-icon icon5">🎯</div>
-                        <div class="hero-chart">
-                            <div id="barra1" class="chart-bar bar1"></div>
-                            <div id="barra2" class="chart-bar bar2"></div>
-                            <div id="barra3" class="chart-bar bar3"></div>
-                            <div id="barra4" class="chart-bar bar4"></div>
-                            <div id="barra5" class="chart-bar bar5"></div>
-                            <div id="barra6" class="chart-bar bar6"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <ol class="aulas">
+        <li class="aula">
+          <span class="aula-num">1.1</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Matrizes e Vetores</h3>
+            <p class="aula-desc">Definição, tipos (linha, coluna, quadrada), operações básicas (soma, subtração, multiplicação por escalar). <a href="Modulo1/HTML/aula1.html">Aula 1</a></p>
+            
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.1" aria-pressed="false" aria-label="Concluir aula 1.1"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.2</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Multiplicação de Matrizes</h3>
+            <p class="aula-desc">Produto interno, propriedades, importância para transformações lineares.</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.2" aria-pressed="false" aria-label="Concluir aula 1.2"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.3</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Sistemas Lineares e Inversão de Matrizes</h3>
+            <p class="aula-desc">Resolução de sistemas, cálculo de inversa (quando existe).</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.3" aria-pressed="false" aria-label="Concluir aula 1.3"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.4</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Autovalores e Autovetores</h3>
+            <p class="aula-desc">Conceito, cálculo e aplicações (ex.: PCA, estabilidade de sistemas).</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.4" aria-pressed="false" aria-label="Concluir aula 1.4"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.5</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Cálculo Diferencial</h3>
+            <p class="aula-desc">Derivadas, regra da cadeia, gradiente (para funções de várias variáveis).</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.5" aria-pressed="false" aria-label="Concluir aula 1.5"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.6</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Otimização</h3>
+            <p class="aula-desc">Conceitos de mínimo/máximo, gradiente descendente (base do aprendizado de máquina).</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="1.6" aria-pressed="false" aria-label="Concluir aula 1.6"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.7</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Álgebra Linear com Python</h3>
+            <p class="aula-desc">Criando e operando matrizes e vetores com NumPy.</p>
+          </div>
+          <span class="tag tag-code">Python + NumPy</span>
+          <button class="aula-check" data-aula="1.7" aria-pressed="false" aria-label="Concluir aula 1.7"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">1.8</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Cálculo com Python</h3>
+            <p class="aula-desc">Calculando derivadas simbólicas e numéricas, implementando gradiente descendente simples.</p>
+          </div>
+          <span class="tag tag-code">Python + SymPy/NumPy</span>
+          <button class="aula-check" data-aula="1.8" aria-pressed="false" aria-label="Concluir aula 1.8"></button>
+        </li>
+      </ol>
+
+      <article class="projeto reveal">
+        <h3 class="projeto-titulo">📌 Projeto 1 — Sistema de Recomendação por Mínimos Quadrados</h3>
+        <p class="projeto-desc">Implementar um sistema que recomenda notas para filmes usando o método dos mínimos quadrados (resolução de um sistema linear).</p>
+        <h4 class="projeto-passos">O projeto envolve</h4>
+        <ul class="projeto-lista">
+          <li>Criar uma matriz de utilidade (usuários × filmes) no Excel.</li>
+          <li>Preencher dados faltantes com a média.</li>
+          <li>Usar Python (NumPy) para resolver o sistema linear <em>Ax = b</em> e encontrar os pesos que minimizam o erro quadrático.</li>
+        </ul>
+        <p class="entregaveis"><strong>Entregáveis:</strong> código Python comentado + relatório de 1 página explicando a lógica matemática e os resultados.</p>
+      </article>
     </section>
 
-    <!-- ============================================
-    MÓDULOS
-    ============================================ -->
-    <section class="modulos-section" id="modulos">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">📚 Conteúdo Programático</span>
-                <h2>Escolha seu <span class="highlight">Módulo</span></h2>
-                <p>Navegue pelos módulos do curso. Cada módulo contém uma aula completa e exercícios de fixação.</p>
-            </div>
-
-            <div class="modulos-grid">
-                <!-- MÓDULO 1 -->
-                <a href="html/modulo1/aula1.html" class="modulo-card modulo-1">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">01</span>
-                        <span class="modulo-status" id="statusModulo1">📖</span>
-                    </div>
-                    <div class="modulo-icon">📖</div>
-                    <h3>Fundamentos da Estatística</h3>
-                    <p>Conceitos básicos: o que é Estatística, população, amostra, variáveis e muito mais.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 50 exercícios</span>
-                        <span class="meta-item">⏱️ 2h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini" id="progressModulo1"></div>
-                        </div>
-                        <span class="progress-text" id="progressText1">0%</span>
-                    </div>
-                    <span class="modulo-btn">Acessar Módulo →</span>
-                </a>
-
-                <!-- MÓDULO 2 -->
-                <div class="modulo-card modulo-2 locked-card" id="modulo2Card">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">02</span>
-                        <span class="modulo-status">🔒</span>
-                    </div>
-                    <div class="modulo-icon">📋</div>
-                    <h3>Organização e Apresentação de Dados</h3>
-                    <p>Dados brutos, Rol, tabelas de frequência, gráficos e muito mais.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 40 exercícios</span>
-                        <span class="meta-item">⏱️ 2.5h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini"></div>
-                        </div>
-                        <span class="progress-text">🔒 Bloqueado</span>
-                    </div>
-                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 1</span>
-                </div>
-
-                <!-- MÓDULO 3 -->
-                <div class="modulo-card modulo-3 locked-card" id="modulo3Card">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">03</span>
-                        <span class="modulo-status">🔒</span>
-                    </div>
-                    <div class="modulo-icon">📐</div>
-                    <h3>Medidas de Posição</h3>
-                    <p>Média, mediana, moda e suas aplicações em diferentes tipos de dados.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 35 exercícios</span>
-                        <span class="meta-item">⏱️ 2h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini"></div>
-                        </div>
-                        <span class="progress-text">🔒 Bloqueado</span>
-                    </div>
-                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 2</span>
-                </div>
-
-                <!-- MÓDULO 4 -->
-                <div class="modulo-card modulo-4 locked-card" id="modulo4Card">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">04</span>
-                        <span class="modulo-status">🔒</span>
-                    </div>
-                    <div class="modulo-icon">📏</div>
-                    <h3>Medidas de Dispersão</h3>
-                    <p>Amplitude, variância, desvio padrão, quartis, percentis e Boxplot.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 30 exercícios</span>
-                        <span class="meta-item">⏱️ 2.5h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini"></div>
-                        </div>
-                        <span class="progress-text">🔒 Bloqueado</span>
-                    </div>
-                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 3</span>
-                </div>
-
-                <!-- MÓDULO 5 -->
-                <div class="modulo-card modulo-5 locked-card" id="modulo5Card">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">05</span>
-                        <span class="modulo-status">🔒</span>
-                    </div>
-                    <div class="modulo-icon">📈</div>
-                    <h3>Medidas de Forma</h3>
-                    <p>Assimetria, curtose e análise da forma da distribuição dos dados.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 25 exercícios</span>
-                        <span class="meta-item">⏱️ 1.5h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini"></div>
-                        </div>
-                        <span class="progress-text">🔒 Bloqueado</span>
-                    </div>
-                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 4</span>
-                </div>
-
-                <!-- MÓDULO 6 -->
-                <div class="modulo-card modulo-6 locked-card" id="modulo6Card">
-                    <div class="modulo-card-header">
-                        <span class="modulo-number">06</span>
-                        <span class="modulo-status">🔒</span>
-                    </div>
-                    <div class="modulo-icon">🎯</div>
-                    <h3>Projeto Final</h3>
-                    <p>Análise descritiva completa de um conjunto de dados real com relatório final.</p>
-                    <div class="modulo-meta">
-                        <span class="meta-item">📝 1 Projeto</span>
-                        <span class="meta-item">⏱️ 3h de conteúdo</span>
-                    </div>
-                    <div class="modulo-progress">
-                        <div class="progress-track-mini">
-                            <div class="progress-fill-mini"></div>
-                        </div>
-                        <span class="progress-text">🔒 Bloqueado</span>
-                    </div>
-                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 5</span>
-                </div>
-            </div>
+    <!-- ══════════ MÓDULO 2 ══════════ -->
+    <section class="modulo reveal" id="modulo2" data-mod="2">
+      <header class="modulo-head">
+        <span class="mod-num" aria-hidden="true">02</span>
+        <div class="modulo-head-info">
+          <span class="tab">Módulo 2</span>
+          <h2>Probabilidade e Estatística <span class="mod-sub">— Para Dados e Incerteza</span></h2>
+          <p class="objetivo"><strong>Objetivo:</strong> compreender distribuições de dados, variabilidade e fundamentos da privacidade diferencial.</p>
+          <div class="modulo-progress">
+            <span class="prog" data-max="6" aria-hidden="true"></span>
+            <span class="mono prog-label">0/6</span>
+          </div>
         </div>
+      </header>
+
+      <ol class="aulas">
+        <li class="aula">
+          <span class="aula-num">2.1</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Estatística Descritiva</h3>
+            <p class="aula-desc">Média, mediana, moda, variância, desvio padrão, quartis. <a href="Modulo2/index.html">Aula 1</a></p>
+          </div>
+          <span class="tag tag-dados">Excel / Python (Pandas)</span>
+          <button class="aula-check" data-aula="2.1" aria-pressed="false" aria-label="Concluir aula 2.1"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">2.2</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Distribuições de Probabilidade</h3>
+            <p class="aula-desc">Normal, Binomial, Poisson. Conceito de função densidade e acumulada.</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="2.2" aria-pressed="false" aria-label="Concluir aula 2.2"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">2.3</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Teorema Central do Limite</h3>
+            <p class="aula-desc">Por que a média de muitas amostras se aproxima de uma normal.</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="2.3" aria-pressed="false" aria-label="Concluir aula 2.3"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">2.4</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Inferência Estatística</h3>
+            <p class="aula-desc">Intervalos de confiança, testes de hipótese (t-test, ANOVA).</p>
+          </div>
+          <span class="tag tag-code">Python (SciPy)</span>
+          <button class="aula-check" data-aula="2.4" aria-pressed="false" aria-label="Concluir aula 2.4"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">2.5</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Privacidade Diferencial</h3>
+            <p class="aula-desc">Conceito de ruído (Laplace/Gaussiano), como proteger dados individuais.</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="2.5" aria-pressed="false" aria-label="Concluir aula 2.5"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">2.6</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Análise Exploratória de Dados (EDA)</h3>
+            <p class="aula-desc">Visualizar dados, identificar outliers, entender a distribuição.</p>
+          </div>
+          <span class="tag tag-dados">Excel + Python (Pandas/Matplotlib)</span>
+          <button class="aula-check" data-aula="2.6" aria-pressed="false" aria-label="Concluir aula 2.6"></button>
+        </li>
+      </ol>
+
+      <article class="projeto reveal">
+        <h3 class="projeto-titulo">📌 Projeto 2 — Análise de Distribuição de Dados de Clientes (Silos)</h3>
+        <p class="projeto-desc">Simular que você tem dados de 3 "clientes" (ex.: hospitais fictícios) com distribuições diferentes (dados não-IID).</p>
+        <h4 class="projeto-passos">O projeto envolve</h4>
+        <ul class="projeto-lista">
+          <li>Gerar 3 conjuntos de dados com médias e variâncias distintas no Excel.</li>
+          <li>Usar Python (Pandas) para carregar e descrever cada conjunto (média, desvio, histograma).</li>
+          <li>Aplicar um teste de hipótese (ANOVA) para verificar se as diferenças são significativas.</li>
+          <li>Calcular a média global e comparar com a média de cada cliente, discutindo o impacto da heterogeneidade.</li>
+        </ul>
+        <p class="entregaveis"><strong>Entregáveis:</strong> Jupyter Notebook com análise completa + gráficos e conclusões sobre a heterogeneidade dos dados.</p>
+      </article>
     </section>
 
-    <!-- ============================================
-    SOBRE
-    ============================================ -->
-    <section class="sobre-section" id="sobre">
-        <div class="container">
-            <div class="sobre-grid">
-                <div class="sobre-text">
-                    <span class="section-badge">💡 Sobre o Projeto</span>
-                    <h2>Por que <span class="highlight">EstatísticaLab</span>?</h2>
-                    <p>O EstatísticaLab foi criado para tornar o aprendizado de Estatística mais <strong>acessível, interativo e prático</strong>.</p>
-                    <ul class="sobre-lista">
-                        <li>✅ <strong>Conteúdo completo</strong> - Dos fundamentos à prática</li>
-                        <li>✅ <strong>Aulas interativas</strong> - Com exemplos práticos</li>
-                        <li>✅ <strong>Exercícios com feedback</strong> - Aprenda com os erros</li>
-                        <li>✅ <strong>Progresso salvo</strong> - Continue de onde parou</li>
-                        <li>✅ <strong>100% gratuito</strong> - Sem custos ou limitações</li>
-                    </ul>
-                </div>
-                <div class="sobre-stats">
-                    <div class="sobre-stat-card">
-                        <span class="sobre-stat-number">6</span>
-                        <span class="sobre-stat-label">Módulos</span>
-                    </div>
-                    <div class="sobre-stat-card">
-                        <span class="sobre-stat-number">180+</span>
-                        <span class="sobre-stat-label">Exercícios</span>
-                    </div>
-                    <div class="sobre-stat-card">
-                        <span class="sobre-stat-number">13.5h</span>
-                        <span class="sobre-stat-label">Conteúdo</span>
-                    </div>
-                    <div class="sobre-stat-card">
-                        <span class="sobre-stat-number">🎓</span>
-                        <span class="sobre-stat-label">Certificado</span>
-                    </div>
-                </div>
-            </div>
+    <!-- ══════════ MÓDULO 3 ══════════ -->
+    <section class="modulo reveal" id="modulo3" data-mod="3">
+      <header class="modulo-head">
+        <span class="mod-num" aria-hidden="true">03</span>
+        <div class="modulo-head-info">
+          <span class="tab">Módulo 3</span>
+          <h2>Programação e Manipulação de Dados com Python <span class="mod-sub">— As Ferramentas Essenciais</span></h2>
+          <p class="objetivo"><strong>Objetivo:</strong> adquirir fluência em Python para implementar algoritmos e processar dados.</p>
+          <div class="modulo-progress">
+            <span class="prog" data-max="6" aria-hidden="true"></span>
+            <span class="mono prog-label">0/6</span>
+          </div>
         </div>
+      </header>
+
+      <ol class="aulas">
+        <li class="aula">
+          <span class="aula-num">3.1</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Introdução ao Python</h3>
+            <p class="aula-desc">Sintaxe básica, variáveis, loops, condicionais, funções.</p>
+          </div>
+          <span class="tag tag-code">Python</span>
+          <button class="aula-check" data-aula="3.1" aria-pressed="false" aria-label="Concluir aula 3.1"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">3.2</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">NumPy (Parte 1)</h3>
+            <p class="aula-desc">Arrays, indexação, slicing, operações vetorizadas (broadcasting).</p>
+          </div>
+          <span class="tag tag-code">Python + NumPy</span>
+          <button class="aula-check" data-aula="3.2" aria-pressed="false" aria-label="Concluir aula 3.2"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">3.3</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">NumPy (Parte 2)</h3>
+            <p class="aula-desc">Funções matemáticas, álgebra linear (linalg), geração de números aleatórios.</p>
+          </div>
+          <span class="tag tag-code">Python + NumPy</span>
+          <button class="aula-check" data-aula="3.3" aria-pressed="false" aria-label="Concluir aula 3.3"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">3.4</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Pandas (Parte 1)</h3>
+            <p class="aula-desc">Série e DataFrame, leitura/escrita de dados (CSV, Excel), seleção e filtragem.</p>
+          </div>
+          <span class="tag tag-code">Python + Pandas</span>
+          <button class="aula-check" data-aula="3.4" aria-pressed="false" aria-label="Concluir aula 3.4"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">3.5</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Pandas (Parte 2)</h3>
+            <p class="aula-desc">Limpeza de dados (NaN, duplicatas), transformações, groupby e agregações.</p>
+          </div>
+          <span class="tag tag-code">Python + Pandas</span>
+          <button class="aula-check" data-aula="3.5" aria-pressed="false" aria-label="Concluir aula 3.5"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">3.6</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Visualização com Matplotlib/Seaborn</h3>
+            <p class="aula-desc">Gráficos de linha, barras, dispersão, histogramas e boxplots.</p>
+          </div>
+          <span class="tag tag-code">Python + Matplotlib/Seaborn</span>
+          <button class="aula-check" data-aula="3.6" aria-pressed="false" aria-label="Concluir aula 3.6"></button>
+        </li>
+      </ol>
+
+      <article class="projeto reveal">
+        <h3 class="projeto-titulo">📌 Projeto 3 — Pipeline de Pré-Processamento de Dados para FL</h3>
+        <p class="projeto-desc">Criar um pipeline em Python para preparar dados de múltiplas fontes (arquivos CSV) para um experimento de Aprendizado Federado.</p>
+        <h4 class="projeto-passos">O projeto envolve</h4>
+        <ul class="projeto-lista">
+          <li>Ler 3 arquivos CSV (cada um representando dados de um cliente) com colunas e formatos ligeiramente diferentes.</li>
+          <li>Padronizar os nomes das colunas e tipos de dados.</li>
+          <li>Tratar valores faltantes (preencher com média ou mediana de cada cliente).</li>
+          <li>Normalizar os dados (ex.: StandardScaler) para que diferentes escalas não influenciem o modelo.</li>
+          <li>Salvar os dados limpos em um novo arquivo CSV e gerar um relatório com estatísticas descritivas de cada cliente.</li>
+        </ul>
+        <p class="entregaveis"><strong>Entregáveis:</strong> script Python modularizado + relatório resumindo as transformações aplicadas.</p>
+      </article>
     </section>
 
-    <!-- ============================================
-    FOOTER
-    ============================================ -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
-                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#">Sobre</a>
-                    <a href="#">Contato</a>
-                    <a href="#">GitHub</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
-            </div>
+    <!-- ══════════ MÓDULO 4 ══════════ -->
+    <section class="modulo reveal" id="modulo4" data-mod="4">
+      <header class="modulo-head">
+        <span class="mod-num" aria-hidden="true">04</span>
+        <div class="modulo-head-info">
+          <span class="tab">Módulo 4</span>
+          <h2>Fundamentos de Machine Learning <span class="mod-sub">— O que os Modelos Aprendem</span></h2>
+          <p class="objetivo"><strong>Objetivo:</strong> entender o básico de modelos preditivos, seu treinamento e avaliação.</p>
+          <div class="modulo-progress">
+            <span class="prog" data-max="6" aria-hidden="true"></span>
+            <span class="mono prog-label">0/6</span>
+          </div>
         </div>
-    </footer>
+      </header>
 
-    <!-- ============================================
-    SCRIPTS
-    ============================================ -->
-    <script src="js/progresso.js"></script>
-    <script src="js/index.js"></script>
+      <ol class="aulas">
+        <li class="aula">
+          <span class="aula-num">4.1</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Conceitos Básicos de ML</h3>
+            <p class="aula-desc">Aprendizado supervisionado (regressão/classificação), features, labels, overfitting/underfitting.</p>
+          </div>
+          <span class="tag tag-quadro">Papel / Quadro</span>
+          <button class="aula-check" data-aula="4.1" aria-pressed="false" aria-label="Concluir aula 4.1"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">4.2</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Regressão Linear e Logística</h3>
+            <p class="aula-desc">Funcionamento, função de custo, gradiente descendente.</p>
+          </div>
+          <span class="tag tag-code">Python + Scikit-learn</span>
+          <button class="aula-check" data-aula="4.2" aria-pressed="false" aria-label="Concluir aula 4.2"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">4.3</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Árvores de Decisão e Florestas Aleatórias</h3>
+            <p class="aula-desc">Como funcionam, vantagens e desvantagens.</p>
+          </div>
+          <span class="tag tag-code">Python + Scikit-learn</span>
+          <button class="aula-check" data-aula="4.3" aria-pressed="false" aria-label="Concluir aula 4.3"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">4.4</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Redes Neurais (Introdução)</h3>
+            <p class="aula-desc">Perceptron, arquitetura, ativações, backpropagation.</p>
+          </div>
+          <span class="tag tag-code">Python + PyTorch (básico)</span>
+          <button class="aula-check" data-aula="4.4" aria-pressed="false" aria-label="Concluir aula 4.4"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">4.5</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Avaliação de Modelos</h3>
+            <p class="aula-desc">Treino/teste, validação cruzada, métricas (acurácia, precisão, recall, F1, MSE/MAE).</p>
+          </div>
+          <span class="tag tag-code">Python + Scikit-learn</span>
+          <button class="aula-check" data-aula="4.5" aria-pressed="false" aria-label="Concluir aula 4.5"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">4.6</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">ML com PyTorch (Primeiros Passos)</h3>
+            <p class="aula-desc">Tensores, autograd, construção de um modelo simples (MLP).</p>
+          </div>
+          <span class="tag tag-code">Python + PyTorch</span>
+          <button class="aula-check" data-aula="4.6" aria-pressed="false" aria-label="Concluir aula 4.6"></button>
+        </li>
+      </ol>
+
+      <article class="projeto reveal">
+        <h3 class="projeto-titulo">📌 Projeto 4 — Classificador de Imagens Simples em Cenário Distribuído</h3>
+        <p class="projeto-desc">Treinar um modelo simples (MLP) em um único arquivo de dados, mas simulando que os dados vieram de 2 fontes diferentes.</p>
+        <h4 class="projeto-passos">O projeto envolve</h4>
+        <ul class="projeto-lista">
+          <li>Usar o dataset MNIST (dígitos) e dividi-lo em 2 partes (ex.: clientes A e B).</li>
+          <li>Treinar um modelo PyTorch separadamente em cada parte (modelos locais).</li>
+          <li>Calcular a média dos pesos dos dois modelos (simulando o FedAvg) para criar um modelo global.</li>
+          <li>Comparar a acurácia do modelo global com os modelos locais.</li>
+        </ul>
+        <p class="entregaveis"><strong>Entregáveis:</strong> notebook com código, gráficos de perda/acurácia e uma discussão sobre os resultados.</p>
+      </article>
+    </section>
+
+    <!-- ══════════ MÓDULO 5 ══════════ -->
+    <section class="modulo reveal" id="modulo5" data-mod="5">
+      <header class="modulo-head">
+        <span class="mod-num" aria-hidden="true">05</span>
+        <div class="modulo-head-info">
+          <span class="tab">Módulo 5</span>
+          <h2>Metodologia Científica e Comunicação <span class="mod-sub">— A Estrutura da Pesquisa</span></h2>
+          <p class="objetivo"><strong>Objetivo:</strong> saber planejar, executar e comunicar uma pesquisa acadêmica.</p>
+          <div class="modulo-progress">
+            <span class="prog" data-max="6" aria-hidden="true"></span>
+            <span class="mono prog-label">0/6</span>
+          </div>
+        </div>
+      </header>
+
+      <ol class="aulas">
+        <li class="aula">
+          <span class="aula-num">5.1</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Estrutura de um Artigo/Tese</h3>
+            <p class="aula-desc">Introdução, Revisão, Metodologia, Experimentos, Conclusão.</p>
+          </div>
+          <span class="tag tag-none">Leitura</span>
+          <button class="aula-check" data-aula="5.1" aria-pressed="false" aria-label="Concluir aula 5.1"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">5.2</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Como Fazer uma Revisão Bibliográfica</h3>
+            <p class="aula-desc">Busca (Google Scholar, Scopus), leitura crítica, fichamento.</p>
+          </div>
+          <span class="tag tag-none">Leitura</span>
+          <button class="aula-check" data-aula="5.2" aria-pressed="false" aria-label="Concluir aula 5.2"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">5.3</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Formulação de Perguntas de Pesquisa e Hipóteses</h3>
+            <p class="aula-desc">Do problema geral às perguntas específicas.</p>
+          </div>
+          <span class="tag tag-none">Leitura</span>
+          <button class="aula-check" data-aula="5.3" aria-pressed="false" aria-label="Concluir aula 5.3"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">5.4</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Desenho Experimental</h3>
+            <p class="aula-desc">Como comparar algoritmos, escolher baselines, definir métricas.</p>
+          </div>
+          <span class="tag tag-none">Leitura</span>
+          <button class="aula-check" data-aula="5.4" aria-pressed="false" aria-label="Concluir aula 5.4"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">5.5</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Análise de Resultados e Visualização</h3>
+            <p class="aula-desc">Como apresentar dados de forma clara e convincente.</p>
+          </div>
+          <span class="tag tag-code">Python + Matplotlib/Seaborn</span>
+          <button class="aula-check" data-aula="5.5" aria-pressed="false" aria-label="Concluir aula 5.5"></button>
+        </li>
+        <li class="aula">
+          <span class="aula-num">5.6</span>
+          <div class="aula-info">
+            <h3 class="aula-titulo">Escrita Científica</h3>
+            <p class="aula-desc">Como escrever de forma objetiva, clara e coesa.</p>
+          </div>
+          <span class="tag tag-none">Leitura</span>
+          <button class="aula-check" data-aula="5.6" aria-pressed="false" aria-label="Concluir aula 5.6"></button>
+        </li>
+      </ol>
+
+      <article class="projeto reveal">
+        <h3 class="projeto-titulo">📌 Projeto 5 — Proposta de Pesquisa em Mini-Tese</h3>
+        <p class="projeto-desc">Elaborar uma proposta de pesquisa de 3 páginas sobre o tema da tese (Aprendizado Federado Adaptativo), seguindo a estrutura acadêmica.</p>
+        <h4 class="projeto-passos">O projeto envolve</h4>
+        <ul class="projeto-lista">
+          <li>Definir o problema central e sua relevância.</li>
+          <li>Fazer uma mini-revisão de 5 artigos-chave.</li>
+          <li>Propor uma solução (algoritmo) e como ela será testada (experimentos, datasets, métricas).</li>
+          <li>Esboçar uma linha do tempo para o doutorado.</li>
+        </ul>
+        <p class="entregaveis"><strong>Entregáveis:</strong> documento PDF formatado (com referências) + apresentação de slides (10 min) para "defender" a ideia.</p>
+      </article>
+    </section>
+
+    <!-- ══════════ MÓDULOS FUTUROS ══════════ -->
+    <section class="futuro reveal">
+      <h2 class="futuro-titulo">Módulos em definição</h2>
+      <div class="futuro-grid">
+        <div class="futuro-card"><span class="mono">06</span><p>Conteúdo a definir</p></div>
+        <div class="futuro-card"><span class="mono">07</span><p>Conteúdo a definir</p></div>
+        <div class="futuro-card"><span class="mono">08</span><p>Conteúdo a definir</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <span class="mono">Plano de Fundamentação · Doutorado em Aprendizado Federado Adaptativo · 2026</span>
+    <span class="mono">0 style inline neste projeto ✓</span>
+  </footer>
+
 </body>
 </html>

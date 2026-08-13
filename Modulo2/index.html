@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstatísticaLab - Aprenda Estatística de forma interativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Estilos inline temporários para demonstração */
+        #barra1 { height: 60%; }
+        #barra2 { height: 80%; }
+        #barra3 { height: 55%; }
+        #barra4 { height: 70%; }
+        #barra5 { height: 90%; }
+        #barra6 { height: 45%; }
+        #progressModulo1 { width: 0%; }
+        .progress-fill-mini { width: 0%; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER - NAVBAR REFORMULADA
+    ============================================ -->
+    <header class="header">
+        <div class="header-content">
+            <!-- LOGO -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">Estatística<span class="logo-highlight">Lab</span></span>
+            </a>
+
+            <!-- NAVEGAÇÃO -->
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active">Início</a></li>
+                    <li><a href="html/modulo1/aula1.html">Módulo 1</a></li>
+                    <li><a href="#" id="navModulo2" class="locked">🔒 Módulo 2</a></li>
+                    <li><a href="#" id="navModulo3" class="locked">🔒 Módulo 3</a></li>
+                    <li><a href="#" id="navModulo4" class="locked">🔒 Módulo 4</a></li>
+                    <li><a href="#" id="navModulo5" class="locked">🔒 Módulo 5</a></li>
+                    <li><a href="#" id="navModulo6" class="locked">🔒 Módulo 6</a></li>
+                </ul>
+            </nav>
+
+            <!-- BOTÃO MOBILE (será inserido via JS) -->
+        </div>
+    </header>
+
+    <!-- ============================================
+    HERO SECTION
+    ============================================ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">🎓 Curso Interativo</span>
+                    <h1>Domine a <span class="highlight">Estatística</span> do Zero</h1>
+                    <p>Aprenda os fundamentos da Estatística com aulas interativas, exercícios práticos e acompanhamento de progresso. Ideal para iniciantes e quem quer revisar conceitos.</p>
+                    <div class="hero-buttons">
+                        <a href="html/modulo1/aula1.html" class="btn btn-primary btn-hero">▶ Começar Agora</a>
+                        <a href="#sobre" class="btn btn-secondary btn-hero">Saiba Mais</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="hero-stat-number">6</span>
+                            <span class="hero-stat-label">Módulos</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-number">50+</span>
+                            <span class="hero-stat-label">Exercícios</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-number">100%</span>
+                            <span class="hero-stat-label">Gratuito</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-illustration">
+                        <div class="floating-icon icon1">📈</div>
+                        <div class="floating-icon icon2">📊</div>
+                        <div class="floating-icon icon3">📉</div>
+                        <div class="floating-icon icon4">🧮</div>
+                        <div class="floating-icon icon5">🎯</div>
+                        <div class="hero-chart">
+                            <div id="barra1" class="chart-bar bar1"></div>
+                            <div id="barra2" class="chart-bar bar2"></div>
+                            <div id="barra3" class="chart-bar bar3"></div>
+                            <div id="barra4" class="chart-bar bar4"></div>
+                            <div id="barra5" class="chart-bar bar5"></div>
+                            <div id="barra6" class="chart-bar bar6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    MÓDULOS
+    ============================================ -->
+    <section class="modulos-section" id="modulos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📚 Conteúdo Programático</span>
+                <h2>Escolha seu <span class="highlight">Módulo</span></h2>
+                <p>Navegue pelos módulos do curso. Cada módulo contém uma aula completa e exercícios de fixação.</p>
+            </div>
+
+            <div class="modulos-grid">
+                <!-- MÓDULO 1 -->
+                <a href="html/modulo1/aula1.html" class="modulo-card modulo-1">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">01</span>
+                        <span class="modulo-status" id="statusModulo1">📖</span>
+                    </div>
+                    <div class="modulo-icon">📖</div>
+                    <h3>Fundamentos da Estatística</h3>
+                    <p>Conceitos básicos: o que é Estatística, população, amostra, variáveis e muito mais.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 50 exercícios</span>
+                        <span class="meta-item">⏱️ 2h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini" id="progressModulo1"></div>
+                        </div>
+                        <span class="progress-text" id="progressText1">0%</span>
+                    </div>
+                    <span class="modulo-btn">Acessar Módulo →</span>
+                </a>
+
+                <!-- MÓDULO 2 -->
+                <div class="modulo-card modulo-2 locked-card" id="modulo2Card">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">02</span>
+                        <span class="modulo-status">🔒</span>
+                    </div>
+                    <div class="modulo-icon">📋</div>
+                    <h3>Organização e Apresentação de Dados</h3>
+                    <p>Dados brutos, Rol, tabelas de frequência, gráficos e muito mais.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 40 exercícios</span>
+                        <span class="meta-item">⏱️ 2.5h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini"></div>
+                        </div>
+                        <span class="progress-text">🔒 Bloqueado</span>
+                    </div>
+                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 1</span>
+                </div>
+
+                <!-- MÓDULO 3 -->
+                <div class="modulo-card modulo-3 locked-card" id="modulo3Card">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">03</span>
+                        <span class="modulo-status">🔒</span>
+                    </div>
+                    <div class="modulo-icon">📐</div>
+                    <h3>Medidas de Posição</h3>
+                    <p>Média, mediana, moda e suas aplicações em diferentes tipos de dados.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 35 exercícios</span>
+                        <span class="meta-item">⏱️ 2h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini"></div>
+                        </div>
+                        <span class="progress-text">🔒 Bloqueado</span>
+                    </div>
+                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 2</span>
+                </div>
+
+                <!-- MÓDULO 4 -->
+                <div class="modulo-card modulo-4 locked-card" id="modulo4Card">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">04</span>
+                        <span class="modulo-status">🔒</span>
+                    </div>
+                    <div class="modulo-icon">📏</div>
+                    <h3>Medidas de Dispersão</h3>
+                    <p>Amplitude, variância, desvio padrão, quartis, percentis e Boxplot.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 30 exercícios</span>
+                        <span class="meta-item">⏱️ 2.5h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini"></div>
+                        </div>
+                        <span class="progress-text">🔒 Bloqueado</span>
+                    </div>
+                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 3</span>
+                </div>
+
+                <!-- MÓDULO 5 -->
+                <div class="modulo-card modulo-5 locked-card" id="modulo5Card">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">05</span>
+                        <span class="modulo-status">🔒</span>
+                    </div>
+                    <div class="modulo-icon">📈</div>
+                    <h3>Medidas de Forma</h3>
+                    <p>Assimetria, curtose e análise da forma da distribuição dos dados.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 25 exercícios</span>
+                        <span class="meta-item">⏱️ 1.5h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini"></div>
+                        </div>
+                        <span class="progress-text">🔒 Bloqueado</span>
+                    </div>
+                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 4</span>
+                </div>
+
+                <!-- MÓDULO 6 -->
+                <div class="modulo-card modulo-6 locked-card" id="modulo6Card">
+                    <div class="modulo-card-header">
+                        <span class="modulo-number">06</span>
+                        <span class="modulo-status">🔒</span>
+                    </div>
+                    <div class="modulo-icon">🎯</div>
+                    <h3>Projeto Final</h3>
+                    <p>Análise descritiva completa de um conjunto de dados real com relatório final.</p>
+                    <div class="modulo-meta">
+                        <span class="meta-item">📝 1 Projeto</span>
+                        <span class="meta-item">⏱️ 3h de conteúdo</span>
+                    </div>
+                    <div class="modulo-progress">
+                        <div class="progress-track-mini">
+                            <div class="progress-fill-mini"></div>
+                        </div>
+                        <span class="progress-text">🔒 Bloqueado</span>
+                    </div>
+                    <span class="modulo-btn locked-btn">🔒 Complete o Módulo 5</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    SOBRE
+    ============================================ -->
+    <section class="sobre-section" id="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-text">
+                    <span class="section-badge">💡 Sobre o Projeto</span>
+                    <h2>Por que <span class="highlight">EstatísticaLab</span>?</h2>
+                    <p>O EstatísticaLab foi criado para tornar o aprendizado de Estatística mais <strong>acessível, interativo e prático</strong>.</p>
+                    <ul class="sobre-lista">
+                        <li>✅ <strong>Conteúdo completo</strong> - Dos fundamentos à prática</li>
+                        <li>✅ <strong>Aulas interativas</strong> - Com exemplos práticos</li>
+                        <li>✅ <strong>Exercícios com feedback</strong> - Aprenda com os erros</li>
+                        <li>✅ <strong>Progresso salvo</strong> - Continue de onde parou</li>
+                        <li>✅ <strong>100% gratuito</strong> - Sem custos ou limitações</li>
+                    </ul>
+                </div>
+                <div class="sobre-stats">
+                    <div class="sobre-stat-card">
+                        <span class="sobre-stat-number">6</span>
+                        <span class="sobre-stat-label">Módulos</span>
+                    </div>
+                    <div class="sobre-stat-card">
+                        <span class="sobre-stat-number">180+</span>
+                        <span class="sobre-stat-label">Exercícios</span>
+                    </div>
+                    <div class="sobre-stat-card">
+                        <span class="sobre-stat-number">13.5h</span>
+                        <span class="sobre-stat-label">Conteúdo</span>
+                    </div>
+                    <div class="sobre-stat-card">
+                        <span class="sobre-stat-number">🎓</span>
+                        <span class="sobre-stat-label">Certificado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📊 EstatísticaLab</strong> - Projeto Educacional</p>
+                    <p>Aprenda Estatística de forma interativa e prática. 100% gratuito.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Sobre</a>
+                    <a href="#">Contato</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EstatísticaLab. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script src="js/progresso.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

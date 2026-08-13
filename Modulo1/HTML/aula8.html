@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1.8 — Cálculo com Python | Módulo 1</title>
+  <meta name="description" content="Derivadas simbólicas e numéricas com SymPy/NumPy e gradiente descendente implementado à mão.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../css/aula8.css">
+  <script src="../../js/base.js" defer></script>
+  <script src="../js/aula8.js" defer></script>
+</head>
+<body data-modulo="1">
+
+  <!-- ══════════ BARRA FIXA ══════════ -->
+  <header class="barra-lugar">
+    <a class="volta mono" href="../../index.html">← início</a>
+
+    <nav class="menu-aulas" aria-label="Aulas do módulo 1">
+      <a class="aula-link" href="aula1.html">Aula 1</a>
+      <a class="aula-link" href="aula2.html">Aula 2</a>
+      <a class="aula-link" href="aula3.html">Aula 3</a>
+      <a class="aula-link" href="aula4.html">Aula 4</a>
+      <a class="aula-link" href="aula5.html">Aula 5</a>
+      <a class="aula-link" href="aula6.html">Aula 6</a>
+      <a class="aula-link" href="aula7.html">Aula 7</a>
+      <a class="aula-link ativa" href="aula8.html" aria-current="page">Aula 8</a>
+    </nav>
+  </header>
+
+  <header class="licao-cabeca">
+    <span class="tab">Módulo 1 — Álgebra Linear e Cálculo</span>
+    <h1>Cálculo com Python</h1>
+    <p class="licao-resumo">
+      Derivadas simbólicas com <strong>SymPy</strong>, numéricas com
+      <strong>NumPy</strong> — e o seu primeiro <strong>gradiente descendente</strong>
+      implementado do zero.
+    </p>
+    <ul class="licao-meta mono">
+      <li>aula 1.8 de 8</li>
+      <li>🐍 Python + SymPy/NumPy</li>
+      <li>⏱ ±60 min</li>
+    </ul>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ══════════ 1 · OBJETIVO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">1</span> Objetivo desta aula</h2>
+      <p>
+        Usar o <strong>SymPy</strong> para derivar como no quadro (símbolo exato),
+        o <strong>NumPy</strong> para derivar como no laboratório (número
+        aproximado) e juntar tudo num <strong>gradiente descendente de brinquedo</strong>
+        — o esqueleto do que o PyTorch fará depois em escala.
+      </p>
+    </section>
+
+    <!-- ══════════ 2 · DOIS SABORES DE DERIVADA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">2</span> Dois sabores de derivada no computador</h2>
+      <ul class="chave-ideias">
+        <li><strong>Simbólica (SymPy):</strong> manipula a expressão; resultado exato, como a aula 1.5 no quadro.</li>
+        <li><strong>Numérica (NumPy):</strong> aproxima por diferença finita; é o que roda por trás de todo autograd real.</li>
+      </ul>
+      <aside class="caixa caixa-fl">
+        <strong>🔗 Conexão com FL:</strong> o <span class="mono">autograd</span> do
+        PyTorch é "simbólico eficiente" (grafo exato), mas verificar gradientes com
+        diferença finita é o teste clássico de debugging de qualquer pesquisa —
+        inclusive da sua.
+      </aside>
+    </section>
+
+    <!-- ══════════ 3 · SYMPY: DERIVADA SIMBÓLICA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">3</span> SymPy: o quadro, em símbolos</h2>
+      <p>
+        Primeiro declare os símbolos — o SymPy não adivinha quem é
+        <span class="mono">x</span>:
+      </p>
+
+      <pre class="code-block"><code><span class="code-kw">import</span> sympy <span class="code-kw">as</span> sp
+
+x = sp.symbols(<span class="code-com">'x'</span>)
+f = x**<span class="code-num">2</span> + <span class="code-num">3</span>*x
+
+<span class="code-kw">print</span>(sp.diff(f, x))             <span class="code-com"># 2*x + 3</span>
+<span class="code-kw">print</span>(sp.diff(f, x).subs(x, <span class="code-num">3</span>))  <span class="code-com"># 9</span></code></pre>
+
+      <p>A regra da cadeia da aula 1.5, conferida sem esforço:</p>
+
+      <pre class="code-block"><code>g = (<span class="code-num">3</span>*x + <span class="code-num">1</span>)**<span class="code-num">2</span>
+<span class="code-kw">print</span>(sp.diff(g, x))   <span class="code-com"># 18*x + 6  (= 6·(3x + 1))</span></code></pre>
+
+      <p>E o gradiente de várias variáveis, componente a componente:</p>
+
+      <pre class="code-block"><code>x, y = sp.symbols(<span class="code-com">'x y'</span>)
+f = x**<span class="code-num">2</span> + <span class="code-num">3</span>*x*y
+
+<span class="code-kw">print</span>(sp.diff(f, x))   <span class="code-com"># 2*x + 3*y</span>
+<span class="code-kw">print</span>(sp.diff(f, y))   <span class="code-com"># 3*x</span></code></pre>
+    </section>
+
+    <!-- ══════════ 4 · NUMPY: DERIVADA NUMÉRICA ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">4</span> NumPy: a derivada por diferença finita</h2>
+      <p>
+        Sem símbolos, sem expressão fechada — só a definição de limite da aula 1.5
+        com um <span class="mono">h</span> pequeníssimo:
+      </p>
+
+      <pre class="code-block"><code><span class="code-kw">import</span> numpy <span class="code-kw">as</span> np
+
+<span class="code-kw">def</span> f(t):
+    <span class="code-kw">return</span> t**<span class="code-num">2</span>
+
+h = <span class="code-num">1e-5</span>
+t = <span class="code-num">3.0</span>
+<span class="code-kw">print</span>((f(t + h) - f(t)) / h)   <span class="code-com"># 6.0000100001...</span></code></pre>
+
+      <aside class="caixa caixa-dica">
+        <strong>✏️ Por que não h = 0?</strong> Divisão por zero, óbvio — mas h pequeno
+        demais também machuca: subtração de números quase iguais perde precisão de
+        ponto flutuante. Na prática, h ≈ 1e-5 a 1e-7 é o ponto doce.
+      </aside>
+    </section>
+
+    <!-- ══════════ 5 · GD DO ZERO ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">5</span> O seu primeiro gradiente descendente</h2>
+      <p>
+        Juntando a aula 1.6 com Python puro: minimize
+        <span class="mono">f(t) = t²</span> com 20 passos:
+      </p>
+
+      <pre class="code-block"><code><span class="code-kw">def</span> grad_f(t):        <span class="code-com"># ∇f de f(t) = t²</span>
+    <span class="code-kw">return</span> <span class="code-num">2</span> * t
+
+t = <span class="code-num">3.0</span>
+eta = <span class="code-num">0.3</span>
+
+<span class="code-kw">for</span> k <span class="code-kw">in</span> range(<span class="code-num">20</span>):
+    t = t - eta * grad_f(t)   <span class="code-com"># x ← x − η·∇f</span>
+
+<span class="code-kw">print</span>(t)                <span class="code-com"># ≈ 0.00000003 — o mínimo!</span></code></pre>
+
+      <p>
+        Parabéns: você acabou de escrever, em 8 linhas, o algoritmo que treina redes
+        neurais. O PyTorch só troca o <span class="code-com">grad_f</span> por
+        <span class="mono">loss.backward()</span> e o escalar por tensores.
+      </p>
+    </section>
+
+    <!-- ══════════ 6 · TERMINAL ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">6</span> Terminal: preveja antes de rodar</h2>
+      <p>Papel primeiro, clique depois:</p>
+
+      <div class="terminal">
+        <div class="terminal-barra">
+          <span class="t-dot d1"></span>
+          <span class="t-dot d2"></span>
+          <span class="t-dot d3"></span>
+          <span class="mono t-nome">calculo_lab.py</span>
+        </div>
+
+        <div class="terminal-corpo">
+          <div class="term-ex">
+            <pre class="code-block"><code>x = sp.symbols(<span class="code-com">'x'</span>)
+<span class="code-kw">print</span>(sp.diff(x**<span class="code-num">3</span>, x))</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">3*x**2</pre>
+          </div>
+
+          <div class="term-ex">
+            <pre class="code-block"><code>g = (<span class="code-num">3</span>*x + <span class="code-num">1</span>)**<span class="code-num">2</span>
+<span class="code-kw">print</span>(sp.diff(g, x))</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">18*x + 6</pre>
+          </div>
+
+          <div class="term-ex">
+            <pre class="code-block"><code>t = <span class="code-num">3.0</span>
+<span class="code-kw">for</span> k <span class="code-kw">in</span> range(<span class="code-num">3</span>):
+    t = t - <span class="code-num">0.3</span> * (<span class="code-num">2</span> * t)
+    <span class="code-kw">print</span>(round(t, <span class="code-num">3</span>))</code></pre>
+            <button class="btn-run mono">▶ executar</button>
+            <pre class="code-out">1.2
+0.48
+0.192</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 7 · QUIZ ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">7</span> Teste rápido</h2>
+      <p>Clique numa alternativa para conferir:</p>
+
+      <div class="quiz">
+        <div class="quiz-pergunta" data-correta="b">
+          <p class="quiz-enunciado">1. sp.diff(x**3 + 2*x, x) retorna:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x**3 + 2</button>
+            <button class="quiz-alt" data-letra="b">b) 3*x**2 + 2</button>
+            <button class="quiz-alt" data-letra="c">c) 3*x**2</button>
+          </div>
+          <p class="quiz-feedback">Potência termo a termo: 3x² e a derivada de 2x é 2.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="a">
+          <p class="quiz-enunciado">2. Antes de sp.diff, é obrigatório…</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) declarar o símbolo: x = sp.symbols('x')</button>
+            <button class="quiz-alt" data-letra="b">b) importar numpy</button>
+            <button class="quiz-alt" data-letra="c">c) converter a função em float</button>
+          </div>
+          <p class="quiz-feedback">Sem símbolo declarado, o Python trata x como variável indefinida e dá NameError.</p>
+        </div>
+
+        <div class="quiz-pergunta" data-correta="c">
+          <p class="quiz-enunciado">3. A linha t = t − eta * grad_f(t) implementa:</p>
+          <div class="quiz-alternativas">
+            <button class="quiz-alt" data-letra="a">a) x ← x + η·∇f</button>
+            <button class="quiz-alt" data-letra="b">b) o teste da segunda derivada</button>
+            <button class="quiz-alt" data-letra="c">c) x ← x − η·∇f, o passo do gradiente descendente</button>
+          </div>
+          <p class="quiz-feedback">É a fórmula da aula 1.6, tradução literal linha a linha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · IDEIAS-CHAVE ══════════ -->
+    <section class="bloco reveal">
+      <h2><span class="bloco-num">8</span> Ideias-chave do fechamento</h2>
+      <ul class="chave-ideias">
+        <li>SymPy = quadro exato; NumPy = número aproximado; os dois se complementam.</li>
+        <li>sp.diff deriva; .subs avalia no ponto; símbolos precisam ser declarados.</li>
+        <li>Diferença finita: (f(t+h) − f(t)) / h com h ≈ 1e-5.</li>
+        <li>GD em 8 linhas: o mesmo algoritmo que o PyTorch escala depois.</li>
+        <li>Módulo 1 completo: você já tem a base matemática do plano.</li>
+      </ul>
+
+      <aside class="caixa caixa-dica">
+        <strong>📌 No seu Python antes de fechar o módulo:</strong>
+        <ol class="lista-mao">
+          <li>Derive (x² + 1)⁴ no SymPy e avalie em x = 1 (esperado: 64).</li>
+          <li>Derivada numérica de f(t) = t³ em t = 2 (esperado: ≈ 12).</li>
+          <li>GD para f(t) = t² + 2t (∇ = 2t + 2), η = 0.3, t₀ = 3, 30 passos → t ≈ −1.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- ══════════ 9 · MÓDULO CONCLUÍDO ══════════ -->
+    <section class="fim-modulo reveal">
+      <span class="fim-emoji" aria-hidden="true">🎓</span>
+      <h2>Módulo 1 concluído!</h2>
+      <p>
+        Matrizes, produtos, sistemas, autovalores, derivadas, otimização e as
+        primeiras linhas de NumPy/SymPy — a base matemática da tese está de pé.
+        Hora de provar o aprendizado nos exercícios do módulo.
+      </p>
+      <a class="btn btn-amarelo" href="../exercicios/exercicio8.html">📝 Ir para os exercícios do Módulo 1</a>
+    </section>
+
+    <!-- ══════════ NAVEGAÇÃO ══════════ -->
+    <nav class="licao-nav" aria-label="Navegação da aula">
+      <a class="btn btn-fantasma" href="aula7.html">← Aula anterior</a>
+      <a class="btn btn-fantasma" href="../../index.html">Voltar ao início</a>
+      <a class="btn btn-primario" href="../teste/teste.html">📝 Teste o seu conhecimento</a>
+    </nav>
+
+  </main>
+
+  <!-- ══════════ RODAPÉ ══════════ -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <div class="rodape-marca">
+        <span class="rodape-logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="rodape-titulo">Plano de Fundamentação</p>
+          <p class="rodape-sub">Doutorado em Aprendizado Federado Adaptativo</p>
+        </div>
+      </div>
+
+      <nav class="rodape-nav" aria-label="Ir para os módulos">
+        <a href="../../index.html#modulo1">M1</a>
+        <a href="../../index.html#modulo2">M2</a>
+        <a href="../../index.html#modulo3">M3</a>
+        <a href="../../index.html#modulo4">M4</a>
+        <a href="../../index.html#modulo5">M5</a>
+      </nav>
+    </div>
+
+    <div class="rodape-base">
+      <span class="mono">Módulo 1 · Aula 1.8 — Cálculo com Python</span>
+      <span class="mono">0 style inline ✓ · 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* ══════════════════════════════════════════════
+   AULA 1.1 — só o que é específico dela
+   ══════════════════════════════════════════════ */
+
+/* ── grade de tipos de matriz ── */
+.tipos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.tipo-card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 18px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.tipo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mod);
+  box-shadow: 0 12px 24px rgba(24, 35, 56, .09);
+}
+.tipo-card h3 { font-size: 1rem; margin-bottom: 6px; }
+.tipo-card p { font-size: .85rem; color: var(--tinta-suave); margin-bottom: 8px; }
+.tipo-card .matriz { margin-left: 8px; }
+
+/* ── laboratório do escalar ── */
+.demo {
+  margin-top: 26px;
+  padding: 22px;
+  border: 2px dashed var(--mod);
+  border-radius: 8px;
+  background: #fff;
+}
+.demo-titulo {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--mod);
+  margin-bottom: 14px;
+}
+.demo-controles { display: flex; align-items: center; gap: 16px; }
+.demo-k { font-size: 1rem; min-width: 70px; }
+.demo-k strong { color: var(--mod); font-size: 1.2rem; }
